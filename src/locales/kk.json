@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} ойында exe файлдары пайда болды: {names}",
   "toast.refreshAdded": "Дерекқор жаңартылды: +{n} жаңа ойын",
   "toast.refreshUpToDate": "Дерекқор қазірдің өзінде өзекті",
+  "toast.langError": "Тілді {lang} тіліне ауыстыру мүмкін болмады.",
   "nav.lab": "Зертхана",
   "lab.title": "Зертхана",
   "lab.subtitle": "Құпия қойынды: бірден көптеген decoy іске қосады.",

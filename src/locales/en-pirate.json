@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} games seized exe scrolls: {names}",
   "toast.refreshAdded": "Charts updated: +{n} new plunder",
   "toast.refreshUpToDate": "The ship's charts be already up to date, Cap'n",
+  "toast.langError": "Arr, couldn't be switchin' the tongue to {lang}.",
   "nav.lab": "Galley",
   "lab.title": "Galley",
   "lab.subtitle": "A hidden deck: hoists colors on an armada of decoys all at once.",

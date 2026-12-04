@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} налхкомати лиссть exe: {names}",
   "toast.refreshAdded": "Базась одкстомтф: +{n} од налхкомат",
   "toast.refreshUpToDate": "Базась тянивок актуальнай",
+  "toast.langError": "Кяльсь {lang} кяльс аф полафтовсь.",
   "nav.lab": "Лаборатория",
   "lab.title": "Лаборатория",
   "lab.subtitle": "Салаватонь вкладка: ноляй лама заглушкада велепкас.",

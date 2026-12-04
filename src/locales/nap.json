@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} juoche hanno avuto ‘e file exe: {names}",
   "toast.refreshAdded": "Banca dati aggiurnata: +{n} juoche nove",
   "toast.refreshUpToDate": "‘A banca dati è già aggiurnata",
+  "toast.langError": "Nun s'è pututo cagnà 'a lengua a {lang}.",
   "nav.lab": "Lab",
   "lab.title": "Lab",
   "lab.subtitle": "‘Na scheda sicreta: avvia tante decoy ‘nzieme.",

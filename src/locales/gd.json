@@ -120,6 +120,7 @@
   "toast.refreshGained": "Fhuair {n} geamannan faidhlichean exe: {names}",
   "toast.refreshAdded": "Chaidh an stòr-dàta ùrachadh: +{n} geamannan ùra",
   "toast.refreshUpToDate": "Tha an stòr-dàta mar-thà cho ùr 's a ghabhas",
+  "toast.langError": "Cha b' urrainn an cànan atharrachadh gu {lang}.",
   "nav.lab": "Obair-lann",
   "lab.title": "Obair-lann",
   "lab.subtitle": "Taba dìomhair: a' tòiseachadh mòran decoys aig an aon àm.",

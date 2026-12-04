@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} kižua sai exe-failat: {names}",
   "toast.refreshAdded": "Tietokandu uvvistettu: +{n} uutta kižua",
   "toast.refreshUpToDate": "Tietokandu on jo aijan mugaine",
+  "toast.langError": "Kieldy ei voinnuh vaihtua {lang} kieleh.",
   "nav.lab": "Laboratorii",
   "lab.title": "Laboratorii",
   "lab.subtitle": "Salaine välilehti: käynnistäy äijän decoy-prosessua kerral.",

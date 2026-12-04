@@ -121,6 +121,7 @@
   "toast.refreshGained": "{n} ئويۇنغا exe ھۆججەتلىرى قوشۇلدى: {names}",
   "toast.refreshAdded": "ساندان يېڭىلاندى: +{n} يېڭى ئويۇن",
   "toast.refreshUpToDate": "ساندان ئاللىقاچان ئەڭ يېڭى ھالەتتە",
+  "toast.langError": "تىلنى {lang} غا ئالماشتۇرغىلى بولمىدى.",
   "nav.lab": "تەجرىبىخانا",
   "lab.title": "تەجرىبىخانا",
   "lab.subtitle": "مەخپىي بەتكۈچ: بىرلا ۋاقىتتا نۇرغۇن decoy لارنى قوزغىتىدۇ.",

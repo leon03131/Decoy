@@ -11,82 +11,90 @@
 
 <div align="center">
 
-<img src="../../app-icon.png" width="96" alt="Decoy-logo" />
+<img src="../../app-icon.png" width="96" alt="Decoy logo" />
 
 # Decoy
 
-**Små stedfortræderprocesser, der får Discord til at tro, at et spil kører.**
+**Små stand-in processer, der får Discord til at tro, at et spil kører.**
 
 ![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-7c6cf6)
-![Bygget med](https://img.shields.io/badge/built%20with-Tauri%202%20%2B%20Rust-7c6cf6)
-![Licens](https://img.shields.io/badge/license-MIT-7c6cf6)
-
-<img src="../screenshots/library.jpg" width="860" alt="Decoy-bibliotek med seneste spil og illustrationer" />
+![Built with](https://img.shields.io/badge/built%20with-Tauri%202%20%2B%20Rust-7c6cf6)
+![License](https://img.shields.io/badge/license-MIT-7c6cf6)
 
 </div>
 
-Decoy holder en harmløs pladsholderproces med et vindue kørende under et spils eksekverbare filnavn, så Discords spildetektering rapporterer, at du spiller det spil. Du behøver aldrig at installere eller starte det rigtige spil, så intet fylder på din disk.
+Decoy holder en harmløs pladsholderproces med vinduer kørende under et spils eksekverbare navn, så Discords spildetektering rapporterer, at du spiller det spil. Du behøver aldrig at installere eller starte det rigtige spil, så der er ikke noget stort på din disk.
 
-Den kender til **alle spil, Discord kan registrere** (omkring 25.000 poster), fordi den læser Discords egen offentlige registreringsliste og selv holder den opdateret.
+Den kender til **hvert spil Discord kan opdage**, fordi den læser Discords egen offentlige registreringsliste og holder den opdateret af sig selv. I skrivende stund er det omkring 10.000 spil med en kendt Windows-eksekverbar; tallet ændres efterhånden som Discords liste ændres.
 
 > [!WARNING]
-> Simulering af et kørende spil kan være i strid med Discords servicevilkår, og du bruger Decoy **på eget ansvar**.
-> Dette projekt er hverken tilknyttet, godkendt af eller forbundet med Discord Inc. Se [Ansvarsfraskrivelse](#ansvarsfraskrivelse).
+> At forfalske et kørende spil kan stride mod Discords servicevilkår, og du bruger Decoy **på eget ansvar**. Dette projekt er ikke tilknyttet, godkendt af eller forbundet med Discord Inc. Se [Ansvarsfraskrivelse](#ansvarsfraskrivelse).
 
 ## Funktioner
 
-- **Alt hvad Discord kan registrere.** Spillisten downloades fra Discords offentlige endpoint til detektering, gemmes lokalt og fornys dagligt. Nye spil og nyligt tilføjede eksekverbare filer dukker op af sig selv.
-- **Søgning, der følger med.** Øjeblikkelig søgning efter spilnavn eller eksekverbar fil på tværs af tusindvis af spil, gittervisning eller kompakt listevisning, favoritter og en »Seneste«-række.
-- **Ét klik.** Vælg et spil, vælg den eksekverbare fil (hvis der er flere), vælg hvor længe den skal køre, og tryk på start. En nedtællingsring og en underretning giver besked, når tiden er gået.
-- **Efterlader intet.** En decoy eksisterer kun, mens den kører: den lille exe-fil oprettes ved start og slettes ved stop. Alt stoppes, når du afslutter, og eventuelle efterladenskaber fra et nedbrud ryddes op ved næste start.
-- **Lydløs.** Ligger i proceslinjens meddelelsesområde (systembakken), uden vinduer eller proceslinjeknapper til selve decoys.
-- **Åbne oversættelser.** Brugergrænsefladen drives af almindelige JSON-filer, så tilføjelse af et sprog kræver kun en enkelt fil. Engelsk og russisk er inkluderet.
-- **Privat.** Ingen konto, ingen Discord-token, ingen telemetri. Se [Privatliv](#privatliv).
+- **Alt, hvad Discord kan opdage.** Spillisten downloades fra Discords offentlige detektionsslutpunkt og cachelagres lokalt. Cachen tjekkes, når appen indlæser den: Hvis den er mere end en dag gammel, downloades den igen, og du kan til enhver tid trykke på *Opdater database*. Nye spil og eksekverbare filer vises efter denne opdatering; der er ingen daglig timer i baggrunden, mens appen forbliver åben.
+- **Søg, der følger med.** Øjeblikkelig søgning efter spilnavn eller eksekverbar på tværs af tusindvis af spil, gitter eller kompakt listevisning, favoritter og en "Seneste" række.
+- **Finder dit spil.** Hvis en rigtig kopi sidder i et fælles bibliotek (Steam, Epic, Xbox eller en sædvanlig Program Files-mappe), finder detaljepanelet mappen og tilbyder *Åbn spilmappen*. Dette er kun en bekvemmelighed: lokkefuglen har aldrig brug for spilfilerne.
+- **Et klik.** Vælg et spil, vælg den eksekverbare (hvis der er flere), vælg, hvor længe den skal beholdes - et vilkårligt antal minutter fra 1 til 240, 16 som standard - og tryk på start. En nedtællingsring og en meddelelse fortæller dig, når tiden er gået.
+- **Smart timer.** Discord bemærker normalt et nyt spil på omkring 15 sekunder, men det kan tage op til et minut. Når Discords lokale log er tilgængelig, starter nedtællingen, når den log viser lokkemidlet; hvis Discord ikke har bekræftet det inden for 90 sekunder, starter nedtællingen alligevel. Uden en Discord-log starter nedtællingen med det samme. Standardvarigheden er 16 minutter: 15 for en typisk "spil i 15 minutter"-opgave plus et minuts margin.
+- **Efterlader intet, sætter sig aldrig fast.** Et lokkemiddel eksisterer kun, mens det kører: den lille exe oprettes ved start og slettes ved stop. Lokkefugle kan ikke overleve Decoy: de stopper af sig selv, når det lukker, går ned eller bliver dræbt fra Task Manager, og alt tilovers bliver fejet ved næste lancering.
+- **Opdaterer sig selv sikkert.** Nye versioner findes på GitHub, downloades i baggrunden og installeres, når du bekræfter. Hver opdatering kontrolleres først mod en digital signatur. Bærbare kopier iscenesætter og verificerer en ny `decoy.exe`, beholder den forrige exe som én `decoy.exe.old`-rollbackkopi og lader en hjælper erstatte den eksekverbare fil atomisk, efter at Decoy er afsluttet, hvor den prøver igen ved en midlertidig fillås i op til et minut. Hvis erstatningen mislykkes, viser hjælperen fejlen og forsøger at genstarte den forrige exe; installerede kopier kører det signerede installationsprogram.
+- **Stille.** Bor i systembakken, ingen vinduer eller proceslinjeknapper til lokkefuglene selv.
+- **Taler 178 sprog.** Grænsefladen og denne README er oversat til 170+ sprog, inklusive højre mod venstre. Næsten det hele er maskinoversat, så rettelser er meget velkomne. Tilføjelse af et sprog er en enkelt JSON-fil, og appen indlæser kun det sprog, du vælger.
+- **Privat.** Ingen konto, ingen Discord-token, ingen telemetri. En lille lokal fejllog forlader aldrig din pc. Se [Privatliv](#privatliv).
 
 ## Skærmbilleder
 
 <table>
   <tr>
-    <td width="50%"><img src="../screenshots/search.jpg" alt="Øjeblikkelig søgning på tværs af alle spil" /><br /><sub><b>Øjeblikkelig søgning</b> på tværs af alle spil, Discord kan registrere</sub></td>
-    <td width="50%"><img src="../screenshots/running.jpg" alt="En kørende decoy med en nedtællingsring" /><br /><sub><b>Ét klik.</b> En nedtælling viser, hvor lang tid decoy'en har tilbage</sub></td>
+    <td width="50%"><img src="../screenshots/library.jpg" alt="Decoy library with recent games and artwork" /><br /><sub><b>Bibliotek</b> med kunstværker, favoritter og en Seneste række</sub></td>
+    <td width="50%"><img src="../screenshots/search.jpg" alt="Instant search across every game" /><br /><sub><b>Øjeblikkelig søgning</b> på tværs af hvert spil Discord kan registrere</sub></td>
   </tr>
   <tr>
-    <td width="50%"><img src="../screenshots/favorites.jpg" alt="Favoritter" /><br /><sub><b>Favoritter</b> til de spil, du bruger mest</sub></td>
-    <td width="50%"><img src="../screenshots/settings.jpg" alt="Indstillinger med sprogvælger" /><br /><sub><b>Indstillinger</b> med en sprogvælger og standardvarighed</sub></td>
+    <td width="50%"><img src="../screenshots/running.jpg" alt="A running decoy with a countdown ring" /><br /><sub><b>Et klik.</b> En nedtælling viser, hvor længe lokkefuglen har tilbage</sub></td>
+    <td width="50%"><img src="../screenshots/favorites.jpg" alt="Favorites" /><br /><sub><b>Favoritter</b> for de spil, du bruger mest</sub></td>
   </tr>
 </table>
 
-## Sådan fungerer det
+## Hvordan det virker
 
-1. Discord registrerer, at du spiller et spil, ved at kigge på de processer, der kører på din pc, og sammenligne deres eksekverbare filnavne med en offentlig liste (`/api/v9/applications/detectable`).
-2. Decoy downloader denne liste og kopierer for det valgte spil et lille stedfortræderprogram (ca. 120 KB, skrevet i Rust og indlejret i Decoy) til en midlertidig mappe under det eksekverbare filnavn fra listen, for eksempel `.../cod26-cod.exe`.
-3. Stedfortræderprogrammet gør intet andet end at eje et enkelt vindue på øverste niveau, placeret langt uden for skærmen, så du aldrig ser det. Discord genkender kun processer, der ejer et vindue, hvorfor en proces helt uden vindue ignoreres.
-4. Inden for omtrent 15 sekunder viser Discord spillet som din aktuelle aktivitet.
-5. Når timeren udløber, eller du trykker på stop, afslutter Decoy processen og sletter filen. Et Windows-jobobjekt sikrer, at decoys lukkes sammen med Decoy, selv hvis programmet bryder ned.
+1. Discord beslutter, at du spiller et spil ved at se på de processer, der kører på din pc og sammenligne deres eksekverbare navne med en offentlig liste (`/api/v9/applications/detectable`).
+2. Decoy downloader denne liste og skriver, for det spil, du vælger, et lille stand-in-program (ca. 120 KB, skrevet i Rust og indlejret i Decoy) én gang i en midlertidig mappe. Hvert lokkemiddel er et hårdt link til den kopi under det eksekverbare navn fra listen, for eksempel `.../cod26-cod.exe`. Filsystemer, der ikke kan oprette hårde links - eller har ramt en linkgrænse - får i stedet en normal kopi, så dette er en pladsbesparelse, ikke et krav.
+3. Stand-in'en gør ikke andet end at have et vindue på øverste niveau, parkeret langt væk fra skærmen, så du aldrig ser det. Decoy bruger bevidst en lille proces med vindue til registrering.
+4. Discord viser normalt spillet som din aktuelle aktivitet inden for omkring 15 sekunder, selvom det kan tage op til et minut. Med *smart timer* tændt og en Discord-log tilgængelig, ser Decoy det øjeblik i Discords egen lokale log og starter nedtællingen derefter. Det falder tilbage til at starte nedtællingen efter 90 sekunder og starter med det samme, når der ikke findes nogen log.
+5. Når timeren slutter, eller du trykker på stop, afslutter Decoy processen og sletter filen. Lokkefugle startes med deres forældres proces-id og afslutter på egen hånd, når denne proces er væk; de sidder også i et Windows-jobobjekt, og Decoy fejer rester ved start. Så ingen lokkefugl kan efterlades kørende efter Decoy er lukket, uanset årsagen.
 
-## Installation
+## Installer
 
-Vælg en fra siden [Releases](../../../../releases):
+Vælg en fra [Udgivelser](../../../../releases)-siden:
 
-| Download | Til |
+| Download | For |
 |---|---|
-| `Decoy_x.y.z_x64-setup.exe` | **Installationsprogram.** Pr. bruger, kræver ikke administratorrettigheder, tilføjer en genvej i Start-menuen og et afinstallationsprogram. |
-| `Decoy_x.y.z_x64-portable.zip` | **Portabel.** Udpak hvor som helst og kør `decoy.exe`. Alle data gemmes i mappen `data` ved siden af programmet, intet skrives til din brugerprofil. Slet mappen for at fjerne det. |
+| `Decoy_x.y.z_x64-setup.exe` | **Installatør.** Per bruger, ingen administratorrettigheder nødvendige, tilføjer en startmenuindgang og et afinstallationsprogram. |
+| `Decoy_x.y.z_x64-portable.zip` | **Bærbar.** Pak ud hvor som helst og kør `decoy.exe`. Alle data forbliver i mappen `data` ved siden af, intet skrives til din brugerprofil. Slet mappen for at fjerne den. |
 
-Bekræft en download med `SHA256SUMS.txt` (`Get-FileHash <fil>` i PowerShell).
+Bekræft en download med `SHA256SUMS.txt` (`Get-FileHash <file>` i PowerShell).
 
-Windows SmartScreen advarer muligvis om en ukendt udgiver, fordi versionerne ikke er kodesignerede; vælg *Flere oplysninger → Kør alligevel*, hvis du stoler på programmet.
+Windows SmartScreen kan advare om en ikke-genkendt udgiver, fordi builds ikke er kodesigneret; vælg *Mere info → Kør alligevel*, hvis du stoler på bygningen.
 
-Krav: Windows 10 eller 11 (64-bit) med WebView2-runtime (allerede inkluderet i Windows 11 og nyere Windows 10-opdateringer).
+Krav: Windows 10 eller 11 (64-bit) med WebView2 runtime (allerede inkluderet i Windows 11 og seneste Windows 10-opdateringer).
 
 ## Brug
 
 1. Åbn **Bibliotek** og søg efter et spil, eller tryk på `Ctrl` + `K` hvor som helst.
-2. Klik på et spil. Vælg processen i panelet til højre og hvor mange minutter, den skal holdes i gang (Discord-aktiviteter beder normalt om 15).
-3. Tryk på **Start decoy**. Discord viser spillet efter få sekunder.
-4. Følg den under **Kører**, stop en eller alle når som helst, eller lad blot Decoy blive i systembakken.
+2. Klik på et spil. I panelet til højre skal du vælge processen og hvor mange minutter den skal holdes. Ethvert helt tal fra **1 til 240** virker; standarden er **16**, ikke 15: opgaver beder om 15 minutters spil, men Discord skal bruge op til et minut for at bemærke et nyt spil, så præcis 15 er ikke nok.
+3. Tryk på **Start lokkemiddel**. Discord viser normalt spillet inden for omkring 15 sekunder. Når en Discord-log er til stede, drejer ringen, mens Decoy venter på, at Discord bekræfter lokkemidlet, og tæller derefter ned; uden en log starter nedtællingen med det samme. Hvis der ikke kommer en bekræftelse inden for 90 sekunder, starter nedtællingen alligevel.
+4. Se den under **Løb**, stop en eller alle til enhver tid, eller lad bare Decoy ligge i bakken.
 
-Spil, hvis Discord-post endnu ikke har nogen eksekverbare filer, er skjult som standard (de kan ikke registreres). Slå *Vis spil uden exe* til for at se dem; listen fornys dagligt, så de bliver tilgængelige, så snart Discord tilføjer en proces.
+Hvis Decoy finder en installeret kopi af spillet i et fælles bibliotek, tilbyder panelet også **Åbn spilmappen**. Det er kun en bekvemmelighed; processens navn er det, Discord registrerer, ikke spilfilerne.
+
+Spil, hvis Discord-indgang endnu ikke har nogen eksekverbare filer, er skjult som standard (de kan ikke registreres). Slå *Vis spil uden exe* til for at se dem. Listen opdateres, når appen indlæser den, og cachen er mere end en dag gammel, eller når du trykker på *Opdater database*; efter en opdatering bliver spil, som Discord siden har givet en eksekverbar, tilgængelige.
+
+### Lab: mange spil på én gang
+
+Der er en skjult **Lab**-fane (tryk hurtigt ti gange på *Indstillinger*). Du vælger kun hvor mange spil du vil starte; selve spillene går i **alfabetisk rækkefølge**, batch efter batch: start 100, senere yderligere 100, og næste batch fortsætter lige efter det sidste spil i det forrige. Decoy husker positionen mellem opsendelser, viser hvor langt du er nået (*Udført indtil videre: N af M*) og har en *Start forfra*-knap. Spil, der allerede kører, springes over, og i slutningen af ​​listen går det rundt.
+
+Et spil, der ikke kan starte, prøves et begrænset antal gange og parkeres derefter for sessionen, så det ikke kan holde de normale alfabetiske batches tilbage; genforsøg bruger kun en begrænset del af en batch. *Start forfra* rydder positionen, genforsøgskøen og de parkerede spil. Stop alle – i Lab, på siden *Løb* eller fra proceslinjen – annullerer en batch, der stadig starter, og en ny batch venter, til stoppen er afsluttet. Se *Kendte begrænsninger* nedenfor for de grænser, der beskytter Discord.
 
 ### Kommandolinje
 
@@ -94,11 +102,11 @@ Spil, hvis Discord-post endnu ikke har nogen eksekverbare filer, er skjult som s
 decoy.exe --launch "<executable path from the Discord list>" [minutes]
 ```
 
-Starter en decoy med det samme, for eksempel `decoy.exe --launch "robloxplayerbeta.exe" 15`.
+Starter et lokkemiddel med det samme, for eksempel `decoy.exe --launch "robloxplayerbeta.exe"` (16 minutter) eller `decoy.exe --launch "robloxplayerbeta.exe" 30`. `minutes` er valgfrit: standard er **16**, og det accepterede område er **1–240**. Hvis Decoy allerede kører, videregives kommandoen til den instans, så ingen anden kopi eller bakkeikon starter; den kørende instans starter lokkemidlet.
 
-## Byg fra kildekode
+## Byg fra kilden
 
-Forudsætninger: [Node.js](https://nodejs.org) 20+, det stabile [Rust](https://rustup.rs)-toolchain (MSVC-target) med Visual Studio C++-byggeprogrammer samt WebView2-runtime.
+Forudsætninger: [Node.js](https://nodejs.org) `^20.19.0 || >=22.12.0` (intervallet i `package.json`), den stabile [Rust](https://rustup.rs) værktøjskæde (MSVC-mål) med Visual Studio C++ byggeværktøjer og WebView2 runtime.
 
 ```bash
 git clone https://github.com/leon03131/Decoy.git
@@ -106,59 +114,93 @@ cd Decoy
 npm install
 
 npm run tauri dev      # run in development mode with hot reload
-npm run tauri build    # produce the installer in src-tauri/target/release/bundle/nsis
+npm run build:local    # build a local NSIS installer without updater artifacts -> src-tauri/target/release/bundle/nsis
 ```
 
-Nyttige kontroller:
+`npm run build:local` deaktiverer kun oprettelsen af opdateringsartefakter (opdateringssignaturerne `.sig`). Opdateringsprogrammet, der er indbygget i appen, forbliver aktivt og har tillid til den officielle offentlige nøgle, så en officiel udgivelse kan erstatte en lokalt bygget kopi. For at beholde din egen build skal du slå *Automatiske opdateringer* fra og ikke bruge *Tjek nu*, *Download* eller *Genstart og opdater* til en officiel udgivelse.
+
+`npm run tauri build` opretter desuden de signerede opdateringsfiler, der bruges til udgivelser og har derfor brug for vedligeholderens signeringsnøgle (se [docs/RELEASING.md](../RELEASING.md)).
+
+Nyttige kontroller (de vigtigste CI kører):
 
 ```bash
-npm run check-locales  # validate every translation file against ru.json
-npx tsc --noEmit       # type-check the frontend
+npm run check-locales              # validate locale files against ru.json; missing keys are warnings
+npm run check-locales -- --strict  # also fail on missing translations
+npm run check-readmes              # validate README language bars, links and images
+npm run build                      # type-check and bundle the frontend
+cargo fmt --manifest-path src-tauri/Cargo.toml -- --check
+cargo clippy --manifest-path src-tauri/Cargo.toml -- -D warnings
 cargo check --manifest-path src-tauri/Cargo.toml
+# decoy-stubben er ikke et Cargo-mål, så fmt/clippy/check ovenfor dækker den ikke
+rustfmt --edition 2021 --check src-tauri/stub/stub.rs
+rustc --edition 2021 -D warnings --emit=metadata -o "$TEMP/decoy-stub-check.rmeta" src-tauri/stub/stub.rs
 ```
 
-Bemærkninger: decoy-exe'en kompileres af `src-tauri/build.rs` med almindelig `rustc` fra `src-tauri/stub/stub.rs` og indlejres derefter i appen. Når frontend'en kører i en almindelig browser (`npm run dev`), anvendes en lille mock-backend (`src/mock.ts`), hvilket er praktisk under udvikling af brugerfladen.
+Der er ingen separat enhed eller UI-testsuite; disse kontroller plus en manuel kørsel af appen er, hvad en ændring verificeres med. De direkte `rustfmt`- og `rustc`-kommandoer er kun nødvendige, når du ændrer stubben; de skriver en midlertidig `.rmeta` uden for depotet.
+
+Bemærkninger: lokkefuglen exe er kompileret af `src-tauri/build.rs` med almindelig `rustc` fra `src-tauri/stub/stub.rs` og derefter indlejret i appen. Når frontend kører i en almindelig browser (`npm run dev`), bruges en lille mock backend (`src/mock.ts`), som er praktisk til at arbejde på brugergrænsefladen. Den udsender samme stoplivscyklus som den rigtige backend, også for Stop alle og den simulerede installation: `run-stopping` (unikt stop-id, gentaget heartbeat) → `run-stopped` kun for kørsler, der virkelig er døde (pr. nøgle, eller `*` kun når alle er stoppet) → `run-stop-settled` med samme id som terminal for barrieren, også når nogle processer ikke kunne stoppes. Lab frigiver sin stopbarriere på `run-stop-settled`, ikke på `run-stopped`.
 
 ## Oversættelser
 
-Teksterne til brugergrænsefladen findes i [`src/locales`](../../src/locales), én JSON-fil pr. sprog (`en.json`, `ru.json`, ...). Tilføjelse af et sprog betyder blot at tilføje en fil; ingen kodeændringer er nødvendige. Se [docs/TRANSLATING.md](../TRANSLATING.md) for filformatet, en brugsklar prompt til maskinoversættelse og valideringsscriptet. Oversættelser af denne README placeres i `docs/i18n/README.<code>.md`.
+UI-strengene lever i [`src/locales`](../../src/locales), én JSON-fil pr. sprog (`en.json`, `ru.json`, ...). Tilføjelse af et sprog betyder at tilføje en fil; ingen kodeændringer. Oversættelser af denne README lever i `docs/i18n`, og sproglinjen øverst på hver README er genereret af `npm run readme-langs`.
 
-## Projektstruktur
+Har du opdaget en fejl på dit sprog? En pull-anmodning, der retter nogle få linjer, er det mest nyttige bidrag, der findes. Se [docs/TRANSLATING.md](../TRANSLATING.md) for filformatet, klar til brug forespørgsler til maskinoversættelse og valideringsscripts.
+
+Selve installationsprogrammet er tilgængeligt på engelsk og russisk; appen er på alle sprog. Scripts, som Windows ikke har nogen systemskrifttype til (meget sjældent), falder tilbage til Windows' egen skrifttypeerstatning.
+
+## Projekt layout
 
 ```
 src/                    React + TypeScript frontend
-  components/           Library, detail panel, settings, ...
+  components/           library, game details, running, settings, Lab, shared UI
   locales/              translation files (one JSON per language)
-  i18n-core.ts          language loading and lookup
+  api.ts                typed calls into the Rust backend
+  i18n-core.ts          lazy language loading and text lookup
   store.ts              application state (zustand)
+  mock.ts               mock backend for working on the UI in a browser
 src-tauri/              Rust backend (Tauri 2)
-  src/lib.rs            game database, decoy processes, tray
+  src/lib.rs            game catalog, decoy lifecycle, tray, smart timer, CLI
+  src/update.rs         signed updates, portable update helper and recovery
   stub/stub.rs          the stand-in program that gets embedded
-scripts/                helper scripts (locale validation)
-docs/                   translating guide, screenshots
+  build.rs              compiles the stub with plain rustc
+  windows/              NSIS artwork and installer hooks
+scripts/                release, version, locale and README helpers
+docs/                   translating/releasing guides, screenshots, translated READMEs
 ```
 
 ## Privatliv
 
-- Decoy bruger kun netværket til at downloade Discords offentlige registreringsliste (ved første start, og derefter højst én gang om dagen, eller når du trykker på opdater) samt til visning af spilikoner og illustrationer fra Discords offentlige CDN.
-- Programmet læser, gemmer eller sender ikke din Discord-token eller nogen form for kontodata, og det kommunikerer ikke med Discord-klienten.
-- Indstillinger (favoritter, sprog, varigheder) gemmes lokalt i appens WebView-lager; cachen for spillisten og midlertidige decoy-filer placeres i `%LOCALAPPDATA%\app.decoy.desktop`.
-- Ingen analyseværktøjer, ingen fejlrapportering, ingen konti.
+- Decoy bruger kun netværket til tre ting: at downloade Discords offentlige detektionsliste, vise spilikoner og illustrationer fra Discords offentlige CDN og tjekke dette lagers GitHub-udgivelser for opdateringer. Listen downloades ved første start og senere, når appen indlæser den, og den cachelagrede kopi er ældre end en dag, eller når du trykker på Opdater database. Opdateringer kontrolleres ved opstart og hver 6. time, når Automatiske opdateringer er aktiveret, eller når du trykker på Tjek nu; opdateringsfiler verificeres mod en signatur, før noget er installeret.
+- Det rører aldrig dit Discord-token eller din konto. Den smarte timer læser én lokal fil, Discords egen log (`%APPDATA%\discord\logs\renderer_js.log`, også PTB/Canary-varianterne), kun for at se linjerne, der siger, hvilket spil Discord viser. Intet fra den fil gemmes eller sendes nogen steder. Sluk *Smart timer* i Indstillinger, og Decoy åbner den aldrig.
+- Fejl skrives til en lokal `decoy.log` i appens datamappe (`%LOCALAPPDATA%\app.decoy.desktop` for en installeret kopi, `data` ud for `decoy.exe` for en bærbar). Når den vokser forbi omkring 512 KB, omdøbes den gamle fil til `decoy.log.old`, og en ny starter. Loggen indeholder kun Decoys egne tidsstemplede fejlmeddelelser – aldrig indholdet af Discords gengivelseslog – og uploades aldrig.
+- Indstillinger (favoritter, sprog, varigheder) gemmes lokalt i appens WebView-lager; spillistens cache, midlertidige lokkefiler og `decoy.log` live i `%LOCALAPPDATA%\app.decoy.desktop` (eller `data` ved siden af ​​den bærbare exe).
+- Ingen analyser, ingen nedbrudsrapportering, ingen konti.
 
 ## Kendte begrænsninger
 
-- Discord kan til enhver tid ændre, hvordan registreringen fungerer. Hvis en decoy holder op med at blive genkendt, bedes du oprette et issue.
-- Visse aktiviteter kræver mere end blot en kørende proces (for eksempel at være inde i en bestemt oplevelse på en spilplatform). Decoy efterligner kun processen.
-- Poster uden eksekverbare filer i Discords liste kan ikke registreres.
-- Sikkerhedssoftware advarer undertiden om små usignerede eksekverbare filer, der ligger inaktive i hukommelsen. Decoy er open source og bygget ud fra `src-tauri/stub/stub.rs`; du kan selv kompilere den.
+- Discord kan til enhver tid ændre, hvordan detektion fungerer. Hvis en lokkefugl holder op med at blive genkendt, skal du åbne et problem.
+- Den smarte timer afhænger af, hvad Discord skriver til sin log, og Discord logger kun det spil, den viser i øjeblikket. Hvis den ikke kan bekræfte et lokkemiddel inden for 90 sekunder, starter Decoy nedtællingen alligevel; uden en log starter nedtællingen med det samme. Batches i laboratoriet bruger det ikke.
+- **Mange lokkefugle på én gang kan skade selve Discord.** Discord sporer og rapporterer hvert spil, det registrerer, så hvert lokkemiddel koster også Discord-arbejde. En gang startede 5.000 lokkefugle sammen, og drev Discords renderer forbi 10 GB RAM og ind i en crashloop hvert 30. sekund, som først forsvandt, efter at dens lokale data blev nulstillet. Det skjulte Lab starter derfor lokkeduer gradvist, tillader højst 1.000 som standard, viser Discords hukommelsesbrug live og stopper hvert lokkedue, hvis denne hukommelse springer. Det er et sikkerhedsnet, ikke en garanti; oplåsning af højere tal er på eget ansvar. Windows selv kan også nægte at oprette flere vinduer efter nogle tusinde.
+- **Bærbare opdateringer kræver skriveadgang** til mappen, der indeholder `decoy.exe`. Hjælperen erstatter den eksekverbare fil, efter at Decoy er afsluttet, og prøver igen ved en midlertidig lås i op til et minut, men antivirussoftware kan stadig blokere erstatningen. En fejl vises i en meddelelsesboks; den forrige exe bevares som den enkelte `decoy.exe.old` rollback-kopi, og hjælperen forsøger at genstarte den.
+- Nogle aktiviteter kræver mere end en kørende proces (for eksempel at være inde i en bestemt oplevelse af en spilplatform). Decoy efterligner kun processen.
+- Indgange uden eksekverbare filer på Discords liste kan ikke detekteres.
+- Sikkerhedssoftware markerer af og til små usignerede eksekverbare filer, der sidder inaktive i hukommelsen. Lokkemidlet er open source og bygget ud fra `src-tauri/stub/stub.rs`; du kan selv kompilere det.
 
-## Bidrag
+### Hvis Discord nogensinde sætter sig fast (stort hukommelsesforbrug, går ned igen og igen)
 
-Fejlrapporter, idéer og oversættelser er velkomne. Læs venligst [CONTRIBUTING.md](../../CONTRIBUTING.md) først.
+Dette er hvad der reparerede det efter 5.000 lokkefugle, og det er reversibelt, fordi intet er slettet:
+
+1. Stop alle lokkefugle i Decoy (eller luk den) og luk Discord helt, inklusive fra proceslinjen.
+2. I `%APPDATA%\discord` skal du omdøbe mapperne `Local Storage` (og, hvis det ikke er nok, `module_data`, `Session Storage` og `Cache`) til noget som `Local Storage.bak`.
+3. Start Discord igen. Du skal muligvis logge ind igen. Flyt ikke mapperne `.bak` tilbage; du kan slette dem, når Discord er stabil.
+
+## Bidrager
+
+Fejlrapporter, ideer og oversættelser er velkomne. Læs venligst [CONTRIBUTING.md](../../CONTRIBUTING.md) først.
 
 ## Ansvarsfraskrivelse
 
-Decoy leveres »som det er« til personlige, uddannelsesmæssige og testmæssige formål. Efterligning af et kørende spil kan overtræde servicevilkårene for Discord eller spillets udgiver og kan føre til sanktioner mod din konto. Du er alene ansvarlig for, hvordan du bruger det. »Discord« samt alle spilnavne og logoer er varemærker tilhørende deres respektive ejere og bruges her udelukkende til at identificere den software, de refererer til.
+Decoy leveres "som den er" til personlige, uddannelsesmæssige og testmæssige formål. Efterligning af et kørende spil kan være i strid med Servicevilkårene for Discord eller spillets udgiver og kan føre til handling mod din konto. Du er alene ansvarlig for, hvordan du bruger det. "Discord" og alle spilnavne og logoer er varemærker tilhørende deres respektive ejere og bruges her kun til at identificere den software, de henviser til.
 
 ## Licens
 

@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} spultsjes krigen exe-bestannen: {names}",
   "toast.refreshAdded": "Database bywurke: +{n} nije spultsjes",
   "toast.refreshUpToDate": "De database is al by de tiid",
+  "toast.langError": "Koe de taal net nei {lang} oersette.",
   "nav.lab": "Lab",
   "lab.title": "Lab",
   "lab.subtitle": "In geheime ljepper: start in soad decoys tagelyk.",

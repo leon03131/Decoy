@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} ಆಟಗಳಿಗೆ exe ಫೈಲ್‌ಗಳು ಸಿಕ್ಕಿವೆ: {names}",
   "toast.refreshAdded": "ಡೇಟಾಬೇಸ್ ನವೀಕರಿಸಲಾಗಿದೆ: +{n} ಹೊಸ ಆಟಗಳು",
   "toast.refreshUpToDate": "ಡೇಟಾಬೇಸ್ ಈಗಾಗಲೇ ನವೀಕೃತವಾಗಿದೆ",
+  "toast.langError": "ಭಾಷೆಯನ್ನು {lang} ಭಾಷೆಗೆ ಬದಲಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.",
   "nav.lab": "ಲ್ಯಾಬ್",
   "lab.title": "ಲ್ಯಾಬ್",
   "lab.subtitle": "ಒಂದು ರಹಸ್ಯ ಟ್ಯಾಬ್: ಏಕಕಾಲದಲ್ಲಿ ಹಲವು decoy ಗಳನ್ನು ಪ್ರಾರಂಭಿಸುತ್ತದೆ.",

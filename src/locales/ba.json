@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} уйында exe файлдар пәйҙә булды: {names}",
   "toast.refreshAdded": "База яңыртылды: +{n} яңы уйын",
   "toast.refreshUpToDate": "База үҙе актуаль",
+  "toast.langError": "Телде {lang} теленә күсереп булманы.",
   "nav.lab": "Лаборатория",
   "lab.title": "Лаборатория",
   "lab.subtitle": "Йәшерен бүлек: бер юлы күп decoy ебәрә.",

@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} žaidimų gavo exe failus: {names}",
   "toast.refreshAdded": "Duomenų bazė atnaujinta: +{n} naujų žaidimų",
   "toast.refreshUpToDate": "Duomenų bazė jau yra naujausios versijos",
+  "toast.langError": "Nepavyko pakeisti kalbos į {lang}.",
   "nav.lab": "Laboratorija",
   "lab.title": "Laboratorija",
   "lab.subtitle": "Slapta kortelė: paleidžia daug imitacijų vienu metu.",

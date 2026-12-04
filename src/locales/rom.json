@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} khelematǎ lile exe dokumentură: {names}",
   "toast.refreshAdded": "Bază nevočhardo: +{n} neve khelematǎ",
   "toast.refreshUpToDate": "E bază si akana savoro nevo",
+  "toast.langError": "Nashtisardam te paruvas e čhib ko {lang}.",
   "nav.lab": "Laboratori",
   "lab.title": "Laboratori",
   "lab.subtitle": "Jekh garavdi riga: phaćarel but decoy-ură jekhatar.",

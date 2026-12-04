@@ -120,6 +120,7 @@
   "toast.refreshGained": "ක්‍රීඩා {n} කට exe ගොනු ලැබුණි: {names}",
   "toast.refreshAdded": "දත්ත සමුදාය යාවත්කාලීන විය: නව ක්‍රීඩා +{n}",
   "toast.refreshUpToDate": "දත්ත සමුදාය දැනටමත් යාවත්කාලීනයි",
+  "toast.langError": "භාෂාව {lang} ට මාරු කළ නොහැකි විය.",
   "nav.lab": "විද්‍යාගාරය",
   "lab.title": "විද්‍යාගාරය",
   "lab.subtitle": "රහස් ටැබ් එකක්: එකවර decoys බොහෝ ප්‍රමාණයක් අරඹයි.",

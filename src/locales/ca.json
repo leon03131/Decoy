@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} jocs han obtingut fitxers exe: {names}",
   "toast.refreshAdded": "Base de dades actualitzada: +{n} jocs nous",
   "toast.refreshUpToDate": "La base de dades ja està actualitzada",
+  "toast.langError": "No s'ha pogut canviar l'idioma a {lang}.",
   "nav.lab": "Laboratori",
   "lab.title": "Laboratori",
   "lab.subtitle": "Pestanya secreta: inicia molts esquers alhora.",

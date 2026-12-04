@@ -120,6 +120,7 @@
   "toast.refreshGained": "Ua loaʻa nā waihona exe i nā pāʻani he {n}: {names}",
   "toast.refreshAdded": "Ua hoʻoponopono ʻia ka hōkeo ʻikepili: +{n} pāʻani hou",
   "toast.refreshUpToDate": "Ua mākaukau a hou ka hōkeo ʻikepili",
+  "toast.langError": "ʻAʻole hiki ke hoʻololi i ka ʻōlelo iā {lang}.",
   "nav.lab": "Keʻena noiʻi",
   "lab.title": "Keʻena noiʻi",
   "lab.subtitle": "He pākaukau hūnā: hoʻomaka i nā decoy he nui i ka manawa hoʻokahi.",

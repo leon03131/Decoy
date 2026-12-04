@@ -15,78 +15,87 @@
 
 # Decoy
 
-**Argerdhow byghan a representations a wra dhe Discord tybi bos gwari ow resek.**
+**Processys menystra byghan a wra dhe Discord krysi bos gwari ow resek.**
 
 ![Platfform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-7c6cf6)
 ![Drehevys gans](https://img.shields.io/badge/built%20with-Tauri%202%20%2B%20Rust-7c6cf6)
 ![Kummyas](https://img.shields.io/badge/license-MIT-7c6cf6)
 
-<img src="../screenshots/library.jpg" width="860" alt="Lyverva Decoy gans gwariow a-dhiwedhes hag art" />
-
 </div>
 
-Decoy a syns argerdh le-dalgher diles gans fenester ow resek yn-dann hanow gwhedhadow gwari, rag may hwra diskwedhyans gwari Discord derivas agas bos ow kwari an gwari na. Nyns eus edhomm vyth dhywgh a stalia po dalleth an gwir wari, ytho nyns eus travyth bras ow triga war agas plasenn.
+Decoy a with process menystra didhregys gans fenester ow resek yn-dann hanow restren gwari, may hwrello diskudhans gwariow Discord derivas dha vos ow kwari an gwari na. Nyns yw res dhis hedhi po dalleth an gwari gwir, ytho nyns eus tra vras ow krowedha war dha dhisken.
 
-Ev a wor a-dro dhe **bub gwari a yll Discord diskwedhes** (a-dro dhe 25,000 entry) drefen ev dhe redya rol dhiskwedhes gyffredin Discord y honan ha'y synsi nowedhhes dreza y honan.
+Ev a aswon **pub gwari a yll Discord diskudha** drefenn ev dhe redya rol dhiskudha poblek Discord y honan ha hy gwitha yn fesk hy honan. Y'n eur ma yma a-dro dhe 10,000 gwari gans restren gwari Windows aswonys; an niver a janj gans rol Discord.
 
 > [!WARNING]
-> Falsya gwari ow resek a yll mos erbynn Termow Servis Discord hag y devnydhyowgh Decoy **war agas peryl agas honan**.
-> Nyns yw an ragdres ma kelmys gans, skoodhys gans po kevrennys dhe Discord Inc. Gwelowgh [Denagh](#denagh).
+> Gwul fas a wari ow resek a yll mos erbynn Termys Gwasonieth Discord ha ty a wra devnydh a Decoy **war dha ris dha honan**.
+> Nyns yw an ragdres ma kelmys dhe Discord Inc., na skoodhys gensi, na junys dhedhi. Gweles [Denagh](#denagh).
 
 ## Gnasow
 
-- **Pub tra a yll Discord diskwedhes.** Rol an gwariow yw iskargys dhyworth poynt-fin diskwedhes kyffredin Discord, kudhys yn leel ha nowedhhes pub dydh. Gwariow nowydh ha restrow gwhedhadow keworrys a-dhiwedhes a dhiskwedh dhedha i aga honan.
-- **Hwilas a gemmer prys.** Hwilas desempis dre hanow gwari po restren whedhadow a-dreus milyow a wariow, gwel kribell po rol vyghan, kevnidheg ha rew "A-dhiwedhes".
-- **Unn klyck.** Dewisowgh gwari, dewisowgh an restren whedhadow (mar kyns lies), dewisowgh kemmys termyn dhe'y synsi ha gweskowgh dalleth. Bylgh nivera war-lergh ha kemenans a lever dhywgh pan vo an prys leun.
-- **Ny as travyth a-dhelergh.** Decoy a exist hepken tra vo ow resek: an exe byghan yw gwrys orth dalleth ha delys orth hedhi. Pub tra yw hedhys pan dhiberthowgh, ha remenans dhyworth terredh yw klerhes orth an nessa dalleth.
-- **Kosel.** Trigys yn tirek an system, fenester vyth po botonyow bar oberennow vyth rag an decoyow aga honan.
-- **Treylyansow ygor.** An ynterfas yw relys gans restrow JSON sempel, ytho keworra yeth yw unn restren hepken. Kernowek, Sowsnek ha Russek yw komprehendys.
-- **Privad.** Reknans vyth, token Discord vyth, telemetrieth vyth. Gwelowgh [Privader](#privader).
+- **Pup-tra a yll Discord diskudha.** Rol an gwariow a yw iskargys dhyworth penn-porth diskudha poblek Discord ha kwithys yn fesk leel. An fesk a yw hwilyes pan wrello an app y iskarga: mars yw kottha es unn jydh, y fydh iskargys arta, ha ty a yll gwaska *Nowedhi an database* yn pub termyn. Gwariow ha restrennow gwari nowydh a omdhiskwedh wosa an nowedhyans na; nyns eus gwythyer jydh oll yn-dann an gorwel ha'n app ygerys.
+- **Hwilas a with kadarn.** Hwilas desempis dre hanow gwari po restren gwari yn mysk milyow a wariow, gwel gradh po rol gompes, pethow kerys ha linen "A-gynsos".
+- **Ev a gav dha wari.** Mars eus kopi gwir yn lyverva kemmyn (Steam, Epic, Xbox po folder Program Files usys), an panel manylyon a gav an folder ha profya *Ygeri folder an gwari*. Hemm yw kommodita yn unnik: nyns eus edhom dhe'n menystrer a restrennow an gwari bythkweth.
+- **Unn glik.** Dewis gwari, dewis an restren gwari (mars eus lies), dewis pes termyn y witha — pub niver kowal a vynysennow dhyworth 1 dhe 240, 16 dre dhefowt — ha gwaska dalleth. Kylgh nivera war-dhelergh ha notyans a lever dhis pan vo an termyn diwedhys.
+- **Gwythyer skentel.** Discord a wra merk a wari nowydh yn a-dro dhe 15 eylen, mes y hyl durya bys dhe unn vynysen. Pan vo log leel Discord kavadow, an niverans war-dhelergh a dhalleth pan wrello an log na diskwedhes an menystrer; mar ny wrello Discord y afydhya yn 90 eylen, an niverans a dhalleth hwath. Heb log Discord, ev a dhalleth desempis. An hirder dhefowt yw 16 vynysen: 15 rag ober "gwari 15 vynysen" usys ha unn vynysen a wols.
+- **Ny wosa tra vyth ha ny wosa stag.** Menystrer a eksistya unnsel pan vo ow resek: an exe byghan a yw gwrys orth dalleth ha dileys orth hedhi. Ny yll menystrers bewa longer es Decoy: i a dhe gans i aga honan pan wrello ev degea, kodha po bos ledhys dhyworth Task Manager, ha pup-tra a wosa a yw skubys orth an nessa dalleth.
+- **Omnowedhi yn salow.** Versyons nowydh a yw kavys war GitHub, iskargys y'n gorwel ha stallys pan wrello ty afydhya. Pub nowedhyans a yw hwilyes erbynn sinyans digital kynsa. Kopis moyadow a bareus ha gwiverya `decoy.exe` nowydh, gwitha an exe kyns avel unn kopi daskor `decoy.exe.old`, ha gasa gwereser dhe janjya an restren gwari yn atomik wosa Decoy dhe dhos mes, ow tastena arta mayn temporari an restren bys dhe unn vynysen. Mar kwrello an janj, an gwereser a dhiskwedh an kammgemeryans ha a assay dasdalleth an exe kyns; kopis stallys a resek an stallyer sinys.
+- **Tawesik.** A drig y'n tray system, heb fenestri po botonyow barr ober rag an menystrers aga honan.
+- **A gews 178 yeth.** An ynterfas ha'n README ma a yw treylys dhe 170+ yeth, y'ga mysk re a'n barth dhyghow dhe'n barth kledh. Ogasti pup-tra a yw treylys gans jynn, ytho amendyansow a yw dynnargh dres eghen. Keworra yeth yw unn restren JSON, ha'n app a iskarg unnsel an yeth a dhewissys.
+- **Privat.** Heb akont, heb token Discord, heb telemetri. Log kammgemeryans leel byghan ny wra gwerla dha PC bythkweth. Gweles [Privader](#privader).
 
 ## Skeusennow skrin
 
 <table>
   <tr>
-    <td width="50%"><img src="../screenshots/search.jpg" alt="Hwilas desempis a-dreus pub gwari" /><br /><sub><b>Hwilas desempis</b> a-dreus pub gwari a yll Discord diskwedhes</sub></td>
-    <td width="50%"><img src="../screenshots/running.jpg" alt="Decoy ow resek gans bylgh nivera war-lergh" /><br /><sub><b>Unn klyck.</b> Nivera war-lergh a dhiskwedh prys a drig dhe'n decoy</sub></td>
+    <td width="50%"><img src="../screenshots/library.jpg" alt="Lyverva Decoy gans gwariow a-gynsos ha lymnansow" /><br /><sub><b>Lyverva</b> gans lymnansow, pethow kerys ha linen A-gynsos</sub></td>
+    <td width="50%"><img src="../screenshots/search.jpg" alt="Hwilas desempis yn pub gwari" /><br /><sub><b>Hwilas desempis</b> yn pub gwari a yll Discord diskudha</sub></td>
   </tr>
   <tr>
-    <td width="50%"><img src="../screenshots/favorites.jpg" alt="Kevnidheg" /><br /><sub><b>Kevnidheg</b> rag an gwariow a dhevnydhyowgh an moyha</sub></td>
-    <td width="50%"><img src="../screenshots/settings.jpg" alt="Settyansow gans dewisyer yeth" /><br /><sub><b>Settyansow</b> gans dewisyer yeth ha prys savonek</sub></td>
+    <td width="50%"><img src="../screenshots/running.jpg" alt="Menystrer ow resek gans kylgh nivera war-dhelergh" /><br /><sub><b>Unn glik.</b> Niverans war-dhelergh a dhiskwedh pes termyn a wosa dhe'n menystrer</sub></td>
+    <td width="50%"><img src="../screenshots/favorites.jpg" alt="Pethow kerys" /><br /><sub><b>Pethow kerys</b> rag an gwariow a dhewyssydh menowgh</sub></td>
   </tr>
 </table>
 
 ## Fatell wra oberi
 
-1. Discord a dhewis agas bos ow kwari gwari der viras orth an argerdhow ow resek war agas PC ha keheveli aga henwyn gwhedhadow gans rol gyffredin (`/api/v9/applications/detectable`).
-2. Decoy a iskarg an rol na ha, rag an gwari a dhewisowgh, eila programm byghan le-dalgher (a-dro dhe 120 KB, skrifys yn Rust ha kemyskys yn Decoy) dhe folder tridhydhyek ow devnydhya an hanow gwhedhadow dhyworth an rol, rag ensampel `.../cod26-cod.exe`.
-3. Ny wra an le-dalgher travyth marnas perhengi unn fenester a-wartha, parkys pell dhyworth an skrin may na wellowgh vyth henna. Discord a aswon hepken argerdh a berhen fenester, ha drefen henna argerdh heb fenester vyth yw hegarhes.
-4. A-berth a-dro dhe 15 eylen Discord a dhiskwedh an gwari avel agas gweythres a-lemmyn.
-5. Pan vo an amseryer leun po pan weskowgh hedhi, Decoy a dhiwedh an argerdh ha dilea an restren. Tra gweyth Windows a wra sur bos decoyow ow merwel war-barth gans Decoy, kyn hwrello terri.
+1. Discord a ervirys ty dhe wari gwari dre vires orth an processys ow resek war dha PC ha keheveli hanow aga restrennow gwari gans rol poblek (`/api/v9/applications/detectable`).
+2. Decoy a iskarg an rol na ha, rag an gwari a dhewissydh, a skrif unnweyth program menystra byghan (a-dro dhe 120 KB, skrifys yn Rust ha kesstallys yn Decoy) yn folder antermyn. Pub menystrer yw kevren grev dhe'n kopi na yn-dann hanow restren gwari dhyworth an rol, rag ensampel `.../cod26-cod.exe`. Systemow restren na yll gwul kevrennow krev — po re dhrehedhys dhe amal — a gav kopi kemmyn yn y le, ytho hemm yw erba gwitha spas, nyns yw gorholeth.
+3. An program menystra ny wra tra vyth marnas possessya unn fenester nivel ughella, parkys yn pellder dhyworth an skrin ma na wrello ty y gweles bythkweth. Decoy a dhevnydh yn kowal process byghan gans fenester rag diskudhans.
+4. Discord a dhiskwedh an gwari avel dha obereth lemmyn yn a-dro dhe 15 eylen, kynth y hyl kemeres bys dhe unn vynysen. Gans an *gwythyer skentel* yn fyw ha log Discord kavadow, Decoy a wel an pols na yn log leel Discord ha dalleth an niverans ena. Ev a dhelergh dhe dhalleth wosa 90 eylen, ha dalleth desempis pan nyns eus log.
+5. Pan wrello an gwythyer diwedha po ty gwaska hedhi, Decoy a worfen an process ha dile an restren. Menystrers a yw dallethys gans ID process an gerens ha dos mes aga honan pan vo an process na gyllys; i a esedh ynwedh yn objek ober Windows, ha Decoy a skub penn-remenant orth dalleth. Ytho ny yll menystrer vyth gortos ow resek wosa Decoy dhe dhegea, pynag yw an acheson.
 
 ## Enstallya
 
-Dewisowgh unn dhyworth an folen [Releases](../../../../releases):
+Dewis onan dhyworth an folen [Releases](../../../../releases):
 
 | Iskarg | Rag |
 |---|---|
-| `Decoy_x.y.z_x64-setup.exe` | **Enstallyer.** Rag pub devnydhyer, nyns eus edhomm gwiryow menystrer, a geworr entry dhe'n rol Dalleth ha dienstallyer. |
-| `Decoy_x.y.z_x64-portable.zip` | **Degadow.** Digompressya yn neb le ha resek `decoy.exe`. Pub data a drig y'n folder `data` rybdo, ny skrifir travyth dhe agas profil devnydhyer. Dileowgh an folder rag y dhilea. |
+| `Decoy_x.y.z_x64-setup.exe` | **Stallyer.** Pub devnydhyer, heb gwiryow menystrer, a geworra enskrif yn menu Dalleth ha disstallyer. |
+| `Decoy_x.y.z_x64-portable.zip` | **Moyadow.** Disompress yn pub le ha resek `decoy.exe`. Pup data a wosa y'n folder `data` ryb dhodho, travyth ny yw skrifys y'th profil devnydhyer. Dile an folder dh'y remova. |
 
-Gwirya iskarg gans `SHA256SUMS.txt` (`Get-FileHash <file>` yn PowerShell).
+Gwiverya iskarg gans `SHA256SUMS.txt` (`Get-FileHash <file>` yn PowerShell).
 
-Windows SmartScreen a yll gwarnya a-dro dhe dhyller anaswonys drefen na vo an drehevyansow sinys gans kod; dewisowgh *Moy aKedhlow → Resek byttegyns* mar krysowgh an drehevyans.
+Windows SmartScreen a yll gwarnya a-dro dhe dhylloer ankoth drefenn na vo an builds sinys; dewis *Moy manylyon → Resek hwath* mara kodhys yn build.
 
-Ethegommow: Windows 10 po 11 (64-bit) gans an amgylchva resek WebView2 (komprehendys dija yn Windows 11 ha nowedhansow a-dhiwedhes Windows 10).
+Gorholethow: Windows 10 po 11 (64-bit) gans runtime WebView2 (yn Windows 11 ha nowedhyansow Windows 10 a-gynsos yn seulabrys).
 
 ## Devnydh
 
-1. Ygeryowgh **Lyverva** ha hwilas gwari, po gweskowgh `Ctrl` + `K` dhyworth neb le.
-2. Klyckyowgh gwari. Y'n panel a-dhyhow dewisowgh an argerdh ha pygemmys a vynysennow dhe'y synsi (gweythresow Discord a berdh 15 yn fenowgh).
-3. Gweskowgh **Dalleth decoy**. Discord a dhiskwedh an gwari wosa nebes eylennyow.
-4. Miror orth y dhiskwedhes yn-dann **Ow resek**, hedhi unn po pubonan orth neb prys, po gasa Decoy y'n tirek.
+1. Yger **Lyverva** ha hwilas gwari, po gwaska `Ctrl` + `K` dhyworth pub le.
+2. Klik war wari. Y'n panel dhyghow dewis an process ha pes vynysennow dh'y witha. Pub niver kowal dhyworth **1 dhe 240** a ober; an dhefowt yw **16**, nyns yw 15: oberow a wovyn 15 vynysen a wari, mes Discord a gemer bys dhe unn vynysen dhe verka gwari nowydh, ytho 15 poran ny dhyllo.
+3. Gwaska **Dalleth menystrer**. Discord a dhiskwedh an gwari yn a-dro dhe 15 eylen. Pan vo log Discord, an kylgh a dreylya ha Decoy ow kortos Discord dhe afydhya an menystrer, ena nivera war-dhelergh; heb log, an niverans a dhalleth desempis. Mar ny dheu afydhyans yn 90 eylen, an niverans a dhalleth hwath.
+4. Mir orto yn-dann **Ow resek**, hedh onan po oll yn pub termyn, po gas Decoy y'n tray.
 
-Gwariow nag eus dhedha restrow gwhedhadow hwath yn entry Discord yw kudhys dre ragdhewis (ny yllons bos diskwedhys). Gweythresowgh *Diskwedhes gwariow heb exe* rag aga gweles; an rol yw nowedhhes pub dydh, ytho i a vydh kavadow a-dhesempis pan geworro Discord argerdh.
+Mars yw Decoy a gav kopi stallys a'n gwari yn lyverva gemmyn, an panel a brof ynwedh **Ygeri folder an gwari**. Hemm yw kommodita yn unnik; hanow an process a aswon Discord, nyns yw restrennow an gwari.
+
+Gwariow nag eus restren gwari dhedha yn enskrif Discord a yw kudhys dre dhefowt (ny yllons bos diskudhys). Skwych yn *Diskwedhes gwariow heb exe* dh'aga gweles. An rol a yw nowedhys pan wrello an app y iskarga ha'n fesk dhe vos kottha es unn jydh, po pan wrello ty gwaska *Nowedhi an database*; wosa nowedhyans, gwariow may hwrug Discord ri restren gwari dhedha a dheu kavadow.
+
+### Lab: lies gwari war-barth
+
+Yma tab kudhys **Lab** (tappa *Settyansow* deg gweyth yn skon). Ty a dhewis unnsel py lies gwari dhe dhalleth; an gwariow aga honan a dhe yn **ordyr lytherennek**, bagas war-lergh bagas: dalleth 100, diwettha 100 aral, ha'n nessa bagas a besya poran wosa an gwari diwettha a'n bagas kyns. Decoy a berth kov an le yn mysk dallethow, diskwedh pes pellder dhe dhethys (*Gwrys bys lemmyn: N a M*) ha ma dhodho boton *Dalleth arta*. Gwariow ow resek seulabrys a yw skonys, ha worteweth an rol ev a dhalleth arta.
+
+Gwari na ell dalleth yw tastennys niver finwedhys a weythyow ha ena yw parkys rag an esedh, ma na allo lettya an bagasow lytherennek usys; an tastennans a us unn rann vevenys a vagas yn unnsel. *Dalleth arta* a gler an le, an lost tastenna ha'n gwariow parkys. Hedhi pub decoy — y'n Lab, war an folen Resek po dhyworth an tray — a dhaskorr bagas us ow talleth hwath, ha bagas nowydh a wayt bys ma vo an hedh na gorfennys. Gweles *Bevennow aswonys* a-woles rag an amalow a with Discord.
 
 ### Linen arhadow
 
@@ -94,72 +103,108 @@ Gwariow nag eus dhedha restrow gwhedhadow hwath yn entry Discord yw kudhys dre r
 decoy.exe --launch "<executable path from the Discord list>" [minutes]
 ```
 
-A dhell decoy a-dhesempis, rag ensampel `decoy.exe --launch "robloxplayerbeta.exe" 15`.
+Dalleth menystrer desempis, rag ensampel `decoy.exe --launch "robloxplayerbeta.exe"` (16 vynysen) po `decoy.exe --launch "robloxplayerbeta.exe" 30`. `minutes` yw dewisadow: an dhefowt yw **16** ha'n kevres a yll bos kemerys yw **1–240**. Mars yw Decoy ow resek seulabrys, an arhadow a yw res dhe'n desedhans na, ytho nyns eus nessa kopi po arwodh tray ow talleth; an desedhans ow resek a dhalleth an menystrer.
 
 ## Drehevel dhyworth an fenten
 
-Rag-edhommow: [Node.js](https://nodejs.org) 20+, an ostel daffar [Rust](https://rustup.rs) sad (targys MSVC) gans daffar drehevel C++ Visual Studio, ha'n amgylchva resek WebView2.
+Ragorholethow: [Node.js](https://nodejs.org) `^20.19.0 || >=22.12.0` (an kevres yn `package.json`), an kadon toul [Rust](https://rustup.rs) fast (gwrythel MSVC) gans touls drehevel Visual Studio C++, ha'n runtime WebView2.
 
 ```bash
 git clone https://github.com/leon03131/Decoy.git
 cd Decoy
 npm install
 
-npm run tauri dev      # resek yn modh displegya gans eildommder
-npm run tauri build    # askorra an enstallyer yn src-tauri/target/release/bundle/nsis
+npm run tauri dev      # resek yn modh displegya gans dasiskarga tomm
+npm run build:local    # drehevel stallyer NSIS leel heb artefaktow nowedhi -> src-tauri/target/release/bundle/nsis
 ```
 
-Gwiriansow dhevnydhus:
+`npm run build:local` a dhege unnsel gwrians artefaktow nowedhi (an sinyansow `.sig`). An nowedhyer kesstallys y'n app a wosa byw ha trestya an alhwedh poblek sodhogel, ytho versyon sodhogel a yll janjya kopi drehevys yn leel. Dh'y witha dha build dha honan, dege *Nowedhyansow awtomatek* ha na wrew devnydh a *Hwila lemmyn*, *Iskarga* po *Dalleth arta ha nowedhi* rag versyon sodhogel.
+
+`npm run tauri build` a wra ynwedh an restrennow nowedhi sinys usys rag versyons ha drefenn henna yma edhom dhodho a alhwedh sinya an gwithyas (gweles [docs/RELEASING.md](../RELEASING.md)).
+
+Hwiliadewow dhe les (an re chyf a resek CI):
 
 ```bash
-npm run check-locales  # gwirya pub restren dreylyans erbynn ru.json
-npx tsc --noEmit       # gwirya eghennow an ragva
+npm run check-locales              # gwiverya restrennow yeth erbynn ru.json; alhwedhow kellys yw gwarnyansow
+npm run check-locales -- --strict  # fylli ynwedh war dreylyansow kellys
+npm run check-readmes              # gwiverya barennow yeth, kevrennow ha lymnansow README
+npm run build                      # hwila eghennow ha bundla an frontend
+cargo fmt --manifest-path src-tauri/Cargo.toml -- --check
+cargo clippy --manifest-path src-tauri/Cargo.toml -- -D warnings
 cargo check --manifest-path src-tauri/Cargo.toml
+
+# the decoy stub is not a Cargo target, so fmt/clippy/check above do not cover it
+rustfmt --edition 2021 --check src-tauri/stub/stub.rs
+rustc --edition 2021 -D warnings --emit=metadata -o "$TEMP/decoy-stub-check.rmeta" src-tauri/stub/stub.rs
 ```
 
-Notennow: an exe decoy yw komprehendys gans `src-tauri/build.rs` gans `rustc` sempel dhyworth `src-tauri/stub/stub.rs` hag ena kemyskys y'n gweythres. Pan res an ragva yn peurel sempel (`npm run dev`) kilva mock vyghan (`src/mock.ts`) yw devnydhys, hag yw hegas rag oberi war an ynterfas.
+Nyns eus bagas provow unses po UI diblans; an hwiliadewow ma ha resek an app gans dorn yw an pyth a wiverya janj.
+
+An arghadowyow `rustfmt` ha `rustc` didro a vydh res unnsel pan wredh tocchi an stub; i a skrif `.rmeta` temporari yn-mes an repositors.
+
+Notys: an exe menystra a yw kesguntellys gans `src-tauri/build.rs` gans `rustc` plen dhyworth `src-tauri/stub/stub.rs` ha ena kesstallys y'n app. Pan vo an frontend ow resek yn peurel kemmyn (`npm run dev`), backend mock byghan (`src/mock.ts`) a yw usys, hag yw hewel rag ober war an ynterfas. Ev a dhanvon an keth kelgh-lif hedhi avel an backend gwir, ynwedh rag *Hedhi pub decoy* ha'n stallans gwariys: `run-stopping` (id hedhi unnik, heartbeat dasleverys) → `run-stopped` yn-unn rag resegvaow marow yn hwir (dre alhwedh, po `*` yn-unn pan vo puptra hedhys) → `run-stop-settled` gans an keth id avel penn-an-hyns an lettys, hwath pan na allas nebes argedhow bos hedhys. An Lab a dhaskorr y lettys hedhi war `run-stop-settled`, a-der war `run-stopped`.
 
 ## Treylyansow
 
-Linennow an ynterfas a drig yn [`src/locales`](../../src/locales), unn restren JSON rag pub yeth (`en.json`, `ru.json`, ...).
-Keworra yeth a styr keworra restren; chanj vyth y'n kod. Gwelowgh [docs/TRANSLATING.md](../TRANSLATING.md) rag format an restren, profyans parys rag treylyans jynn ha'n skript gwirya. Treylyansow a'n README ma a dryg yn `docs/i18n/README.<code>.md`.
+An gordennow ynterfas a drig yn [`src/locales`](../../src/locales), unn restren JSON pub yeth (`en.json`, `ru.json`, ...). Keworra yeth a styr keworra restren; heb janjyow kod. Treylyansow an README ma a drig yn `docs/i18n`, ha'n varen yeth dhe benn pub README a yw gwrys gans `npm run readme-langs`.
+
+A wrussys gweles kammgemeryans y'th yeth? Pull request a ewnhynn nebes linennow yw an kevroes moyha dhe les. Gweles [docs/TRANSLATING.md](../TRANSLATING.md) rag furv an restren, arhadowyow parys rag treylyans jynn ha'n skriptow gwiverya.
+
+An stallyer y honan yw kavadow yn Sowsnek ha Russek; an app yn pub yeth. Skrifennow nag eus font system dhedha yn Windows (pur danow) a dhelergh dhe janjyans font Windows y honan.
 
 ## Format an ragdres
 
 ```
-src/                    Ragva React + TypeScript
-  components/           Lyverva, panel manylyon, settyansow, ...
-  locales/              restrow treylyans (unn JSON rag pub yeth)
-  i18n-core.ts          karga ha hwilas yeth
-  store.ts              studh an gweythres (zustand)
-src-tauri/              Kilva Rust (Tauri 2)
-  src/lib.rs            sel-data gwariow, argerdhow decoy, tirek
-  stub/stub.rs          an programm le-dalgher kemyskys
-scripts/                skriptys gweres (gwirya yethow)
-docs/                   kynnik treylya, skeusennow skrin
+src/                    frontend React + TypeScript
+  components/           lyverva, manylyon gwari, ow resek, settyansow, Lab, UI kemmyn
+  locales/              restrennow treylyans (unn JSON pub yeth)
+  api.ts                galow eghennys dhe'n backend Rust
+  i18n-core.ts          iskarga yeth lent ha hwilas tekst
+  store.ts              studh an app (zustand)
+  mock.ts               backend mock rag ober war an UI yn peurel
+src-tauri/              backend Rust (Tauri 2)
+  src/lib.rs            katalog gwariow, bywnans menystrer, tray, gwythyer skentel, CLI
+  src/update.rs         nowedhyansow sinys, gwereser nowedhi moyadow ha daskor
+  stub/stub.rs          an program menystra a yw kesstallys
+  build.rs              kesguntel an stub gans rustc plen
+  windows/              lymnans NSIS ha higennow stallyer
+scripts/                gweresoryon versyon, dyllo, yeth ha README
+docs/                   gidyow treylyans/dyllo, skeusennow skrin, README treylys
 ```
 
 ## Privader
 
-- Ny wra Decoy devnydhya an rosweyth marnas rag iskarga rol dhiskwedhes gyffredin Discord (orth an dalleth kensa, ena dhe'n moyha unnweyth an dydh po pan weskowgh nowedhhe) ha, rag diskwedhes, arwodhyow gwariow hag art dhyworth CDN kyffredin Discord.
-- Ny wra redya, gwitha po danvon agas token Discord po data reknans vyth, ha ny gows gans kliyent Discord.
-- Settyansow (kevnidheg, yeth, prysow) yw gwithys yn leel yn gwithas WebView an gweythres; kovva rol an gwariow ha restrow decoy tridhydhyek a drig yn `%LOCALAPPDATA%\app.decoy.desktop`.
-- Dadelfennans vyth, derivas terredh vyth, reknans vyth.
+- Decoy a wrew devnydh a'n ros unnsel dhe iskarga rol dhiskudha poblek Discord (orth an kynsa dalleth, ha diwettha pan wrello an app iskarga an rol ha'n kopi yn fesk dhe vos kottha es unn jydh, po pan wrello ty gwaska *Nowedhi an database*), dhe dhiskwedhes arwodhow ha lymnansow gwari dhyworth CDN poblek Discord, ha dhe hwilas nowedhyansow yn dyllow GitHub an godhva ma (orth dalleth ha pub 6 our pan vo *Nowedhyansow awtomatek* yn fyw, po pan wrello ty gwaska *Hwila lemmyn*; restrennow nowedhi a yw hwilyes erbynn sinyans kyns stallya).
+- Ny wrew ev tochya dha dokken po akont Discord bythkweth. An gwythyer skentel a red unn restren leel, log Discord y honan (`%APPDATA%\discord\logs\renderer_js.log`, ha'n versyons PTB/Canary ynwedh), unnsel dh'y weles an linennow a lever py gwari a dhiskwedh Discord. Travyth dhyworth an restren na ny yw kwithys po danvenys. Dege *Gwythyer skentel* yn Settyansow ha Decoy ny wra y ygeri bythkweth.
+- Kammgemeryansow a yw skrifys dhe `decoy.log` leel yn folder data an app (`%LOCALAPPDATA%\app.decoy.desktop` rag kopi stallys, `data` ryb `decoy.exe` rag onan moyadow). Pan wrello ev tevi dres a-dro dhe 512 KB, an restren koth a yw dashenwys `decoy.log.old` ha restren nowydh a dhalleth. An log a syns unnsel messajys kammgemeryans Decoy y honan gans stamp termyn — bythkweth dalgh log renderer Discord — ha ny yw gwerlons bythkweth.
+- Settyansow (pethow kerys, yeth, hirderow) a yw kwithys yn leel yn gwithva WebView an app; an fesk rol gwariow, restrennow menystra antermyn ha `decoy.log` a drig yn `%LOCALAPPDATA%\app.decoy.desktop` (po `data` ryb an exe moyadow).
+- Heb analytics, heb derivas kodh, heb akontow.
 
 ## Bevennow aswonys
 
-- Discord a yll chanjya fatell wra diskwedhes oberi orth neb prys. Mar kens decoy bos aswonys, ygerowgh kudyn mar pleg.
-- Nebes gweythresow a berdh moy ages argerdh ow resek (rag ensampel bos a-berth yn arbrov dibarow a blatfform gwari). Decoy a wra hepken ladra an argerdh.
-- Entris heb restrow gwhedhadow yn rol Discord ny yllons bos diskwedhys.
-- Medhelweyth sawder a yll treweythyow merkya restrow gwhedhadow byghan heb sinans a esedh yn kosel y'n kov. An decoy yw fenten ygor ha drehevys dhyworth `src-tauri/stub/stub.rs`; hwi a yll y gomprehendya agas honan.
+- Discord a yll janjya fatell wra diskudhans oberi yn pub termyn. Mar ny aswonir menystrer namoy, yger issue.
+- An gwythyer skentel a dheu dhyworth an pyth a skrif Discord yn y log, ha Discord a logg unnsel an gwari a dhiskwedh lemmyn. Mar ny yll ev afydhya menystrer yn 90 eylen, Decoy a dhalleth an niverans hwath; heb log, an niverans a dhalleth desempis. Bagasow yn Lab ny wrons devnydh anodho.
+- **Lies menystrer war-barth a yll gwul drog dhe Discord y honan.** Discord a helgh ha derivas pub gwari a dhiskudh, ytho pub menystrer a gost ynwedh ober dhe Discord. Unnweyth, 5,000 menystrer dallethys war-barth a herdhys renderer Discord dres 10 GB RAM ha yn kylgh kodh pub 30 eylen, na dhethys marnas wosa y dhatys leel dhe vos dastorrys. Ytho an Lab kudhys a dhalleth menystrers yn syger, a as pub 1,000 dhe voy dre dhefowt, a dhiskwedh devnydh kov Discord yn few ha hedhi pub menystrer mar lamm an kov na. Ros yw heb danjer, nyns yw gwastas; ygeri niverow brassa yw war dha ris. Windows y honan a yll nagha gwul moy fenestri wosa nebes milyow.
+- **Nowedhyansow moyadow a vyn mos hedhes skrifa** dhe'n folder a syns `decoy.exe`. An gwereser a janj an restren gwari wosa Decoy dhe dhos mes ha a dastenn mayn temporari bys dhe unn vynysen, mes antivirus a yll hwath lettya an janj. Falladow a yw diskwedhys yn unn gist messaj; an exe kyns a yw gwithys avel an unn kopi daskor `decoy.exe.old`, ha'n gwereser a assay dasdalleth.
+- Nebes oberethow a vyn moy es process ow resek (rag ensampel bos yn antreth arbennik a lwyfan gwari). Decoy a wosa unnsel ow kwul fas a'n process.
+- Enskrifow heb restrennow gwari yn rol Discord ny yllons bos diskudhys.
+- Oftys salow a wra merk yn treweythyow a exe byghan heb sinyans a esedh diek yn kov. An menystrer yw pennfenten ygerys ha drehevys dhyworth `src-tauri/stub/stub.rs`; ty a yll y gesguntel dha honan.
+
+### Mar kwra Discord stagya bythkweth (devnydh kov dres eghen, kodh arta hag arta)
+
+Hemm yw an pyth a wrug y ewnhe wosa hwarvos an 5,000 menystrer, ha yma ev ow kil dhelergh drefenn na vo travyth dileys:
+
+1. Hedh pub menystrer yn Decoy (po dege ev) ha dos mes a Discord yn tien, ynwedh dhyworth an tray system.
+2. Yn `%APPDATA%\discord`, dashenw an foldrys `Local Storage` (ha, mar ny dhyllo henna, `module_data`, `Session Storage` ha `Cache`) dhe neppyth kepar ha `Local Storage.bak`.
+3. Dalleth Discord arta. Y fydh res dhis omgelmi arta martesen. Na wrew daskorr an foldrys `.bak`; ty a yll aga dile pan vo Discord sad.
 
 ## Kevrenna
 
-Derivadow troblys, tybyansow ha treylyansow yw wolkommys. Redyowgh [CONTRIBUTING.md](../../CONTRIBUTING.md) yn kensa mar pleg.
+Derivadow bug, tybyansow ha treylyansow yw dynnargh. Red [CONTRIBUTING.md](../../CONTRIBUTING.md) kynsa.
 
 ## Denagh
 
-Decoy yw res "kepar dell yw" rag amkanow personel, adhyskansel ha previ. Ladra gwari ow resek a yll terri Termow Servis Discord po dhyller an gwari, ha gallos dres dhe dherevel erbynn agas reknans. Hwi agas honan yw omgemeryansek rag fatell y's devnydhyowgh. "Discord" ha pub hanow gwari hag arwodh yw merkys kenwerth aga ferhennoryon ha devnydhys omma hepken rag aswon an medhelweyth mayth erons ow kows dhedha.
+Decoy a yw proviys "kepar dell yw" rag ententys personel, adhyskans ha prevya. Gwul fas a wari ow resek a yll terri Termys Gwasonieth Discord po dyllo an gwari, ha y hyl ledya dhe wrians erbynn dha akont. Ty dha honan yw omgemeres rag fatell wrew devnydh anodho. "Discord" ha pub hanow ha logos gwari yw merkys kenwerth a'ga ferghenogyon degedhys ha ny yns usys omma marnas dhe aswon an medhelweyth a wrons y kampolla.
 
 ## Kummyas
 

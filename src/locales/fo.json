@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} spøl fingu exe-fílur: {names}",
   "toast.refreshAdded": "Dátugrunnur dagførdur: +{n} nýggj spøl",
   "toast.refreshUpToDate": "Dátugrunnurin er longu dagførdur",
+  "toast.langError": "Kundi ikki broyta málið til {lang}.",
   "nav.lab": "Royndarstova",
   "lab.title": "Royndarstova",
   "lab.subtitle": "Ein loyniligur fani: byrjar nógv decoy í senn.",

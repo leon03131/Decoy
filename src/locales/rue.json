@@ -120,6 +120,7 @@
   "toast.refreshGained": "У {n} бавок ся зъявили файлы exe: {names}",
   "toast.refreshAdded": "База обновлена: +{n} новых бавок",
   "toast.refreshUpToDate": "База уж актуальна",
+  "toast.langError": "Не вдало ся переключіти язык на {lang}.",
   "nav.lab": "Лабораторія",
   "lab.title": "Лабораторія",
   "lab.subtitle": "Тайна вкладка: запускать велё decoys нараз.",

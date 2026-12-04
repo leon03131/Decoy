@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} ойынныҥ exe-лери табылды: {names}",
   "toast.refreshAdded": "База јаҥыртылды: +{n} јаҥы ойын",
   "toast.refreshUpToDate": "База јаҥыртылган",
+  "toast.langError": "Тилди {lang} кӧчӱрерге јарабады.",
   "nav.lab": "Лаборатория",
   "lab.title": "Лаборатория",
   "lab.subtitle": "Јажыт вкладка: бир катарга кӧп decoy иштедет.",

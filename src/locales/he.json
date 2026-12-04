@@ -121,6 +121,7 @@
   "toast.refreshGained": "ל-{n} משחקים נוספו קובצי exe: {names}",
   "toast.refreshAdded": "המאגר עודכן: {n}+ משחקים חדשים",
   "toast.refreshUpToDate": "המאגר כבר מעודכן",
+  "toast.langError": "לא ניתן להחליף את השפה ל־{lang}.",
   "nav.lab": "מעבדה",
   "lab.title": "מעבדה",
   "lab.subtitle": "לשונית סודית: מפעילה תהליכי דמה רבים בבת אחת.",

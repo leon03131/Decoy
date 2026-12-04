@@ -3,7 +3,59 @@
 All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
-## [0.2.2] - 2026-11-03
+## [0.3.0] - 2026-12-04
+
+### Added
+- A local `decoy.log` with timestamped error messages, rotated once it grows past about 512 KB. It never contains
+  Discord log contents and is never sent anywhere.
+- Translators can add optional plural forms (`key.one`, `key.few`, ...); numbers in messages use the selected
+  language's formatting, and fallback lookups use each fallback language's own plural rules. Regional browser tags now
+  resolve to the matching Portuguese, Spanish or Chinese file.
+- The game details panel is a real modal dialog (inert background, focus trap and focus restore), and the language
+  picker exposes combobox/listbox semantics and full keyboard navigation.
+
+### Changed
+- The command line shares the UI's duration range: 16 minutes by default, 1–240 allowed. `--launch` is handed to an
+  already running Decoy instead of starting a second copy.
+- Portable updates stage and verify `<exe>.new`, keep one `<exe>.old` rollback copy, and use a helper that waits for
+  Decoy to exit and replaces the executable atomically. The helper retries transient sharing/lock violations for up
+  to a minute, shows a failure in a message box and tries to restart the previous exe; startup cleanup quarantines
+  stale `.new`/`.tmp` artifacts and never deletes `.old`.
+
+### Documentation
+- Clarified that `npm run build:local` only disables the creation of updater artifacts; the built-in updater stays
+  active with the official public key. To keep a local build, turn off *Automatic updates* and do not use *Check
+  now*, *Download* or *Restart and update* for an official release.
+
+### Fixed
+- Launch, stop and cleanup are coordinated: an in-flight launch cannot delete a file that a new run just created,
+  Stop All cancels leftover launches, a surviving run always keeps its timer, and a PID is checked against the
+  canonical process image and creation time before it is terminated. Leftover temporary folders and stubs are swept
+  more reliably, and the decoy stub now exits cleanly on `WM_DESTROY`.
+- Stop deadlines and the 90-second detection fallback now use the monotonic clock, so system-time changes cannot
+  shorten or stretch a run. The smart watcher reads a Discord log created during the session from its start, skips only
+  history that predates the session, consumes complete lines only, never fast-forwards past a concurrent detection,
+  and never restarts a countdown after a late confirmation.
+- Lab: a stop from the UI, tray, memory guard or updater cancels a batch that is still starting and is awaited
+  before a new batch begins. A game that keeps failing is retried a bounded number of times and then parked for the
+  session; retries take at most half of a batch, rounded up (at least one game), and *Start over* clears the retry
+  queue, the parked list and the position.
+- The installed-game search follows Discord's executable paths relative to the game folder (such as `_retail_/wow.exe`
+  and `win64/gmod.exe`) and no longer treats inaccessible system folders like `WindowsApps` as an incomplete scan.
+  Opening a game folder accepts only existing local directories and passes the validated canonical path to Explorer.
+- Portable update recovery restores `.old` only when the target is proven missing, compares paths across 8.3 short
+  and long forms, handles transient file-level access denials properly, and never replaces an existing executable on a
+  failed check.
+- UI polish: fixed closing the language picker when dragging its scrollbar, `Ctrl+K` focusing search while the game
+  details dialog is closing, resetting failed game artwork when refreshed, and hiding clipped Recent cards from tab
+  order.
+
+### Security
+- CI pins third-party actions to full commit SHAs. The release workflow repeats every quality gate (including a
+  direct rustfmt/rustc check of the decoy stub) before using the signing key, and the release scripts verify updater
+  signatures and enforce the version, tag and CHANGELOG checks before the draft release is created.
+
+## [0.2.2] - 2026-11-09
 
 ### Changed
 - **Lab goes through the games in alphabetical order** instead of picking them at random. Each batch continues right

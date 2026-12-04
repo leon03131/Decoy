@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} djoûs ont yeu des fitchîs exe: {names}",
   "toast.refreshAdded": "Båze di dnêyes metowe a djoû: +{n} noûs djoûs",
   "toast.refreshUpToDate": "Li båze di dnêyes est ddja a djoû",
+  "toast.langError": "Dji n' a savou candjî l' lingaedje e {lang}.",
   "nav.lab": "Labo",
   "lab.title": "Labo",
   "lab.subtitle": "On sekret linwete: enonde bråmint d' Decoys d' on côp.",

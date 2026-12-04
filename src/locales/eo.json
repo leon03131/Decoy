@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} ludoj ricevis exe-dosierojn: {names}",
   "toast.refreshAdded": "Datumbazo ĝisdatigita: +{n} novaj ludoj",
   "toast.refreshUpToDate": "La datumbazo jam estas ĝisdata",
+  "toast.langError": "Ne eblis ŝanĝi la lingvon al {lang}.",
   "nav.lab": "Laboratorio",
   "lab.title": "Laboratorio",
   "lab.subtitle": "Sekreta langeto: lanĉas multajn decoy-ojn samtempe.",

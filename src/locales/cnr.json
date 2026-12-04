@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} igara je dobilo exe fajlove: {names}",
   "toast.refreshAdded": "Baza ažurirana: +{n} novih igara",
   "toast.refreshUpToDate": "Baza je već ažurna",
+  "toast.langError": "Jezik nije mogao biti promijenjen na {lang}.",
   "nav.lab": "Laboratorija",
   "lab.title": "Laboratorija",
   "lab.subtitle": "Tajna kartica: pokreće mnogo decoy procesa odjednom.",

@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} хӀаялъул exe файлал рачӀана: {names}",
   "toast.refreshAdded": "База цӀигьабуна: +{n} цӀияб хӀай",
   "toast.refreshUpToDate": "База цебего цӀигьабураб буго",
+  "toast.langError": "МацӀ {lang} тӀе кьезе кӀочӀо.",
   "nav.lab": "Лаборатория",
   "lab.title": "Лаборатория",
   "lab.subtitle": "Бахчараб вкладка: гӀемерал decoy-ял цо нухалъ рачуна.",

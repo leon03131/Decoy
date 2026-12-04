@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} sjpölle höbbe exe-besjtenj gekrege: {names}",
   "toast.refreshAdded": "Database biejgewirk: +{n} nuuj sjpölle",
   "toast.refreshUpToDate": "De database is al gans biejgewirk",
+  "toast.langError": "Kós de taal neet nao {lang} ómsjakele.",
   "nav.lab": "Lab",
   "lab.title": "Lab",
   "lab.subtitle": "'N geheime tab: sjtart väöl decoys tegeliek.",

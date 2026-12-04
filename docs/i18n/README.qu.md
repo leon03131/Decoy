@@ -11,94 +11,162 @@
 
 <div align="center">
 
-<img src="../../app-icon.png" width="96" alt="Decoy logo" />
+<img src="../../app-icon.png" width="96" alt="Decoy rikch'a" />
 
 # Decoy
 
-**Huch'uy rantin ruwaykuna, Discord huk pukllay purichkasqanta yuyanallanpaq.**
+**Huch'uy rantin ruwaykuna Discord huk pukllay purichkasqanta yuyanallanpaq.**
 
 ![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-7c6cf6)
 ![Built with](https://img.shields.io/badge/built%20with-Tauri%202%20%2B%20Rust-7c6cf6)
 ![License](https://img.shields.io/badge/license-MIT-7c6cf6)
 
-<img src="../screenshots/library.jpg" width="860" alt="Decoy taqi chayllaraq pukllaykunawan rikch'akunawanpas" />
-
 </div>
 
-Decoy huk mana imatapas waqllichiq, ventanayuq rantin ruwayta pukllaypa executable sutinwan purichillan, chaynapim Discord pukllay riqsiyninpi chay pukllayta pukllachkasqaykita willakun. Manam chiqap pukllaytachu churana utaq qallarichina kanki, chayraykum discoykipiqa manam hatun willañiqikuna tiyanchu.
+Decoy huk mana imatapas waqllichiq, ventanayuq rantin ruwayta pukllaypa executable sutinwan purichillan, chaynapim
+Discord pukllay riqsiyninpi chay pukllayta pukllachkasqaykita willakun. Chiqap pukllaytachu churana utaq qallarichina
+kanki, chayraykum discoykipiqa manam hatun imapas tiyanchu.
 
-Discord **riqsiy atisqan llapa pukllaykunatam** riqsin (yaqa 25 000 qillqasqakuna), paypa kikin ch'uya riqsina sutisuyunta ñawirispa kikinllamanta sapa punchaw kunanchasqata waqaychasqanrayku.
+**Discord riqsiy atisqan llapa pukllaykunatam** riqsin, paypa kikin ch'uya riqsina sutisuyunta ñawirispa kikinllamanta
+sapa punchaw kunanchasqata waqaychasqanrayku. Kay qillqay pachapiqa yaqa 10 000 pukllaykunañam Windows executable
+riqsisqayuq; yupayqa Discordpa sutisuyunwan kuska tikraykun.
 
 > [!WARNING]
-> Pukllay purichkaqta llullakuyqa Discord-pa Terms of Service nisqanta p'akiyta atinmanmi, Decoy nisqatataq **qam kikiypa saqillaykiman hinam** llamk'achinki.
-> Kay rurayqa manam Discord Inc. nisqawan huñusqachu, qhawarisqachu nitaq paymanta hamuqchu. Qhaway [Sasachakuy mana chaskina](#sasachakuy-mana-chaskina).
+> Purichkaq pukllayta yuyachiyqa Discordpa Servicio Kamachiykunata p'akiyta atinmanmi, Decoy nisqatataq **qam kikiypa
+> sasachakuyniykipi** llamk'achinki.
+> Kay ruwayqa manam Discord Inc. nisqawan huñusqachu, qhawarisqachu nitaq paymanta hamuqchu. Qhaway
+> [Mana ima kamachiy](#mana-ima-kamachiy).
 
 ## Imakunata ruwan
 
-- **Discord-pa riqsiy atisqan tukuy imapas.** Pukllaykunap sutisuyunqa Discord-pa ch'uya riqsina pukyunmanta uraykachisqam, kaypi hallch'asqa sapa punchawtaq kunanchasqa. Musuq pukllaykuna musuq yapasqa executables nisqakunapas kikinllamanta rikurimunku.
-- **Utqaylla maskhay.** Chaylla maskhay pukllay sutinpa utaq executable nisqapa sutinpa chawpinpi waranqantin pukllaykunapi, tawak'uchukunapi utaq huch'uy sutisuyupi qhaway, munasqakuna chaymanta «Chayllaraqkuna» siq'ipas.
-- **Huk ñit'iylla.** Huk pukllayta akllay, executable nisqata akllay (achka kaptinqa), hayk'a pacha waqaychanata niy hinaspa qallariyta ñit'iy. Pacha puchukay muyu willakuywan willasunki pacha tukukuptin.
-- **Manam imatapas qhipaman saqinchu.** Decoyqa purichkaspallam kawsan: huch'uy exe nisqa qallariptin kamasqa, sayaptintaq pichasqa. Tukuy imapas wichq'akuptin sayachisqa, manaraq suyasqa wichq'akuymanta puchuqkunapas qatiq qallariypi pichasqam kanku.
-- **Ch'inlla.** Windows tray nisqapim tiyan, kikin decoykunapaq manam ventanakunachu manataq taskbar botonninkunachu kan.
-- **Kichasqa t'ikraykuna.** Chawpin uyaqa ch'uya JSON willañiqikunallawanmi purin, chayraykum musuq simita yapayqa huklla willañiqim. English chaymanta Russian kachkanña.
-- **Kikinpaq kay.** Manam yupaychu, manam Discord token nisqachu, manam telemetry nisqachu. Qhaway [Kikinpaq kay](#kikinpaq-kay).
+- **Discordpa riqsiy atisqan tukuy imapas.** Pukllaykunap sutisuyunqa Discordpa ch'uya riqsina pukyunmanta
+  uraykachisqam, kaypi hallch'asqa, hinaspa sapa punchaw musuqyachisqa. Sutisuyuqa appa chayta churapin qhawarisqa
+  kan: huk punchaymanta aswan mawk'a kaptinqa, huktawan uraykachisqa kan, hinaspa mayqin pachapipas *Yuyaysapata
+  musuqyachiy* ñit'iyta atinki. Musuq pukllaykuna hinaspa executables nisqakuna chay musuqyachiy qhipaman rikurimunku;
+  appa kichasqa kaptinmi manam sapa punchaw pacha purichkanchu.
+- **Kuska puriq maskhay.** Waranqantin pukllaykunapi pukllaypa sutinwan utaq executable nisqawan chaylla maskhay,
+  tawak'uchu utaq huch'uy sutisuyu rikch'ay, munasqakuna hinaspa «Chayllaraqkuna» siq'i.
+- **Pukllayniykita tarin.** Chiqap kikinchay huk riqsisqa libreríapi kaptinqa (Steam, Epic, Xbox utaq Program Files
+  willañiqipura), willakuy panelnin chay willañiqita tarin hinaspa *Pukllaypa willañiqinta kichay* nisqata
+  munachin. Kayqa qasi allin kayllam: decoyqa manam hayk'aqpas pukllaypa willañiqinkunata munanchu.
+- **Huk ñit'iylla.** Huk pukllayta akllay, executable nisqata akllay (achka kaptinqa), hayk'a pacha waqaychanata
+  akllay — 1-manta 240-kama mayqin hunt'a minutu, kikinmanta 16 — hinaspa qallariyta ñit'iy. Pacha yupana muyu
+  hinaspa willakuy pacha tukukuptin willasunki.
+- **Yuyaysapa pacha.** Discordqa musuq pukllayta yaqa 15 sigundopi riqsin, ichaqa huk minutukama uraspa atin.
+  Discordpa kaypi hallch'a huk'uchaquna kaptinqa, chay huk'uchaquna decoyta rikuchiptin pacha yupay qallarin; manam
+  Discord 90 sigundopi chayta takyachiptinchu, pacha yupayqa chaynapipas qallarin. Discord huk'uchaquna illaq kaptinqa,
+  pacha yupayqa chaylla qallarin. Kikin pachaqa 16 minutu: sapa kuti «15 minutu pukllay» ruwaypaq 15 hinaspa huk
+  minutu qhipa.
+- **Manam imatapas qhipanchu, manam hayk'aqpas ch'iqullikunchu.** Decoyqa purichkaspallam kawsan: huch'uy exe
+  qallariptin ruwasqa, sayaptintaq pichasqa. Decoykunaqa manam Decoymanta aswan kawsayta atinkuchu: appa wichq'akuptin,
+  urmamuptin utaq Task Manager-manta wañuchisqa kaptin kikinkumanta lluqsinku, hinaspa qhipaq imapas qatiq
+  qallariypi pichasqa kan.
+- **Kikinmanta, mana sasachakuypi musuqyachikun.** Musuq layakuna GitHubpi tarisqa, qhipa patapi uraykachisqa,
+  qam takyachiptiykiqa churasqa. Sapa musuqyachiyqa ñawpaqta huk digital firmanwan qhawarisqa kan. Apaychay atiq
+  kikinchaquna musuq `decoy.exe` nisqata wakichin hinaspa takyachin, ñawpaq exe nisqata huklla kutichiy kikinchaq
+  `decoy.exe.old` hinata waqaychan, hinaspa Decoy lluqsiptin huk yanapaq executable nisqata atómikamente tikranman, huk minutukama pisi tikray hark'aykunata huktawan ruwaspa. Tikray mana allin kaptinqa, yanapaqqa pantayta qhawachin hinaspa ñawpaq exeta huktawan qallarin.
+  Churasqa kikinchaqunaqa firmasqa churayta purichin.
+- **Ch'inlla.** Sistema tray nisqapi tiyan, decoykunapaq manam ventanakunachu nitaq taskbar ñit'iykunachu kan.
+- **178 simikunata riman.** Chawpi uya hinaspa kay READMEqa 170manta aswan simikunaman t'ikrasqa, paña-manta-lluq'i
+  qillqay simikunapas. Yaqa llapan maquinawan t'ikrasqa, chayraykum allichaykuna ancha chaskisqa. Huk simita yapayqa
+  huk JSON willañiqillam, appaqa akllasqayki simillatam cargan.
+- **Kikinpaq.** Manam yupaychu, manam Discord tokenchu, manam telemetrychu. Huch'uy kaypi hallch'a pantay willañiqin
+  manam hayk'aqpas PCykimanta lluqsinchu. Qhaway [Kikinpaq kay](#kikinpaq-kay).
 
 ## Rikch'akuna
 
 <table>
   <tr>
-    <td width="50%"><img src="../screenshots/search.jpg" alt="Chaylla maskhay tukuy pukllaykunapi" /><br /><sub><b>Chaylla maskhay</b> Discord-pa riqsiy atisqan tukuy pukllaykunapi</sub></td>
-    <td width="50%"><img src="../screenshots/running.jpg" alt="Decoy purichkaq pacha yupana muyuwan" /><br /><sub><b>Huk ñit'iylla.</b> Pacha yupana qhawachin hayk'araq decoypaq puchusqanta</sub></td>
+    <td width="50%"><img src="../screenshots/library.jpg" alt="Decoy librería chayllaraq pukllaykunawan rikch'akunawanpas" /><br /><sub>Rikch'akunawan, munasqakunawan hinaspa Chayllaraqkuna siq'iwan <b>Librería</b></sub></td>
+    <td width="50%"><img src="../screenshots/search.jpg" alt="Llapa pukllaykunapi chaylla maskhay" /><br /><sub>Discord riqsiy atisqan llapa pukllaykunapi <b>chaylla maskhay</b></sub></td>
   </tr>
   <tr>
-    <td width="50%"><img src="../screenshots/favorites.jpg" alt="Munasqakuna" /><br /><sub><b>Munasqakuna</b> aswan llamk'achisqayki pukllaykunapaq</sub></td>
-    <td width="50%"><img src="../screenshots/settings.jpg" alt="Allichanakuna simi akllawan" /><br /><sub><b>Allichanakuna</b> simi akllawan kikinmanta mit'awanpas</sub></td>
+    <td width="50%"><img src="../screenshots/running.jpg" alt="Pacha yupana muyuwan purichkaq decoy" /><br /><sub><b>Huk ñit'iylla.</b> Pacha yupayqa qhawachin hayk'araq decoypaq puchusqanta</sub></td>
+    <td width="50%"><img src="../screenshots/favorites.jpg" alt="Munasqakuna" /><br /><sub>Aswan llamk'achisqayki pukllaykunapaq <b>Munasqakuna</b></sub></td>
   </tr>
 </table>
 
 ## Imayna llamk'an
 
-1. Discordqa PC nisqaykipi purichkaq ruwaykunata qhawaspa executable sutinkunata ch'uya sutisuyuwan (`/api/v9/applications/detectable`) tupachispa pukllachkasqaykita yachan.
-2. Decoy chay sutisuyuta uraykachin, hinaspa akllasqayki pukllaypaq huk huch'uy rantin programata (yaqa 120 KB, Rust nisqapi qillqasqa Decoy ukumantaq churamusqa) mit'alla k'itiman sutisuyupi kaq executable sutinwan k'askachin, ahinataq `.../cod26-cod.exe`.
-3. Kay rantinqa huk hanaq pata ventanallatam hap'in, qhawanamanta karupi sayachisqa mana rikunaykipaq. Discordqa ventanayuq ruwayllatam riqsin, chayraykum ch'usaq ventanayuq ruwaytaqa mana qhawanchu.
-4. Yaqa 15 chinllipi Discordqa kunan ruwayniykipi chay pukllayta rikuchinña.
-5. Pacha tukukuptin utaq sayachiyta ñit'iptiyki, Decoy ruwayta puchukachin willañiqitataq pichan. Windows job object nisqaqa Decoy pantaspa wichq'akuptinpas decoykuna Decoy-wan kuskalla wañunankutam qhawan.
+1. Discordqa PCykipi purichkaq ruwaykunata qhawaspa hinaspa sutinkunata huk ch'uya sutisuyuwan
+   (`/api/v9/applications/detectable`) tupachispa, qam huk pukllayta pukllachkasqaykita yuyaychan.
+2. Decoyqa chay sutisuyuta uraykachin, akllasqayki pukllaypaqtaq huk kutillam huch'uy rantin ruwayta (yaqa 120 KB,
+   Rustpi qillqasqa hinaspa Decoypi churasqa) huk mit'alla willañiqipura qillqan. Sapa decoyqa chay kikinchaqman huk
+   sinchi t'inkin, sutisuyumanta executable sutinwan, ahinataq `.../cod26-cod.exe`. Mana sinchi t'inkikunata ruway
+   atiq willañiqinaqkuna — utaq t'inki sayayman chayasqa — qasi kikinchayta chaskinku, chayraykum kayqa kay qhipay,
+   manam munaychu.
+3. Rantin ruwayqa huk pata patapi ventanallata charispan mana imatapas ruwanchu, pantallamanta karupi churasqa,
+   chayraykum manam hayk'aqpas qhawanki. Decoyqa riqsinapaq kikin munaywan huch'uy ventanayuq ruwayta llamk'achin.
+4. Discordqa pukllayta yaqa 15 sigundopi kunan ruwayniykipi hina rikuchin, ichaqa huk minutukama uraspa atin.
+   *Yuyaysapa pacha* kichasqa hinaspa Discord huk'uchaquna kaptinqa, Decoyqa chay pachata Discordpa kikin kaypi
+   hallch'api qhawaspa chaypacha pacha yupayta qallarin. Mana chayna kaptinqa, 90 sigundomanta pacha yupayta qallarin,
+   huk'uchaquna illaq kaptinqa chaylla.
+5. Pacha tukukuptin utaq sayachiyta ñit'iptiyki, Decoyqa ruwayta tukuchin hinaspa willañiqita pichan. Decoykunaqa
+   tayta ruwaypa IDwan qallarinku, chay ruway mana kaptinqa kikinkumanta lluqsinku; Windows job object nisqapipas
+   tiyanku, Decoyqa qallariypi puchuqkunata pichan. Chayraykum ima rayku Decoy wichq'akusqan qhipamanpas manam huk
+   decoypas purichkanqachu.
 
 ## Churay
 
-[Releases](../../../../releases) raphipi hukta akllay:
+[Releases](../../../../releases) p'anqamanta hukta akllay:
 
-| Uraykachiymana | Kaypaq |
+| Uraykachiy | Imapaq |
 |---|---|
-| `Decoy_x.y.z_x64-setup.exe` | **Churaq (Installer).** Sapa llamk'achiqpaq, mana kamachiq (admin) saqillayta munanchu, Qallariy akllanapi churana unanchata churan pichaqninwantaq. |
-| `Decoy_x.y.z_x64-portable.zip` | **Portable.** Maymanpas kicharillay hinaspa `decoy.exe` nisqata purichiy. Tukuy willakuyqa kinrayninpi `data` k'itillapim qhipakun, manam imapas llamk'achiqpa qillqanchanman qillqakunchu. Qulluypaqqa chay carpetallata pichay. |
+| `Decoy_x.y.z_x64-setup.exe` | **Churaq.** Sapa llamk'aqpaq, manam admin hayñikunachu munan, Start menupi huk yaykunata hinaspa huk hurquna ruwayta yapin. |
+| `Decoy_x.y.z_x64-portable.zip` | **Apaychay atiq.** Mayqinpi kicharispa `decoy.exe` nisqata purichiy. Llapa willakuyqa chaypa qayllanpi `data` willañiqipurapim qhipan, manam llamk'aqpa perfilninpi imapas qillqakunchu. Hurqunaypaq willañiqita pichay. |
 
-Uraykachisqaykita `SHA256SUMS.txt` nisqawan chiqaqchay (PowerShell nisqapi `Get-FileHash <willañiqi>`).
+Uraykachiyta `SHA256SUMS.txt` (`Get-FileHash <file>` PowerShellpi) nisqawan takyachiy.
 
-Windows SmartScreen mana riqsisqa pusaq nispa willayta atinmanmi ruwasqakuna mana digital takyasqarayku; *More info → Run anyway* akllay chay ruwasqata iñiptiykiqa.
+Buildkuna mana codewan firmasqa kaptinmi, Windows SmartScreen mana riqsisqa lluqsichiqmanta willakuyta atinman; buildta
+kikiykipi iñiptiykiqa *Aswan willakuy → Chaynapas purichiy* akllay.
 
-Munasqakuna: Windows 10 utaq 11 (64-bit) WebView2 runtime nisqawan (Windows 11 nisqapipas musuq Windows 10 kunanchaykunapipas kachkanña).
+Munaykuna: Windows 10 utaq 11 (64-bit) WebView2 runtime nisqawan (Windows 11pi hinaspa chayllaraq Windows 10
+musuqyachiykunapiñam churasqa).
 
 ## Llamk'achiy
 
-1. **Taqi** nisqata kichay hinaspa huk pukllayta maskhay, utaq maymantaña `Ctrl` + `K` ñit'iy.
-2. Huk pukllayta ñit'iy. Paña kaq panelespi ruwayta akllay hayk'a minutochá waqaychana (Discord questkunaqa yaqa 15 munanku).
-3. **Decoy qallariy** ñit'iy. Discord huk iskay chinllikuna qhipaman pukllayta rikuchinqa.
-4. **Purichkan** t'aqapi qhaway, hukta utaq tukuyninta munaspa sayachiy, utaq Decoy nisqata traypi saqillay.
+1. **Libreríata** kichay hinaspa huk pukllayta maskhay, utaq mayqinmanta `Ctrl` + `K` ñit'iy.
+2. Huk pukllaypi ñit'iy. Paña panelpi ruwayta hinaspa hayk'a minutu waqaychanata akllay. **1-manta 240-kama** mayqin
+   hunt'a yupay llamk'an; kikinmantaqa **16**, manam 15chu: ruwaykunaqa 15 minutu pukllaytam mañanku, ichaqa Discordqa
+   musuq pukllayta riqsinki huk minutukama munan, chayraykum chiqapta 15 mana pisanchu.
+3. **Decoy qallariy** ñit'iy. Discordqa pukllayta yaqa 15 sigundopi rikuchin. Discord huk'uchaquna kaptinqa, muyuqa
+   Discord takyachiyta Decoy suyachkaptin muyun, chaymanta pacha yupan; huk'uchaquna illaq kaptinqa, pacha yupayqa
+   chaylla qallarin. 90 sigundopi mana takyachiy hamuptinqa, pacha yupayqa chaynapipas qallarin.
+4. **Purin** nisqapi qhaway, mayqin pachapipas hukta utaq llapanta sayachiy, utaq Decoyta tray pi saqiy.
 
-Discord qillqasqanpi mana executables-niyuq pukllaykunaqa kikinmanta pakasqam kanku (manam riqsikuyta atikunkuchu). *Mana exe-niyuq pukllaykunata rikuchiy* nisqata kichay rikunaykipaq; sutisuyuqa sapa punchawmi kunanchakun, chayraykum Discord huk ruwayta yapariptinlla llamk'anqaku.
+Decoyqa pukllaypa churasqa kikinchanta huk riqsisqa libreríapi tarinman, panelqa **Pukllaypa willañiqinta kichay**
+nisqatapas munachin. Kayqa qasi allin kayllam; Discordqa ruwaypa sutintam riqsin, manam pukllaypa willañiqinkunatachu.
 
-### Kamachina siq'i
+Discordpa yaykuyninpi manaraq executables illaq pukllaykunaqa kikinmanta pakasqa kanku (manam riqsiyta atinkuchu).
+Rikunaypaq *Exe illaq pukllaykunata rikuchiy* kichay. Sutisuyuqa appa chayta cargaptin hinaspa kaypi hallch'a huk
+punchaymanta aswan mawk'a kaptin, utaq *Yuyaysapata musuqyachiy* ñit'iptiyki musuqyachikun; musuqyachiy qhipaman
+Discord executablenta qusqan pukllaykuna tarikun.
+
+### Lab: achka pukllaykuna kuska
+
+Huk pakasqa **Lab** tabmi tiyan (*Allichanakuna* nisqapi chunka kutita utqaylla ñit'iy). Qamqa hayk'a pukllaykuna
+qallarinata akllanki; pukllaykunataq **silabaruyupaq** hina, huñu qhipa huñu rin: 100 qallariy, qhipaman huk 100,
+hinaspa qatiq huñuqa ñawpaq huñupa qhipa pukllayninta qhipaman chaylla qatin. Decoyqa qallariykunapura sayayninta
+yuyan, maykama riranki qhawachin (*Kunanmi N, M-manta*) hinaspa *Qallariymanta qallariy* ñit'iyta charin. Purichkaq
+pukllaykunaqa qipanchasqa kanku, sutisuyu tukukuypiqa huktawan qallarimun.
+
+Mana qallariy atiq pukllayqa pisi kutikamam huktawan ruwasqa hinaspa chay sesionpaq waqaychasqa, chayraykum normal silabaruyuq huñukunata manam hark'anchu; huktawan ruwaykunaqa huñupa pisi rakinllatam llamk'achin. *Qallariymanta qallariy* nisqaqa sayayninta, huktawan ruway siq'ita hinaspa waqaychasqa pukllaykunata pichan. *Tukuyninta sayachiy* — Labpi, **Purin** p'anqapi utaq tray nisqapi — qallariykachkaq huñutaqa chinkachin, hinaspa musuq huñuqa chay sayachiy tukukunankama suyan. Discordta amachaq sayaykunapaq kay qhipa *Riqsisqa hark'akuna* nisqapi qhaway.
+
+### Kamachina siqi
 
 ```
 decoy.exe --launch "<executable path from the Discord list>" [minutes]
 ```
 
-Decoy nisqata chaylla qallarin, ahinataq `decoy.exe --launch "robloxplayerbeta.exe" 15`.
+Decoyta chaylla qallarin, ahinataq `decoy.exe --launch "robloxplayerbeta.exe"` (16 minutu) utaq
+`decoy.exe --launch "robloxplayerbeta.exe" 30`. `minutes` nisqa munapayayllam: kikinmanta **16**, chaskisqa
+kayqa **1–240**. Decoy purichkaspaqa, kamachina chay instanciaman qupukun, chayraykum manam iskay kaq kikinchaqchu
+nitaq tray rikch'achu qallarinchu; purichkaq instanciaqa decoyta qallarin.
 
-## Pukyu qillqamanta ruway
+## Pukyuymanta ruway
 
-Ñawpaq munasqakuna: [Node.js](https://nodejs.org) 20+, takyasqa [Rust](https://rustup.rs) k'itillikuna (MSVC target) Visual Studio C++ ruwana yanapakuykunawan, WebView2 runtime nisqawanpas.
+Ñawpaq munaykuna: [Node.js](https://nodejs.org) `^20.19.0 || >=22.12.0` (`package.json`pi kay), Visual Studio C++
+build toolsyuq takyasqa [Rust](https://rustup.rs) toolchain (MSVC target), hinaspa WebView2 runtime.
 
 ```bash
 git clone https://github.com/leon03131/Decoy.git
@@ -106,60 +174,141 @@ cd Decoy
 npm install
 
 npm run tauri dev      # run in development mode with hot reload
-npm run tauri build    # produce the installer in src-tauri/target/release/bundle/nsis
+npm run build:local    # build a local NSIS installer without updater artifacts -> src-tauri/target/release/bundle/nsis
 ```
 
-Allin llank'ana qhawaykuna:
+`npm run build:local` nisqa musuqyachiy ruwaykunata (`.sig` musuqyachiy firmakunata) ruwayllatam wañuchin. Apppi
+churasqa musuqyachiqqa kawsachkanmi, chaskisqa ch'uya llawintaq iñin, chayraykum huk chaskisqa lluqsichiy kaypi
+ruwasqa kikinchayta tikrayta atin. Kikiykipa buildta waqaychanaypaq *Kikinmanta musuqyachiykuna* wañuchiy, hinaspa
+chaskisqa lluqsichiypaq *Kunan willakuy*, *Uraykachiy* utaq *Huktawan qallariy hinaspa musuqyachiy* ama llamk'achiy.
+
+`npm run tauri build` nisqa lluqsichiykunapaq llamk'achisqa firmasqa musuqyachiy willañiqikunatapas ruwan, chayraykum
+ruwaqpa firma llawinta munan ([docs/RELEASING.md](../RELEASING.md) qhaway).
+
+Allin qhawaykuna (CI purichiq hatun kaqkuna):
 
 ```bash
-npm run check-locales  # validate every translation file against ru.json
-npx tsc --noEmit       # type-check the frontend
+npm run check-locales              # validate locale files against ru.json; missing keys are warnings
+npm run check-locales -- --strict  # also fail on missing translations (CI runs this)
+npm run check-readmes              # validate README language bars, links and images
+npm run build                      # type-check and bundle the frontend
+cargo fmt --manifest-path src-tauri/Cargo.toml -- --check
+cargo clippy --manifest-path src-tauri/Cargo.toml -- -D warnings
 cargo check --manifest-path src-tauri/Cargo.toml
+
+# the decoy stub is not a Cargo target, so fmt/clippy/check above do not cover it
+rustfmt --edition 2021 --check src-tauri/stub/stub.rs
+rustc --edition 2021 -D warnings --emit=metadata -o "$TEMP/decoy-stub-check.rmeta" src-tauri/stub/stub.rs
 ```
 
-Yuyarinakuna: decoy exe nisqaqa `src-tauri/build.rs` nisqawan `rustc` kikinmanta `src-tauri/stub/stub.rs` nisqamanta huñusqam hinaspa app ukupi churamusqa. Frontend ch'uya wamp'uqpi (`npm run dev`) puriptinqa huk huch'uy llulla backend (`src/mock.ts`) llamk'achisqam, chayqa UI nisqapi llamk'anapaq ancha allinmi.
+Manam sapan unit utaq UI qhaway huñuchu; kay qhawaykuna hinaspa appta makiqwan purichiyllam huk tikrayta
+takyachin. `rustfmt` hinaspa `rustc` kamachikuykunaqa stubta llamk'achiptiykiyllam munan; huk `.rmeta` willañiqitaq repositoriomanta hawapi ruwasqa kan.
+
+Willakuykuna: decoy exe nisqaqa `src-tauri/build.rs` nisqawan `src-tauri/stub/stub.rs` nisqamanta qasi `rustc`
+nisqawan ruwasqa, chaymanta apppi churasqa. Frontend qasi navegadorpi purichkaptinqa (`npm run dev`), huch'uy mock
+backend (`src/mock.ts`) llamk'achikun, kayqa UIpi llamk'anapaq allin. Kayqa chiqap backend hina kikin kawsay muyu t'inkikunata lluqsichin, *Tukuyninta sayachiy* nisqapaq hinaspa yuyachisqa churaypaqpas: `run-stopping` (sapaq sayachiy id, kutimuspa heartbeat) → `run-stopped` chiqapun wañusqa puriykunapaqlla (llawilla, utaq `*` llapan sayaptinkulla) → `run-stop-settled` chaylla idwan sayachiy hark'aypa terminalnin hina, wakin ruwaykuna sayachiyta mana atispapas. Lab sayachiy hark'ayta `run-stop-settled`pi kacharin, manam `run-stopped`pi.
 
 ## T'ikraykuna
 
-Chawpin uya simikunaqa [`src/locales`](../../src/locales) k'itillipim kachkanku, sapa simipaq huk JSON willañiqi (`en.json`, `ru.json`, ...). Huk simita yapayqa huk willañiqita yapaymi; manam kódigo nisqata tikranachu. Qhaway [docs/TRANSLATING.md](../TRANSLATING.md) willañiqip rikch'ayninta, makillawan llamk'achina t'ikray mañakuyta chiqaqchanapaq script nisqatawan rikunaykipaq. Kay README nisqapa t'ikrasqankunaqa `docs/i18n/README.<code>.md` k'itimanmi rinku.
+UI qillqakunaqa [`src/locales`](../../src/locales) nisqapi tiyanku, sapa simipaq huk JSON willañiqim (`en.json`,
+`ru.json`, ...). Simita yapayqa willañiqita yapayllam; manam codepi tikraykunachu. Kay READMEpa t'ikraykunqa
+`docs/i18n` nisqapi tiyanku, hinaspa sapa READMEpa patanpi simi siq'iqa `npm run readme-langs` nisqawan ruwasqa kan.
 
-## Ruraypa t'aqankuna
+Simiykipi pantayta qhawarqankichu? Huk pull request pichus pisi siq'ikunata allichin, chayqa aswan allin yanapaymi.
+Willañiqipa rikch'ayninta, maquinawan t'ikranapaq wakichisqa promptkunata hinaspa takyachiy scripts nisqakunata
+qhawanaypaq [docs/TRANSLATING.md](../TRANSLATING.md) qhaway.
+
+Churaq ruwayqa Inglespi hinaspa Rusupi tarikun; appaqa llapa simikunapim. Windows mana sistema qillqa hina
+charin (ancha mana riqsisqachu) chay scriptsqa Windowspa kikin qillqa rantinanta llamk'achinku.
+
+## Ruwaypa rikch'aynin
 
 ```
 src/                    React + TypeScript frontend
-  components/           Library, detail panel, settings, ...
+  components/           library, game details, running, settings, Lab, shared UI
   locales/              translation files (one JSON per language)
-  i18n-core.ts          language loading and lookup
+  api.ts                typed calls into the Rust backend
+  i18n-core.ts          lazy language loading and text lookup
   store.ts              application state (zustand)
+  mock.ts               mock backend for working on the UI in a browser
 src-tauri/              Rust backend (Tauri 2)
-  src/lib.rs            game database, decoy processes, tray
+  src/lib.rs            game catalog, decoy lifecycle, tray, smart timer, CLI
+  src/update.rs         signed updates, portable update helper and recovery
   stub/stub.rs          the stand-in program that gets embedded
-scripts/                helper scripts (locale validation)
-docs/                   translating guide, screenshots
+  build.rs              compiles the stub with plain rustc
+  windows/              NSIS artwork and installer hooks
+scripts/                release, version, locale and README helpers
+docs/                   translating/releasing guides, screenshots, translated READMEs
 ```
 
 ## Kikinpaq kay
 
-- Decoy llikataqa Discord-pa ch'uya riqsina sutisuyunta uraykachinallapaqmi llamk'achin (qallariypi, chaymantataq sapa punchawpi huk kutillata utaq kunanchayta ñit'iptiyki), rikuchinapaqtaq pukllay unanchakunata llimp'ikunatapas Discord-pa ch'uya CDN nisqanmanta chaskillan.
-- Manam Discord token nisqaykitachu nitaq yupay willakuyniykitachu ñawirin, hallch'an utaq apachin, manataqmi Discord client nisqawan rimanchu.
-- Allichanakuna (munasqakuna, simi, pachakuna) app-pa kikin WebView hallch'anallanpim waqaychasqa; pukllaykunap sutisuyun mit'alla decoy willañiqikunapas `%LOCALAPPDATA%\app.decoy.desktop` nisqapim kanku.
-- Manam willay yupaykunachu (analytics), manam pantasqa willaykunachu, manam yupaykunachu.
+- Decoyqa llika nisqata Discordpa ch'uya riqsina sutisuyunta uraykachinallapaq (ñawpaq qallariypi, chaymanta appa
+  sutisuyuta cargaptin hinaspa kaypi hallch'asqa kikincha huk punchaymanta aswan mawk'a kaptin, utaq
+  *Yuyaysapata musuqyachiy* ñit'iptiyki), Discordpa ch'uya CDN nisqamanta pukllay rikch'akunata hinaspa aartita
+  rikuchinapaq, hinaspa kay repositoriopa GitHub lluqsichiyninkunapi musuqyachiykunata maskhanapaq (qallariypi
+  hinaspa *Kikinmanta musuqyachiykuna* kichasqa kaptin 6 horaskunapi, utaq *Kunan willakuy* ñit'iptiyki;
+  musuqyachiy willañiqikunaqa imapas churasqa kanankama huk firmanwan qhawarisqa kanku) llamk'achin.
+- Manam hayk'aqpas Discord tokenniykita utaq yupayniykita llankanchu. Yuyaysapa pachaqa huk kaypi willañiqita,
+  Discordpa kikin hallch'anta (`%APPDATA%\discord\logs\renderer_js.log`, PTB/Canary layakunatapas), Discord mayqin
+  pukllayta rikuchichkasqanta willaq siq'ikunata qhawanallapaqmi ñawirin. Chay willañiqimanta manam imapas
+  waqaychasqachu nitaq maymanpas apachisqachu. Allichanakunapi *Yuyaysapa pacha* wañuchiy, Decoyqa manam hayk'aqpas
+  chayta kichanqachu.
+- Pantaykunaqa apppa willakuy willañiqinpi kaypi `decoy.log` nisqapi qillqakunku (churasqa kikinchaqpaq
+  `%LOCALAPPDATA%\app.decoy.desktop`, apaychay atiqpaq `decoy.exe` qayllanpi `data`). Yaqa 512 KBmanta aswan
+  wiñaptinqa, mawk'a willañiqeqa `decoy.log.old` sutiman tikrakun hinaspa musuq qallarin. Hallch'aqa Decoypa kikin
+  pacha willakuq pantay willakuykunallatam charin — manam hayk'aqpas Discord renderer hallch'apa contentschu — hinaspa
+  manam hayk'aqpas hanaqman apachisqachu.
+- Allichanakuna (munasqakuna, simi, pachakuna) apppa WebView waqaychayninpi kaypi waqaychasqa kanku; pukllay
+  sutisuyupa hallch'an, mit'alla decoy willañiqikuna hinaspa `decoy.log` `%LOCALAPPDATA%\app.decoy.desktop`
+  nisqapi (utaq apaychay atiq exepa qayllanpi `data`) tiyanku.
+- Manam analitikachu, manam urmay willakuykunachu, manam yupaykunachu.
 
-## Riqsisqa saywakuna
+## Riqsisqa hark'akuna
 
-- Discordqa imayna riqsinanta mayk'aqpas tikrayta atinmanmi. Huk decoy riqsikuyta saqiptinqa, ama hina kaspa huk issue nisqata kichariy.
-- Wakin ruraykunaqa manam purichkaq ruwayllatachu munanku (ahinataq huk pukllana platform ukupi sapaq pukllaypi kayta). Decoy ruwayllatam pantachin.
-- Discord sutisuyupi mana executables-niyuq qillqasqakunaqa manam riqsikuyta atikunkuchu.
-- Waqaychanapaq softwarekuna wakinpi mana firmachasqa huch'uy executables yuyaypi tiyachkaqkunata mana allinpaq hapiyta atinku. Decoyqa kichasqa pukyum (open source) `src-tauri/stub/stub.rs` nisqamantataq huñusqa; qam kikiypas huñuyta atiwaqmi.
+- Discordqa mayqin pachapipas imayna riqsiy llamk'ananta tikrayta atin. Huk decoy manaña riqsisqa kaptinqa, maa
+  issue kichay.
+- Yuyaysapa pachaqa Discord hallch'anpi qillqasqanmanmi hapipakun, Discordqa kunan rikuchichkasqan pukllayllatam
+  hallch'anpi churayta atin. 90 sigundopi huk decoyta takyachiyta mana atiptinqa, Decoyqa chaynapipas pacha yupayta
+  qallarin; hallch'a illaq kaptinqa pacha yupayqa chaylla qallarin. Labpi huñukunaqa manam chayta llamk'achinkuchu.
+- **Achka decoykuna kuska Discordtapurami waqlliyta atinku.** Discordqa llapa riqsisqan pukllaytam qatiq hinaspa
+  willaq, chayraykum sapa decoypas Discordpaq llamk'ayta apaychan. Huk kutipi, 5 000 decoykuna kuska qallarisqa
+  Discordpa rendererninta 10 GB RAMmanta aswanman apasqaku hinaspa sapa 30 sigundopi urmay muyuman, chayqa kaypi
+  willakuykunata huktawan churay qhipamanllam sarurqan. Chayraykum pakasqa Labqa decoykunata allimanta qallarin,
+  kikinmanta aswan achka 1 000 llamk'achiyta saqin, Discordpa yuyay llamk'achiyta kawsachkaptaq rikuchin hinaspa
+  chay yuyay utaq kaptinqa llapa decoykunata sayachin. Kayqa amachay llika, manam takyachiyñachu; aswan achka
+  yupaykunata kichayqa kikiykipa sasachakuyniykipim. Windowspas waranqakunamanta qhipaman aswan ventanakunata
+  ruwayta mana munayta atinman.
+- **Apaychay atiq musuqyachiykunaqa `decoy.exe` yuq willañiqipuman qillqay hayñita munan.** Yanapaq Decoy lluqsiptin executable nisqata tikran hinaspa huk minutukama pisi hark'ayta huktawan ruwan, ichaqa antivirusqa chay tikrayta hark'ayta atinman. Pantayqa huk willakuy ventanapi qhawachisqa kan; ñawpaq exeqa huklla kutichiy kikinchaq `decoy.exe.old` hina waqaychasqa kan, hinaspa yanapaqqa chayta huktawan qallarin.
+- Wakin ruwaykunaqa purichkaq ruwaymanta aswan imatam munan (ahinataq huk pukllay plataformapa sapaq
+  experienciapi kaspa). Decoyqa ruwayllatam yuyachin.
+- Discord sutisuyunpi executables illaq yaykuykunataqa manam riqsiyta atinkuchu.
+- Amachay softwareqa mayninpi yuyaypi qasi tiyakuq huch'uy mana firmasqa executablekunata willakun. Decoyqa open
+  source, `src-tauri/stub/stub.rs` nisqamanta ruwasqa; kikiykipi ruwayta atinki.
+
+### Discord ch'iqullikuptinqa (hatun yuyay llamk'achiy, kutin kutin urmay)
+
+Kaymi 5 000 decoy sasachakuy qhipaman allicharqan, hinaspa kutichiy atiqmi, imapas mana pichasqa kaptin:
+
+1. Decoypi llapa decoykunata sayachiy (utaq appta wichq'ay) hinaspa Discordmanta hunt'ata lluqsiy, sistema traymantapas.
+2. `%APPDATA%\discord` nisqapi `Local Storage` willañiqikunata (hinaspa mana pisanchu kaptinqa `module_data`,
+   `Session Storage` hinaspa `Cache`) `Local Storage.bak` hina sutichay.
+3. Discordta huktawan qallariy. Yaqa huktawan yaykuyta munanman. `.bak` willañiqikunata ama kutichimuychu;
+   Discord takyasqa kaptinqa pichayta atinki.
 
 ## Yanapay
 
-Pantasqakunata willay, yuyaykuna t'ikraykunapas chaskisqam kanku. Ama hina kaspa ñawpaqta [CONTRIBUTING.md](../../CONTRIBUTING.md) ñawiriy.
+Pantay willakuykuna, yuyaykuna hinaspa t'ikraykuna chaskisqa kanku. Mañakuy, ñawpaqta
+[CONTRIBUTING.md](../../CONTRIBUTING.md) ñawiriy.
 
-## Sasachakuy mana chaskina
+## Mana ima kamachiy
 
-Decoy «kashasqanman hinallam» (as is) qusqa kikinpaq, yachaypaq qhawanapaq ima. Pukllay purichkaqta llullakuyqa Discord-pa Terms of Service nisqanta utaq pukllay churaqpa kamachiykunata p'akiyta atinmanmi, yupayniykimantataq sasachakuyta apamunman. Qam kikiypas llamk'achisqaykimanta sapallaykim huchayuq kanki. «Discord» chaymanta tukuy pukllaykunap sutinkuna unanchankunapas kikin dueñonkup kaqninkum, kaypitaq mayqan softwaremantachus rimachkasqankuta riqsichinallapaqmi llamk'achisqa kanku.
+Decoyqa «imayna kasqan hinallam» kikin, yachachiy hinaspa qhaway munaykunapaq qusqa. Purichkaq pukllayta
+yuyachiyqa Discordpa utaq pukllay lluqsichiqpa Servicio Kamachiykunanta p'akiyta atinman, hinaspa yupayniykiman
+ima ruwaytapas apaychayta atinman. Imayna llamk'achisqaykimanta qamllam hunt'a kamachiq kanki. «Discord» hinaspa
+llapa pukllay sutikuna hinaspa rikch'akunaqa chiqap kaqninkunapa ruway riqch'anmi, kaypiqa paykuna willaq softwareta
+riqsinallapaqmi llamk'achisqa.
 
-## Saqillay
+## Lisinsya
 
 [MIT](../../LICENSE)

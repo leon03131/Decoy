@@ -15,78 +15,87 @@
 
 # Decoy
 
-**Ti pwosesis ranplasman ki fè Discord kwè yon jwèt ap fonksyone.**
+**Ti pwosesis ranplasan ki fè Discord panse yon jwèt ap kouri.**
 
 ![Platfòm](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-7c6cf6)
-![Konstwi ak](https://img.shields.io/badge/built%20with-Tauri%202%20%2B%20Rust-7c6cf6)
+![Bati ak](https://img.shields.io/badge/built%20with-Tauri%202%20%2B%20Rust-7c6cf6)
 ![Lisans](https://img.shields.io/badge/license-MIT-7c6cf6)
-
-<img src="../screenshots/library.jpg" width="860" alt="Bibliyotèk Decoy avèk jwèt ki fèk itilize ak ilistrasyon" />
 
 </div>
 
-Decoy kenbe yon ti pwosesis ranplasman inofansif avèk fenèt k ap fonksyone anba non fichye ègzekutab yon jwèt, pou deteksyon jwèt Discord ka rapòte w kòm moun k ap jwe jwèt sa a. Ou pa janm bezwen enstale oswa lanse vrè jwèt la, kidonk pa gen anyen ki lou k ap pran espas sou disk ou.
+Decoy kenbe yon pwosesis ranplasan inofansif ki gen yon fenèt epi k ap kouri anba non fichye ekzekitab yon jwèt, konsa deteksyon jwèt Discord rapòte w ap jwe jwèt sa a. Ou pa janm bezwen enstale ni lanse vrè jwèt la, kidonk pa gen anyen gwo ki rete sou disk ou.
 
-Li konnen **tout jwèt Discord ka detekte** (anviwon 25,000 antre) paske li li lis deteksyon piblik Discord la dirèkteman epi li mete l ajou poukont li.
+Li konnen **chak jwèt Discord ka detekte** paske li li pwòp lis deteksyon piblik Discord epi li kenbe l ajou poukont li. Nan moman ekriti sa a, sa se anviwon 10,000 jwèt ki gen yon fichye ekzekitab Windows li konnen; nimewo a chanje ak lis Discord la.
 
 > [!WARNING]
-> Fo deteksyon yon jwèt ka vyole Kondisyon Sèvis Discord epi ou itilize Decoy **sou pwòp risk ou**.
-> Pwojè sa a pa gen okenn afilyasyon, apwobasyon oswa koneksyon avèk Discord Inc. Gade [Avètisman](#avètisman).
+> Fè kwa yo kwè yon jwèt ap kouri ka kontrè ak Kondisyon Sèvis Discord epi ou itilize Decoy **sou pwòp risk ou**.
+> Pwojè sa a pa afilye ak, pa andose pa ni pa konekte ak Discord Inc. Gade [Avètisman](#avètisman).
 
 ## Karakteristik yo
 
-- **Tout sa Discord ka detekte.** Yo telechaje lis jwèt yo nan endpoint deteksyon piblik Discord la, mete l nan kach lokal epi rafrechi l chak jou. Nouvo jwèt ak nouvo ègzekutab ki ajoute parèt poukont yo.
-- **Rechèch rapid e efikas.** Rechèch enstantane pa non jwèt oswa pa ègzekutab atravè plizyè milye jwèt, afichaj an mozayik oswa an lis konpak, favori ak yon ranje «Dènye jwèt».
-- **Nan yon sèl klik.** Chwazi yon jwèt, chwazi ègzekutab la (si gen plizyè), chwazi konbyen tan pou kenbe l epi peze kòmanse. Yon bag dekont ak yon notifikasyon fè w konnen lè tan an fin pase.
-- **Li pa kite okenn tras.** Yon Decoy egziste sèlman pandan l ap fonksyone: ti exe a kreye lè w kòmanse l epi li efase lè w sispann li. Tout bagay kanpe lè w kite aplikasyon an, epi nenpòt rès apre yon pann netwaye nan pwochen lansman an.
-- **Diskret.** Li rete nan plato sistèm nan (system tray), pa gen okenn fenèt oswa bouton nan ba tach la pou Decoy yo menm.
-- **Tradiksyon ouvè.** Entèfas la baze sou senp fichye JSON, kidonk ajoute yon lang se jis ajoute yon sèl fichye. Anglè ak Ris enkli ladan l deja.
-- **Prive.** Pa gen kont, pa gen jeton Discord, pa gen telemetri. Gade [Konfidansyalite](#konfidansyalite).
+- **Tout sa Discord ka detekte.** Yo telechaje lis jwèt yo soti nan pwen deteksyon piblik Discord epi yo kache l lokalman. Yo tcheke kach la lè aplikasyon an chaje l: si li gen plis pase yon jou, yo telechaje l ankò, epi ou ka peze *Mete baz done ajou* nenpòt lè. Nouvo jwèt ak fichye ekzekitab parèt apre rafrechisman sa a; pa gen okenn revèy chak jou nan background pandan aplikasyon an ouvè.
+- **Rechèch ki kenbe vitès.** Rechèch imedya pa non jwèt oswa fichye ekzekitab nan plizyè milye jwèt, vi grille oswa lis konpak, preferans ak yon liy "Dènyèman".
+- **Li jwenn jwèt ou.** Si yon vrè kopi nan yon bibliyotèk komen (Steam, Epic, Xbox oswa yon katab Program Files nòmal), panèl detay la jwenn katab la epi li ofri *Louvri katab jwèt la*. Se jis yon konvenyans: ranplasan an pa janm bezwen fichye jwèt yo.
+- **Yon sèl klik.** Chwazi yon jwèt, chwazi fichye ekzekitab la (si gen plizyè), chwazi konbyen tan pou kenbe l — nenpòt nonm antye minit soti 1 rive 240, 16 pa defo — epi peze kòmanse. Yon bag konte adènye ak yon notifikasyon di ou lè tan an fini.
+- **Revèy entelijan.** Discord konn remake yon nouvo jwèt nan anviwon 15 segonn, men li ka pran jiska yon minit. Lè jounal lokal Discord disponib, konte adènye kòmanse lè jounal sa a montre ranplasan an; si Discord pa konfime l nan 90 segonn, konte adènye kòmanse kanmenm. San jounal Discord, li kòmanse touswit. Dire pa defo a se 16 minit: 15 pou yon travay tipik "jwe 15 minit" plis yon minit maj.
+- **Li pa kite anyen epi li pa janm bloke.** Yon ranplasan egziste sèlman pandan li ap kouri: yo kreye ti exe a nan kòmansman epi efase l nan kanpe. Ranplasan yo pa ka viv pi lontan pase Decoy: yo kite poukont yo lè li fèmen, l tonbe oswa yo touye l nan Task Manager, epi yo netwaye tout sa ki rete nan pwochen lansman.
+- **Li mete tèt li ajou an sekirite.** Nouvo vèsyon yo jwenn sou GitHub, telechaje nan background epi enstale lè ou konfime. Yo tcheke chak mizajou kont yon siyati dijital anvan. Kopi pòtab yo prepare epi verifye yon nouvo `decoy.exe`, kenbe ansyen exe a kòm sèl kopi retou `decoy.exe.old`, epi kite yon asistan ranplase fichye ekzekitab la atomikman apre Decoy fini, pandan li eseye ankò pou yon blokaj fichye tanporè jiska yon minit. Si ranplasman an echwe, asistan an montre erè a epi eseye rekòmanse ansyen exe a; kopi enstale yo kouri enstalatè siyen an.
+- **Silansye.** Li viv nan plato sistèm nan, pa gen fenèt ni bouton ba travay pou ranplasan yo menm.
+- **Li pale 178 lang.** Yo tradwi koòdone a ak README sa a nan plis pase 170 lang, tankou moun ki ekri de dwat a goch. Prèske tout bagay tradui pa machin, kidonk koreksyon byenveni anpil. Ajoute yon lang se yon sèl fichye JSON, epi aplikasyon an chaje sèlman lang ou chwazi a.
+- **Prive.** Pa gen kont, pa gen token Discord, pa gen telemetri. Yon ti jounal erè lokal pa janm kite PC ou. Gade [Konfidansyalite](#konfidansyalite).
 
 ## Ekran yo
 
 <table>
   <tr>
-    <td width="50%"><img src="../screenshots/search.jpg" alt="Rechèch enstantane atravè tout jwèt yo" /><br /><sub><b>Rechèch enstantane</b> atravè tout jwèt Discord ka detekte</sub></td>
-    <td width="50%"><img src="../screenshots/running.jpg" alt="Yon Decoy k ap fonksyone avèk yon bag dekont" /><br /><sub><b>Nan yon sèl klik.</b> Yon dekont montre konbyen tan ki rete pou Decoy la</sub></td>
+    <td width="50%"><img src="../screenshots/library.jpg" alt="Bibliyotèk Decoy ak jwèt resan ak ilistrasyon" /><br /><sub><b>Bibliyotèk</b> ak ilistrasyon, preferans ak yon liy Dènyèman</sub></td>
+    <td width="50%"><img src="../screenshots/search.jpg" alt="Rechèch imedya nan chak jwèt" /><br /><sub><b>Rechèch imedya</b> nan chak jwèt Discord ka detekte</sub></td>
   </tr>
   <tr>
-    <td width="50%"><img src="../screenshots/favorites.jpg" alt="Favori yo" /><br /><sub><b>Favori yo</b> pou jwèt ou plis itilize yo</sub></td>
-    <td width="50%"><img src="../screenshots/settings.jpg" alt="Paramèt avèk chwa lang lan" /><br /><sub><b>Paramèt</b> avèk yon selektè lang ak dire pa defo</sub></td>
+    <td width="50%"><img src="../screenshots/running.jpg" alt="Yon ranplasan k ap kouri ak yon bag konte adènye" /><br /><sub><b>Yon sèl klik.</b> Yon konte adènye montre konbyen tan ranplasan an rete</sub></td>
+    <td width="50%"><img src="../screenshots/favorites.jpg" alt="Preferans" /><br /><sub><b>Preferans</b> pou jwèt ou pi souvan itilize</sub></td>
   </tr>
 </table>
 
 ## Kijan li fonksyone
 
-1. Discord detèmine si w ap jwe yon jwèt nan verifye pwosesis k ap fonksyone sou òdinatè w lan epi konpare non ègzekutab yo avèk yon lis piblik (`/api/v9/applications/detectable`).
-2. Decoy telechaje lis sa a epi, pou jwèt ou chwazi a, kopye yon ti pwogram ranplasman (anviwon 120 Ko, ekri nan Rust epi entegre nan Decoy) nan yon dosye tanporè avèk non ègzekutab ki nan lis la, pa egzanp `.../cod26-cod.exe`.
-3. Pwogram ranplasman an pa fè anyen apa posede yon fenèt nan premye plan, mete l byen lwen deyò ekran an pou w pa janm wè l. Discord sèlman rekonèt yon pwosesis ki posede yon fenèt, se poutèt sa yo inyore yon pwosesis ki pa gen fenèt ditou.
-4. Nan anviwon 15 segonn, Discord montre jwèt la kòm aktivite w aktyèl.
-5. Lè revèy la fini oswa lè w peze sispann, Decoy fèmen pwosesis la epi efase fichye a. Yon Windows job object asire Decoy yo fèmen ansanm avèk Decoy, menm si li ta plante sanzatann.
+1. Discord deside w ap jwe yon jwèt lè li gade pwosesis k ap kouri sou PC ou epi konpare non fichye ekzekitab yo ak yon lis piblik (`/api/v9/applications/detectable`).
+2. Decoy telechaje lis sa a epi, pou jwèt ou chwazi a, li ekri yon fwa yon ti pwogram ranplasan (anviwon 120 KB, ekri nan Rust epi entegre nan Decoy) nan yon katab tanporè. Chak ranplasan se yon lyen di ki genyen nan kopi sa a anba non fichye ekzekitab ki soti nan lis la, pa egzanp `.../cod26-cod.exe`. Sistèm fichye ki pa ka kreye lyen di — oswa ki rive nan yon limit — resevwa yon kopi nòmal pito, kidonk sa se yon ekonomi espas, pa yon egzijans.
+3. Pwogram ranplasan an pa fè anyen eksepte posede yon fenèt nivo siperyè, ki pake byen lwen andeyò ekran an pou ou pa janm wè l. Decoy itilize espre yon ti pwosesis ki gen fenèt pou deteksyon.
+4. Discord montre jwèt la kòm aktivite aktyèl ou nan anviwon 15 segonn, byenke li ka pran jiska yon minit. Ak *revèy entelijan* sou li epi yon jounal Discord disponib, Decoy wè moman sa a nan jounal lokal Discord epi li kòmanse konte adènye lè sa a. Li retounen nan kòmanse apre 90 segonn, epi li kòmanse touswit lè pa gen jounal.
+5. Lè revèy la fini oswa ou peze kanpe, Decoy fini pwosesis la epi efase fichye a. Yo kòmanse ranplasan yo ak ID pwosesis paran yo epi yo kite poukont yo lè pwosesis sa a disparèt; yo chita tou nan yon objè travay Windows, epi Decoy netwaye rès yo nan kòmansman. Kidonk pa gen ranplasan ki ka rete kouri apre Decoy fèmen, kèlkeswa rezon an.
 
 ## Enstalasyon
 
-Chwazi youn nan paj [Releases](../../../../releases) la:
+Chwazi youn nan paj [Releases](../../../../releases):
 
-| Telechaje | Pou |
+| Telechajman | Pou |
 |---|---|
-| `Decoy_x.y.z_x64-setup.exe` | **Enstalatè.** Pa itilizatè, pa bezwen dwa administratè, ajoute yon antre nan meni Start ak yon pwogram pou dezinstale. |
-| `Decoy_x.y.z_x64-portable.zip` | **Pòtab.** Dekonprese nenpòt kote epi kouri `decoy.exe`. Tout done rete nan dosye `data` bò kote l, pa gen anyen ki ekri nan pwofil itilizatè w la. Efase dosye a pou retire l. |
+| `Decoy_x.y.z_x64-setup.exe` | **Enstalatè.** Pou chak itilizatè, pa bezwen dwa admin, ajoute yon antre nan meni Kòmanse ak yon dezenstalè. |
+| `Decoy_x.y.z_x64-portable.zip` | **Pòtab.** Dezipze l nenpòt kote epi kouri `decoy.exe`. Tout done rete nan katab `data` bò kote l, anyen pa ekri nan pwofil itilizatè ou. Efase katab la pou retire l. |
 
-Verifye telechajman an avèk `SHA256SUMS.txt` (`Get-FileHash <fichye>` nan PowerShell).
+Verifye yon telechajman ak `SHA256SUMS.txt` (`Get-FileHash <file>` nan PowerShell).
 
-Windows SmartScreen ka montre yon avètisman sou yon editè enkoni paske vèsyon yo pa gen siyati nimerik; chwazi *Plis enfòmasyon → Kouri kanmenm* si w fè fichye a konfyans.
+Windows SmartScreen ka avèti sou yon piblikatè enkoni paske bati yo pa siyen; chwazi *Plis enfòmasyon → Kouri kanmenm* si ou fè konfyans nan bati a.
 
-Kondisyon nesesè: Windows 10 oswa 11 (64-ti moso) avèk runtime WebView2 a (deja enkli nan Windows 11 ak dènye mizajou Windows 10 yo).
+Kondisyon: Windows 10 oswa 11 (64-bit) ak WebView2 runtime (deja enkli nan Windows 11 ak dènye mizajou Windows 10).
 
 ## Itilizasyon
 
-1. Louvri **Bibliyotèk** epi chèche yon jwèt, oswa peze `Ctrl` + `K` nenpòt kote.
-2. Klike sou yon jwèt. Nan panèl sou bò dwat la, chwazi pwosesis la ak konbyen minit pou kenbe l (aktivite Discord yo anjeneral mande 15).
-3. Peze **Kòmanse Decoy**. Discord ap montre jwèt la apre kèk segonn.
-4. Gade l anba **Ap fonksyone**, sispann youn oswa tout nenpòt lè, oswa jis kite Decoy nan plato sistèm nan.
+1. Louvri **Bibliyotèk** epi chèche yon jwèt, oswa peze `Ctrl` + `K` soti nenpòt kote.
+2. Klike sou yon jwèt. Nan panèl adwat la chwazi pwosesis la ak konbyen minit pou kenbe l. Nenpòt nonm antye soti **1 rive 240** mache; defo a se **16**, pa 15: travay yo mande 15 minit jwe, men Discord bezwen jiska yon minit pou remake yon nouvo jwèt, kidonk egzakteman 15 pa sifi.
+3. Peze **Kòmanse ranplasan an**. Discord montre jwèt la nan anviwon 15 segonn. Lè gen yon jounal Discord, bag la vire pandan Decoy ap tann Discord konfime ranplasan an, epi apre li konte adènye; san jounal, konte adènye kòmanse touswit. Si pa gen konfimasyon nan 90 segonn, konte adènye kòmanse kanmenm.
+4. Gade l anba **Ap kouri**, kanpe youn oswa tout lè ou vle, oswa jis kite Decoy nan plato a.
 
-Jwèt ki nan lis Discord la ki poko gen ègzekutab kache pa defo (yo pa ka detekte). Aktive *Montre jwèt san exe* pou wè yo; lis la rafrechi chak jou, kidonk yo vin disponib le pli vit ke Discord ajoute yon pwosesis.
+Si Decoy jwenn yon kopi enstale jwèt la nan yon bibliyotèk komen, panèl la ofri tou **Louvri katab jwèt la**. Se jis yon konvenyans; se non pwosesis la Discord detekte, pa fichye jwèt yo.
+
+Jwèt ki gen antre Discord yo ki poko gen fichye ekzekitab kache pa defo (yo pa ka detekte yo). Limen *Montre jwèt san exe* pou wè yo. Yo rafrechi lis la lè aplikasyon an chaje l epi kach la gen plis pase yon jou, oswa lè ou peze *Mete baz done ajou*; apre yon rafrechisman, jwèt Discord bay yon fichye ekzekitab depi lè sa a vin disponib.
+
+### Lab: anpil jwèt an menm tan
+
+Gen yon onglet kache **Lab** (tape *Paramèt* dis fwa vit). Ou chwazi sèlman konbyen jwèt pou kòmanse; jwèt yo menm ale nan **lòd alfabetik**, pakèt apre pakèt: kòmanse 100, pita yon lòt 100, epi pwochen pakèt la kontinye touswit apre dènye jwèt pakèt anvan an. Decoy sonje pozisyon an ant lansman, montre konbyen lwen ou rive (*Fini jiska kounye a: N sou M*) epi li gen yon bouton *Rekòmanse*. Yo sote jwèt ki deja ap kouri, epi nan fen lis la li rekòmanse.
+
+Yon jwèt ki pa rive kòmanse eseye ankò yon kantite fwa limite epi apre sa pake pou sesyon an, konsa li pa ka kenbe pakèt alfabetik nòmal yo; tantativ yo sèvi ak yon pati limite sèlman nan yon pakèt. *Rekòmanse* netwaye pozisyon an, liy tantativ yo ak jwèt yo pake. Stop All — nan Lab la, sou paj *Ap kouri* a oswa nan plato a — anile yon pakèt ki poko kòmanse, epi yon nouvo pakèt tann jiskaske arè sa a fini. Gade *Limit li te ye* anba pou limit ki pwoteje Discord.
 
 ### Liy kòmand
 
@@ -94,72 +103,105 @@ Jwèt ki nan lis Discord la ki poko gen ègzekutab kache pa defo (yo pa ka detek
 decoy.exe --launch "<executable path from the Discord list>" [minutes]
 ```
 
-Lanse yon Decoy imedyatman, pa egzanp `decoy.exe --launch "robloxplayerbeta.exe" 15`.
+Kòmanse yon ranplasan touswit, pa egzanp `decoy.exe --launch "robloxplayerbeta.exe"` (16 minit) oswa `decoy.exe --launch "robloxplayerbeta.exe" 30`. `minutes` opsyonèl: defo a se **16** epi seri aksepte a se **1–240**. Si Decoy deja ap kouri, yo pase kòmand lan bay egzanplè sa a, kidonk pa gen dezyèm kopi ni ikòn plato ki kòmanse; egzanplè k ap kouri a kòmanse ranplasan an.
 
 ## Bati apati kòd sous
 
-Kondisyon preliminè: [Node.js](https://nodejs.org) 20+, zouti estanda [Rust](https://rustup.rs) (sib MSVC) avèk zouti konpilasyon C++ Visual Studio, ak runtime WebView2.
+Kondisyon: [Node.js](https://nodejs.org) `^20.19.0 || >=22.12.0` (seri nan `package.json`), [Rust](https://rustup.rs) toolchain estab (sib MSVC) ak zouti bati Visual Studio C++, ak WebView2 runtime.
 
 ```bash
 git clone https://github.com/leon03131/Decoy.git
 cd Decoy
 npm install
 
-npm run tauri dev      # lanse nan mòd devlopman avèk rechajman rapid
-npm run tauri build    # pwodui enstalatè a nan src-tauri/target/release/bundle/nsis
+npm run tauri dev      # kouri an mòd devlopman ak rechajman cho
+npm run build:local    # bati yon enstalatè NSIS lokal san atifak mizajou -> src-tauri/target/release/bundle/nsis
 ```
 
-Verifikasyon itil:
+`npm run build:local` fèmen sèlman kreyasyon atifak mizajou yo (siyati `.sig`). Mizajou entegre nan aplikasyon an rete aktif epi li fè konfyans nan kle piblik ofisyèl la, kidonk yon vèsyon ofisyèl ka ranplase yon kopi ki bati lokalman. Pou kenbe pwòp bati ou, fèmen *Mizajou otomatik* epi pa itilize *Tcheke kounye a*, *Telechaje* oswa *Rekòmanse epi mete ajou* pou yon vèsyon ofisyèl.
+
+`npm run tauri build` kreye anplis fichye mizajou siyen yo ki itilize pou vèsyon yo epi kidonk li bezwen kle siyati mantnè a (gade [docs/RELEASING.md](../RELEASING.md)).
+
+Tchèk itil: (pre nsipal yo CI kouri):
 
 ```bash
-npm run check-locales  # valide chak fichye tradiksyon parapò ak ru.json
-npx tsc --noEmit       # tcheke tip frontend lan
+npm run check-locales              # verifye fichye lang kont ru.json; kle ki manke se avètisman
+npm run check-locales -- --strict  # echwe tou sou tradiksyon ki manke
+npm run check-readmes              # verifye ba lang, lyen ak imaj README
+npm run build                      # tcheke tip epi bundle frontend
+cargo fmt --manifest-path src-tauri/Cargo.toml -- --check
+cargo clippy --manifest-path src-tauri/Cargo.toml -- -D warnings
 cargo check --manifest-path src-tauri/Cargo.toml
+# stub decoy la se pa yon sib Cargo, kidonk fmt/clippy/check anwo pa kouvri l
+rustfmt --edition 2021 --check src-tauri/stub/stub.rs
+rustc --edition 2021 -D warnings --emit=metadata -o "$TEMP/decoy-stub-check.rmeta" src-tauri/stub/stub.rs
 ```
 
-Nòt: exe Decoy a konpile pa `src-tauri/build.rs` avèk senp `rustc` apati `src-tauri/stub/stub.rs` epi entegre nan aplikasyon an. Lè frontend lan ap kouri nan yon navigatè senp (`npm run dev`), yo itilize yon ti mock backend (`src/mock.ts`), ki pratik anpil pou travay sou UI a.
+Pa gen yon seri tès inite oswa UI separe; tchèk sa yo ak yon kouri manyèl aplikasyon an se sa ki verifye yon chanjman. Kòmand dirèk `rustfmt` ak `rustc` nesesè sèlman lè w touche stub la; yo ekri yon `.rmeta` tanporè deyò depo a.
+
+Nòt: exe ranplasan an konpile pa `src-tauri/build.rs` ak `rustc` senp soti nan `src-tauri/stub/stub.rs` epi apre entegre nan aplikasyon an. Lè frontend la kouri nan yon navigatè senp (`npm run dev`), yo itilize yon ti mock backend (`src/mock.ts`), ki bon pou travay sou koòdone a. Li emèt menm sik lavi sispann ak backend reyèl la, ansanm ak Stop All ak enstalasyon simulation an: `run-stopping` (id sispann inik, heartbeat repete) → `run-stopped` sèlman pou egzekisyon ki vrèman mouri (pa kle, oswa `*` sèlman lè tout bagay sispann) → `run-stop-settled` ak menm id la kòm tèminal baryè a, menm lè kèk pwosesis pa t kapab sispann. Lab la lage baryè sispann li sou `run-stop-settled`, pa sou `run-stopped`.
 
 ## Tradiksyon
 
-Tèks UI yo sitiye nan [`src/locales`](../../src/locales), yon fichye JSON pou chak lang (`en.json`, `ru.json`, ...).
-Ajoute yon lang vle di ajoute yon fichye; pa gen okenn chanjman nan kòd la. Gade [docs/TRANSLATING.md](../TRANSLATING.md) pou fòma fichye a, yon modèl envit pare pou itilize pou tradiksyon otomatik ak script validasyon an. Tradiksyon README sa a ale nan `docs/i18n/README.<code>.md`.
+Chèn koòdone yo nan [`src/locales`](../../src/locales), yon fichye JSON pou chak lang (`en.json`, `ru.json`, ...). Ajoute yon lang vle di ajoute yon fichye; pa gen chanjman kòd. Tradiksyon README sa a nan `docs/i18n`, epi yo jenere ba lang nan tèt chak README ak `npm run readme-langs`.
+
+Ou wè yon erè nan lang ou? Yon pull request ki korije kèk liy se kontribisyon ki pi itil. Gade [docs/TRANSLATING.md](../TRANSLATING.md) pou fòma fichye a, envitasyon pare pou tradiksyon machin ak script verifikasyon yo.
+
+Enstalatè a menm disponib an Angle ak Ris; aplikasyon an nan tout lang. Script ki Windows pa gen font sistèm pou yo (trè ra) retounen nan ranplasman font Windows li menm.
 
 ## Estrikti pwojè a
 
 ```
-src/                    Frontend React + TypeScript
-  components/           Bibliyotèk, panèl detay, paramèt, ...
-  locales/              fichye tradiksyon yo (yon JSON pou chak lang)
-  i18n-core.ts          chajman lang ak rechèch
+src/                    frontend React + TypeScript
+  components/           bibliyotèk, detay jwèt, ap kouri, paramèt, Lab, UI pataje
+  locales/              fichye tradiksyon (yon JSON pou chak lang)
+  api.ts                apèl tipe nan backend Rust
+  i18n-core.ts          chajman lang dousman ak rechèch tèks
   store.ts              eta aplikasyon an (zustand)
-src-tauri/              Backend Rust (Tauri 2)
-  src/lib.rs            baz done jwèt, pwosesis Decoy, plato sistèm
-  stub/stub.rs          ti pwogram ranplasman ki entegre a
-scripts/                script èd (validasyon lang)
-docs/                   gid tradiksyon, kapti d ekran
+  mock.ts               mock backend pou travay sou UI nan navigatè
+src-tauri/              backend Rust (Tauri 2)
+  src/lib.rs            katalòg jwèt, sik lavi ranplasan, plato, revèy entelijan, CLI
+  src/update.rs         mizajou siyen, asistan mizajou pòtab ak rekiperasyon
+  stub/stub.rs          pwogram ranplasan ki entegre
+  build.rs              konpile stub la ak rustc senp
+  windows/              ilistrasyon NSIS ak kwòk enstalatè
+scripts/                asistan vèsyon, lansman, lang ak README
+docs/                   gid tradiksyon/lansman, ekran, README tradui
 ```
 
 ## Konfidansyalite
 
-- Decoy sèlman itilize rezo a pou telechaje lis deteksyon piblik Discord la (nan premye lansman an, apre sa omaksimòm yon fwa pa jou oswa lè w peze rafrechi) epi, pou afichaj, ikon jwèt yo ak ilistrasyon ki soti nan CDN piblik Discord la.
-- Li pa li, anrejistre oswa voye jeton Discord ou a oswa nenpòt done kont, epi li pa pale avèk kliyan Discord la.
-- Paramèt yo (favori, lang, dire) anrejistre lokalman nan espas depo WebView aplikasyon an; kach lis jwèt yo ak fichye tanporè Decoy yo rete nan `%LOCALAPPDATA%\app.decoy.desktop`.
-- Pa gen analiz telemetri, pa gen rapò sou pann, pa gen kont.
+- Decoy itilize rezo a sèlman pou telechaje lis deteksyon piblik Discord (nan premye kòmansman, epi pita lè aplikasyon an chaje lis la epi kopi kache a gen plis pase yon jou, oswa lè ou peze *Mete baz done ajou*), pou montre ikòn ak ilistrasyon jwèt soti nan CDN piblik Discord, epi pou chèche mizajou nan vèsyon GitHub depo sa a (nan kòmansman epi chak 6 èdtan lè *Mizajou otomatik* sou li, oswa lè ou peze *Tcheke kounye a*; yo tcheke fichye mizajou kont siyati anvan yo enstale anyen).
+- Li pa janm touche token oswa kont Discord ou. Revèy entelijan an li yon sèl fichye lokal, jounal Discord li menm (`%APPDATA%\discord\logs\renderer_js.log`, ansanm ak varyant PTB/Canary), sèlman pou wè liy ki di ki jwèt Discord ap montre. Anyen nan fichye sa a pa sere ni voye. Fèmen *Revèy entelijan* nan Paramèt epi Decoy p ap janm louvri l.
+- Yo ekri erè nan yon `decoy.log` lokal nan katab done aplikasyon an (`%LOCALAPPDATA%\app.decoy.desktop` pou yon kopi enstale, `data` bò kote `decoy.exe` pou yon pòtab). Lè li depase anviwon 512 KB, yo chanje non ansyen fichye a an `decoy.log.old` epi yon nouvo kòmanse. Jounal la gen sèlman mesaj erè Decoy li menm ki gen mak tan — pa janm kontni jounal renderer Discord — epi yo pa janm telechaje l.
+- Paramèt (preferans, lang, dire) sere lokalman nan depo WebView aplikasyon an; kach lis jwèt, fichye ranplasan tanporè ak `decoy.log` nan `%LOCALAPPDATA%\app.decoy.desktop` (oswa `data` bò kote exe pòtab la).
+- Pa gen analiz, pa gen rapò aksidan, pa gen kont.
 
 ## Limit li te ye
 
-- Discord ka chanje jan deteksyon an fonksyone nenpòt lè. Si yon Decoy pa rekonèt ankò, tanpri louvri yon issue.
-- Gen kèk aktivite ki bezwen plis pase yon senp pwosesis k ap fonksyone (pa egzanp rete andedan yon eksperyans espesifik sou yon platfòm jwèt). Decoy sèlman imite pwosesis la.
-- Antre ki pa gen ègzekutab nan lis Discord la pa ka detekte.
-- Lojisyèl sekirite ka pafwa sispèk ti ègzekutab ki pa siyen ki rete an repo nan memwa a. Decoy se kòd ouvè epi li bati apati `src-tauri/stub/stub.rs`; ou ka konpile li poukont ou.
+- Discord ka chanje kijan deteksyon fonksyone nenpòt lè. Si yo pa rekonèt yon ranplasan ankò, louvri yon issue.
+- Revèy entelijan an depann de sa Discord ekri nan jounal li, epi Discord anrejistre sèlman jwèt li montre kounye a. Si li pa ka konfime yon ranplasan nan 90 segonn, Decoy kòmanse konte adènye kanmenm; san jounal, konte adènye kòmanse touswit. Pakèt nan Lab pa itilize l.
+- **Anpil ranplasan an menm tan ka fè Discord li menm mal.** Discord swiv epi rapòte chak jwèt li detekte, kidonk chak ranplasan koute Discord travay tou. Yon fwa, 5,000 ranplasan ki kòmanse ansanm pouse renderer Discord pi lwen pase 10 GB RAM epi nan yon bouk aksidan chak 30 segonn, ki te ale sèlman apre yo reset done lokal li. Se poutèt sa Lab kache a kòmanse ranplasan yo piti piti, pèmèt omwen 1,000 pa defo, montre itilizasyon memwa Discord an dirèk epi kanpe tout ranplasan si memwa sa a sot. Se yon filè sekirite, pa yon garanti; debloke pi gwo nimewo sou pwòp risk ou. Windows li menm ka refize kreye plis fenèt apre kèk milye.
+- **Mizajou pòtab bezwen dwa ekriti** nan katab ki kenbe `decoy.exe`. Asistan an ranplase fichye ekzekitab la apre Decoy fini epi eseye ankò pou yon blokaj tanporè jiska yon minit, men antivirus ka toujou bloke ranplasman an. Yon echèk montre nan yon bwat mesaj; yo kenbe ansyen exe a kòm sèl kopi retou `decoy.exe.old`, epi asistan an eseye rekòmanse li.
+- Kèk aktivite bezwen plis pase yon pwosesis k ap kouri (pa egzanp pou ou nan yon eksperyans patikilye nan yon platfòm jwèt). Decoy imite sèlman pwosesis la.
+- Antre san fichye ekzekitab nan lis Discord pa ka detekte.
+- Lojisyèl sekirite detanzantan siyale ti fichye ekzekitab ki pa siyen epi ki chita san fè anyen nan memwa. Ranplasan an se open source epi bati soti nan `src-tauri/stub/stub.rs`; ou ka konpile l ou menm.
+
+### Si Discord janm bloke (gwo itilizasyon memwa, aksidan repete)
+
+Sa a se sa ki repare l apre ensidan 5,000 ranplasan an, epi li ka defèt paske anyen pa efase:
+
+1. Kanpe tout ranplasan nan Decoy (oswa fèmen l) epi soti nèt nan Discord, ansanm ak nan plato sistèm nan.
+2. Nan `%APPDATA%\discord`, chanje non katab `Local Storage` (epi, si sa pa sifi, `module_data`, `Session Storage` ak `Cache`) an yon bagay tankou `Local Storage.bak`.
+3. Rekòmanse Discord. Ou ka bezwen konekte ankò. Pa remèt katab `.bak` yo; ou ka efase yo lè Discord estab.
 
 ## Kontribye
 
-Rapò sou pwoblèm (bug reports), lide ak tradiksyon yo byenveni. Tanpri li [CONTRIBUTING.md](../../CONTRIBUTING.md) anvan.
+Rapò bug, ide ak tradiksyon byenveni. Tanpri li [CONTRIBUTING.md](../../CONTRIBUTING.md) anvan.
 
 ## Avètisman
 
-Decoy bay «jan li ye a» pou rezon pèsonèl, edikatif ak tès sèlman. Imite yon jwèt k ap fonksyone ka vyole Kondisyon Sèvis Discord oswa editè jwèt la, epi sa ka mennen nan sanksyon kont kont ou. Ou se sèl responsab fason ou itilize li. «Discord» ak tout non jwèt ak logo se mak komèsyal pwopriyetè respektif yo epi yo itilize yo isit la sèlman pou idantifye lojisyèl yo refere a.
+Decoy bay "jan li ye" pou rezon pèsonèl, edikatif ak tès. Imite yon jwèt k ap kouri ka vyole Kondisyon Sèvis Discord oswa piblikatè jwèt la, epi li ka mennen nan aksyon kont kont ou. Se ou menm sèl ki responsab pou kijan ou itilize l. "Discord" ak tout non ak logo jwèt se mak komèsyal pwopriyetè respektif yo epi yo itilize isit la sèlman pou idantifye lojisyèl yo refere a.
 
 ## Lisans
 

@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} 款游戏获得了 exe 文件：{names}",
   "toast.refreshAdded": "数据库已更新：+{n} 款新游戏",
   "toast.refreshUpToDate": "数据库已是最新版本",
+  "toast.langError": "无法将语言切换为{lang}。",
   "nav.lab": "实验室",
   "lab.title": "实验室",
   "lab.subtitle": "秘密标签页：可一次性启动多个替身。",

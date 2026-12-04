@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} игара је добило exe датотеке: {names}",
   "toast.refreshAdded": "База ажурирана: +{n} нових игара",
   "toast.refreshUpToDate": "База је већ ажурна",
+  "toast.langError": "Језик није могао бити пребачен на {lang}.",
   "nav.lab": "Лабораторија",
   "lab.title": "Лабораторија",
   "lab.subtitle": "Тајна картица: покреће много лажњака одједном.",

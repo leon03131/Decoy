@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} къугъундиз exe файлар атана: {names}",
   "toast.refreshAdded": "База цӏийи хъувуна: +{n} цӏийи къугъун",
   "toast.refreshUpToDate": "База цӏийиди я",
+  "toast.langError": "ЧӀал {lang} чӀалаз элкъуьз хьанач.",
   "nav.lab": "Лаборатория",
   "lab.title": "Лаборатория",
   "lab.subtitle": "Чинебан вкладка: са сеферда гзаф заглушкаяр кутазва.",

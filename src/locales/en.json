@@ -21,6 +21,8 @@
 
   "lib.title": "Library",
   "lib.subtitle": "{n} games with a known process · updated {date}",
+  "lib.subtitle.one": "{n} game with a known process · updated {date}",
+  "lib.subtitle.other": "{n} games with a known process · updated {date}",
   "lib.loading": "Loading the game database…",
   "lib.search": "Find a game or exe",
   "lib.clear": "Clear",
@@ -39,6 +41,8 @@
 
   "fav.title": "Favorites",
   "fav.count": "{n} games",
+  "fav.count.one": "{n} game",
+  "fav.count.other": "{n} games",
   "fav.hint": "Mark games with a star",
   "fav.empty.title": "Nothing here yet",
   "fav.empty.text": "Press the star on a game tile to add it here.",
@@ -65,6 +69,8 @@
 
   "running.title": "Running",
   "running.count": "{n} active decoys",
+  "running.count.one": "{n} active decoy",
+  "running.count.other": "{n} active decoys",
   "running.none": "Nothing is running right now",
   "running.stopAll": "Stop all",
   "running.stop": "Stop",
@@ -112,6 +118,8 @@
   "settings.db": "Game database",
   "settings.source": "Source",
   "settings.source.desc": "Discord's public list · {n} games · updated {date}",
+  "settings.source.desc.one": "Discord's public list · {n} game · updated {date}",
+  "settings.source.desc.other": "Discord's public list · {n} games · updated {date}",
   "settings.refresh": "Update",
   "settings.showNoExe": "Show games without exe",
   "settings.showNoExe.desc": "Entries where Discord does not know the process yet (they cannot be started).",
@@ -128,8 +136,13 @@
   "toast.allStopped": "All decoys stopped",
   "toast.timeUp": "Time is up, the quest should be counted",
   "toast.refreshGained": "{n} games got exe files: {names}",
+  "toast.refreshGained.one": "{n} game got an exe file: {names}",
+  "toast.refreshGained.other": "{n} games got exe files: {names}",
   "toast.refreshAdded": "Database updated: +{n} new games",
+  "toast.refreshAdded.one": "Database updated: +{n} new game",
+  "toast.refreshAdded.other": "Database updated: +{n} new games",
   "toast.refreshUpToDate": "The database is already up to date",
+  "toast.langError": "Could not switch the language to {lang}.",
 
   "nav.lab": "Lab",
   "lab.title": "Lab",
@@ -138,6 +151,8 @@
   "lab.count": "How many games to start",
   "lab.count.desc": "Games go in alphabetical order, continuing where the last batch ended; ones already running are skipped. Each one runs for {n} min (set in Settings).",
   "lab.launch": "Start {n} games",
+  "lab.launch.one": "Start {n} game",
+  "lab.launch.other": "Start {n} games",
   "lab.launching": "Starting {done} of {total}…",
   "lab.cancel": "Cancel",
   "lab.warn": "Every decoy is a separate process with a window. Too many at once can freeze your computer: each process and window uses memory, and after a few thousand windows Windows may stop creating more. If you close Decoy, all decoys stop.",
@@ -152,6 +167,8 @@
   "lab.reset": "Start over",
   "lab.all": "All ({n})",
   "lab.estimate": "{n} decoys will use roughly {ram} of RAM.",
+  "lab.estimate.one": "{n} decoy will use roughly {ram} of RAM.",
+  "lab.estimate.other": "{n} decoys will use roughly {ram} of RAM.",
   "lab.confirm": "Click again to start {n}",
   "lab.limit": "Windows stopped starting new processes after {n}: that is the system limit.",
   "running.more": "…and {n} more. The first 120 are shown.",
@@ -165,5 +182,7 @@
   "tray.quit": "Quit",
 
   "notify.title": "Time is up",
-  "notify.body": "{name}: {n} min have passed."
+  "notify.body": "{name}: {n} min have passed.",
+  "notify.body.one": "{name}: {n} min has passed.",
+  "notify.body.other": "{name}: {n} min have passed."
 }

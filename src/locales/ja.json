@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} 件のゲームに exe が追加されました: {names}",
   "toast.refreshAdded": "データベースを更新しました: 新規ゲーム +{n} 件",
   "toast.refreshUpToDate": "データベースはすでに最新です",
+  "toast.langError": "言語を{lang}に切り替えられませんでした。",
   "nav.lab": "ラボ",
   "lab.title": "ラボ",
   "lab.subtitle": "秘密のタブ: 多数のデコイを一度に起動します。",

@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} шудонлэн exe-оссы кылдӥзы: {names}",
   "toast.refreshAdded": "База выльдэмын: +{n} выль шудон",
   "toast.refreshUpToDate": "База али дырлы тупа",
+  "toast.langError": "Кылэз {lang} кыллы вежыны ӧз луы.",
   "nav.lab": "Лаборатория",
   "lab.title": "Лаборатория",
   "lab.subtitle": "Вӧсьтэм ӧжыт: одӥг полэ уно заглушкаез ӧдъя.",

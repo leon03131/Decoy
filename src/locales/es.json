@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} juegos recibieron archivos exe: {names}",
   "toast.refreshAdded": "Base de datos actualizada: +{n} juegos nuevos",
   "toast.refreshUpToDate": "La base de datos ya está actualizada",
+  "toast.langError": "No se pudo cambiar el idioma a {lang}.",
   "nav.lab": "Laboratorio",
   "lab.title": "Laboratorio",
   "lab.subtitle": "Pestaña secreta: inicia muchos señuelos a la vez.",

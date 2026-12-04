@@ -120,6 +120,7 @@
   "toast.refreshGained": "Imidlalo engu-{n} ithole amafayela e-exe: {names}",
   "toast.refreshAdded": "Isizindalwazi sibuyekeziwe: imidlalo emisha engu-+{n}",
   "toast.refreshUpToDate": "Isizindalwazi sesivele sinolwazi lwakamuva",
+  "toast.langError": "Yehlulekile ukushintsha ulimi ukuya ku-{lang}.",
   "nav.lab": "Ilebhu",
   "lab.title": "Ilebhu",
   "lab.subtitle": "Ithebhu eyimfihlo: iqala ama-decoy amaningi ngesikhathi esisodwa.",

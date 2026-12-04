@@ -15,90 +15,99 @@
 
 # Decoy
 
-**Discord o‘yin ishlayapti deb o‘ylashi uchun kichik soxta jarayonlar.**
+**Discord o‘yin ishlayapti deb o‘ylashi uchun kichik o‘rinbosar jarayonlar.**
 
 ![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-7c6cf6)
 ![Built with](https://img.shields.io/badge/built%20with-Tauri%202%20%2B%20Rust-7c6cf6)
 ![License](https://img.shields.io/badge/license-MIT-7c6cf6)
 
-<img src="../screenshots/library.jpg" width="860" alt="Yaqinda o‘ynalgan o‘yinlar va muqovalar bilan Decoy kutubxonasi" />
-
 </div>
 
-Decoy o‘yinning bajariluvchi fayli nomi ostida zararsiz, oynali soxta jarayonni ishlab turishini ta’minlaydi, shu sababli Discord o‘yinni aniqlash tizimi sizni o‘sha o‘yinni o‘ynayotgandek ko‘rsatadi. Haqiqiy o‘yinni o‘rnatish yoki ishga tushirish umuman shart emas, shuning uchun diskingizda katta hajmdagi fayllar joy egallamaydi.
+Decoy o‘yinning bajariladigan fayli nomi ostida zararsiz, oynali o‘rinbosar jarayonni ishlab turadi, shuning uchun Discord’ning o‘yin aniqlash tizimi sizni o‘sha o‘yinni o‘ynayapsiz deb xabar qiladi. Haqiqiy o‘yinni o‘rnatish yoki ishga tushirish hech qachon kerak emas, shuning uchun diskingizda katta narsa yotmaydi.
 
-U **Discord aniqlay oladigan barcha o‘yinlar**ni (25 000 ga yaqin yozuv) biladi, chunki u Discord’ning ochiq aniqlash ro‘yxatini o‘qiydi va uni doimiy ravishda avtomatik yangilab turadi.
+U **Discord aniqlay oladigan har bir o‘yinni** biladi, chunki Discord’ning o‘zining ochiq aniqlash ro‘yxatini o‘qiydi va uni o‘zi yangilab turadi. Bu yozilayotgan paytda Windows’ning bajariladigan fayli ma’lum bo‘lgan taxminan 10 000 o‘yin bor; bu raqam Discord ro‘yxati o‘zgarganda o‘zgaradi.
 
 > [!WARNING]
-> Ishlayotgan o‘yinni soxtalashtirish Discord Xizmat ko‘rsatish shartlariga zid bo‘lishi mumkin va siz Decoy’dan **o‘z tavakkalingiz ostida** foydalanasiz.
-> Ushbu loyiha Discord Inc. bilan bog‘liq emas, ular tomonidan tasdiqlanmagan yoki qo‘llab-quvvatlanmaydi. [Mas’uliyatni rad etish](#masuliyatni-rad-etish) bo‘limiga qarang.
+> Ishlab turgan o‘yinni taqlid qilish Discord’ning Xizmat ko‘rsatish shartlariga zid bo‘lishi mumkin va siz Decoy’ni **o‘z xavfingiz ostida** ishlatasiz.
+> Bu loyiha Discord Inc. bilan bog‘liq emas, u tomonidan tasdiqlanmagan va u bilan bog‘lanmagan. Qarang [Javobgarlikdan voz kechish](#javobgarlikdan-voz-kechish).
 
-## Imkoniyatlar
+## Xususiyatlar
 
-- **Discord aniqlay oladigan hamma narsa.** O‘yinlar ro‘yxati Discord’ning ochiq aniqlash manzilidan yuklab olinadi, mahalliy keshlanadi va har kuni yangilanadi. Yangi o‘yinlar va yangi qo‘shilgan bajariluvchi fayllar o‘z-o‘zidan paydo bo‘ladi.
-- **Kechikmaydigan tezkor qidiruv.** Minglab o‘yinlar orasida o‘yin nomi yoki bajariluvchi fayli bo‘yicha tezkor qidiruv, katakli yoki ixcham ro‘yxat ko‘rinishi, sevimlilar va «Yaqinda ishlatilgan» qatori.
-- **Birgina bosish.** O‘yinni tanlang, (agar bir nechta bo‘lsa) bajariluvchi faylni tanlang, qancha vaqt ushlab turishni belgilang va ishga tushiring. Ortga hisoblash halqasi va bildirishnoma vaqt tugaganini ma’lum qiladi.
-- **Hech qanday iz qoldirmaydi.** Decoy faqat ishlab turgan vaqtida mavjud bo‘ladi: kichik exe ishga tushirishda yaratiladi va to‘xtatilganda o‘chiriladi. Chiqqaningizda hamma narsa to‘xtatiladi, dastur kutilmaganda yopilganda qolgan qoldiqlar esa keyingi ishga tushirishda tozalanadi.
-- **Sokin.** Tizim treyida ishlaydi, decoy’larning o‘zi uchun hech qanday oyna yoki vazifalar panelida tugma bo‘lmaydi.
-- **Ochiq tarjimalar.** Interfeys oddiy JSON fayllar asosida ishlaydi, shuning uchun til qo‘shish faqat bitta fayldan iborat. Ingliz va rus tillari kiritilgan.
-- **Maxfiy.** Hisob qaydnomasi, Discord tokeni va telemetriya yo‘q. [Maxfiylik](#maxfiylik) bo‘limiga qarang.
+- **Discord aniqlay oladigan hamma narsa.** O‘yinlar ro‘yxati Discord’ning ochiq aniqlash nuqtasidan yuklanadi va mahalliy keshga saqlanadi. Kesh ilova uni yuklaganda tekshiriladi: agar u bir kundan eski bo‘lsa, qayta yuklanadi va istalgan vaqtda *Ma’lumotlar bazasini yangilash* tugmasini bosishingiz mumkin. Bu yangilanishdan keyin yangi o‘yinlar va bajariladigan fayllar paydo bo‘ladi; ilova ochiq turganda **kunlik fon taymeri yo‘q**.
+- **Yetib boradigan qidiruv.** Minglab o‘yinlar orasida o‘yin nomi yoki bajariladigan fayl bo‘yicha tezkor qidiruv, to‘r yoki ixcham ro‘yxat ko‘rinishi, sevimlilar va «Yaqinda» qatori.
+- **O‘yiningizni topadi.** Agar haqiqiy nusxa odatiy kutubxonada (Steam, Epic, Xbox yoki odatiy Program Files jildi) bo‘lsa, tafsilotlar paneli jildni topadi va *O‘yin jildini ochish*ni taklif qiladi. Bu faqat qulaylik: o‘rinbosar o‘yin fayllariga hech qachon muhtoj emas.
+- **Bir bosish.** O‘yinni tanlang, bajariladigan faylni tanlang (bir nechta bo‘lsa), qancha vaqt ushlab turishni tanlang — 1 dan 240 gacha istalgan butun daqiqa, odatda 16 — va boshlashni bosing. Orqaga hisoblash halqasi va bildirishnoma vaqt tugaganda sizga aytadi.
+- **Aqlli taymer.** Discord yangi o‘yinni odatda taxminan 15 soniyada payqaydi, lekin bir daqiqagacha cho‘zilishi mumkin. Discord’ning mahalliy jurnali mavjud bo‘lsa, orqaga hisoblash faqat o‘sha jurnal o‘rinbosarni ko‘rsatgandan keyin boshlanadi; agar Discord 90 soniya ichida tasdiqlamasa, hisoblash baribir boshlanadi. Discord jurnali bo‘lmasa, hisoblash darhol boshlanadi. Odatiy davomiylik 16 daqiqa: odatiy «15 daqiqa o‘yna» vazifasi uchun 15 va bir daqiqa zaxira.
+- **Hech narsa qoldirmaydi va hech qachon tiqilib qolmaydi.** O‘rinbosar faqat ishlayotganda mavjud: kichik exe boshlanganda yaratiladi va to‘xtatilganda o‘chiriladi. O‘rinbosarlar Decoy’dan uzoq yashay olmaydi: Decoy yopilganda, qulaganda yoki Task Manager’dan o‘ldirilganda ular o‘zlari chiqadi, qolgan hamma narsa keyingi ishga tushirishda tozalanadi.
+- **O‘zini xavfsiz yangilaydi.** Yangi versiyalar GitHub’da topiladi, fonda yuklanadi va siz tasdiqlaganingizda o‘rnatiladi. Har bir yangilanish avval raqamli imzo bilan tekshiriladi. Ko‘chma nusxalar yangi `decoy.exe`ni tayyorlaydi va tekshiradi, oldingi exe’ni yagona `decoy.exe.old` qaytarish nusxasi sifatida saqlaydi va Decoy chiqqandan keyin yordamchi bajariladigan faylni atomar almashtirishiga imkon beradi, bir daqiqagacha faylning vaqtincha qulflanishida qayta urinadi. Agar almashtirish muvaffaqiyatsiz bo‘lsa, yordamchi xatoni ko‘rsatadi va oldingi exe’ni qayta ishga tushirishga harakat qiladi; o‘rnatilgan nusxalar imzolangan o‘rnatuvchini ishga tushiradi.
+- **Jim.** Tizim patnisida yashaydi, o‘rinbosarlarning o‘zida oyna yoki vazifalar paneli tugmalari yo‘q.
+- **178 tilda gapiradi.** Interfeys va bu README 170 dan ortiq tilga tarjima qilingan, o‘ngdan chapga yoziladigan tillar ham. Deyarli hammasi mashina tarjimasi, shuning uchun tuzatishlar juda mamnuniyat bilan qabul qilinadi. Til qo‘shish bitta JSON fayl, ilova faqat siz tanlagan tilni yuklaydi.
+- **Maxfiy.** Hisob yo‘q, Discord tokeni yo‘q, telemetriya yo‘q. Kichik mahalliy xato jurnali hech qachon kompyuteringizdan chiqmaydi. Qarang [Maxfiylik](#maxfiylik).
 
 ## Ekran suratlari
 
 <table>
   <tr>
-    <td width="50%"><img src="../screenshots/search.jpg" alt="Barcha o‘yinlar bo‘yicha tezkor qidiruv" /><br /><sub>Discord aniqlay oladigan barcha o‘yinlar bo‘yicha <b>tezkor qidiruv</b></sub></td>
-    <td width="50%"><img src="../screenshots/running.jpg" alt="Ortga hisoblash halqasiga ega ishlayotgan decoy" /><br /><sub><b>Birgina bosish.</b> Ortga hisoblash decoy uchun qancha vaqt qolganini ko‘rsatadi</sub></td>
+    <td width="50%"><img src="../screenshots/library.jpg" alt="Yaqinda o‘ynalgan o‘yinlar va rasmlar bilan Decoy kutubxonasi" /><br /><sub>Rasmlar, sevimlilar va Yaqinda qatori bilan <b>kutubxona</b></sub></td>
+    <td width="50%"><img src="../screenshots/search.jpg" alt="Har bir o‘yinda tezkor qidiruv" /><br /><sub>Discord aniqlay oladigan har bir o‘yinda <b>tezkor qidiruv</b></sub></td>
   </tr>
   <tr>
-    <td width="50%"><img src="../screenshots/favorites.jpg" alt="Sevimlilar" /><br />Eng ko‘p ishlatiladigan o‘yinlar uchun <b>Sevimlilar</b></sub></td>
-    <td width="50%"><img src="../screenshots/settings.jpg" alt="Til tanlagichli sozlamalar" /><br />Til tanlagich va standart davomiylikka ega <b>Sozlamalar</b></sub></td>
+    <td width="50%"><img src="../screenshots/running.jpg" alt="Orqaga hisoblash halqasi bilan ishlayotgan o‘rinbosar" /><br /><sub><b>Bir bosish.</b> Hisoblash o‘rinbosarga qancha vaqt qolganini ko‘rsatadi</sub></td>
+    <td width="50%"><img src="../screenshots/favorites.jpg" alt="Sevimlilar" /><br /><sub>Eng ko‘p ishlatadigan o‘yinlaringiz uchun <b>sevimlilar</b></sub></td>
   </tr>
 </table>
 
 ## Qanday ishlaydi
 
-1. Discord kompyuteringizda ishlayotgan jarayonlarni ko‘rib chiqish va ularning bajariluvchi fayl nomlarini ochiq ro‘yxat (`/api/v9/applications/detectable`) bilan solishtirish orqali o‘yin o‘ynayotganingizni aniqlaydi.
-2. Decoy ushbu ro‘yxatni yuklab oladi va siz tanlagan o‘yin uchun ro‘yxatdagi bajariluvchi fayl nomidan foydalanib kichik soxta dasturni (taxminan 120 KB, Rust tilida yozilgan va Decoy ichiga o‘rnatilgan) vaqtinchalik papkaga nusxalaydi, masalan `.../cod26-cod.exe`.
-3. Soxta dastur siz hech qachon ko‘rmaydigan, ekrandan uzoqda joylashgan bitta yuqori darajadagi oynaga ega bo‘lishdan boshqa hech narsa qilmaydi. Discord faqat oynaga ega bo‘lgan jarayonlarni taniydi, shuning uchun umuman oynasiz jarayonlar e’tiborga olinmaydi.
-4. Taxminan 15 soniya ichida Discord o‘yinni sizning joriy faoliyatingiz sifatida ko‘rsatadi.
-5. Taymer tugagach yoki siz to‘xtatishni bosganingizda, Decoy jarayonni yakunlaydi va faylni o‘chiradi. Windows job object mexanizmi Decoy hatto to‘satdan yopilib qolsa ham, decoy’larning Decoy bilan birga to‘xtatilishini kafolatlaydi.
+1. Discord kompyuteringizda ishlayotgan jarayonlarga qarab va ularning bajariladigan fayl nomlarini ochiq ro‘yxat (`/api/v9/applications/detectable`) bilan solishtirib, o‘yin o‘ynayotganingizni aniqlaydi.
+2. Decoy o‘sha ro‘yxatni yuklaydi va siz tanlagan o‘yin uchun kichik o‘rinbosar dasturni (taxminan 120 KB, Rust’da yozilgan va Decoy ichiga joylangan) bir marta vaqtinchalik jildga yozadi. Har bir o‘rinbosar ro‘yxatdagi bajariladigan fayl nomi ostida o‘sha nusxaga qattiq havola, masalan `.../cod26-cod.exe`. Qattiq havola yarata olmaydigan — yoki havola chegarasiga yetgan — fayl tizimlari o‘rniga oddiy nusxa oladi, shuning uchun bu joy tejash, shart emas.
+3. O‘rinbosar dastur ekrandan juda uzoqqa qo‘yilgan bitta yuqori darajali oynaga ega bo‘lishdan boshqa hech narsa qilmaydi, shuning uchun uni hech qachon ko‘rmaysiz. Decoy aniqlash uchun ataylab kichik oynali jarayondan foydalanadi.
+4. Discord o‘yinni odatda taxminan 15 soniya ichida joriy faoliyatingiz sifatida ko‘rsatadi, ammo bir daqiqagacha cho‘zilishi mumkin. *Aqlli taymer* yoqilgan va Discord jurnali mavjud bo‘lsa, Decoy o‘sha lahzani Discord’ning o‘z mahalliy jurnalida ko‘radi va o‘shanda hisoblashni boshlaydi. Aks holda 90 soniyadan keyin boshlaydi, jurnal bo‘lmasa darhol boshlaydi.
+5. Taymer tugaganda yoki to‘xtatishni bosganingizda, Decoy jarayonni tugatadi va faylni o‘chiradi. O‘rinbosarlar ota-ona jarayon IDsi bilan ishga tushadi va u jarayon yo‘q bo‘lganda o‘zlari chiqadi; ular Windows ish obyektida ham o‘tiradi, Decoy esa ishga tushishda qoldiqlarni tozalaydi. Shuning uchun sabab nima bo‘lishidan qat’i nazar, Decoy yopilgandan keyin hech bir o‘rinbosar ishlab qolmaydi.
 
 ## O‘rnatish
 
 [Releases](../../../../releases) sahifasidan birini tanlang:
 
-| Yuklab olish | Mo‘ljallangan |
+| Yuklab olish | Uchun |
 |---|---|
-| `Decoy_x.y.z_x64-setup.exe` | **O‘rnatuvchi.** Foydalanuvchi hisobi uchun, administrator huquqlari shart emas, «Boshlash» menyusiga band va o‘chirish dasturini qo‘shadi. |
-| `Decoy_x.y.z_x64-portable.zip` | **Portativ.** Istalgan joyga arxivdan chiqaring va `decoy.exe` faylini ishga tushiring. Barcha ma’lumotlar yonidagi `data` papkasida qoladi, foydalanuvchi profiliga hech narsa yozilmaydi. O‘chirish uchun papkani o‘chirib yuborish kifoya. |
+| `Decoy_x.y.z_x64-setup.exe` | **O‘rnatuvchi.** Har bir foydalanuvchi uchun, administrator huquqlari kerak emas, Start menyusiga yozuv va o‘chiruvchi qo‘shadi. |
+| `Decoy_x.y.z_x64-portable.zip` | **Ko‘chma.** Istalgan joyga oching va `decoy.exe`ni ishga tushiring. Barcha ma’lumotlar yonidagi `data` jildida qoladi, foydalanuvchi profilingizga hech narsa yozilmaydi. O‘chirish uchun jildni o‘chiring. |
 
-Yuklab olingan faylni `SHA256SUMS.txt` bilan tekshiring (PowerShell’da `Get-FileHash <fayl>`).
+Yuklab olishni `SHA256SUMS.txt` bilan tekshiring (PowerShell’da `Get-FileHash <file>`).
 
-Tizim tuzilmalari raqamli imzolangan emasligi sababli Windows SmartScreen notanish noshir haqida ogohlantirishi mumkin; agar dasturga ishonsangiz, *Qo‘shimcha ma’lumot → Baribir ishga tushirish* variantini tanlang.
+Yig‘malar kod bilan imzolanmaganligi uchun Windows SmartScreen noma’lum nashriyot haqida ogohlantirishi mumkin; yig‘maga ishonsangiz *Qo‘shimcha ma’lumot → Baribir ishga tushirish*ni tanlang.
 
-Talablar: WebView2 runtime komponentiga ega Windows 10 yoki 11 (64-bit) (Windows 11 va so‘nggi Windows 10 yangilanishlariga allaqachon kiritilgan).
+Talablar: Windows 10 yoki 11 (64-bit) va WebView2 runtime (Windows 11 va so‘nggi Windows 10 yangilanishlarida allaqachon mavjud).
 
 ## Foydalanish
 
-1. **Kutubxona**ni oching va o‘yinni qidiring yoki istalgan joydan `Ctrl` + `K` tugmalarini bosing.
-2. O‘yinga bosing. O‘ng tomondagi panelda jarayonni va uni necha daqiqa ushlab turishni tanlang (Discord faoliyatlari uchun odatda 15 daqiqa so‘raladi).
-3. **Decoy’ni ishga tushirish** tugmasini bosing. Discord bir necha soniyadan so‘ng o‘yinni ko‘rsatadi.
-4. Uni **Ishlayotganlar** bo‘limida kuzatib boring, istalgan vaqtda bittasini yoki hammasini to‘xtating, yoki Decoy’ni treyda qoldiring.
+1. **Kutubxonani** oching va o‘yin qidiring yoki istalgan joydan `Ctrl` + `K` bosing.
+2. O‘yinga bosing. O‘ng panelda jarayonni va necha daqiqa ushlab turishni tanlang. **1 dan 240 gacha** istalgan butun son ishlaydi; odatiy **16**, 15 emas: vazifalar 15 daqiqa o‘yin so‘raydi, lekin Discord’ga yangi o‘yinni payqash uchun bir daqiqagacha vaqt kerak, shuning uchun aynan 15 yetarli emas.
+3. **O‘rinbosarni boshlash**ni bosing. Discord odatda o‘yinni taxminan 15 soniya ichida ko‘rsatadi. Discord jurnali bo‘lsa, halqa Discord o‘rinbosarni tasdiqlashini kutganda aylanadi, so‘ng hisoblaydi; jurnal bo‘lmasa hisoblash darhol boshlanadi. 90 soniya ichida tasdiq kelmasa, hisoblash baribir boshlanadi.
+4. **Ishlayapti** ostida kuzatib boring, istalgan vaqtda birini yoki hammasini to‘xtating yoki Decoy’ni patnisda qoldiring.
 
-Discord ro‘yxatida hali bajariluvchi fayli bo‘lmagan o‘yinlar sukut bo‘yicha yashirilgan (ularni aniqlab bo‘lmaydi). Ularni ko‘rish uchun *exe faylsiz o‘yinlarni ko‘rsatish* opsiyasini yoqing; ro‘yxat har kuni yangilanadi, shuning uchun Discord jarayon qo‘shishi bilanoq ular mavjud bo‘ladi.
+Agar Decoy odatiy kutubxonada o‘yinning o‘rnatilgan nusxasini topsa, panel **O‘yin jildini ochish**ni ham taklif qiladi. Bu faqat qulaylik; Discord jarayon nomini aniqlaydi, o‘yin fayllarini emas.
 
-### Buyruqlar satri
+Discord yozuvida hali bajariladigan fayllari yo‘q o‘yinlar odatda yashirilgan (ularni aniqlab bo‘lmaydi). Ularni ko‘rish uchun *exe’siz o‘yinlarni ko‘rsatish*ni yoqing. Ro‘yxat ilova uni yuklaganda va kesh bir kundan eski bo‘lsa yoki *Ma’lumotlar bazasini yangilash*ni bosganingizda yangilanadi; yangilanishdan keyin Discord keyinchalik bajariladigan fayl bergan o‘yinlar foydalanishga ochiladi.
+
+### Lab: bir vaqtning o‘zida ko‘p o‘yin
+
+Yashirin **Lab** yorlig‘i bor (*Sozlamalar*ga tez o‘n marta teging). Siz faqat nechta o‘yin boshlashni tanlaysiz; o‘yinlarning o‘zi **alifbo tartibida**, partiya-partiya ketadi: 100 ni boshlang, keyin yana 100, keyingi partiya oldingi partiyaning oxirgi o‘yinidan keyin darhol davom etadi. Decoy ishga tushirishlar orasidagi joyni eslab qoladi, qayerga yetganingizni ko‘rsatadi (*Hozirgacha bajarildi: M dan N*) va *Boshidan boshlash* tugmasi bor. Allaqachon ishlayotgan o‘yinlar o‘tkazib yuboriladi, ro‘yxat oxirida esa boshidan davom etiladi.
+
+Ishga tusholmaydigan o‘yin cheklangan marta qayta urinib, so‘ngra shu sessiya uchun chetga qo‘yiladi, shuning uchun odatdagi alifbo partiyalarini ushlab qolmaydi; qayta urinishlar partiyaning faqat cheklangan qismini ishlatadi. *Boshidan boshlash* joyni, qayta urinishlar navbatini va chetga qo‘yilgan o‘yinlarni tozalaydi. *Hammasini to‘xtatish* — Lab’da, **Ishlayapti** sahifasida yoki patnisdan — hali boshlanayotgan partiyani bekor qiladi, yangi partiya esa bu to‘xtatish tugaguncha kutadi. Discord’ni himoya qiladigan cheklovlar uchun quyidagi *Ma’lum cheklovlar*ga qarang.
+
+### Buyruq qatori
 
 ```
 decoy.exe --launch "<executable path from the Discord list>" [minutes]
 ```
 
-Decoy’ni darhol ishga tushiradi, masalan `decoy.exe --launch "robloxplayerbeta.exe" 15`.
+O‘rinbosarni darhol ishga tushiradi, masalan `decoy.exe --launch "robloxplayerbeta.exe"` (16 daqiqa) yoki `decoy.exe --launch "robloxplayerbeta.exe" 30`. `minutes` ixtiyoriy: odatiy **16**, qabul qilinadigan oraliq **1–240**. Agar Decoy allaqachon ishlayotgan bo‘lsa, buyruq o‘sha nusxaga beriladi, shuning uchun ikkinchi nusxa yoki patnis belgisi ishga tushmaydi; ishlayotgan nusxa o‘rinbosarni boshlaydi.
 
-## Manba kodidan yig‘ish
+## Manbadan yig‘ish
 
-Kerakli vositalar: [Node.js](https://nodejs.org) 20+, Visual Studio C++ yig‘ish vositalariga ega barqaror [Rust](https://rustup.rs) dasturlar to‘plami (MSVC target) va WebView2 runtime.
+Oldindan talablar: [Node.js](https://nodejs.org) `^20.19.0 || >=22.12.0` (`package.json` dagi oraliq), barqaror [Rust](https://rustup.rs) asboblar zanjiri (MSVC maqsadi) va Visual Studio C++ yig‘ish asboblari, hamda WebView2 runtime.
 
 ```bash
 git clone https://github.com/leon03131/Decoy.git
@@ -106,59 +115,95 @@ cd Decoy
 npm install
 
 npm run tauri dev      # run in development mode with hot reload
-npm run tauri build    # produce the installer in src-tauri/target/release/bundle/nsis
+npm run build:local    # build a local NSIS installer without updater artifacts -> src-tauri/target/release/bundle/nsis
 ```
 
-Foydali tekshiruvlar:
+`npm run build:local` faqat yangilovchi artefaktlarini (`.sig` yangilanish imzolarini) yaratishni o‘chiradi. Ilovaga o‘rnatilgan yangilovchi faol qoladi va rasmiy ochiq kalitga ishonadi, shuning uchun rasmiy nashr mahalliy yig‘ilgan nusxani almashtirishi mumkin. O‘z yig‘mangizni saqlash uchun *Avtomatik yangilanishlar*ni o‘chiring va rasmiy nashr uchun *Hozir tekshirish*, *Yuklab olish* yoki *Qayta ishga tushirish va yangilash*ni ishlatmang.
+
+`npm run tauri build` qo‘shimcha ravishda nashrlar uchun ishlatiladigan imzolangan yangilanish fayllarini yaratadi va shuning uchun qo‘llab-quvvatlovchining imzo kalitini talab qiladi ([docs/RELEASING.md](../RELEASING.md) ga qarang).
+
+Foydali tekshiruvlar (CI ishga tushiradigan asosiylari):
 
 ```bash
-npm run check-locales  # validate every translation file against ru.json
-npx tsc --noEmit       # type-check the frontend
+npm run check-locales              # validate locale files against ru.json; missing keys are warnings
+npm run check-locales -- --strict  # also fail on missing translations (CI runs this)
+npm run check-readmes              # validate README language bars, links and images
+npm run build                      # type-check and bundle the frontend
+cargo fmt --manifest-path src-tauri/Cargo.toml -- --check
+cargo clippy --manifest-path src-tauri/Cargo.toml -- -D warnings
 cargo check --manifest-path src-tauri/Cargo.toml
+
+# the decoy stub is not a Cargo target, so fmt/clippy/check above do not cover it
+rustfmt --edition 2021 --check src-tauri/stub/stub.rs
+rustc --edition 2021 -D warnings --emit=metadata -o "$TEMP/decoy-stub-check.rmeta" src-tauri/stub/stub.rs
 ```
 
-Izohlar: decoy exe fayli `src-tauri/build.rs` orqali to‘g‘ridan-to‘g‘ri `rustc` yordamida `src-tauri/stub/stub.rs` faylidan kompilyatsiya qilinadi va keyin dasturga o‘rnatiladi. Frontend oddiy brauzerda ishga tushirilganda (`npm run dev`), kichik soxta backend (`src/mock.ts`) ishlatiladi, bu foydalanuvchi interfeysi ustida ishlash uchun juda qulay.
+Alohida birlik yoki UI test to‘plami yo‘q; bu tekshiruvlar va ilovani qo‘lda ishga tushirish o‘zgarishni tekshirish usulidir. To‘g‘ridan-to‘g‘ri `rustfmt` va `rustc` buyruqlari faqat stub’ni o‘zgartirganda kerak; ular repozitoriydan tashqarida vaqtinchalik `.rmeta` yozadi.
+
+Izohlar: o‘rinbosar exe `src-tauri/build.rs` tomonidan oddiy `rustc` bilan `src-tauri/stub/stub.rs`dan kompilyatsiya qilinadi va keyin ilovaga joylanadi. Frontend oddiy brauzerda ishlaganda (`npm run dev`) kichik mock backend (`src/mock.ts`) ishlatiladi, bu UI ustida ishlash uchun qulay. U haqiqiy backend kabi bir xil to‘xtatish hayot tsiklini chiqaradi, *Hammasini to‘xtatish* va simulyatsiya qilingan o‘rnatish uchun ham: `run-stopping` (noyob to‘xtatish id-si, takrorlanuvchi heartbeat) → `run-stopped` faqat haqiqatan tugagan ishga tushirishlar uchun (kalit bo‘yicha yoki `*` faqat hammasi to‘xtaganda) → `run-stop-settled` o‘sha id bilan baryer terminali sifatida, ba'zi jarayonlarni to‘xtatib bo‘lmasa ham. Lab to‘xtatish baryerini `run-stop-settled` bilan ochadi, `run-stopped` bilan emas.
 
 ## Tarjimalar
 
-Interfeys matnlari [`src/locales`](../../src/locales) papkasida, har bir til uchun bitta JSON faylda joylashgan (`en.json`, `ru.json`, ...). Yangi til qo‘shish bitta fayl qo‘shishni anglatadi; kodni o‘zgartirish shart emas. Fayl formati, mashina tarjimasi uchun tayyor ko‘rsatma va tekshirish skripti bilan tanishish uchun [docs/TRANSLATING.md](../TRANSLATING.md) fayliga qarang. Ushbu README faylining tarjimalari `docs/i18n/README.<code>.md` manziliga joylashtiriladi.
+UI satrlari [`src/locales`](../../src/locales) da, har bir til uchun bitta JSON fayl (`en.json`, `ru.json`, ...). Til qo‘shish fayl qo‘shish demakdir; kod o‘zgarishi yo‘q. Bu README tarjimalari `docs/i18n` da, har bir README eng yuqorisidagi til chizig‘i `npm run readme-langs` tomonidan yaratiladi.
+
+Tilingizda xato ko‘rdingizmi? Bir necha satrni tuzatadigan pull request eng foydali hissa.
+Fayl formati, mashina tarjimasi uchun tayyor ko‘rsatmalar va tekshirish skriptlari uchun [docs/TRANSLATING.md](../TRANSLATING.md) ga qarang.
+
+O‘rnatuvchining o‘zi ingliz va rus tillarida mavjud; ilova barcha tillarda. Windows’da tizim shrifti bo‘lmagan yozuvlar (juda kam) Windows’ning o‘z shrift almashtirishiga o‘tadi.
 
 ## Loyiha tuzilishi
 
 ```
 src/                    React + TypeScript frontend
-  components/           Library, detail panel, settings, ...
+  components/           library, game details, running, settings, Lab, shared UI
   locales/              translation files (one JSON per language)
-  i18n-core.ts          language loading and lookup
+  api.ts                typed calls into the Rust backend
+  i18n-core.ts          lazy language loading and text lookup
   store.ts              application state (zustand)
+  mock.ts               mock backend for working on the UI in a browser
 src-tauri/              Rust backend (Tauri 2)
-  src/lib.rs            game database, decoy processes, tray
+  src/lib.rs            game catalog, decoy lifecycle, tray, smart timer, CLI
+  src/update.rs         signed updates, portable update helper and recovery
   stub/stub.rs          the stand-in program that gets embedded
-scripts/                helper scripts (locale validation)
-docs/                   translating guide, screenshots
+  build.rs              compiles the stub with plain rustc
+  windows/              NSIS artwork and installer hooks
+scripts/                release, version, locale and README helpers
+docs/                   translating/releasing guides, screenshots, translated READMEs
 ```
 
 ## Maxfiylik
 
-- Decoy tarmoqdan faqat Discord’ning ochiq aniqlash ro‘yxatini yuklab olish (birinchi ishga tushirishda, so‘ngra kuniga ko‘pi bilan bir marta yoki yangilash tugmasini bosganingizda) hamda interfeysda ko‘rsatish uchun Discord’ning ochiq CDN’idan o‘yin belgilari va rasmlarini olish maqsadida foydalanadi.
-- U sizning Discord tokeningiz yoki har qanday hisob qaydnomangiz ma’lumotlarini o‘qimaydi, saqlamaydi yoki yubormaydi, shuningdek Discord mijozi bilan to‘g‘ridan-to‘g‘ri aloqa qilmaydi.
-- Sozlamalar (sevimlilar, til, davomiylik) ilovaning WebView xotirasida mahalliy saqlanadi; o‘yinlar ro‘yxati keshi va vaqtinchalik decoy fayllari `%LOCALAPPDATA%\app.decoy.desktop` papkasida joylashadi.
-- Analitika, nosozliklar hisoboti va hisob qaydnomalari mavjud emas.
+- Decoy tarmoqdan faqat Discord’ning ochiq aniqlash ro‘yxatini yuklash (birinchi ishga tushirishda, keyin ilova ro‘yxatni yuklaganda kesh nusxasi bir kundan eski bo‘lsa yoki *Ma’lumotlar bazasini yangilash*ni bosganingizda), Discord’ning ochiq CDN’idan o‘yin belgilari va rasmlarini ko‘rsatish hamda bu repozitoriyning GitHub nashrlarida yangilanishlarni qidirish (ishga tushishda va *Avtomatik yangilanishlar* yoqilganda har 6 soatda yoki *Hozir tekshirish*ni bosganingizda; yangilanish fayllari biror narsa o‘rnatilishidan oldin imzo bilan tekshiriladi) uchun foydalanadi.
+- U hech qachon Discord tokeningizga yoki hisobingizga tegmaydi. Aqlli taymer bitta mahalliy faylni, Discord’ning o‘z jurnalini (`%APPDATA%\discord\logs\renderer_js.log`, PTB/Canary variantlari ham) faqat Discord qaysi o‘yinni ko‘rsatayotganini aytadigan satrlarni ko‘rish uchun o‘qiydi. Bu fayldan hech narsa saqlanmaydi yoki biror joyga yuborilmaydi. Sozlamalarda *Aqlli taymer*ni o‘chiring, Decoy uni hech qachon ochmaydi.
+- Xatolar ilovaning ma’lumotlar jildidagi mahalliy `decoy.log`ga yoziladi (o‘rnatilgan nusxa uchun `%LOCALAPPDATA%\app.decoy.desktop`, ko‘chma uchun `decoy.exe` yonidagi `data`). U taxminan 512 KB dan oshganda eski fayl `decoy.log.old` deb nomlanadi va yangisi boshlanadi. Jurnal faqat Decoy’ning o‘z vaqt belgili xato xabarlarini o‘z ichiga oladi — hech qachon Discord renderer jurnali mazmunini emas — va hech qachon yuklanmaydi.
+- Sozlamalar (sevimlilar, til, davomiyliklar) ilovaning WebView xotirasida mahalliy saqlanadi; o‘yin ro‘yxati keshi, vaqtinchalik o‘rinbosar fayllari va `decoy.log` `%LOCALAPPDATA%\app.decoy.desktop` da (yoki ko‘chma exe yonidagi `data` da) yashaydi.
+- Analitika yo‘q, qulash hisoboti yo‘q, hisoblar yo‘q.
 
 ## Ma’lum cheklovlar
 
-- Discord o‘yinlarni aniqlash tartibini istalgan vaqtda o‘zgartirishi mumkin. Agar decoy aniqlanmay qolsa, iltimos, issue oching.
-- Ba’zi faoliyatlar shunchaki ishlab turgan jarayondan ko‘prog‘ini talab qiladi (masalan, o‘yin platformasining muayyan o‘yin maydonida bo‘lish). Decoy faqat jarayonni taqlid qiladi.
-- Discord ro‘yxatida bajariluvchi fayllari bo‘lmagan yozuvlarni aniqlab bo‘lmaydi.
-- Xavfsizlik dasturlari vaqti-vaqti bilan xotirada bo‘sh turgan kichik imzolanmagan bajariluvchi fayllarni shubhali deb belgilashi mumkin. Decoy ochiq manbali bo‘lib, `src-tauri/stub/stub.rs` faylidan yig‘iladi; uni o‘zingiz ham kompilyatsiya qilishingiz mumkin.
+- Discord aniqlash usulini istalgan vaqtda o‘zgartirishi mumkin. O‘rinbosar tanilmay qolsa, iltimos issue oching.
+- Aqlli taymer Discord o‘z jurnaliga yozadigan narsalarga bog‘liq, Discord esa faqat hozir ko‘rsatayotgan o‘yinini yozadi. Agar 90 soniya ichida o‘rinbosarni tasdiqlay olmasa, Decoy hisoblashni baribir boshlaydi; jurnal bo‘lmasa hisoblash darhol boshlanadi. Lab’dagi partiyalar undan foydalanmaydi.
+- **Bir vaqtning o‘zida ko‘p o‘rinbosar Discord’ning o‘ziga zarar yetkazishi mumkin.** Discord aniqlagan har bir o‘yinni kuzatadi va xabar qiladi, shuning uchun har bir o‘rinbosar Discord’ga ham ish yuklaydi. Bir marta birga boshlangan 5 000 o‘rinbosar Discord rendererini 10 GB RAM’dan oshirib, har 30 soniyada qulash siklini keltirib chiqardi, u faqat mahalliy ma’lumotlari qayta o‘rnatilgandan keyin o‘tdi. Shuning uchun yashirin Lab o‘rinbosarlarni asta-sekin boshlaydi, odatda ko‘pi bilan 1 000 ga ruxsat beradi, Discord xotira sarfini jonli ko‘rsatadi va agar u xotira sakrasa barcha o‘rinbosarlarni to‘xtatadi. Bu xavfsizlik to‘ri, kafolat emas; kattaroq raqamlarni ochish o‘z xavfingizda. Windows’ning o‘zi ham bir necha mingdan keyin ko‘proq oyna yaratishdan bosh tortishi mumkin.
+- **Ko‘chma yangilanishlar `decoy.exe` joylashgan jildga yozish huquqini** talab qiladi. Yordamchi Decoy chiqqandan keyin bajariladigan faylni almashtiradi va bir daqiqagacha vaqtinchalik qulfda qayta urinadi, ammo antivirus dasturi almashtirishni baribir bloklashi mumkin. Muvaffaqiyatsizlik xabar oynasida ko‘rsatiladi; oldingi exe yagona `decoy.exe.old` qaytarish nusxasi sifatida saqlanadi va yordamchi uni qayta ishga tushirishga harakat qiladi.
+- Ba’zi faoliyatlar ishlayotgan jarayondan ko‘proq narsani talab qiladi (masalan, o‘yin platformasining muayyan tajribasi ichida bo‘lish). Decoy faqat jarayonni taqlid qiladi.
+- Discord ro‘yxatidagi bajariladigan fayli yo‘q yozuvlarni aniqlab bo‘lmaydi.
+- Xavfsizlik dasturlari ba’zan xotirada bekorga o‘tirgan kichik imzosiz bajariladigan fayllarni belgilaydi. O‘rinbosar ochiq manbali va `src-tauri/stub/stub.rs`dan yig‘ilgan; uni o‘zingiz kompilyatsiya qilishingiz mumkin.
+
+### Agar Discord qachondir tiqilib qolsa (juda katta xotira sarfi, qayta-qayta qulash)
+
+5 000 o‘rinbosar voqeasidan keyin uni tuzatgan narsa shu va u qaytarilishi mumkin, chunki hech narsa o‘chirilmaydi:
+
+1. Decoy’dagi barcha o‘rinbosarlarni to‘xtating (yoki Decoy’ni yoping) va Discord’dan butunlay chiqing, tizim patnisidan ham.
+2. `%APPDATA%\discord` da `Local Storage` jildlarini (yetmasa `module_data`, `Session Storage` va `Cache`ni) `Local Storage.bak` kabi nomga o‘zgartiring.
+3. Discord’ni qayta ishga tushiring. Qayta kirishingiz kerak bo‘lishi mumkin. `.bak` jildlarini qaytarmang; Discord barqaror bo‘lgach ularni o‘chirishingiz mumkin.
 
 ## Hissa qo‘shish
 
-Xatolar haqidagi xabarlar, yangi g‘oyalar va tarjimalar mamnuniyat bilan qabul qilinadi. Iltimos, avval [CONTRIBUTING.md](../../CONTRIBUTING.md) qo‘llanmasini o‘qib chiqing.
+Xato hisobotlari, g‘oyalar va tarjimalar mamnuniyat bilan qabul qilinadi. Iltimos, avval [CONTRIBUTING.md](../../CONTRIBUTING.md) ni o‘qing.
 
-## Mas’uliyatni rad etish
+## Javobgarlikdan voz kechish
 
-Decoy shaxsiy, ta’lim va sinov maqsadlarida «boricha» taqdim etiladi. Ishlayotgan o‘yinni taqlid qilish Discord yoki o‘yin noshirining Xizmat ko‘rsatish shartlarini buzishi va hisobingizga nisbatan choralar ko‘rilishiga olib kelishi mumkin. Undan qanday foydalanishingiz uchun faqat o‘zingiz javobgarsiz. «Discord» hamda barcha o‘yin nomlari va logotiplari ularning tegishli egalarining savdo belgilari hisoblanadi va bu yerda faqat tegishli dasturiy ta’minotni ko‘rsatish maqsadida ishlatilgan.
+Decoy shaxsiy, ta’limiy va sinov maqsadlarida «bor holicha» taqdim etiladi. Ishlab turgan o‘yinni taqlid qilish Discord yoki o‘yin nashriyotchisining Xizmat ko‘rsatish shartlarini buzishi va hisobingizga qarshi choralar ko‘rilishiga olib kelishi mumkin. Uni qanday ishlatishingiz uchun faqat o‘zingiz javobgarsiz. «Discord» hamda barcha o‘yin nomlari va logotiplari o‘z egalarining savdo belgilaridir va bu yerda faqat ular ko‘rsatadigan dasturiy ta’minotni identifikatsiyalash uchun ishlatilgan.
 
 ## Litsenziya
 

@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} zeughi àn òtegnûo di file exe: {names}",
   "toast.refreshAdded": "Baze dæti agiornâ: +{n} nêuvi zeughi",
   "toast.refreshUpToDate": "A baze dæti a l'é za a-o giórno",
+  "toast.langError": "Inposscìbile cangiâ a léngoa in {lang}.",
   "nav.lab": "Laboratöio",
   "lab.title": "Laboratöio",
   "lab.subtitle": "Un féuggio segrêto: o lancia tànti decoy insemme.",

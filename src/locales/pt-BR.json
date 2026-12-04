@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} jogos receberam arquivos exe: {names}",
   "toast.refreshAdded": "Banco de dados atualizado: +{n} novos jogos",
   "toast.refreshUpToDate": "O banco de dados já está atualizado",
+  "toast.langError": "Não foi possível mudar o idioma para {lang}.",
   "nav.lab": "Laboratório",
   "lab.title": "Laboratório",
   "lab.subtitle": "Uma aba secreta: inicia vários decoys de uma vez.",

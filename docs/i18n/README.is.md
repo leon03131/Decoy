@@ -11,82 +11,91 @@
 
 <div align="center">
 
-<img src="../../app-icon.png" width="96" alt="Decoy táknmynd" />
+<img src="../../app-icon.png" width="96" alt="Decoy merki" />
 
 # Decoy
 
-**Lítil staðgenglaferli sem láta Discord halda að leikur sé í gangi.**
+**Smáir staðgengilsferlar sem láta Discord halda að leikur sé í gangi.**
 
-![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-7c6cf6)
-![Built with](https://img.shields.io/badge/built%20with-Tauri%202%20%2B%20Rust-7c6cf6)
-![License](https://img.shields.io/badge/license-MIT-7c6cf6)
-
-<img src="../screenshots/library.jpg" width="860" alt="Decoy leikjasafn með nýlegum leikjum og myndum" />
+![Vettvangur](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-7c6cf6)
+![Byggt með](https://img.shields.io/badge/built%20with-Tauri%202%20%2B%20Rust-7c6cf6)
+![Leyfi](https://img.shields.io/badge/license-MIT-7c6cf6)
 
 </div>
 
-Decoy heldur skaðlausu staðgenglaferli með glugga gangandi undir keyrsluskrárheiti (exe) leiks, þannig að leikjagreining Discord sýnir að þú sért að spila þann leik. Þú þarft aldrei að setja upp eða ræsa raunverulega leikinn, þannig að ekkert plássfrekt situr á disknum þínum.
+Decoy heldur skaðlausum staðgengilsferli með glugga gangandi undir nafni keyrsluskrár leiks, þannig að leikjaskynjun Discord segir að þú sért að spila þann leik. Þú þarft aldrei að setja upp eða ræsa alvöru leikinn, svo ekkert stórt situr á disknum þínum.
 
-Forritið þekkir **alla leiki sem Discord getur greint** (um 25.000 færslur) vegna þess að það les opinbera greiningarlista Discord og heldur honum sjálfkrafa uppfærðum.
+Það þekkir **hvern þann leik sem Discord getur greint** vegna þess að það les eigin opinbera greiningarlista Discord og heldur honum sjálft uppfærðum. Þegar þetta er skrifað eru það um 10.000 leikir með þekktri Windows-keyrsluskrá; talan breytist með lista Discord.
 
 > [!WARNING]
-> Að herma eftir leik í gangi getur brotið gegn þjónustuskilmálum Discord og þú notar Decoy **á eigin ábyrgð**.
-> Þetta verkefni er ekki tengt, stutt af eða tengt Discord Inc. á nokkurn hátt. Sjá [Fyrirvari](#fyrirvari).
+> Að þykjast vera með leik í gangi getur farið gegn þjónustuskilmálum Discord og þú notar Decoy **á þína eigin ábyrgð**.
+> Þetta verkefni er hvorki tengt Discord Inc. né samþykkt af því. Sjá [Fyrirvari](#fyrirvari).
 
 ## Eiginleikar
 
-- **Allt sem Discord getur greint.** Leikjalistanum er hlaðið niður frá opinberum endastöðvum Discord, hann vistaður staðbundið og endurnýjaður daglega. Nýir leikir og nýlega bættar keyrsluskrár birtast sjálfkrafa.
-- **Leit sem fylgir þér.** Snögg leit eftir heiti leiks eða keyrsluskrá yfir þúsundir leikja, reita- eða þjappað listayfirlit, eftirlæti og röð með „Nýlegt“.
-- **Einn smellur.** Veldu leik, veldu keyrsluskrána (ef þær eru fleiri en ein), veldu hversu lengi á að halda honum gangandi og smelltu á byrja. Niðurtalningarhringur og tilkynning láta þig vita þegar tíminn er liðinn.
-- **Skilur ekkert eftir.** Decoy er aðeins til á meðan það keyrir: örsmá exe-skrá er búin til við ræsingu og henni eytt við stöðvun. Öllu er lokað þegar þú hættir, og leifar eftir hugsanlegt hrun eru hreinsaðar við næstu ræsingu.
-- **Hljóðlátt.** Dvelur í kerfisbakkanum, engir gluggar eða stikutakkar fyrir decoy-ferlin sjálf.
-- **Opnar þýðingar.** Viðmótið notar einfaldar JSON-skrár, svo að bæta við tungumáli krefst aðeins einnar skrár. Enska og rússneska fylgja með.
-- **Persónuvernd.** Enginn aðgangur, ekkert Discord-tákn (token), engin fjarvöktun eða gagnasöfnun. Sjá [Persónuvernd](#persónuvernd).
+- **Allt sem Discord getur greint.** Leikjalistinn er sóttur frá opinberum greiningar-endpoint Discord og vistaður í skyndiminni á tölvunni. Skyndiminnið er athugað þegar appið hleður því: ef það er eldra en einn dagur er það sótt aftur, og þú getur ýtt á *Uppfæra gagnagrunn* hvenær sem er. Nýir leikir og keyrsluskrár birtast eftir þá uppfærslu; enginn daglegur tími gengur í bakgrunni á meðan appið er opið.
+- **Leit sem heldur í við.** Augnabliksleit eftir leikjheiti eða keyrsluskrá meðal þúsunda leikja, rist eða þéttur listi, uppáhald og röðin „Nýlegt“.
+- **Finnur leikinn þinn.** Ef alvöru eintak er í venjulegu bókasafni (Steam, Epic, Xbox eða venjulegri Program Files möppu) finnur upplýsingaspjaldið möppuna og býður *Opna leikjamöppu*. Þetta er aðeins þægindi: staðgengillinn þarf aldrei leikjaskrárnar.
+- **Einn smellur.** Veldu leik, veldu keyrsluskrá (ef fleiri eru), veldu hve lengi á að halda honum — hvaða heil minúta sem er frá 1 til 240, 16 sjálfgefið — og ýttu á byrja. Niðurtalningahringur og tilkynning segja þér þegar tíminn er búinn.
+- **Snjall tímamælir.** Discord tekur yfirleitt eftir nýjum leik á um 15 sekúndum en getur tekið allt að mínútu. Þegar staðbundin logg Discord er tiltækt byrjar niðurtalningin þegar loggið sýnir staðgengilinn; ef Discord hefur ekki staðfest hann innan 90 sekúndna byrjar niðurtalningin samt. Án Discord-logg byrjar hún strax. Sjálfgefin lengd er 16 mínútur: 15 fyrir dæmigert „spila í 15 mínútur“ verk og ein mínúta til vara.
+- **Skilur ekkert eftir og festist aldrei.** Staðgengill er aðeins til á meðan hann keyrir: litla exe-skráin er búin til við byrjun og eytt við stöðvun. Staðgenglar geta ekki lifað Decoy lengur: þeir hætta sjálfir þegar það lokast, hrynur eða er drepið úr Task Manager, og það sem eftir er er hreinsað við næstu ræsingu.
+- **Uppfærir sig á öruggan hátt.** Nýjar útgáfur finnast á GitHub, sóttar í bakgrunni og settar upp þegar þú staðfestir. Hver uppfærsla er fyrst athuguð gagnvart stafrænni undirskrift. Flytjanleg eintök undirbúa og sannreyna nýja `decoy.exe`, geyma fyrri exe sem eina `decoy.exe.old` afturköllunareintak og leyfa hjálpara að skipta um keyrsluskrána á kjarnakenndan hátt eftir að Decoy lokast, og hjálparinn endurtekur tilraun vegna tímabundinnar skráarlæsingar í allt að eina mínútu. Ef skiptingin mistekst sýnir hann villuna og reynir að endurræsa fyrri exe; uppsett eintök keyra undirritaða uppsetningarforritið.
+- **Hljótt.** Býr í kerfisbakkanum, engir gluggar eða takkaborðstakkar fyrir staðgengilana sjálfa.
+- **Talar 178 tungumál.** Viðmótið og þessi README eru þýdd á 170+ tungumál, þar á meðal hægri-til-vinstri. Næstum allt er vélþýtt, svo leiðréttingar eru mjög vel þegnar. Að bæta við tungumáli er ein JSON-skrá, og appið hleður aðeins því tungumáli sem þú velur.
+- **Einkamál.** Enginn reikningur, ekkert Discord-tóken, engin fjarmæling. Lítil staðbundin villulogg fer aldrei af tölvunni þinni. Sjá [Persónuvernd](#persónuvernd).
 
 ## Skjámyndir
 
 <table>
   <tr>
-    <td width="50%"><img src="../screenshots/search.jpg" alt="Snögg leit yfir alla leiki" /><br /><sub><b>Snögg leit</b> yfir alla leiki sem Discord getur greint</sub></td>
-    <td width="50%"><img src="../screenshots/running.jpg" alt="Decoy í gangi með niðurtalningarhring" /><br /><sub><b>Einn smellur.</b> Niðurtalning sýnir hversu mikill tími er eftir af decoy</sub></td>
+    <td width="50%"><img src="../screenshots/library.jpg" alt="Decoy bókasafn með nýlegum leikjum og myndskreytingum" /><br /><sub><b>Bókasafn</b> með myndskreytingum, uppáhaldi og Nýlegt röð</sub></td>
+    <td width="50%"><img src="../screenshots/search.jpg" alt="Augnabliksleit meðal allra leikja" /><br /><sub><b>Augnabliksleit</b> meðal hvers leiks sem Discord getur greint</sub></td>
   </tr>
   <tr>
-    <td width="50%"><img src="../screenshots/favorites.jpg" alt="Eftirlæti" /><br /><sub><b>Eftirlæti</b> fyrir leikina sem þú notar mest</sub></td>
-    <td width="50%"><img src="../screenshots/settings.jpg" alt="Stillingar með tungumálavali" /><br /><sub><b>Stillingar</b> með tungumálavali og sjálfgefinni tímalengd</sub></td>
+    <td width="50%"><img src="../screenshots/running.jpg" alt="Staðgengill í gangi með niðurtalningahring" /><br /><sub><b>Einn smellur.</b> Niðurtalning sýnir hve mikið er eftir af staðgenglinum</sub></td>
+    <td width="50%"><img src="../screenshots/favorites.jpg" alt="Uppáhald" /><br /><sub><b>Uppáhald</b> fyrir leikina sem þú notar mest</sub></td>
   </tr>
 </table>
 
 ## Hvernig það virkar
 
-1. Discord ákveður að þú sért að spila leik með því að skoða ferlin sem eru í gangi á tölvunni þinni og bera saman heiti keyrsluskránna við opinberan lista (`/api/v9/applications/detectable`).
-2. Decoy sækir þann lista og afritar, fyrir valinn leik, lítið staðgenglaforrit (um 120 KB, skrifað í Rust og innfellt í Decoy) í tímabundna möppu undir keyrsluskrárheiti af listanum, til dæmis `.../cod26-cod.exe`.
-3. Staðgengillinn gerir ekkert annað en að eiga einn glugga á efsta stigi, staðsettan langt utan skjásins svo þú sérð hann aldrei. Discord greinir aðeins ferli sem eiga glugga, þess vegna er litið fram hjá ferli sem hefur engan glugga.
-4. Innan um það bil 15 sekúndna sýnir Discord leikinn sem núverandi virkni þína.
-5. Þegar tímamælirinn rennur út eða þú ýtir á stöðva lýkur Decoy ferlinu og eyðir skránni. Windows-starfshlutur (job object) tryggir að decoy-ferli stöðvist ásamt Decoy, jafnvel þótt forritið hrynji.
+1. Discord ákveður að þú sért að spila með því að skoða ferla sem keyra á tölvunni þinni og bera nöfn keyrsluskráa þeirra saman við opinberan lista (`/api/v9/applications/detectable`).
+2. Decoy sækir þann lista og skrifar fyrir valinn leik einu sinni litla staðgengilsskrá (um 120 KB, skrifaða í Rust og innbyggða í Decoy) í tímabundna möppu. Hver staðgengill er harður hlekkur á það eintak undir keyrsluskrárnafninu af listanum, til dæmis `.../cod26-cod.exe`. Skráarkerfi sem geta ekki búið til harða hlekki — eða hafa náð takmörkun — fá venjulegt eintak í staðinn, svo þetta er plásssparnaður, ekki krafa.
+3. Staðgengillinn gerir ekkert nema eiga einn efsta glugga, lagðan langt utan skjásins svo þú sérð hann aldrei. Decoy notar vísvitandi lítinn feril með glugga við greininguna.
+4. Discord sýnir leikinn yfirleitt sem núverandi virkni þína innan um 15 sekúndna, þó það geti tekið allt að mínútu. Með *snjalla tímamælinum* á og Discord-logg tiltæku sér Decoy þá stund í staðbundnu loggi Discord og byrjar þá niðurtalninguna. Það fellur aftur á að byrja eftir 90 sekúndur og byrjar strax þegar ekkert logg er.
+5. Þegar tímamælirinn endar eða þú ýtir á stöðva endar Decoy ferlinum og eyðir skránni. Staðgenglar eru ræstir með ferlisauðkenni foreldrisins og hætta sjálfir þegar sá ferill er farinn; þeir sitja líka í Windows job-hlut og Decoy sópar leifunum við byrjun. Þannig getur enginn staðgengill verið áfram í gangi eftir að Decoy lokast, hver sem ástæðan er.
 
 ## Uppsetning
 
-Veldu útgáfu af [Releases](../../../../releases)-síðunni:
+Veldu eitt af [Releases](../../../../releases) síðunni:
 
 | Niðurhal | Fyrir |
 |---|---|
-| `Decoy_x.y.z_x64-setup.exe` | **Uppsetningarforrit.** Fyrir hvern notanda, krefst ekki stjórnandaréttinda, bætir við færslu í Start-valmyndina og afsetningarforriti. |
-| `Decoy_x.y.z_x64-portable.zip` | **Færanlegt (portable).** Afþjappaðu hvar sem er og keyrðu `decoy.exe`. Öll gögn haldast í `data`-möppunni við hliðina á því, ekkert er skrifað í notandasniðið þitt. Eyddu möppunni til að fjarlægja það. |
+| `Decoy_x.y.z_x64-setup.exe` | **Uppsetningarforrit.** Fyrir hvern notanda, engin stjórnandaréttindi, bætir við Start-valmyndarlið og fjarlægir. |
+| `Decoy_x.y.z_x64-portable.zip` | **Flytjanlegt.** Afþjappaðu hvar sem er og keyrðu `decoy.exe`. Öll gögn vera í `data` möppunni við hliðina, ekkert er skrifað í notandaprófílinn þinn. Eyða möppunni til að fjarlægja það. |
 
-Staðfestu niðurhal með `SHA256SUMS.txt` (`Get-FileHash <skrá>` í PowerShell).
+Sannreyndu niðurhal með `SHA256SUMS.txt` (`Get-FileHash <file>` í PowerShell).
 
-Windows SmartScreen gæti varað við óþekktum útgefanda vegna þess að útgáfurnar eru ekki kóðaundirritaðar; veldu *Nánari upplýsingar → Keyra samt* ef þú treystir útgáfunni.
+Windows SmartScreen getur varað við óþekktum útgefanda því byggingarnar eru ekki kóðasigneraðar; veldu *Nánari upplýsingar → Keyra samt* ef þú treystir byggingunni.
 
-Kröfur: Windows 10 eða 11 (64-bita) með WebView2-keyrsluumhverfi (þegar innifalið í Windows 11 og nýlegum Windows 10 uppfærslum).
+Kröfur: Windows 10 eða 11 (64-bita) með WebView2 runtime (þegar innifalið í Windows 11 og nýlegum Windows 10 uppfærslum).
 
 ## Notkun
 
-1. Opnaðu **Safn** og leitaðu að leik, eða ýttu á `Ctrl` + `K` hvar sem er.
-2. Smelltu á leik. Í spjaldinu til hægri velurðu ferlið og hversu margar mínútur á að halda því (Discord-verkefni biðja venjulega um 15).
-3. Smelltu á **Ræsa decoy**. Discord mun sýna leikinn eftir nokkrar sekúndur.
-4. Fylgstu með honum undir **Í gangi**, stöðvaðu eitt eða öll hvenær sem er, eða leyfðu Decoy einfaldlega að liggja í kerfisbakkanum.
+1. Opnaðu **Bókasafn** og leitaðu að leik, eða ýttu á `Ctrl` + `K` hvaðan sem er.
+2. Smelltu á leik. Í spjaldinu til hægri velurðu ferilinn og hve margar mínútur á að halda honum. Hvaða heil tala frá **1 til 240** virkar; sjálfgefið er **16**, ekki 15: verk biðja um 15 mínútur af spili en Discord þarf allt að mínútu til að taka eftir nýjum leik, svo nákvæmlega 15 nægir ekki.
+3. Ýttu á **Byrja staðgengil**. Discord sýnir leikinn yfirleitt innan um 15 sekúndna. Þegar Discord-logg er til snýst hringurinn á meðan Decoy bíður staðfestingar Discord og telur svo niður; án loggs byrjar niðurtalningin strax. Ef engin staðfesting kemur innan 90 sekúndna byrjar niðurtalningin samt.
+4. Fylgstu með honum undir **Í gangi**, stöðvaðu einn eða alla hvenær sem er, eða skildu Decoy eftir í bakkanum.
 
-Leikir þar sem Discord-færslan hefur engar keyrsluskrár ennþá eru sjálfgefið faldir (ekki er hægt að greina þá). Kveiktu á *Sýna leiki án exe* til að sjá þá; listinn er uppfærður daglega, svo þeir verða tiltækir um leið og Discord bætir við ferli.
+Ef Decoy finnur uppsett eintak af leiknum í venjulegu bókasafni býður spjaldið einnig **Opna leikjamöppu**. Það er aðeins þægindi; það er nafn ferilsins sem Discord greinir, ekki leikjaskrárnar.
+
+Leikir þar sem Discord-færslan hefur enn engar keyrsluskrár eru faldir sjálfgefið (ekki er hægt að greina þá). Kveiktu á *Sýna leiki án exe* til að sjá þá. Listinn er uppfærður þegar appið hleður honum og skyndiminnið er eldra en dagur, eða þegar þú ýtir á *Uppfæra gagnagrunn*; eftir uppfærslu verða leikir sem Discord hefur síðan gefið keyrsluskrá aðgengilegir.
+
+### Lab: margir leikir í einu
+
+Það er falinn **Lab** flipi (snertu *Stillingar* tíu sinnum hratt). Þú velur aðeins hve marga leiki á að ræsa; leikirnir sjálfir fara í **stafrófsröð**, lotu eftir lotu: ræstu 100, síðar aðra 100, og næsta lota heldur áfram strax eftir síðasta leik fyrri lotu. Decoy man stöðuna milli ræsinga, sýnir hve langt þú komst (*Búið hingað til: N af M*) og hefur *Byrja upp á nýtt* hnapp. Leikir sem eru þegar í gangi eru sleppt og í lok listans byrjar hann aftur frá byrjun.
+
+Leikur sem tekst ekki að ræsa er reyndur takmarkaðan fjölda sinnum og síðan lagður til hliðar fyrir lotuna, svo hann geti ekki tafið venjulegar stafrófslotur; endurteknar tilraunir nota aðeins takmarkaðan hluta lotu. *Byrja upp á nýtt* hreinsar stöðuna, biðröð endurtilrauna og leikina sem lagðir voru til hliðar. Stöðva allt — í Lab, á síðunni Í gangi eða úr bakkanum — hættir við lotu sem er enn að ræsa, og ný lota bíður þar til þeirri stöðvun er lokið. Sjá *Þekktar takmarkanir* hér fyrir neðan fyrir takmarkanirnar sem vernda Discord.
 
 ### Skipanalína
 
@@ -94,63 +103,100 @@ Leikir þar sem Discord-færslan hefur engar keyrsluskrár ennþá eru sjálfgef
 decoy.exe --launch "<executable path from the Discord list>" [minutes]
 ```
 
-Ræsir decoy samstundis, til dæmis `decoy.exe --launch "robloxplayerbeta.exe" 15`.
+Ræsir staðgengil strax, til dæmis `decoy.exe --launch "robloxplayerbeta.exe"` (16 mínútur) eða `decoy.exe --launch "robloxplayerbeta.exe" 30`. `minutes` er valfrjálst: sjálfgefið er **16** og leyfilegt bil **1–240**. Ef Decoy er þegar í gangi er skipuninni komið til þess eintaks, svo ekkert annað eintak eða bakkatákn ræsist; eintakið sem er í gangi ræsir staðgengilinn.
 
 ## Byggja úr kóða
 
-Forkröfur: [Node.js](https://nodejs.org) 20+, stöðugt [Rust](https://rustup.rs)-verkfærasett (MSVC mark) með Visual Studio C++ byggingartólum, og WebView2-keyrsluumhverfið.
+Forsendur: [Node.js](https://nodejs.org) `^20.19.0 || >=22.12.0` (bilið í `package.json`), stöðug [Rust](https://rustup.rs) verkfærakeðja (MSVC mark) með Visual Studio C++ byggingartólum og WebView2 runtime.
 
 ```bash
 git clone https://github.com/leon03131/Decoy.git
 cd Decoy
 npm install
 
-npm run tauri dev      # keyra í þróunarham með heitri endurhleðslu (hot reload)
-npm run tauri build    # búa til uppsetningarforritið í src-tauri/target/release/bundle/nsis
+npm run tauri dev      # keyra í þróunarham með heitu endurhleðslu
+npm run build:local    # byggja staðbundið NSIS uppsetningarforrit án uppfærsluhluta -> src-tauri/target/release/bundle/nsis
 ```
 
-Gagnlegar prófanir:
+`npm run build:local` slokknir aðeins á gerð uppfærsluhluta (`.sig` uppfærsluundirskriftanna). Uppfærslutólið sem er innbyggt í appið helst virkt og treystir opinbera dreifilyklinum, svo opinber útgáfa getur skipt út staðbundinni byggingu. Til að halda eigin byggingu skaltu slökkva á *Sjálfvirkar uppfærslur* og ekki nota *Athuga núna*, *Sækja* eða *Endurræsa og uppfæra* fyrir opinbera útgáfu.
+
+`npm run tauri build` býr einnig til undirrituðu uppfærsluskrárnar sem notaðar eru fyrir útgáfur og þarf því undirskriftarlykil viðhaldsaðilans (sjá [docs/RELEASING.md](../RELEASING.md)).
+
+Gagnlegar athuganir (þær helstu sem CI keyrir):
 
 ```bash
-npm run check-locales  # sannprófa allar þýðingarskrár gagnvart ru.json
-npx tsc --noEmit       # gerðaprófa (type-check) framendann
+npm run check-locales              # sannreyna tungumálaskrár gagnvart ru.json; vantar lykla eru viðvaranir
+npm run check-locales -- --strict  # mistakast líka á þýðingum sem vantar
+npm run check-readmes              # sannreyna tungumálastiku, hlekki og myndir README
+npm run build                      # tegundaskoðun og búntun framenda
+cargo fmt --manifest-path src-tauri/Cargo.toml -- --check
+cargo clippy --manifest-path src-tauri/Cargo.toml -- -D warnings
 cargo check --manifest-path src-tauri/Cargo.toml
+
+# the decoy stub is not a Cargo target, so fmt/clippy/check above do not cover it
+rustfmt --edition 2021 --check src-tauri/stub/stub.rs
+rustc --edition 2021 -D warnings --emit=metadata -o "$TEMP/decoy-stub-check.rmeta" src-tauri/stub/stub.rs
 ```
 
-Athugasemdir: decoy exe er þýtt af `src-tauri/build.rs` með venjulegu `rustc` úr `src-tauri/stub/stub.rs` og síðan fellt inn í forritið. Þegar framendinn keyrir í venjulegum vafra (`npm run dev`) er lítið gervi-bakendi (`src/mock.ts`) notað, sem er hentugt til að vinna í notendaviðmótinu.
+Enginn sérstakur eininga- eða viðmótsprófunasafn er til; þessar athuganir og handvirk keyrsla appsins eru það sem staðfestir breytingu.
+
+Beinar `rustfmt` og `rustc` skipanir eru aðeins nauðsynlegar þegar þú snertir stub; þær skrifa tímabundið `.rmeta` utan geymslunnar.
+
+Athugasemdir: staðgengilsexan er þýdd af `src-tauri/build.rs` með venjulegu `rustc` úr `src-tauri/stub/stub.rs` og síðan innbyggð í appið. Þegar framendinn keyrir í venjulegum vafra (`npm run dev`) er lítið mock-backend (`src/mock.ts`) notað, sem er þægilegt fyrir vinnu við viðmótið. Það sendir sama stöðvunarlífsferil og raunverulegi bakendinn, einnig fyrir Stöðva allt og uppsetninguna sem er hermd: `run-stopping` (einstakt stöðvunar-id, endurtekið heartbeat) → `run-stopped` aðeins fyrir keyrslur sem eru í raun dauðar (eftir lykli, eða `*` aðeins þegar allt er stöðvað) → `run-stop-settled` með sama id sem endastöð hindrunarinnar, jafnvel þótt ekki hafi tekist að stöðva suma ferla. Lab sleppir stöðvunarhindruninni á `run-stop-settled`, ekki `run-stopped`.
 
 ## Þýðingar
 
-Viðmótsstrengirnir eru staðsettir í [`src/locales`](../../src/locales), ein JSON-skrá fyrir hvert tungumál (`en.json`, `ru.json`, ...). Að bæta við tungumáli þýðir að bæta við skrá; engar kóðabreytingar. Sjá [docs/TRANSLATING.md](../TRANSLATING.md) fyrir skráarsnið, tilbúna skipun fyrir vélþýðingu og sannprófunarskriftu. Þýðingar á þessari README-skrá fara í `docs/i18n/README.<code>.md`.
+Viðmótsstrengirnir eru í [`src/locales`](../../src/locales), ein JSON-skrá fyrir hvert tungumál (`en.json`, `ru.json`, ...). Að bæta við tungumáli þýðir að bæta við skrá; engar kóðabreytingar. Þýðingar þessarar README eru í `docs/i18n` og tungumálastikan efst í hverri README er búin til af `npm run readme-langs`.
+
+Sástu mistök á þínu tungumáli? Pull request sem lagar nokkrar línur er gagnlegasta framlagið. Sjá [docs/TRANSLATING.md](../TRANSLATING.md) fyrir skráarsnið, tilbúin skilaboð fyrir vélþýðingu og sannreynsluskrifturnar.
+
+Uppsetningarforritið sjálft er fáanlegt á ensku og rússnesku; appið er á öllum tungumálum. Leturgerðir sem Windows hefur ekki kerfisleturgerð fyrir (mjög sjaldgæft) falla aftur á eigin leturgerðaskipti Windows.
 
 ## Uppbygging verkefnis
 
 ```
 src/                    React + TypeScript framendi
-  components/           Safn, upplýsingaspjald, stillingar, ...
-  locales/              þýðingarskrár (ein JSON-skrá á hvert tungumál)
-  i18n-core.ts          hleðsla og uppfletting tungumála
-  store.ts              ástand forrits (zustand)
-src-tauri/              Rust-bakendi (Tauri 2)
-  src/lib.rs            leikjagagnagrunnur, decoy-ferli, kerfisbakki
-  stub/stub.rs          staðgenglaforritið sem fellt er inn
-scripts/                hjálparforrit (staðfesting á þýðingum)
-docs/                   leiðbeiningar um þýðingu, skjámyndir
+  components/           bókasafn, leikjaupplýsingar, í gangi, stillingar, Lab, sameiginlegt viðmót
+  locales/              þýðingarskrár (ein JSON fyrir hvert tungumál)
+  api.ts                tegundaskýrð köll í Rust-backend
+  i18n-core.ts          letid hleðsla tungumála og textaleit
+  store.ts              ástand appsins (zustand)
+  mock.ts               mock-backend fyrir vinnu við viðmótið í vafra
+src-tauri/              Rust-backend (Tauri 2)
+  src/lib.rs            leikjaskrá, lífsferill staðgengils, bakki, snjall tímamælir, CLI
+  src/update.rs         undirritaðar uppfærslur, hjálpari flytjanlegra uppfærslna og endurheimt
+  stub/stub.rs          staðgengilsskráin sem er innbyggð
+  build.rs              þýðir stub með venjulegu rustc
+  windows/              NSIS myndskreytingar og uppsetningarkrókar
+scripts/                hjálparskriftur fyrir útgáfu, útgáfunúmer, tungumál og README
+docs/                   þýðingar- og útgáfuleiðbeiningar, skjámyndir, þýddar README
 ```
 
 ## Persónuvernd
 
-- Decoy notar aðeins netið til að sækja opinberan greiningarlista Discord (við fyrstu ræsingu, síðan að hámarki einu sinni á dag eða þegar þú ýtir á að uppfæra) og, til birtingar, leikjatákn og myndir af opinberu efnisveitukerfi (CDN) Discord.
-- Það les ekki, geymir né sendir Discord-tákn þitt eða nokkur reikningsgögn, og það hefur ekki samskipti við Discord-forritið.
-- Stillingar (eftirlæti, tungumál, tímalengdir) eru vistaðar staðbundið í WebView-geymslu forritsins; skyndiminni leikjalistans og tímabundnar decoy-skrár eru í `%LOCALAPPDATA%\app.decoy.desktop`.
-- Engin greiningartölfræði, engar hrunskýrslur, engir reikningar.
+- Decoy notar netið aðeins til að sækja opinberan greiningarlista Discord (við fyrstu ræsingu og síðar þegar appið hleður listanum og skyndiminnið er eldra en dagur, eða þegar þú ýtir á *Uppfæra gagnagrunn*), til að sýna leikjatákn og myndskreytingar frá opinberu CDN Discord og til að leita uppfærslna í GitHub-útgáfum þessa repo (við ræsingu og á 6 klukkustunda fresti þegar *Sjálfvirkar uppfærslur* eru á, eða þegar þú ýtir á *Athuga núna*; uppfærsluskrár eru athugaðar gagnvart undirskrift áður en nokkuð er sett upp).
+- Það snertir aldrei Discord-tókenið þitt eða reikninginn. Snjalli tímamælirinn les eina staðbundna skrá, eigið logg Discord (`%APPDATA%\discord\logs\renderer_js.log`, einnig PTB/Canary afbrigðin), aðeins til að sjá línurnar sem segja hvaða leik Discord sýnir. Ekkert úr þeirri skrá er vistað eða sent. Slökktu á *Snjöllum tímamæli* í stillingum og Decoy opnar hana aldrei.
+- Villur eru skrifaðar í staðbundið `decoy.log` í gagnamöppu appsins (`%LOCALAPPDATA%\app.decoy.desktop` fyrir uppsett eintak, `data` við hlið `decoy.exe` fyrir flytjanlegt). Þegar það fer yfir um 512 KB er gamla skránni breytt í `decoy.log.old` og ný byrjar. Loggið inniheldur aðeins eigin villuskilaboð Decoy með tímastimpli — aldrei innihald renderer-logg Discord — og er aldrei hlaðið upp.
+- Stillingar (uppáhald, tungumál, lengdir) eru vistaðar staðbundið í WebView-geymslu appsins; skyndiminni leikjalistans, tímabundnar staðgengilsskrár og `decoy.log` eru í `%LOCALAPPDATA%\app.decoy.desktop` (eða `data` við hlið flytjanlegu exunnar).
+- Engin greining, engin hrunaskýrsla, engir reikningar.
 
 ## Þekktar takmarkanir
 
-- Discord getur breytt því hvernig greining virkar hvenær sem er. Ef decoy hættir að greinast skaltu opna mál (issue).
-- Sumar athafnir krefjast meira en aðeins ferlis í gangi (til dæmis að vera inni í ákveðinni upplifun á leikjavettvangi). Decoy hermir aðeins eftir ferlinu.
-- Ekki er hægt að greina færslur án keyrsluskráa í lista Discord.
-- Öryggishugbúnaður flaggar stundum litlum óundirrituðum keyrsluskrám sem sitja óvirkar í minni. Decoy er opinn hugbúnaður og byggður úr `src-tauri/stub/stub.rs`; þú getur þýtt hann sjálfur.
+- Discord getur breytt því hvernig greining virkar hvenær sem er. Ef staðgengill er ekki lengur þekktur skaltu opna issue.
+- Snjalli tímamælirinn fer eftir því sem Discord skrifar í loggið sitt og Discord loggar aðeins leiknum sem það sýnir hverju sinni. Ef það getur ekki staðfest staðgengil innan 90 sekúndna byrjar Decoy niðurtalninguna samt; án loggs byrjar hún strax. Loturnar í Lab nota hann ekki.
+- **Margir staðgenglar í einu geta skaðað Discord sjálft.** Discord fylgist með og tilkynnir hvern leik sem það greinir, svo hver staðgengill kostar Discord líka vinnu. Einu sinni ýttu 5.000 staðgenglar sem ræstir voru saman renderer Discord yfir 10 GB RAM og í hrunalykkju á 30 sekúndna fresti, sem hvarf aðeins eftir að staðbundin gögn þess voru endurstillt. Þess vegna ræsir faldi Lab staðgengla hægt, leyfir mest 1.000 sjálfgefið, sýnir minnisnotkun Discord í rauntíma og stöðvar alla staðgengla ef það minni stekkur. Þetta er öryggisnet, ekki trygging; að opna fyrir hærri tölur er á þína ábyrgð. Windows sjálft getur neitað að búa til fleiri glugga eftir nokkur þúsund.
+- **Flytjanlegar uppfærslur þurfa skrifrétt** á möppuna sem geymir `decoy.exe`. Hjálparinn skiptir um keyrsluskrána eftir að Decoy lokast og endurtekur tilraun vegna tímabundinnar læsingar í allt að eina mínútu, en vírusvarnir geta samt lokað skiptingunni. Mistök birtast í skilaboðaglugga; fyrri exan er geymd sem eina `decoy.exe.old` afturköllunareintakið og hjálparinn reynir að endurræsa hana.
+- Sumar athafnir þurfa meira en feril í gangi (til dæmis að vera inni í ákveðinni upplifun leikjavettvangs). Decoy líkir aðeins eftir ferlinum.
+- Færslur án keyrsluskráa á lista Discord er ekki hægt að greina.
+- Öryggishugbúnaður merkir stundum litlar óundirritaðar keyrsluskrár sem sitja aðgerðalausar í minni. Staðgengillinn er opinn hugbúnaður og byggður úr `src-tauri/stub/stub.rs`; þú getur þýtt hann sjálf/ur.
+
+### Ef Discord festist einhvern tíma (gríðarleg minnisnotkun, endurtekin hrun)
+
+Þetta lagaði það eftir 5.000 staðgengla atvikið og er afturkræft því engu er eytt:
+
+1. Stöðvaðu alla staðgengla í Decoy (eða lokaðu því) og hættu í Discord alveg, einnig úr kerfisbakkanum.
+2. Í `%APPDATA%\discord` skaltu endurnefna möppurnar `Local Storage` (og ef það nægir ekki `module_data`, `Session Storage` og `Cache`) í eitthvað eins og `Local Storage.bak`.
+3. Ræstu Discord aftur. Þú gætir þurft að skrá þig inn aftur. Ekki setja `.bak` möppurnar til baka; þú getur eytt þeim þegar Discord er stöðugt.
 
 ## Framlög
 
@@ -158,7 +204,7 @@ Villutilkynningar, hugmyndir og þýðingar eru vel þegnar. Vinsamlegast lestu 
 
 ## Fyrirvari
 
-Decoy er veitt „eins og það kemur fyrir“ í persónulegum, fræðslutilgangi og prófunartilgangi. Að herma eftir leik í gangi getur brotið gegn þjónustuskilmálum Discord eða útgefanda leiksins, og getur leitt til aðgerða gegn reikningi þínum. Þú berð einn ábyrgð á því hvernig þú notar það. „Discord“ og öll leikjaheiti og vörumerki eru eign viðkomandi eigenda og eru hér aðeins notuð til að auðkenna hugbúnaðinn sem vísað er til.
+Decoy er veitt „eins og það er“ í persónulegum, fræðslu- og prófunartilgangi. Að líkja eftir leik í gangi getur brotið þjónustuskilmála Discord eða útgefanda leiksins og getur leitt til aðgerða gegn reikningnum þínum. Þú einn ert ábyrgur fyrir því hvernig þú notar það. „Discord“ og öll leikjaheiti og lógó eru vörumerki viðkomandi eigenda og eru hér aðeins notuð til að auðkenna hugbúnaðinn sem þau vísa til.
 
 ## Leyfi
 

@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} laro ang nagkaroon ng mga exe file: {names}",
   "toast.refreshAdded": "Na-update ang database: +{n} bagong laro",
   "toast.refreshUpToDate": "Bago at updated na ang database",
+  "toast.langError": "Hindi mapalitan ang wika sa {lang}.",
   "nav.lab": "Lab",
   "lab.title": "Lab",
   "lab.subtitle": "Isang lihim na tab: nagsisimula ng maraming decoy nang sabay-sabay.",

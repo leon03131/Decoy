@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} Spelen hebbt exe-Dateien kregen: {names}",
   "toast.refreshAdded": "Datenbank opfrischt: +{n} ne’e Spelen",
   "toast.refreshUpToDate": "De Datenbank is al op’n neesten Stand",
+  "toast.langError": "De Spraak kunn nich na {lang} ümschalt warrn.",
   "nav.lab": "Labor",
   "lab.title": "Labor",
   "lab.subtitle": "En heemlich Tab: start’ vele Decoys op een Slag.",

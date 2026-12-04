@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} grë dostałë lopczi exe: {names}",
   "toast.refreshAdded": "Baza zaktualnionô: +{n} nowëch grów",
   "toast.refreshUpToDate": "Baza je ju zaktualnionô",
+  "toast.langError": "Nie dało sã przełączëc jãzëka na {lang}.",
   "nav.lab": "Lab",
   "lab.title": "Lab",
   "lab.subtitle": "Tajemnô kôrta: zrëszywô wiele decoyów narôz.",

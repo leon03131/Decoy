@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} оюнну exe файллары чыкъды: {names}",
   "toast.refreshAdded": "База янгыртылды: +{n} янгы оюн",
   "toast.refreshUpToDate": "База гьали де янгы",
+  "toast.langError": "Тилни {lang} тилге алышдырып болмады.",
   "nav.lab": "Лаборатория",
   "lab.title": "Лаборатория",
   "lab.subtitle": "Яшыртгъын вкладка: бир керенге кёп decoy юрюте.",

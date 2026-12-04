@@ -11,94 +11,102 @@
 
 <div align="center">
 
-<img src="../../app-icon.png" width="96" alt="Logo de Decoy" />
+<img src="../../app-icon.png" width="96" alt="Decoy logo" />
 
 # Decoy
 
-**Procesos sustitutos diminutos que faen creer a Discord qu'un xuegu ta n'execución.**
+**Procesos sustitutos diminutos que faen que Discord piense que un xuegu ta n'execución.**
 
 ![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-7c6cf6)
 ![Built with](https://img.shields.io/badge/built%20with-Tauri%202%20%2B%20Rust-7c6cf6)
 ![License](https://img.shields.io/badge/license-MIT-7c6cf6)
 
-<img src="../screenshots/library.jpg" width="860" alt="Biblioteca de Decoy con xuegos recientes ya ilustraciones" />
-
 </div>
 
-Decoy caltién n'execución un procesu sustitutu inofensivu con ventana col nome del executable d'un xuegu, de mou que la detección de xuegos de Discord informa de que tas xugando a esi xuegu. Enxamás precises instalar nin aniciar el xuegu real, polo que nada pesao ocupa espaciu nel to discu.
+Decoy caltién un procesu sustitutu inofensivu y con ventana executándose baxo'l nome d'executable d'un xuegu, de mou que la detección de xuegos de Discord informa que tas xugando a esi xuegu. Nun necesites instalar nin llanzar el xuegu real, asina que nun hai nada grande nel to discu.
 
-Conoz **tolos xuegos que Discord puede deteutar** (alredor de 25.000 entraes) porque llee la mesma llista pública de detección de Discord y caltienla anovada por sigo mesmu.
+Conoz **tolos xuegos que Discord pue detectar** porque llee la propia llista pública de detección de Discord y caltiénla actualizada por sigo mesma. Nel momentu d'escribir esto son unos 10.000 xuegos con un executable de Windows conocíu; el númberu camuda según la llista de Discord.
 
 > [!WARNING]
-> Asonsañar la execución d'un xuegu puede dir escontra les Condiciones de Serviciu de Discord y uses Decoy **baxo la to propia responsabilidá**.
-> Esti proyeutu nun ta afiliáu, sofitáu nin vinculáu a Discord Inc. Consulta'l [Descargu de responsabilidá](#descargu-de-responsabilidá).
+> Falsificar un xuegu n'execución pue dir contra les Condiciones del Serviciu de Discord y uses Decoy **baxo la to responsabilidá**. Esti proyeutu nun ta afiliáu, sofitáu nin conectáu con Discord Inc. Ver [Avisu llegal](#avisu-llegal).
 
 ## Carauterístiques
 
-- **Tolo que Discord puede deteutar.** La llista de xuegos descárgase dende'l puntu de conexón públicu de detección de Discord, gárdase na caché llocalmente y anuévase a diario. Los xuegos nuevos y los executables amestaos recién apaecen solos.
-- **Gueta que sigue'l ritmu.** Gueta al intre por nome de xuegu o executable ente miles de xuegos, vista de cuadrícula o llista compacta, favoritos y una filera de «Recientes».
-- **Un solu clic.** Escueyi un xuegu, escueyi l'executable (si hai dellos), define cuánto tiempu caltenelu y calca aniciar. Un aniellu de cuenta atrás y una notificación avísente cuando s'acabe'l tiempu.
-- **Nun dexa rastru.** Un decoy namás esiste mientres s'executa: el diminutu exe créase al aniciar y desaníciase al parar. Tóo se para al colar, y los restos tres una cayida llímpiense nel siguiente aniciu.
-- **Discretu.** Vive na bandexa del sistema, ensin ventanes nin botones na barra de xeres pa los propios decoys.
-- **Traducciones abiertes.** La interfaz básase en ficheros JSON simples, polo qu'amestar una llingua ye cuestión d'un solu ficheru. Inclúyense inglés y rusu.
-- **Priváu.** Ensin cuenta, ensin token de Discord, ensin telemetría. Consulta [Privacidá](#privacidá).
+- **Tolo que Discord pue detectar.** La llista de xuegos descárgase del puntu final públicu de detección de Discord y guárdase en caché llocal. La caché compruébase cuando l'aplicación la carga: si tien más d'un día, descárgase otra vez, y pues primir *Anovar base de datos* en cualquier momentu. Los xuegos y executables nuevos apaecen dempués d'esi anováu; nun hai un temporizador diariu en segundu planu mientres l'aplicación sigue abierta.
+- **Gueta que caltién el ritmu.** Gueta instantánea por nome de xuegu o executable ente miles de xuegos, vista de rexella o de llista compacta, favoritos y una filera «Recién».
+- **Atopa'l to xuegu.** Si hai una copia real nuna biblioteca habitual (Steam, Epic, Xbox o una carpeta normal de Program Files), el panel de detalles atopa la carpeta y ufierta *Abrir carpeta del xuegu*. Esto ye namás una comodidá: el decoy nunca necesita los ficheros del xuegu.
+- **Un clic.** Escueye un xuegu, escueye l'executable (si hai varios), escueye cuántu tiempu caltener — cualquier númberu enteru de minutos de 1 a 240, 16 por defeutu — y primi aniciar. Un aniellu de cuenta atrás y una notificación avísenlu cuando se termina'l tiempu.
+- **Temporizador intelixente.** Discord normalmente nota un xuegu nuevu n'unos 15 segundos, pero pue tardar hasta un minutu. Cuando'l rexistru llocal de Discord ta disponible, la cuenta atrás entama cuando esi rexistru amuesa'l decoy; si Discord nun lu confirmó en 90 segundos, la cuenta atrás entama igual. Ensin rexistru de Discord, la cuenta atrás entama darréu. La duración por defeutu ye 16 minutos: 15 pa una xera típica de «xugar 15 minutos» más un minutu de marxe.
+- **Nun dexa nada atrás, nunca se queda atascáu.** Un decoy namás existe mentres s'executa: l'exe diminutu créase al aniciar y bórrase al parar. Los decoys nun pueden sobrevivir a Decoy: quítase por sigo mesmos cuando se zarra, se cai o se mata dende'l Xestor de xeres, y lo que quede llimpiase nel siguiente arranque.
+- **Anóvase por sigo mesmu, de mou seguru.** Les versiones nueves atópense en GitHub, descárguense en segundu planu ya instálense cuando confirmes. Cada anováu compruébase primero contra una firma dixital. Les copies portátiles preparen y verifiquen un `decoy.exe` nuevu, caltienen l'exe anterior como una única copia de reversión `decoy.exe.old`, y dexen que un ayudante reemplace l'executable de forma atómica dempués de que Decoy sala, reintentando un bloquéu temporal del ficheru hasta un minutu. Si'l reemplazu falla, l'ayudante amuesa'l error y intenta reiniciar l'exe anterior; les copies instalaes executen l'instalador firmáu.
+- **Silenciosu.** Vive na bandexa del sistema, ensin ventanes nin botones de la barra de xeres pa los decoys mesmos.
+- **Fala 178 idiomes.** La interfaz y esti README tán traducíos a más de 170 idiomes, incluíos los qu'escriben de derecha a esquierda. Casi too ta traducíu por máquina, asina que les correiciones son perbienveníes. Añadir un idioma ye un únicu ficheru JSON, y l'aplicación namás carga l'idioma qu'escueyes.
+- **Priváu.** Ensin cuenta, ensin token de Discord, ensin telemetría. Un pequeñu rexistru llocal d'errores nunca sal del to PC. Ver [Privacidá](#privacidá).
 
 ## Captures de pantalla
 
 <table>
   <tr>
-    <td width="50%"><img src="../screenshots/search.jpg" alt="Gueta al intre en tolos xuegos" /><br /><sub><b>Gueta al intre</b> en tolos xuegos que Discord puede deteutar</sub></td>
-    <td width="50%"><img src="../screenshots/running.jpg" alt="Un decoy n'execución con un aniellu de cuenta atrás" /><br /><sub><b>Un solu clic.</b> Una cuenta atrás amuesa cuánto tiempu-y queda al decoy</sub></td>
+    <td width="50%"><img src="../screenshots/library.jpg" alt="Biblioteca de Decoy con xuegos recientes y carátules" /><br /><sub><b>Biblioteca</b> con carátules, favoritos y una filera de Recién</sub></td>
+    <td width="50%"><img src="../screenshots/search.jpg" alt="Gueta instantánea en tolos xuegos" /><br /><sub><b>Gueta instantánea</b> en tolos xuegos que Discord pue detectar</sub></td>
   </tr>
   <tr>
+    <td width="50%"><img src="../screenshots/running.jpg" alt="Un decoy n'execución con un aniellu de cuenta atrás" /><br /><sub><b>Un clic.</b> Una cuenta atrás amuesa cuántu-y queda al decoy</sub></td>
     <td width="50%"><img src="../screenshots/favorites.jpg" alt="Favoritos" /><br /><sub><b>Favoritos</b> pa los xuegos que más uses</sub></td>
-    <td width="50%"><img src="../screenshots/settings.jpg" alt="Axustes col selector de llingua" /><br /><sub><b>Axustes</b> con un selector de llingua y duración predeterminada</sub></td>
   </tr>
 </table>
 
 ## Cómo funciona
 
-1. Discord decide que tas xugando a un xuegu observando los procesos n'execución nel to PC y comparando los sos nomes d'executable con una llista pública (`/api/v9/applications/detectable`).
-2. Decoy descarga esa llista y, pal xuegu qu'escueyas, copia un programa sustitutu perpequeñu (d'unos 120 KB, escritu en Rust ya integráu en Decoy) nuna carpeta temporal usando'l nome d'executable de la llista, por exemplu `.../cod26-cod.exe`.
-3. El sustitutu nun fai nada sacante tener una ventana de nivel superior, allugada bien lloñe fuera de la pantalla pa que nunca la veas. Discord namás reconoz un procesu si tien una ventana, razón pola cual un procesu dafechu ensin ventana s'inora.
-4. Nunos 15 segundos Discord amuesa'l xuegu como la to actividá actual.
-5. Cuando'l temporizador fina o calques parar, Decoy fina'l procesu y desanicia'l ficheru. Un oxetu de trabayu (job object) de Windows garantiza que los decoys muerran xunto con Decoy, inclusive si cai de forma inesperada.
+1. Discord decide que tas xugando a un xuegu mirando los procesos qu'executen nel to PC y comparando los sos nomes d'executable con una llista pública (`/api/v9/applications/detectable`).
+2. Decoy descarga esa llista y, pal xuegu qu'escueyes, escribe una vegada un programa sustitutu diminutu (unos 120 KB, escritu en Rust ya incrustáu en Decoy) nuna carpeta temporal. Cada decoy ye un enllaz duru a esa copia baxo'l nome d'executable de la llista, por exemplu `.../cod26-cod.exe`. Los sistemes de ficheros que nun pueden crear enllaces duros — o que llegaron a una llende d'enllaces — reciben una copia normal, asina que esto ye un aforru d'espaciu, non un requisitu.
+3. El sustitutu nun fai nada más qu'apoderar una ventana de nivel cimeru, aparcada bien lloñe de la pantalla por que nunca la veas. Decoy usa a propósito un pequeñu procesu con ventana pa la detección.
+4. Discord suel amosar el xuegu como l'actividá actual n'unos 15 segundos, anque pue tardar hasta un minutu. Col *temporizador intelixente* activáu y un rexistru de Discord disponible, Decoy ve esi momentu nel rexistru llocal de Discord y entama la cuenta atrás entós. Si nun hai confirmación, entama la cuenta atrás a los 90 segundos, y entama darréu cuando nun esiste rexistru.
+5. Cuando'l temporizador termina o primes parar, Decoy termina'l procesu y borra'l ficheru. Los decoys anicien col id de procesu del so padre y quítase por sigo mesmos cuando esi procesu sume; tamién tán nun oxetu de trabayu de Windows, y Decoy llimpia los restos al aniciar. Asina, nengún decoy pue quedar n'execución dempués de que se zarre Decoy, seya'l motivu que seya.
 
 ## Instalación
 
-Escueyi unu na páxina de [Releases](../../../../releases):
+Escueye una de la páxina de [Releases](../../../../releases):
 
 | Descarga | Pa |
 |---|---|
-| `Decoy_x.y.z_x64-setup.exe` | **Instalador.** Por usuariu, ensin necesidá de permisos d'alministrador, amiesta una entrada nel menú Aniciu y un desinstalador. |
-| `Decoy_x.y.z_x64-portable.zip` | **Portable.** Descomprime en cualquier llugar y executa `decoy.exe`. Tolos datos queden na carpeta `data` al so llau, nun s'escribe nada nel to perfil d'usuariu. Desanicia la carpeta pa borralu. |
+| `Decoy_x.y.z_x64-setup.exe` | **Instalador.** Por usuariu, nun necesites permisos d'alministrador, añade una entrada nel menú d'Entamu y un desinstalador. |
+| `Decoy_x.y.z_x64-portable.zip` | **Portátil.** Descomprime en cualquier sitiu y executa `decoy.exe`. Tolos datos queden na carpeta `data` d'al llau, nun s'escribe nada nel to perfil d'usuariu. Borra la carpeta pa quitalo. |
 
 Verifica una descarga con `SHA256SUMS.txt` (`Get-FileHash <file>` en PowerShell).
 
-Windows SmartScreen puede alvertir sobre un editor non reconocíu porque les compilaciones nun tán firmaes dixitalmente; escueyi *Más información → Executar de toes maneres* si confíes na compilación.
+Windows SmartScreen pue alvertir d'un editor desconocíu porque les compilaciones nun tán firmaes con códigu; escueye *Más información → Executar de toes formes* si confíes na compilación.
 
-Requisitos: Windows 10 o 11 (64 bits) col runtime de WebView2 (yá incluyíu en Windows 11 y n'anovamientos recientes de Windows 10).
+Requisitos: Windows 10 o 11 (64 bits) col tiempu d'execución WebView2 (yá incluíu en Windows 11 y nes actualizaciones recientes de Windows 10).
 
 ## Usu
 
-1. Abre la **Biblioteca** y busca un xuegu, o calca `Ctrl` + `K` dende cualesquier sitiu.
-2. Fai clic nun xuegu. Nel panel de la drecha escueyi'l procesu y cuántos minutos caltenelu (les actividaes de Discord suelen pidir 15).
-3. Calca **Iniciar decoy**. Discord va amosar el xuegu tres unos segundos.
-4. Síguilu en **N'execución**, para unu o toos en cualquier momentu, o cenciellamente dexa Decoy na bandexa del sistema.
+1. Abre la **Biblioteca** y busca un xuegu, o primi `Ctrl` + `K` dende cualquier sitiu.
+2. Fai clic nun xuegu. Nel panel de la derecha escueye'l procesu y cuántos minutos caltenelo. Cualquier númberu enteru de **1 a 240** sirve; el defeutu ye **16**, non 15: les xeres piden 15 minutos de xuegu, pero Discord necesita hasta un minutu p'detectar un xuegu nuevu, asina que 15 escasos nun basten.
+3. Primi **Aniciar decoy**. Discord suel amosar el xuegu n'unos 15 segundos. Cuando hai un rexistru de Discord, l'aniellu xira mientres Decoy espera que Discord confirme'l decoy, y dempués fai la cuenta atrás; ensin rexistru, la cuenta atrás entama darréu. Si nun llega confirmación en 90 segundos, la cuenta atrás entama igual.
+4. Míralu n'**Executándose**, para unu o toos en cualquier momentu, o dexa Decoy na bandexa.
 
-Los xuegos que la so entrada en Discord tovía nun tien executables tán anubríos de mou predetermináu (nun pueden deteutase). Activa *Amosar xuegos ensin exe* pa velos; la llista anuévase a diario, polo que van tar disponibles en cuanto Discord ameste un procesu.
+Si Decoy atopa una copia instalada del xuegu nuna biblioteca habitual, el panel tamién ufierta **Abrir carpeta del xuegu**. Eso ye namás una comodidá; el nome del procesu ye lo que Discord detecta, non los ficheros del xuegu.
 
-### Llinia d'ordes
+Los xuegos que la so entrada de Discord entá nun tien executables tán ocultos por defeutu (nun se puen detectar). Activa *Amosar xuegos ensin exe* pa velos. La llista anóvase cuando l'aplicación la carga y la caché tien más d'un día, o cuando primes *Anovar base de datos*; dempués d'un anováu, los xuegos a los que Discord dio un executable dende entós queden disponibles.
+
+### Lab: munchos xuegos al empar
+
+Hai una pestaña **Lab** oculta (toca *Configuración* diez vegaes rápido). Namás escueyes cuántos xuegos aniciar; los xuegos mesmos van n'**orde alfabéticu**, llote tres llote: anicia 100, dempués otros 100, y el siguiente llote sigue xusto dempués del últimu xuegu del anterior. Decoy recuerda la posición ente arranques, amuesa cuántu avanzasti (*Feito hasta agora: N de M*) y tien un botón *Empezar de nuevu*. Los xuegos que yá s'executen sáltase, y al final de la llista vuelve al principiu.
+
+Un xuegu que nun anicia reinténtase un númberu llendáu de vegaes y dempués párase pa la sesión, asina que nun pue atrasar los llotes alfabéticos normales; los reintentos usen namás una parte llendada d'un llote. *Empezar de nuevu* llimpia la posición, la cola de reintentos y los xuegos paraos. *Parar toos* — nel Lab, na páxina d'execución o dende la bandexa — cancela un llote que ta entá aniciando, y un llote nuevu espera hasta que termine esi paru. Ver *Limitaciones conocíes* embaxo pa les llendes que protexen a Discord.
+
+### Llinia de comandos
 
 ```
 decoy.exe --launch "<executable path from the Discord list>" [minutes]
 ```
 
-Anicia un decoy darréu, por exemplu `decoy.exe --launch "robloxplayerbeta.exe" 15`.
+Anicia un decoy darréu, por exemplu `decoy.exe --launch "robloxplayerbeta.exe"` (16 minutos) o `decoy.exe --launch "robloxplayerbeta.exe" 30`. `minutes` ye opcional: el defeutu ye **16**, y el rangu aceutáu ye **1–240**. Si Decoy yá s'executa, el comandu pártese a esa instancia, asina que nun s'anicia una segunda copia nin un segundu iconu na bandexa; la instancia n'execución anicia'l decoy.
 
 ## Compilar dende'l códigu fonte
 
-Requisitos previos: [Node.js](https://nodejs.org) 20+, el conxuntu de ferramientes estable de [Rust](https://rustup.rs) (oxetivu MSVC) coles ferramientes de compilación de Visual Studio C++, y el runtime de WebView2.
+Requisitos: [Node.js](https://nodejs.org) `^20.19.0 || >=22.12.0` (el rangu de `package.json`), la cadena de ferramientes estable de [Rust](https://rustup.rs) (destín MSVC) coles ferramientes de compilación C++ de Visual Studio, y el tiempu d'execución WebView2.
 
 ```bash
 git clone https://github.com/leon03131/Decoy.git
@@ -106,59 +114,94 @@ cd Decoy
 npm install
 
 npm run tauri dev      # run in development mode with hot reload
-npm run tauri build    # produce the installer in src-tauri/target/release/bundle/nsis
+npm run build:local    # build a local NSIS installer without updater artifacts -> src-tauri/target/release/bundle/nsis
 ```
 
-Comprobaciones útiles:
+`npm run build:local` namás desactiva la creación d'artefautos del anovador (les firmes `.sig`). L'anovador integru na aplicación sigue activu y confía na clave pública oficial, asina que una versión oficial pue reemplazar una copia compilada llocalmente. Pa caltener la to compilación, desactiva *Anovadures automátiques* y nun uses *Comprobar agora*, *Descargar* nin *Reaniciar y anovar* pa una versión oficial.
+
+`npm run tauri build` tamién crea los ficheros d'anováu firmaos que s'usen pa les versiones y por eso necesita la clave de firma del mantenedor (ver [docs/RELEASING.md](../RELEASING.md)).
+
+Comprobaciones útiles (les principales que fai la CI):
 
 ```bash
-npm run check-locales  # validate every translation file against ru.json
-npx tsc --noEmit       # type-check the frontend
+npm run check-locales              # validate locale files against ru.json; missing keys are warnings
+npm run check-locales -- --strict  # also fail on missing translations (CI runs this)
+npm run check-readmes              # validate README language bars, links and images
+npm run build                      # type-check and bundle the frontend
+cargo fmt --manifest-path src-tauri/Cargo.toml -- --check
+cargo clippy --manifest-path src-tauri/Cargo.toml -- -D warnings
 cargo check --manifest-path src-tauri/Cargo.toml
+
+# the decoy stub is not a Cargo target, so fmt/clippy/check above do not cover it
+rustfmt --edition 2021 --check src-tauri/stub/stub.rs
+rustc --edition 2021 -D warnings --emit=metadata -o "$TEMP/decoy-stub-check.rmeta" src-tauri/stub/stub.rs
 ```
 
-Notes: l'exe del decoy compílalu `src-tauri/build.rs` con `rustc` cenciellu dende `src-tauri/stub/stub.rs` y llueu intégrase na aplicación. Cuando'l frontend s'executa nun navegador convencional (`npm run dev`), úsase un pequeñu backend simuláu (`src/mock.ts`), lo que resulta práutico pa trabayar na interfaz d'usuariu.
+Nun hai una suite aparte de pruebes unitaries o d'interfaz; estes comprobaciones más una execución manual de l'aplicación son lo que verifica un cambiu. Les órdenes direutes `rustfmt` y `rustc` namás son necesaries cuando toques el stub; escriben un `.rmeta` temporal fora del repositoriu.
+
+Notes: l'exe del decoy compílalu `src-tauri/build.rs` con `rustc` normal dende `src-tauri/stub/stub.rs` y dempués incrústase na aplicación. Cuando'l frontend s'executa nun restolador normal (`npm run dev`) úsase un pequeñu backend simuláu (`src/mock.ts`), que ye útil pa trabayar na interfaz. Emite'l mesmu ciclu de parada que'l backend real, tamién pa *Parar toos* y la instalación simulada: `run-stopping` (id de parada únicu, heartbeat repetíu) → `run-stopped` namás pa ejecuciones realmente finaes (por clave, o `*` namás cuando too ta paráu) → `run-stop-settled` col mesmu id como terminal de la barrera, anque dellos procesos nun se pudieron parar. El Lab llibera la so barrera de parada en `run-stop-settled`, non en `run-stopped`.
 
 ## Traducciones
 
-Les cadenes de la interfaz moren en [`src/locales`](../../src/locales), un ficheru JSON por llingua (`en.json`, `ru.json`, ...). Amestar una llingua significa amestar un ficheru; ensin cambeos de códigu. Consulta [docs/TRANSLATING.md](../TRANSLATING.md) pa conocer el formatu del ficheru, una instrucción llista pa usar con traducción automática y l'escript de validación. Les traducciones d'esti README van a `docs/i18n/README.<code>.md`.
+Los testos de la interfaz tán en [`src/locales`](../../src/locales), un ficheru JSON per idioma (`en.json`, `ru.json`, ...). Añadir un idioma significa añadir un ficheru; ensin cambeos de códigu. Les traducciones d'esti README tán en `docs/i18n`, y la barra d'idiomes del principiu de cada README xenerar `npm run readme-langs`.
+
+¿Viste un error nel to idioma? Una pull request que corrija unes llinies ye la contribución más útil que hai. Ver [docs/TRANSLATING.md](../TRANSLATING.md) pal formatu del ficheru, prompts llistos pa la traducción automática y los scripts de validación.
+
+L'instalador mesmu ta disponible n'inglés y rusu; l'aplicación ta en tolos idiomes. Los idiomes pa los que Windows nun tien una fonte del sistema (bien raru) usen la sustitución de fontes propia de Windows.
 
 ## Estructura del proyeutu
 
 ```
 src/                    React + TypeScript frontend
-  components/           Library, detail panel, settings, ...
+  components/           library, game details, running, settings, Lab, shared UI
   locales/              translation files (one JSON per language)
-  i18n-core.ts          language loading and lookup
+  api.ts                typed calls into the Rust backend
+  i18n-core.ts          lazy language loading and text lookup
   store.ts              application state (zustand)
+  mock.ts               mock backend for working on the UI in a browser
 src-tauri/              Rust backend (Tauri 2)
-  src/lib.rs            game database, decoy processes, tray
+  src/lib.rs            game catalog, decoy lifecycle, tray, smart timer, CLI
+  src/update.rs         signed updates, portable update helper and recovery
   stub/stub.rs          the stand-in program that gets embedded
-scripts/                helper scripts (locale validation)
-docs/                   translating guide, screenshots
+  build.rs              compiles the stub with plain rustc
+  windows/              NSIS artwork and installer hooks
+scripts/                release, version, locale and README helpers
+docs/                   translating/releasing guides, screenshots, translated READMEs
 ```
 
 ## Privacidá
 
-- Decoy namás usa la rede pa descargar la llista pública de detección de Discord (nel primer aniciu, y llueu a lo más una vegada al día o cuando calques anovar) y, pa visualización, los iconos ya ilustraciones de los xuegos dende la CDN pública de Discord.
-- Nun llee, nun guarda nin unvia'l to token de Discord nin dengún datu de la to cuenta, y nun fala col cliente de Discord.
-- Los axustes (favoritos, llingua, duraciones) guárdense llocalmente nel almacenamientu WebView de l'aplicación; la caché de la llista de xuegos y los ficheros temporales de los decoys moren en `%LOCALAPPDATA%\app.decoy.desktop`.
-- Ensin analítiques, ensin informes d'erros nin cuentes.
+- Decoy namás usa la rede pa descargar la llista pública de detección de Discord (nel primer arranque, y dempués cuando l'aplicación carga la llista y la copia en caché tien más d'un día, o cuando primes *Anovar base de datos*), pa amosar iconos y carátules de xuegos dende'l CDN públicu de Discord, y pa buscar anovadures nes versiones de GitHub d'esti repositoriu (al aniciar y cada 6 hores cuando *Anovadures automátiques* ta activáu, o cuando primes *Comprobar agora*; los ficheros d'anováu compruébense contra una firma enantes d'instalar nada).
+- Nun toca nunca'l to token nin la to cuenta de Discord. El temporizador intelixente llee un ficheru llocal, el rexistru propiu de Discord (`%APPDATA%\discord\logs\renderer_js.log`, tamién les variantes PTB/Canary), namás pa ver les llinies que dicen qué xuegu amuesa Discord. Nada d'esi ficheru se guarda nin s'unvia a nengún sitiu. Desactiva *Temporizador intelixente* en Configuración y Decoy nunca lu abre.
+- Los errores escríbense nun `decoy.log` llocal na carpeta de datos de l'aplicación (`%LOCALAPPDATA%\app.decoy.desktop` pa una copia instalada, `data` al llau de `decoy.exe` pa una portátil). Cuando pasa d'unos 512 KB, el ficheru vieyu renómase a `decoy.log.old` y entama unu nuevu. El rexistru namás contién los mensaxes d'error con marca de tiempu propios de Decoy — nunca'l conteníu del rexistru del renderer de Discord — y nunca se xube.
+- La configuración (favoritos, idioma, duraciones) guárdase llocalmente nel almacenamientu WebView de l'aplicación; la caché de la llista de xuegos, los ficheros temporales de decoy y `decoy.log` viven en `%LOCALAPPDATA%\app.decoy.desktop` (o `data` al llau del exe portátil).
+- Ensin analítica, ensin informes de fallos, ensin cuentes.
 
-## Llimitaciones conocíes
+## Limitaciones conocíes
 
-- Discord puede camudar cómo funciona la detección en cualquier momentu. Si un decoy dexa de reconocese, por favor abre un issue.
-- Delles actividaes precisen daqué más qu'un procesu n'execución (por exemplu, tar dientro d'una esperiencia particular d'una plataforma de xuegos). Decoy namás asonsaña'l procesu.
-- Les entraes ensin executables na llista de Discord nun pueden deteutase.
-- El software de seguridá dacuando marca executables pequeños non firmaos que queden inactivos na memoria. El decoy ye de códigu abiertu y compílase dende `src-tauri/stub/stub.rs`; pues compilalu tu mesmu.
+- Discord pue cambiar cómo funciona la detección en cualquier momentu. Si un decoy dexa de reconocese, por favor abre una issue.
+- El temporizador intelixente depende de lo que Discord escribe nel so rexistru, y Discord namás rexistra'l xuegu qu'amuesa anguaño. Si nun pue confirmar un decoy en 90 segundos, Decoy entama la cuenta atrás igual; ensin rexistru, la cuenta atrás entama darréu. Los llotes del Lab nun lu usen.
+- **Munchos decoys al empar puen perxudicar al propiu Discord.** Discord rastrea ya informa de cada xuegu que detecta, asina que cada decoy tamién cuesta trabayu a Discord. Una vegada, 5.000 decoys aniciaos xuntos llevaron el renderer de Discord perriba de 10 GB de RAM y a un bucle de fallos cada 30 segundos, que namás sumió dempués de resetear los sos datos llocales. Por eso'l Lab ocultu anicia decoys adulces, permite como muncho 1.000 por defeutu, amuesa l'usu de memoria de Discord en direutu y para tolos decoys si esa memoria xube. Ye una rede de seguridá, non una garantía; desbloquiar númberos mayores ye baxo la to responsabilidá. Windows mesmu tamién pue negase a crear más ventanes dempués d'unos miles.
+- **Los anovadures portátiles necesiten permisu d'escritura** na carpeta que contién `decoy.exe`. L'ayudante reemplaza l'executable dempués de que Decoy sala y reintenta un bloquéu temporal hasta un minutu, pero el software antivirus entá pue bloquiar el reemplazu. Un fallu amuésase nuna ventana de mensaxe; l'exe anterior caltiénse como la única copia de reversión `decoy.exe.old`, y l'ayudante intenta reiniciarlo.
+- Dalgunes actividaes necesiten más qu'un procesu n'execución (por exemplu tar dientro d'una esperiencia concreta d'una plataforma de xuegos). Decoy namás imita'l procesu.
+- Les entraes ensin executables na llista de Discord nun se puen detectar.
+- El software de seguridá dacuando marca executables pequeños ensin firmar que tán inactivos en memoria. El decoy ye de códigu abiertu y compílase dende `src-tauri/stub/stub.rs`; pues compilalu tu mesmu.
 
-## Contribuyir
+### Si Discord dalgún día se queda atascáu (usu enorme de memoria, fallando una y otra vez)
 
-Los informes d'erros, les idees y les traducciones son bienveníos. Por favor llee primero [CONTRIBUTING.md](../../CONTRIBUTING.md).
+Esto ye lo que lu iguó dempués del incidente de los 5.000 decoys, y ye reversible porque nun se borra nada:
 
-## Descargu de responsabilidá
+1. Para tolos decoys en Decoy (o zárralu) y sal de Discord dafechu, tamién dende la bandexa del sistema.
+2. En `%APPDATA%\discord`, renombra les carpetes `Local Storage` (y, si nun basta, `module_data`, `Session Storage` y `Cache`) a daqué como `Local Storage.bak`.
+3. Anicia Discord otra vez. Seique tengas que volver identificate. Nun muevas les carpetes `.bak` de vuelta; pues borrales cuando Discord tea estable.
 
-Decoy apúrrese «tal cual» con fines personales, educativos y de prueba. Asonsañar un xuegu n'execución puede frayar les Condiciones de Serviciu de Discord o del editor del xuegu, y puede traer aiciones escontra la to cuenta. Tu yes l'únicu responsable de cómo lu uses. «Discord» y tolos nomes y logos de xuegos son marques comerciales de los sos respeutivos propietarios y úsense equí namás pa identificar el software al que se refieren.
+## Contribuir
+
+Los informes de fallos, les idees y les traducciones son bienveníes. Por favor llee primero [CONTRIBUTING.md](../../CONTRIBUTING.md).
+
+## Avisu llegal
+
+Decoy apúrrese «tal como ta» pa propósitos personales, educativos y de prueba. Imitar un xuegu n'execución pue violar les Condiciones del Serviciu de Discord o del editor del xuegu, y pue provocar aiciones contra la to cuenta. Namás tu yes responsable de cómo lo uses. «Discord» y tolos nomes y logos de xuegos son marques de los sos respeutivos propietarios y úsense equí namás pa identificar el software al que se refieren.
 
 ## Llicencia
 

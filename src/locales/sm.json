@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} ta'aloga ua maua faila exe: {names}",
   "toast.refreshAdded": "Ua fa'afou fa'amaumauga: +{n} ta'aloga fou",
   "toast.refreshUpToDate": "Ua uma ona fa'afou atoatoa fa'amaumauga",
+  "toast.langError": "Le mafai ona suia le gagana i le {lang}.",
   "nav.lab": "Potu Su'esu'e",
   "lab.title": "Potu Su'esu'e",
   "lab.subtitle": "Se itulau fa'alilolilo: e amata ai le tele o decoy i le taimi e tasi.",

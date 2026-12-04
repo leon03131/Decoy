@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} trò chơi đã có tệp exe: {names}",
   "toast.refreshAdded": "Đã cập nhật cơ sở dữ liệu: +{n} trò chơi mới",
   "toast.refreshUpToDate": "Cơ sở dữ liệu đã ở bản mới nhất",
+  "toast.langError": "Không thể chuyển ngôn ngữ sang {lang}.",
   "nav.lab": "Phòng thí nghiệm",
   "lab.title": "Phòng thí nghiệm",
   "lab.subtitle": "Tab bí mật: khởi chạy nhiều decoy cùng một lúc.",

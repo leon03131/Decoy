@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} оюнда exe файлдары пайда болду: {names}",
   "toast.refreshAdded": "База жаңыртылды: +{n} жаңы оюн",
   "toast.refreshUpToDate": "База мурунтан эле актуалдуу",
+  "toast.langError": "Тилди {lang} тилине алмаштырып болбоду.",
   "nav.lab": "Лаборатория",
   "lab.title": "Лаборатория",
   "lab.subtitle": "Жашыруун өтмөк: бир эле учурда бир нече decoy иштетет.",

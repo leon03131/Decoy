@@ -120,6 +120,7 @@
   "toast.refreshGained": "U {n} her se objevily exe soubory: {names}",
   "toast.refreshAdded": "Databáze aktualizována: +{n} nových her",
   "toast.refreshUpToDate": "Databáze je již aktuální",
+  "toast.langError": "Jazyk se nepodařilo přepnout na {lang}.",
   "nav.lab": "Laboratoř",
   "lab.title": "Laboratoř",
   "lab.subtitle": "Tajná záložka: spustí mnoho návnad najednou.",

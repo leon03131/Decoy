@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} spel fick exe-filer: {names}",
   "toast.refreshAdded": "Databasen uppdaterad: +{n} nya spel",
   "toast.refreshUpToDate": "Databasen är redan uppdaterad",
+  "toast.langError": "Språket kunde inte bytas till {lang}.",
   "nav.lab": "Labb",
   "lab.title": "Labb",
   "lab.subtitle": "En hemlig flik: startar många decoys samtidigt.",

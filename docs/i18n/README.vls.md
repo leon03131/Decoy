@@ -11,155 +11,199 @@
 
 <div align="center">
 
-<img src="../../app-icon.png" width="96" alt="Decoy-logo" />
+<img src="../../app-icon.png" width="96" alt="Decoy logo" />
 
 # Decoy
 
-**Kleine stand-in processen die Discord doen peizn dat er e spel an 't droain is.**
+**Kleine vervangprocessen die Discord doen peizen da er e spel bezig is.**
 
 ![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-7c6cf6)
 ![Built with](https://img.shields.io/badge/built%20with-Tauri%202%20%2B%20Rust-7c6cf6)
 ![License](https://img.shields.io/badge/license-MIT-7c6cf6)
 
-<img src="../screenshots/library.jpg" width="860" alt="Decoy-bibliotheek me recente spellekes en artwork" />
-
 </div>
 
-Decoy oudt een oenschoadelik plekhoudend proces me e veister an 't droain oender de noame van 't uutvoerboar bestand van e spel, zodoanig dat de speldetectie van Discord toogt daj gy da spel an 't speeln zyt. Ge moe 't echte spel noois installeern of startn, woadeure dat er niks grôots up joun schyve moe stoan.
+Decoy houdt een onschuldig vervangproces mee een veister bezig ounder de naam van de uutvoerbare file van e spel, dus de spelherkenning van Discord meldt da je da spel an 't speeln zyt. Je moet 't echt spel nooit installeren of starten, dus der ligt niks groots op je schyve.
 
-'t Kent **ol de spellekes die Discord kan detecteern** (omtrent 25.000 stiks) omda 't Discord zyn openboare detectielyste zelve uutleest en vanzelve up 't latste zet.
+'t Kent **elk spel da Discord kan herkennen** omda 't Discord zyn eign publieke herkenningslyste leest en die van zelve actueel houdt. Op 't moment van schryven zyn da ongeveer 10.000 spellen mee een gekende Windows uutvoerbare file; da getal verandert mee de lyste van Discord.
 
 > [!WARNING]
-> E droaiend spel noamoak'n kan teegn de Gebruiksvoorwoardn van Discord ingoan en ge gebruukt Decoy **up eigen risico**.
-> Dit project eit nietnt te moakn me Discord Inc., is nie g'accordeerd en stoat er helegans los van. Zie [Disclaimer](#disclaimer).
+> Een bezig spel veinsten kan ingoan tegen de Servicevoorwoarden van Discord en je gebruukt Decoy **op je eign risico**.
+> Dit project is nie verboundn mee Discord Inc., nie deur under goedgekeurd en der nie mee verboundn. Zie [Vrijwaring](#vrijwaring).
 
-## Functies
+## Mogelijkheden
 
-- **Olles wat Discord kan detecteern.** De spellyste wordt gedownload van Discord zyn openboar detectie-eindpunt, lokoal gecachet en doagliks ververscht. Nieuwe spellekes en pas bygevoegde exe-bestandn kommn d'r vanzelve by.
-- **Zêre zoekn.** Direct zoekn up spelnoame of exe tusschn de duzende spellekes, tegel- of compacte lystweirgoave, favorietn en e reke me "Recent".
-- **Êen klik.** Kiest e spel, kiest den exe (o der mêerdere zyn), kiest oe lange dat 't moe droain en drukt up startn. Een aftelteller en e notificoasje toogn o de tyd verleedn is.
-- **Ligt niks achter.** E decoy bestoat allêne binst dat 'n droit: de kleine exe wordt gemakt by 't startn en weggedoan by 't stoppn. Olles wordt gestopt o ge stopt, en overschotjes achter e crash wordn by de volgende start upgeruumd.
-- **Discreet.** Zit in 't systêemvak, zoender veisters of toakbalkknoppn vo de decoys zelve.
-- **Oopn vertoaliengn.** De interface wordt angesteurd deur geweune JSON-bestikskes, dus e toale byvoegn is moar êen bestand. Iengels en Russisch zyn inbegreepn.
-- **Privacy.** Geen account, geen Discord-token, geen telemetrie. Zie [Privacy](#privacy).
+- **Alles wa Discord kan herkennen.** De spellnlyste wordt gedownload van Discord zyn publieke herkenningspunt en lokoal in de cache gezet. De cache wordt gecontroleerd os 't programma hem laadt: is 't ouder dan e dag, dan wordt 't er were gedownload, en je kunt ossan *Database bywerkn* duwen. Nieuwe spelln en uutvoerbare files verschynen achter die verversing; der is **geen** dagelykse achtergrondtimer os 't programma open stoat.
+- **Zoekn da mee goat.** Direct zoekn op spelnoame of uutvoerbare file in duuzenden spelln, raster of compacte lyste, favorieten en e ry "Recent".
+- **Vindt je spel.** Os der e echt exemploar in e geweune bibliotheek zit (Steam, Epic, Xbox of e geweune Program Files-mappe), vindt 't detailpaneel de mappe en biedt *Spelmappe openen* an. Da is allene gemak: de vervanger het nooit de spelfiles nodig.
+- **Een klik.** Kies e spel, kies de uutvoerbare file (os der meerdere zyn), kies hoe lange je 't wilt houden — elk hêel getal minutes van 1 tout 240, standoard 16 — en duuw start. E roundje met oftelling en e melding zeggn je wannier de tyd om is.
+- **Slimme timer.** Discord merkt e nieuw spel geweunlyk binnen ongeveer 15 seconden, mo 't kan tout e minute duren. Os Discord zyn lokoal log der is, begint de oftelling mo os da log de vervanger toogt; os Discord 't nie binnen 90 seconden bevestigt, begint de oftelling toch. Zounder Discord-log begint de oftelling direct. De standoardduur is 16 minutes: 15 voor e typische "speel 15 minutes"-taake plus e minute marge.
+- **Laot niks achter en geraakt nooit vast.** E vervanger bestoat allene os 't bezig is: de kleine exe wordt by 't starten gemakt en by 't stoppen verwydderd. Vervangers kunn nie langer leven dan Decoy: ze goan van zelve weg os Decoy sluit, crasht of vanuut Task Manager wordt gedood, en alles wa overbluft wordt by de volgende start opgeruumd.
+- **Werknemt zyn eign by, veilig.** Nieuwe versies wordn op GitHub gevoundn, op de achtergrond gedownload en geïnstalleerd os je bevestigt. Elke bywerking wordt eest tegen e digitale handtekening gecontroleerd. Draagboare kopies moakn e nieuwe `decoy.exe` kloar en controleren hem, houden de vorige exe as de enige `decoy.exe.old` terugzetkopie en loaten e helper de uutvoerbare file atomisch vervangen achter da Decoy stopt, en herprobeern tout e minute os de file e moment blokkeerd is. Os de vervanging mislukt, toogt de helper de foute en probeert 'n de vorige exe were te starten; geïnstalleerde kopies voern de getekende installer uut.
+- **Stille.** Leeft in de systeemlade, de vervangers zelve hên geen veisters of taskbarknoppen.
+- **Spreekt 178 toalen.** De interface en deze README zyn in meer dan 170 toalen vertoald, ook in toalen die van rechts no links wordn geschreven. Bykan alles is machinevertoald, dus verbeteringen zyn hêel welkom. E toale byvoegen is een JSON-file, en 't programma laadt allene de toale die je kiest.
+- **Privé.** Geen account, geen Discord-token, geen telemetrie. E klein lokoal foutenlog verlaat nooit je PC. Zie [Privacy](#privacy).
 
-## Schermafbeeldiengn
+## Schermafbeeldiengen
 
 <table>
   <tr>
-    <td width="50%"><img src="../screenshots/search.jpg" alt="Zêre zoekn tusschn ol de spellekes" /><br /><sub><b>Zêre zoekn</b> tusschn ol de spellekes die Discord kan detecteern</sub></td>
-    <td width="50%"><img src="../screenshots/running.jpg" alt="E droaiende decoy me een aftelteller" /><br /><sub><b>Êen klik.</b> Een aftellieng toogt oevele tyd dat de decoy nog eit</sub></td>
+    <td width="50%"><img src="../screenshots/library.jpg" alt="Decoy-bibliotheek mee recente spelln en artwork" /><br /><sub><b>Bibliotheek</b> mee artwork, favorieten en e ry Recent</sub></td>
+    <td width="50%"><img src="../screenshots/search.jpg" alt="Direct zoekn in elk spel" /><br /><sub><b>Direct zoekn</b> in elk spel da Discord kan herkennen</sub></td>
   </tr>
   <tr>
-    <td width="50%"><img src="../screenshots/favorites.jpg" alt="Favorietn" /><br /><sub><b>Favorietn</b> vo de spellekes daj mêest gebruukt</sub></td>
-    <td width="50%"><img src="../screenshots/settings.jpg" alt="Instelliengn me de toalkiezre" /><br /><sub><b>Instelliengn</b> me e toalkiezre en standoarddeur</sub></td>
+    <td width="50%"><img src="../screenshots/running.jpg" alt="E bezige vervanger mee e oftellingsroundje" /><br /><sub><b>Een klik.</b> De oftelling toogt hoe lange de vervanger nog hêt</sub></td>
+    <td width="50%"><img src="../screenshots/favorites.jpg" alt="Favorieten" /><br /><sub><b>Favorieten</b> voor de spelln die je 't meest gebruukt</sub></td>
   </tr>
 </table>
 
-## Oe dat 't werkt
+## Hoe et werkt
 
-1. Discord beslist daj gy e spel an 't speeln zyt deur te kykn noar de actieve processn up joun computer en under exe-noamn te vergeliekn me een openboare lyste (`/api/v9/applications/detectable`).
-2. Decoy downloadt die lyste en kopieert vo 't gekoozn spel e klein stand-in-programmatje (omtrent 120 KB, geschreevn in Rust en ingebouwd in Decoy) noar e tydelike map oender den exe-noame uut de lyste, byvôorbeeld `.../cod26-cod.exe`.
-3. Het stand-in-programma doet helegans niks buutn een êeste veister bezittn, dat verre buutn 't scherm geparkeerd stoat zodoanig daj 't noois ziet. Discord erkent allêne e proces me e veister; e proces zoender êenig veister wordt doarom genegeerd.
-4. Binn omtrent 15 secondn toogt Discord 't spel lik joun actieve bezigied.
-5. O de timer omme is of o ge up stoppn drukt, beëindigt Decoy 't proces en verwydert 't bestand. E Windows job object zorgt d'rveurn dat decoys tegoare me Decoy stoppn, zelfs o Decoy crasht.
+1. Discord beslist da je e spel an 't speeln zyt deur de processen op je PC te bekyken en under uutvoerbare names te vergelyken mee e publieke lyste (`/api/v9/applications/detectable`).
+2. Decoy downloadt die lyste en schryft voor 't spel da je kiest e kêe e klein vervangprogramma (ongeveer 120 KB, in Rust geschreven en in Decoy ingebouwd) in e tyllyke mappe. Elke vervanger is e harde koppeling no die kopie ounder de uutvoerbare naam uut de lyste, byvoorbeeld `.../cod26-cod.exe`. Filesystemen die geen harde koppelingen kunn moakn — of an under limiet zyn — krygen e geweune kopie in de plekke, dus dit is plekke bespoarn, geen vereiste.
+3. 't Vervangprogramma doet niks anders dan een topniveauveister bezitten, ver van 't scherm gezet zodat je 't nooit ziet. Decoy gebruukt bewust e klein proces mee veister vo de detectie.
+4. Discord toogt 't spel geweunlyk binnen ongeveer 15 seconden as je huidige activiteit, mo 't kan tout e minute duren. Mee de *Slimme timer* an en e Discord-log beschikboar ziet Decoy da moment in Discord zyn eign lokoal log en begint dan de oftelling. Anders begint de oftelling achter 90 seconden, en direct os der geen log is.
+5. Os de timer gedoan is of je duuwt stop, beëindigt Decoy 't proces en verwyddert de file. Vervangers wordn gestart mee de proces-ID van under ouder en goan van zelve weg os da proces der nie meer is; ze zitten ook in e Windows-jobobject, en Decoy ruumt by 't starten de reste op. Dus geen vervanger kan blyven droain achter da Decoy gesloten is, woarom ook.
 
-## Installeern
+## Installatie
 
-Kiest er êen van de [Releases](../../../../releases)-zyde:
+Kies een van de [Releases](../../../../releases)-pagine:
 
-| Download | Vo |
+| Download | Voor |
 |---|---|
-| `Decoy_x.y.z_x64-setup.exe` | **Installateur.** Per gebruker, geen administratorrechtn nôdig, zet e snelkoppelienge in 't Startmenu en e verwyderscript. |
-| `Decoy_x.y.z_x64-portable.zip` | **Portable.** Overol uut te pakkn en `decoy.exe` te startn. Ol de data bluuft in de `data`-map neffest 't appke, der wordt niks noar joun gebrukersprofiel geschreevn. Doet de map weg om 't helegans te verwydren. |
+| `Decoy_x.y.z_x64-setup.exe` | **Installer.** Per gebruker, geen administratorrechten nodig, voegt e Start-menu-item en e verwydderaor toe. |
+| `Decoy_x.y.z_x64-portable.zip` | **Draagboar.** Uutpakken overal en `decoy.exe` droain. Alle gegevens blyven in de `data`-mappe derneffens, der wordt niks in je gebrukersprofiel geschreven. Verwydder de mappe om 't weg te doene. |
 
-Verifieert e download me `SHA256SUMS.txt` (`Get-FileHash <bestand>` in PowerShell).
+Controleer e download mee `SHA256SUMS.txt` (`Get-FileHash <file>` in PowerShell).
 
-Windows SmartScreen kan e woarschouwienge geevn vo een oenbekendn uutgeevr omda de builds nie digitoal oenderteekend zyn; kiest *Mêer info → Toch uutvoern* o ge de build vertrouwt.
+Windows SmartScreen kan woarschuwen over e onbekende uutgever omda de builds nie mee code getekend zyn; kies *Meer info → Toch uutvoeren* os je de build vertrouwt.
 
-Vereistn: Windows 10 of 11 (64-bit) me de WebView2-runtime (zit ol standoard in Windows 11 en recente Windows 10-updates).
+Vereisten: Windows 10 of 11 (64-bit) mee de WebView2-runtime (zit al in Windows 11 en recente Windows 10-bywerkingen).
 
-## Gebruuk
+## Gebruik
 
-1. Doet de **Bibliotheek** oopn en zoekt e spel, of drukt overol up `Ctrl` + `K`.
-2. Klikt up e spel. Kiest in 't rechterpaneel 't proces en oevele menuutn daj 't wilt loatn droain (Discord-activiteitn vroagn mêestol 15 minuutn).
-3. Drukt up **Decoy startn**. Discord toogt 't spel achter een poar secondn.
-4. Volgt 't oender **Droit nu**, stopt er êen of ollemolle o ge wilt, of loat Decoy geweun in 't systêemvak zittn.
+1. Open **Bibliotheek** en zoek e spel, of duuw `Ctrl` + `K` van overal.
+2. Klik e spel an. Kies in 't paneel rechts 't proces en hoeveel minutes je 't wilt houden. Elk hêel getal van **1 tout 240** werkt; de standoardweirde is **16**, nie 15: taken vroagen 15 minutes speeln, mo Discord hêt tout e minute nodig om e nieuw spel te merken, dus juuste 15 is nie genoeg.
+3. Duuw **Vervanger starten**. Discord toogt 't spel geweunlyk binnen ongeveer 15 seconden. Os der e Discord-log is, droait 't roundje terwyl Decoy wacht tout Discord de vervanger bevestigt, en telt dan of; zounder log begint de oftelling direct. Os der geen bevestiging komt binnen 90 seconden, begint de oftelling toch.
+4. Volg 't ounder **Bezig**, stop een of altyd ossan, of laot Decoy geweun in de lade.
 
-Spellekes woavan dat de Discord-fiche nog geen exe-bestandn eit, zyn standoard weggestoakn (ze kunn nie gedetecteerd wordn). Zet *Toog spellekes zoender exe* an om ze te zien; de lyste wordt doagliks bygewerkt, dus ze kommn vanzelve beschikboar van 't moment dat Discord e proces toevoegt.
+Os Decoy e geïnstalleerde kopie van 't spel in e geweune bibliotheek vindt, biedt 't paneel ook **Spelmappe openen** an. Da is allene gemak; Discord herkent de procesnaam, nie de spelfiles.
 
-### Commandolyste
+Spelln woavan de Discord-vermelding nog geen uutvoerbare files hêt, zyn standoard verstopt (ze kunn nie herkend wordn). Zet *Spelln zounder exe toogn* an om ze te zien. De lyste wordt ververst os 't programma hem laadt en de cache ouder is dan e dag, of os je *Database bywerkn* duuwt; achter e verversing wordn spelln die Discord ondertussen e uutvoerbare file gaf beschikboar.
+
+### Lab: veel spelln te gelyke
+
+Der is e verstopt **Lab**-tabblad (tik *Instellingen* kêe of tien schnelle). Je kiest allene hoeveel spelln der gestart wordn; de spelln zelve goan in **alfabetische orde**, batching per batching: start 100, loater nog 100, en de volgende batching goat verder direct achter 't latste spel van de vorige. Decoy onthoudt de positie tussen starts, toogt hoe ver je geroakt is (*Tot nu gedoan: N van M*) en hêt e knop *Herbegunn*. Spelln die al droain wordn overgesloan, en an 't ende van de lyste begint 't were.
+
+E spel da nie start, wordt e beperkt antal kêen herprobeerd en ton voor dezen sessie an de kant gezet, zodat 't de geweune alfabetische batchings nie tegenhoudt; herprobeern gebruukt allene e beperkt dêel van e batching. *Herbegunn* wist de positie, de wachtrye van herprobeern en de spelln die an de kant gezet zyn. *Olles stoppn* — in de Lab, op de pagina **Bezig** of vanuut de lade — annuleert e batching die nog an 't starten is, en e nieuwe batching wacht tout da die stop gedoan is. Zie *Gekende beperkingen* hierounder voor de limieten die Discord beschermen.
+
+### Commandoregel
 
 ```
 decoy.exe --launch "<executable path from the Discord list>" [minutes]
 ```
 
-Start direct e decoy, byvôorbeeld `decoy.exe --launch "robloxplayerbeta.exe" 15`.
+Start direct e vervanger, byvoorbeeld `decoy.exe --launch "robloxplayerbeta.exe"` (16 minutes) of `decoy.exe --launch "robloxplayerbeta.exe" 30`. `minutes` is optioneel: de standoardweirde is **16**, en 't anveirde bereik is **1–240**. Os Decoy al droait, wordt 't commando an die instantie gegeven, dus der start geen twidde kopie of lade-icoon; de droaiende instantie start de vervanger.
 
-## Bouwn vanof broncode
+## Van bronne bouwn
 
-Vereistn: [Node.js](https://nodejs.org) 20+, de stabiele [Rust](https://rustup.rs)-toolchain (MSVC-target) me de Visual Studio C++ build tools, en de WebView2-runtime.
+Vereisten: [Node.js](https://nodejs.org) `^20.19.0 || >=22.12.0` (t bereik in `package.json`), de stabiele [Rust](https://rustup.rs)-toolchain (MSVC-doel) mee de Visual Studio C++-bouwgereedschappen, en de WebView2-runtime.
 
 ```bash
 git clone https://github.com/leon03131/Decoy.git
 cd Decoy
 npm install
 
-npm run tauri dev      # in oentwikkelmodus droain me hot reload
-npm run tauri build    # makt den installer in src-tauri/target/release/bundle/nsis
+npm run tauri dev      # run in development mode with hot reload
+npm run build:local    # build a local NSIS installer without updater artifacts -> src-tauri/target/release/bundle/nsis
 ```
 
-Nuttige controles:
+`npm run build:local` zet allene 't moaken van bywerkingsartefacten (de `.sig`-bywerkingshandtekeningen) of. De bywerkingsfunctie in 't programma bluuft actief en vertrouwt de officiële publieke sleutel, dus e officiële uutgifte kan e lokoal gebouwde kopie vervangen. Om je eign build te houden, zet *Outomatische bywerkingen* of en gebruuk *Nu controleren*, *Downloaden* of *Herstarten en bywerkn* nie voor e officiële uutgifte.
+
+`npm run tauri build` moakt derby ook de getekende bywerkingsfiles die voor uutgiftes gebruukt wordn en hêt dus de handtekeningssleutel van de beheerder nodig (zie [docs/RELEASING.md](../RELEASING.md)).
+
+Nuttige controles (de belangrykste die CI droait):
 
 ```bash
-npm run check-locales  # valideert iedre vertoalienge teegn ru.json
-npx tsc --noEmit       # type-check van de frontend
+npm run check-locales              # validate locale files against ru.json; missing keys are warnings
+npm run check-locales -- --strict  # also fail on missing translations (CI runs this)
+npm run check-readmes              # validate README language bars, links and images
+npm run build                      # type-check and bundle the frontend
+cargo fmt --manifest-path src-tauri/Cargo.toml -- --check
+cargo clippy --manifest-path src-tauri/Cargo.toml -- -D warnings
 cargo check --manifest-path src-tauri/Cargo.toml
+
+# the decoy stub is not a Cargo target, so fmt/clippy/check above do not cover it
+rustfmt --edition 2021 --check src-tauri/stub/stub.rs
+rustc --edition 2021 -D warnings --emit=metadata -o "$TEMP/decoy-stub-check.rmeta" src-tauri/stub/stub.rs
 ```
 
-Nota's: de decoy-exe wordt gecompileerd deur `src-tauri/build.rs` me geweune `rustc` vanuut `src-tauri/stub/stub.rs` en ton ingebouwd in d' applicoasje. O de frontend in e geweune browser droit (`npm run dev`), wordt er e kleine mock-backend (`src/mock.ts`) gebruukt, wa handig is vo an de UI te werkn.
+Der is geen aparte unit- of UI-testsuite; deze controles plus e handmatige uutvoering van 't programma zyn hoe e verandering gecontroleerd wordt. De directe kommando's `rustfmt` en `rustc` zyn allene nodig os je de stub verandert; ze schryvn e tydelyke `.rmeta` buten de repository.
 
-## Vertoaliengn
+Nota's: de vervanger-exe wordt deur `src-tauri/build.rs` mee geweune `rustc` uut `src-tauri/stub/stub.rs` gecompileerd en dan in 't programma ingebouwd. Os de frontend in e geweune browser droait (`npm run dev`) wordt e kleine mock-backend (`src/mock.ts`) gebruukt, wa gemaklyk is om an de UI te werkn.'t Zendt dezelfsten stop-levenscyclus lik de echte backend, ook voor *Olles stoppn* en de gesimuleerde installoasje: `run-stopping` (unieke stop-id, herhaalde heartbeat) → `run-stopped` allêne voorn runs die echt dôod zyn (per sleutel, of `*` allêne oe alles gestopt is) → `run-stop-settled` met dezeste id lik terminale barrière, ook oe sommige processn nie kostn gestopt zyn. 't Lab lat zyn stopbarrière los up `run-stop-settled`, nie up `run-stopped`.
 
-De interfacestriengs stoan in [`src/locales`](../../src/locales), êen JSON-bestand per toale (`en.json`, `ru.json`, ...).
-E toale byvoegn betêkent geweun e bestandje bysteekn; geen codeanpassiengn nôdig. Zie [docs/TRANSLATING.md](../TRANSLATING.md) vo 't bestandsformoat, e kant-en-kloare prompt vo computervertoalienge en 't controlescript. Vertoaliengn van dezen README goan noar `docs/i18n/README.<code>.md`.
+## Vertalingen
 
-## Projectstructeure
+De UI-strings zitten in [`src/locales`](../../src/locales), een JSON-file per toale (`en.json`, `ru.json`, ...). E toale byvoegen betekent e file byvoegen; geen codewyzigingen. De vertalingen van deze README zitten in `docs/i18n`, en de toalebalk hêel bovenaan elke README wordt deur `npm run readme-langs` gemakt.
+
+E foute gezien in je toale? E pull request die wa lyntjes verbetert is de nuttigste bydrage die der is.
+Zie [docs/TRANSLATING.md](../TRANSLATING.md) voor 't fileformoat, kloar-eindjes voor machinevertoaling en de controleerscripts.
+
+De installer zelve is beschikboar in 't Iengels en Russisch; 't programma is in alle toalen. Schriften woarvoor Windows geen systeemfont hêt (hêel zeldzoam) volln were op Windows zyn eign fontvervanging.
+
+## Projectstructuur
 
 ```
 src/                    React + TypeScript frontend
-  components/           Library, detail panel, settings, ...
+  components/           library, game details, running, settings, Lab, shared UI
   locales/              translation files (one JSON per language)
-  i18n-core.ts          language loading and lookup
+  api.ts                typed calls into the Rust backend
+  i18n-core.ts          lazy language loading and text lookup
   store.ts              application state (zustand)
+  mock.ts               mock backend for working on the UI in a browser
 src-tauri/              Rust backend (Tauri 2)
-  src/lib.rs            game database, decoy processes, tray
+  src/lib.rs            game catalog, decoy lifecycle, tray, smart timer, CLI
+  src/update.rs         signed updates, portable update helper and recovery
   stub/stub.rs          the stand-in program that gets embedded
-scripts/                helper scripts (locale validation)
-docs/                   translating guide, screenshots
+  build.rs              compiles the stub with plain rustc
+  windows/              NSIS artwork and installer hooks
+scripts/                release, version, locale and README helpers
+docs/                   translating/releasing guides, screenshots, translated READMEs
 ```
 
 ## Privacy
 
-- Decoy gebruukt 't netwerk allêne vo Discord zyn openboare detectielyste te downloadn (by den êestn start, doarnoa ôogstens êne kêe per dag of o ge up bywerkn drukt) en vo spelicoontjes en artwork van Discord zyn openboare CDN te toogn.
-- 't Leest, bewoart of verstuurt joun Discord-token of accountgegevens nie, en 't klapt nie me de Discord-client.
-- Instelliengn (favorietn, toale, deurn) wordn lokoal bewoard in de WebView-opslag van d' app; de cache van de spellyste en de tydelike decoy-bestandn stoan in `%LOCALAPPDATA%\app.decoy.desktop`.
-- Geen analytics, geen crashrapporterienge, geen accounts.
+- Decoy gebruukt 't netwerk allene om Discord zyn publieke herkenningslyste te downloaden (by de eeste start, en loater os 't programma de lyste laadt en de cachekopie ouder is dan e dag, of os je *Database bywerkn* duuwt), om spelpictogrammen en artwork van Discord zyn publieke CDN te toogn, en om bywerkingen te zoekn in de GitHub-uutgiftes van deze repository (by 't starten en elke 6 eurn os *Outomatische bywerkingen* an stoat, of os je *Nu controleren* duuwt; bywerkingsfiles wordn tegen e handtekening gecontroleerd voordat der iets geïnstalleerd wordt).
+- 't Raakt nooit je Discord-token of account an. De slimme timer leest een lokoal file, Discord zyn eign log (`%APPDATA%\discord\logs\renderer_js.log`, ook de PTB/Canary-varianten), allene om de lyntjes te zien die zeggn welk spel Discord toogt. Der wordt niks uut da file bewoard of erges noartoe gestuurd. Zet *Slimme timer* of in Instellingen en Decoy sluit hem nooit open.
+- Fouten wordn in e lokoal `decoy.log` in de gegevensmappe van 't programma geschreven (`%LOCALAPPDATA%\app.decoy.desktop` voor e geïnstalleerde kopie, `data` neffens `decoy.exe` voor e draagboare). Os 't groter wordt dan ongeveer 512 KB, wordt de oude file no `decoy.log.old` hernoemd en begint der e nieuwe. 't Log bevat allene Decoy zyn eign foutberichten mee tydstempel — nooit de inhoud van Discord zyn rendererlog — en wordt nooit upgeload.
+- Instellingen (favorieten, toale, duren) wordn lokoal in de WebView-opslag van 't programma bewoard; de spelcache, tyllyke vervangerfiles en `decoy.log` zitten in `%LOCALAPPDATA%\app.decoy.desktop` (of `data` neffens de draagboare exe).
+- Geen analytics, geen crashrapportering, geen accounts.
 
-## Gekende beperkiengn
+## Gekende beperkingen
 
-- Discord kan up elk moment verandern oe dat de detectie werkt. O een decoy nie mir erkend wordt, meugt e issue oopndoen.
-- Sommige activiteitn en mêer nôdig of allêne e droaiend proces (byvôorbeeld binn e bepoalde beleevienge van e spelplatform zyn). Decoy imiteert allêne 't proces.
-- Spellekes zoender uitvoerboare bestandn in Discord zyn lyste kunn nie gedetecteerd wordn.
-- Beveiligingssoftware gift soms e valsch alarm vo kleine, nie-oenderteekende exe-bestandn die stillekes in 't geheugn stoan. De decoy is open source en gebouwd vanuut `src-tauri/stub/stub.rs`; ge meugt hem zelve compileern.
+- Discord kan ossan veranderen hoe de herkenning werkt. Os e vervanger nie meer herkend wordt, open gerust e issue.
+- De slimme timer hangt of van wa Discord in zyn log schryft, en Discord logt allene 't spel da 't momenteel toogt. Os 't e vervanger nie binnen 90 seconden kan bevestigen, begint Decoy de oftelling toch; zounder log begint de oftelling direct. Batchings in Lab gebruukn hem nie.
+- **Veel vervangers te gelyke kunn Discord zelve schoaden.** Discord volgt en meldt elk spel da 't herkent, dus elke vervanger kost ook Discord werk. E kêe hên 5.000 vervangers die t'hope gestart woarn Discord zyn renderer voorby 10 GB RAM gedreven en in e crashloop om de 30 seconden, die allene weggonk achter da zyn lokoale gegevens weregezet woarn. De verstopte Lab start vervangers dus geleielyk, laat standoard maximum 1.000 toe, toogt Discord zyn geheugengebruuk live en stopt alle vervangers os da geheugen springt. 't Is e veiligheidsnet, geen garanzie; hogere getallen ountgrendelen is op je eign risico. Windows zelve kan ook weigeren om nog veisters te moaken achter e poar duuzend.
+- **Draagboare bywerkingen hên schryfrechten nodig** op de mappe mee `decoy.exe`. De helper vervangt de uutvoerbare file achter da Decoy stopt en herprobeert tout e minute os de file e moment blokkeerd is, mo antivirussoftware kan de vervanging toch blokkeren. E foute wordt in e berichtveister getoogd; de vorige exe wordt as de enige `decoy.exe.old` terugzetkopie gehouden, en de helper probeert hem were te starten.
+- Sommige activiteiten hên meer nodig dan e droaiend proces (byvoorbeeld in e bepoald ervoaring van e spelplatform zitten). Decoy veinst allene 't proces.
+- Vermeldingen zounder uutvoerbare files in Discord zyn lyste kunn nie herkend wordn.
+- Veiligheidssoftware markeert soms kleine nie-getekende uutvoerbare files die stille in 't geheugen zitten. De vervanger is open source en gebouwd uut `src-tauri/stub/stub.rs`; je kunt hem zelve compileren.
 
-## Bydreegn
+### Os Discord ooit vastgeraakt (enorm geheugengebruuk, ossan were crashen)
 
-Foutrapportn, gedachtn en vertoaliengn zyn welgekommn. Leest êest [CONTRIBUTING.md](../../CONTRIBUTING.md).
+Dit is wa 't hersteld hêt achter 't incident mee 5.000 vervangers, en 't is omkeerboar omda der niks verwydderd wordt:
 
-## Disclaimer
+1. Stop alle vervangers in Decoy (of sluit 't) en goa hêel uut Discord, ook uut de systeemlade.
+2. In `%APPDATA%\discord`, hernoem de mappen `Local Storage` (en, os da nie genoeg is, `module_data`, `Session Storage` en `Cache`) no iets gelyk `Local Storage.bak`.
+3. Start Discord were. Je zult misschien were moeten anmelden. Zet de `.bak`-mappen nie were; je kunt ze verwydderen os Discord stabiel is.
 
-Decoy wordt geleverd "lik of dat 't is" vo persôonlikke, educatieve en testdoeleindn. E droaiend spel noamoak'n kan ingoan teegn de Gebruiksvoorwoardn van Discord of van den uutgeevr van 't spel, en kan leidn toet moatreegeln teegn joun account. Gy allêne zyt verantwoordelik vo oe daj 't gebruukt. "Discord" en ol de spelnoamn en logo's zyn handelsmerkn van under respectieve eignoars en wordn hier allêne gebruukt om de software an te duudn woanoar da gerefereerd wordt.
+## Bydragen
+
+Foutrapporten, ideeën en vertalingen zyn welkom. Lees eest [CONTRIBUTING.md](../../CONTRIBUTING.md).
+
+## Vrijwaring
+
+Decoy wordt "zoas 't is" angeboan voor persoonlyke, onderwys- en testdoeleinden. 't Namaken van e bezig spel kan de Servicevoorwoarden van Discord of van de uutgever van 't spel schenden en kan leiden tout actie tegen je account. Je bent allene zelve verantwoordelyk voor hoe je 't gebruukt. "Discord" en alle spelnames en logo's zyn handelsmerken van under respectievelyke eignoars en wordn hier allene gebruukt om de software an te duudn woar ze no verwyzen.
 
 ## Licentie
 

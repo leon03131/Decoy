@@ -120,6 +120,7 @@
   "toast.refreshGained": "musi {n} li kama jo e ilo exe: {names}",
   "toast.refreshAdded": "poki sona li sin: +musi sin {n}",
   "toast.refreshUpToDate": "poki sona li sin lon tenpo ni",
+  "toast.langError": "ken ala ante e toki tawa {lang}.",
   "nav.lab": "tomo alasa",
   "lab.title": "tomo alasa",
   "lab.subtitle": "lipu len: ona li open e ilo Decoy mute lon tenpo wan.",

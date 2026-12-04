@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} ka dula ang nakadawat og mga exe file: {names}",
   "toast.refreshAdded": "Na-update ang database: +{n} ka bag-ong dula",
   "toast.refreshUpToDate": "Pinakabag-o na ang database",
+  "toast.langError": "Wala ma-usab ang pinulongan ngadto sa {lang}.",
   "nav.lab": "Lab",
   "lab.title": "Lab",
   "lab.subtitle": "Usa ka sekreto nga tab: dungan nga magsugod og daghang decoy.",

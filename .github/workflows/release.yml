@@ -1,40 +1,149 @@
 name: Release
 
-# Push a tag such as v0.2.0: builds the signed installer, the portable zip and latest.json (the update manifest the app
-# reads) and attaches them to a draft GitHub release.
+# Push a tag such as v0.2.2: runs the same quality gates as ci.yml, checks the release metadata,
+# builds the signed installer, the portable zip and latest.json (the update manifest the app reads),
+# and attaches them to a draft GitHub release.
 #
-# Needs two repository secrets (Settings -> Secrets and variables -> Actions):
-#   TAURI_SIGNING_PRIVATE_KEY            the content of the update-signing key (the file ~/.decoy-signing/decoy.key)
-#   TAURI_SIGNING_PRIVATE_KEY_PASSWORD   its password (leave empty if the key has none)
+# A full signed build runs only for v* tags (or locally, see docs/RELEASING.md). Pull requests run
+# the checks in ci.yml but never need signing secrets.
+#
+# Signing secrets and approval live in repository settings, not in this file:
+#   The job references the `release` environment. A repository admin must create it at
+#   Settings -> Environments -> release and configure it there:
+#     * Required reviewers (optionally "Prevent self-review") so a release waits for approval.
+#     * The signing secrets as environment secrets:
+#         TAURI_SIGNING_PRIVATE_KEY           the content of the update-signing key
+#                                             (the file ~/.decoy-signing/decoy.key)
+#         TAURI_SIGNING_PRIVATE_KEY_PASSWORD  its password (empty if the key has none)
+#   Naming the environment in this workflow does not create protection by itself: if maintainers
+#   have not configured the environment, GitHub creates it with no protection rules and no secrets
+#   the first time the job runs. Only repository admins can configure environments.
+#
+# The gate steps below deliberately duplicate the commands in ci.yml instead of calling another
+# workflow file, so a tag build cannot start signing because a shared workflow was moved or skipped.
 on:
   push:
     tags: ["v*"]
 
+# Least privilege by default. GitHub Actions permissions are per workflow/job, not per step, so
+# contents: write is granted only to the release job, which creates the draft release.
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   release:
     runs-on: windows-latest
+    environment: 'release'
+    permissions:
+      contents: write
     steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-node@v4
+      # Third-party actions are pinned to full commit SHAs (GitHub secure-use guidance). The comment
+      # keeps the release tag readable for people and for Dependabot.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
-          node-version: 20
+          persist-credentials: false
+
+      - name: Validate PowerShell release scripts (syntax only, Windows PowerShell)
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $failed = $false
+          foreach ($file in @('scripts/make-release.ps1', 'scripts/make-installer-art.ps1')) {
+            $tokens = $null
+            $errors = $null
+            [System.Management.Automation.Language.Parser]::ParseFile((Resolve-Path -LiteralPath $file).Path, [ref]$tokens, [ref]$errors) | Out-Null
+            foreach ($parseError in $errors) {
+              Write-Host "::error file=$file,line=$($parseError.Extent.StartLineNumber),col=$($parseError.Extent.StartColumnNumber)::$($parseError.Message)"
+              $failed = $true
+            }
+          }
+          if ($failed) { exit 1 }
+
+      - name: Validate PowerShell release scripts (syntax only, PowerShell 7)
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $failed = $false
+          foreach ($file in @('scripts/make-release.ps1', 'scripts/make-installer-art.ps1')) {
+            $tokens = $null
+            $errors = $null
+            [System.Management.Automation.Language.Parser]::ParseFile((Resolve-Path -LiteralPath $file).Path, [ref]$tokens, [ref]$errors) | Out-Null
+            foreach ($parseError in $errors) {
+              Write-Host "::error file=$file,line=$($parseError.Extent.StartLineNumber),col=$($parseError.Extent.StartColumnNumber)::$($parseError.Message)"
+              $failed = $true
+            }
+          }
+          if ($failed) { exit 1 }
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '20.19'
           cache: npm
 
-      - uses: dtolnay/rust-toolchain@stable
+      # dtolnay/rust-toolchain requires a SHA pin to be inside the history of its master branch.
+      # This is a master commit; the toolchain is set explicitly instead of relying on a branch ref.
+      - uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # master (toolchain: stable)
+        with:
+          toolchain: stable
+          components: rustfmt, clippy
 
-      - uses: swatinem/rust-cache@v2
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
           workspaces: src-tauri
 
       - name: Install dependencies
         run: npm ci
 
-      - name: Validate translations
-        run: npm run check-locales
+      # ---- quality gates: nothing below may sign until all of these pass
+      - name: Validate translations (strict)
+        run: npm run check-locales -- --strict
+
+      - name: Validate README translations (language bars, links, images)
+        run: npm run check-readmes
+
+      # tauri build runs this again; the explicit gate makes a type or bundle error stop the
+      # release before the signing key is used.
+      - name: Build frontend (type-check + bundle)
+        run: npm run build
+
+      - name: Check Rust formatting
+        run: cargo fmt --manifest-path src-tauri/Cargo.toml -- --check
+
+      - name: Lint the Rust backend
+        run: cargo clippy --manifest-path src-tauri/Cargo.toml -- -D warnings
+
+      - name: Check the Rust backend
+        run: cargo check --manifest-path src-tauri/Cargo.toml
+
+      # stub/stub.rs is compiled by build.rs, not as a Cargo target, so fmt/clippy/check above do
+      # not cover it. Compile to metadata only, with the output outside the source tree.
+      - name: Check the decoy stub (rustfmt + rustc warnings)
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $out = Join-Path $env:RUNNER_TEMP 'decoy-stub-check'
+          New-Item -ItemType Directory -Path $out -Force | Out-Null
+          rustfmt --edition 2021 --check src-tauri/stub/stub.rs
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          rustc --edition 2021 -D warnings --emit=metadata -o (Join-Path $out 'stub.rmeta') src-tauri/stub/stub.rs
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Read version
+        id: version
+        shell: pwsh
+        run: |
+          $version = (Get-Content -LiteralPath package.json -Raw | ConvertFrom-Json).version
+          if ([string]::IsNullOrWhiteSpace($version)) { throw 'package.json has no version' }
+          "version=$version" >> $env:GITHUB_OUTPUT
+          "setup=release/Decoy_${version}_x64-setup.exe" >> $env:GITHUB_OUTPUT
+          "portable=release/Decoy_${version}_x64-portable.zip" >> $env:GITHUB_OUTPUT
+
+      - name: Consistency preflight (versions, tag, CHANGELOG, signing key)
+        shell: pwsh
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        run: ./scripts/make-release.ps1 -PreflightOnly
 
       - name: Build installer, portable zip and update manifest
         shell: pwsh
@@ -43,14 +152,28 @@ jobs:
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
         run: ./scripts/make-release.ps1
 
+      - name: Choose release body
+        id: release_body
+        shell: pwsh
+        run: |
+          $version = (Get-Content -LiteralPath package.json -Raw | ConvertFrom-Json).version
+          $manualNotes = "release/RELEASE_NOTES_v$version.md"
+          if (Test-Path -LiteralPath $manualNotes -PathType Leaf) {
+            "path=$manualNotes" >> $env:GITHUB_OUTPUT
+          } else {
+            "path=release/RELEASE_BODY.md" >> $env:GITHUB_OUTPUT
+          }
+
       - name: Attach files to the draft release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2.6.2
         with:
           tag_name: ${{ github.ref_name }}
           name: Decoy ${{ github.ref_name }}
+          body_path: ${{ steps.release_body.outputs.path }}
           draft: true
+          fail_on_unmatched_files: true
           files: |
-            release/Decoy_*_x64-setup.exe
-            release/Decoy_*_x64-portable.zip
+            ${{ steps.version.outputs.setup }}
+            ${{ steps.version.outputs.portable }}
             release/latest.json
             release/SHA256SUMS.txt

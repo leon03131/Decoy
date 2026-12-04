@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} хъазтæн фæзындысты exe: {names}",
   "toast.refreshAdded": "Базæ ноггонд æрцыд: +{n} ног хъазты",
   "toast.refreshUpToDate": "Базæ ныридæгæн активон у",
+  "toast.langError": "Æвзаг {lang} æвзагмæ ивын нæ бантыст.",
   "nav.lab": "Лаборатори",
   "lab.title": "Лаборатори",
   "lab.subtitle": "Сусæг вкладкæ: иу хаттæй бирæ decoy-тæ райдайы.",

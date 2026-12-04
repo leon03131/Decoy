@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} hrow je exe-dataje dóstało: {names}",
   "toast.refreshAdded": "Datowa banka zaktualizowana: +{n} nowych hrow",
   "toast.refreshUpToDate": "Datowa banka je hižo aktualna",
+  "toast.langError": "Rěč njeda so na {lang} přestajić.",
   "nav.lab": "Labor",
   "lab.title": "Labor",
   "lab.subtitle": "Potajny rajtark: startuje wjele decoyow naraz.",

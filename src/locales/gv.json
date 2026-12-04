@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} gamanyn hooar coadanyn exe: {names}",
   "toast.refreshAdded": "Bun-fysseree noait: +{n} gamanyn noa",
   "toast.refreshUpToDate": "Ta'n bun-fysseree ass y noa hannah",
+  "toast.langError": "Cha dod y çhengey ve caghlaa gys {lang}.",
   "nav.lab": "Prowaltys",
   "lab.title": "Prowaltys",
   "lab.subtitle": "Dullag follit: cur er bun ram decoyn ec un cheayrt.",

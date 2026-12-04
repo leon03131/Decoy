@@ -121,6 +121,7 @@
   "toast.refreshGained": "{n} لوبو د exe فایلونه ترلاسه کړل: {names}",
   "toast.refreshAdded": "ډیټابیس تازه شو: +{n} نوې لوبې",
   "toast.refreshUpToDate": "ډیټابیس لا دمخه تازه دی",
+  "toast.langError": "ژبه {lang} ته نه شي بدلولی.",
   "nav.lab": "لابراتوار",
   "lab.title": "لابراتوار",
   "lab.subtitle": "یو پټ ټب: په یو وخت کې ډېرې decoyګانې پیل کوي.",

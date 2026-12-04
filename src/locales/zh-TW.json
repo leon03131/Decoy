@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} 款遊戲獲得了 exe 檔案：{names}",
   "toast.refreshAdded": "資料庫已更新：+{n} 款新遊戲",
   "toast.refreshUpToDate": "資料庫已是最新狀態",
+  "toast.langError": "無法將語言切換為{lang}。",
   "nav.lab": "實驗室",
   "lab.title": "實驗室",
   "lab.subtitle": "秘密分頁：可一次啟動多個替身。",

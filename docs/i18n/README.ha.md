@@ -15,78 +15,87 @@
 
 # Decoy
 
-**Ƙananan hanyoyin maye gurbi da ke sa Discord tunanin cewa wasa na kunne.**
+**Ƙananan tsare-tsare masu maye gurbin da ke sa Discord ya yi tsammanin wasa yana gudana.**
 
-![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-7c6cf6)
-![Built with](https://img.shields.io/badge/built%20with-Tauri%202%20%2B%20Rust-7c6cf6)
-![License](https://img.shields.io/badge/license-MIT-7c6cf6)
-
-<img src="../screenshots/library.jpg" width="860" alt="Dakin karatun Decoy mai dauke da wasannin baya-bayan nan da zane-zane" />
+![Dandamali](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-7c6cf6)
+![An gina da](https://img.shields.io/badge/built%20with-Tauri%202%20%2B%20Rust-7c6cf6)
+![Lasisi](https://img.shields.io/badge/license-MIT-7c6cf6)
 
 </div>
 
-Decoy yana sanya wani shiri na maye gurbi mara lahani mai taga yana aiki a ƙarƙashin sunan fayil ɗin wasa mai aiwatarwa (executable), don haka gano wasa na Discord zai nuna kana buga wannan wasan. Ba kwa buƙatar shigarwa ko kunna ainihin wasan, don haka babu wani babban abu da zai zauna a rumbun kwamfutarka.
+Decoy yana riƙe da wani tsari mai maye gurbin marar lahani, mai taga, yana gudana a ƙarƙashin sunan fayil ɗin aiwatar da wata wasa, don haka gano wasannin Discord ya nuna kana wasa wannan wasan. Ba ka buƙatar shigar da ainihin wasan ko buɗe shi, don haka babu wani babban abu da zai zauna a diski ɗinka.
 
-Yana sane da **kowane wasa da Discord zai iya ganowa** (kusan abubuwa 25,000) saboda yana karanta jerin abubuwan ganowa na fili na Discord kuma yana sabunta shi da kansa.
+Ya san **kowane wasan da Discord zai iya ganowa** domin yana karanta jerin gano na jama'a na Discord kuma yana kiyaye shi da kansa. A lokacin rubutun akwai kusan wasanni 10,000 da ke da fayil ɗin aiwatar da Windows da aka sani; adadin yana canzawa yayin da jerin Discord ke canzawa.
 
 > [!WARNING]
-> Yin bogi game da wasan da ke aiki na iya saɓa wa Sharuɗɗan Sabis na Discord kuma kuna amfani da Decoy **a kan haɗarinku**.
-> Wannan aikin ba shi da alaƙa da, ba a amince da shi ta, ko haɗa shi da Discord Inc. Duba [Gargaɗi](#gargaɗi).
+> Yin kwaikwayon wasa da ke gudana na iya cin karo da Sharuɗɗan Sabis na Discord kuma kana amfani da Decoy **a kan haɗarinka**.
+> Wannan aikin ba shi da alaƙa da Discord Inc., ba ta amince da shi ba kuma ba a haɗa shi da ita ba. Duba [Gargaɗi](#gargaɗi).
 
 ## Siffofi
 
-- **Duk abin da Discord zai iya ganowa.** Ana saukar da jerin wasannin daga hanyar gano jama'a ta Discord, an ajiye shi a cikin na'ura kuma ana sabunta shi kowace rana. Sabbin wasanni da sabbin fayiloli masu aiwatarwa da aka ƙara suna bayyana da kansu.
-- **Bincike mai sauri.** Bincike nan take ta sunan wasa ko mai aiwatarwa a cikin dubban wasanni, duba mai grid ko ƙaramin jeri, abubuwan da aka fi so da layin "Na baya-bayan nan".
-- **Danna sau ɗaya.** Zaɓi wasa, zaɓi mai aiwatarwa (idan akwai da yawa), zaɓi tsawon lokacin da za a riƙe shi kuma danna fara. Zoben ƙidayar lokaci da sanarwa za su gaya muku lokacin da lokaci ya ƙare.
-- **Baya barin komai a baya.** Decoy yana wanzuwa ne kawai yayin da yake aiki: ana ƙirƙirar ƙaramar exe lokacin farawa kuma a share ta yayin tsayawa. Ana dakatar da komai lokacin da kuka fita, kuma ana share ragowar haɗari a lokacin ƙaddamarwa ta gaba.
-- **Mai natsuwa.** Yana zaune a cikin tire ɗin tsarin (system tray), babu tagogi ko maɓallan taskbar don decoys da kansu.
-- **Fassarori a buɗe.** Tsarin yana aiki ne ta hanyar fayilolin JSON na yau da kullun, don haka ƙara yare fayil ɗaya ne kawai. An haɗa da Turanci da Rashanci.
-- **Sirri.** Babu asusu, babu token na Discord, babu telemetry. Duba [Sirri](#sirri).
+- **Duk abin da Discord zai iya ganowa.** Ana sauke jerin wasannin daga tashar gano ta jama'a ta Discord kuma a adana shi a cikin na'ura. Ana duba ajiyar lokacin da manhajar ta loda shi: idan ya wuce kwana ɗaya, ana sake sauke shi, kuma za ka iya danna *Sabunta bayanan* a kowane lokaci. Sabbin wasanni da fayilolin aiwatarwa suna bayyana bayan wannan sabuntawa; babu wani lokaci na yau da kullum a bayan fage yayin da manhajar ke buɗe.
+- **Bincike da ke tafiya tare.** Bincike nan take da sunan wasa ko fayil ɗin aiwatarwa a cikin dubban wasanni, dubawa ta grid ko ta jeri mai ƙarami, abubuwan da aka fi so da layin "Kwanan nan".
+- **Yana nemo wasanka.** Idan akwai ainihin kwafi a cikin ɗakin karatu na yau da kullum (Steam, Epic, Xbox ko babban fayil ɗin Program Files), kwamitin bayanai yana nemo babban fayil ɗin kuma yana ba da *Buɗe babban fayil ɗin wasan*. Wannan sauƙi ne kawai: mai maye gurbin ba ya buƙatar fayilolin wasan.
+- **Danna ɗaya.** Zaɓi wasa, zaɓi fayil ɗin aiwatarwa (idan akwai da yawa), zaɓi tsawon lokacin da za a riƙe shi — kowane cikakken adadin minti daga 1 zuwa 240, 16 a matsayin tsoho — sannan danna fara. Zoben kirgawa da sanarwa suna gaya maka idan lokaci ya ƙare.
+- **Lokaci mai wayo.** Discord yawanci yana lura da sabon wasa cikin kusan daƙiƙa 15, amma yana iya ɗaukar minti ɗaya. Idan log ɗin Discord na gida yana samuwa, kirgawa yana farawa da zarar log ɗin ya nuna mai maye gurbin; idan Discord bai tabbatar ba cikin daƙiƙa 90, kirgawa yana farawa duk da haka. Idan babu log ɗin Discord, yana farawa nan take. Tsawon tsoho minti 16 ne: 15 don aikin "wasa minti 15" na yau da kullum da minti ɗaya na tazara.
+- **Ba ya barin wani abu kuma ba ya tsayawa a makale.** Mai maye gurbin yana wanzuwa ne kawai yayin da yake gudana: ana ƙirƙirar ƙaramin exe a farkon kuma ana share shi a tsayawa. Masu maye gurbin ba za su iya rayuwa fiye da Decoy ba: suna fita da kansu idan ya rufe, ya faɗi ko an kashe shi daga Task Manager, kuma duk abin da ya rage ana share shi a farkon gaba.
+- **Yana sabunta kansa lafiya.** Ana samun sabbin nau'ikan a GitHub, ana sauke su a baya kuma ana shigar da su idan ka tabbatar. Ana fara duba kowane sabuntawa da sa hannun dijital. Kwafin da za a iya ɗauka suna shirya kuma suna tabbatar da sabon `decoy.exe`, suna riƙe da tsohon exe a matsayin kwafin dawowa guda ɗaya `decoy.exe.old`, kuma suna barin mai taimako ya maye gurbin fayil ɗin aiwatarwa gaba ɗaya bayan Decoy ya fita, yana ƙoƙarin sakewa idan an kulle fayil na ɗan lokaci har zuwa minti ɗaya. Idan maye gurbin ya kasa, mai taimako yana nuna kuskuren kuma yana ƙoƙarin sake farawa tsohon exe; kwafin da aka shigar suna gudanar da mai shigar da aka sa hannu.
+- **Shiru.** Yana zaune a cikin tray ɗin tsarin, babu tagogi ko maɓallan sandar aiki ga masu maye gurbin kansu.
+- **Yana magana da harsuna 178.** An fassara fasalin da wannan README zuwa harsuna sama da 170, ciki har da na dama-zuwa-hagu. Kusan duk an fassara su da na'ura, don haka ana maraba da gyara. Ƙara harshe fayil ɗin JSON ɗaya ne, kuma manhajar tana loda harshen da ka zaɓa kawai.
+- **Na sirri.** Babu asusu, babu token ɗin Discord, babu telemetry. Ƙaramin log ɗin kuskure na gida ba ya barin PC ɗinka. Duba [Sirri](#sirri).
 
 ## Hotunan allo
 
 <table>
   <tr>
-    <td width="50%"><img src="../screenshots/search.jpg" alt="Bincike nan take a duk wasanni" /><br /><sub><b>Bincike nan take</b> a duk kowane wasa da Discord zai iya ganowa</sub></td>
-    <td width="50%"><img src="../screenshots/running.jpg" alt="Decoy mai aiki tare da zoben ƙidayar lokaci" /><br /><sub><b>Danna sau ɗaya.</b> Ƙididdigar lokaci tana nuna tsawon lokacin da decoy ya rage</sub></td>
+    <td width="50%"><img src="../screenshots/library.jpg" alt="Ɗakin karatun Decoy tare da sabbin wasanni da zane" /><br /><sub><b>Ɗakin karatu</b> tare da zane, abubuwan da aka fi so da layin Kwanan nan</sub></td>
+    <td width="50%"><img src="../screenshots/search.jpg" alt="Bincike nan take a cikin kowane wasa" /><br /><sub><b>Bincike nan take</b> a cikin kowane wasan da Discord zai iya ganowa</sub></td>
   </tr>
   <tr>
-    <td width="50%"><img src="../screenshots/favorites.jpg" alt="Abubuwan da aka fi so" /><br /><sub><b>Abubuwan da aka fi so</b> don wasannin da kuka fi amfani da su</sub></td>
-    <td width="50%"><img src="../screenshots/settings.jpg" alt="Saituna tare da zaɓin yare" /><br /><sub><b>Saituna</b> tare da mai zaɓin yare da tsoho tsawon lokaci</sub></td>
+    <td width="50%"><img src="../screenshots/running.jpg" alt="Mai maye gurbin da ke gudana tare da zoben kirgawa" /><br /><sub><b>Danna ɗaya.</b> Kirgawa yana nuna tsawon lokacin da ya rage wa mai maye gurbin</sub></td>
+    <td width="50%"><img src="../screenshots/favorites.jpg" alt="Abubuwan da aka fi so" /><br /><sub><b>Abubuwan da aka fi so</b> ga wasannin da ka fi amfani</sub></td>
   </tr>
 </table>
 
 ## Yadda yake aiki
 
-1. Discord yana yanke shawarar cewa kana buga wasa ta hanyar duba hanyoyin (processes) da ke gudana a kan PC ɗinka da kuma kwatanta sunayensu masu aiwatarwa da jerin jama'a (`/api/v9/applications/detectable`).
-2. Decoy yana saukar da wannan jerin kuma, ga wasan da kuka zaɓa, yana kwafi ƙaramin shirin maye gurbi (kusan KB 120, wanda aka rubuta a Rust kuma aka saka a cikin Decoy) zuwa babban fayil na wucin gadi ta amfani da sunan mai aiwatarwa daga jerin, misali `.../cod26-cod.exe`.
-3. Shirin maye gurbi ba ya yin komai sai dai mallakar taga ɗaya na babban matakin, wanda aka ajiye shi da nisa daga allon don ba za ku taɓa ganinsa ba. Discord yana gane tsari ne kawai wanda ya mallaki taga, wanda shine dalilin da ya sa aka yi watsi da tsarin da ba shi da taga kwata-kwata.
-4. A cikin kusan daƙiƙa 15 Discord yana nuna wasan a matsayin ayyukanku na yanzu.
-5. Lokacin da mai ƙidayar lokaci ya ƙare ko kuka danna tsayawa, Decoy yana ƙare tsarin kuma ya share fayil ɗin. Wani abu na aikin Windows (Windows job object) yana tabbatar da cewa decoys sun mutu tare da Decoy, koda kuwa ya faɗi (crash).
+1. Discord yana yanke shawarar cewa kana wasa ta hanyar duba tsare-tsaren da ke gudana a PC ɗinka da kwatanta sunayen fayilolin aiwatarwa da jerin jama'a (`/api/v9/applications/detectable`).
+2. Decoy yana sauke wannan jerin kuma, ga wasan da ka zaɓa, yana rubuta ƙaramin shirin maye gurbin (kusan 120 KB, an rubuta shi cikin Rust kuma an saka shi cikin Decoy) sau ɗaya a cikin babban fayil na wucin gadi. Kowane mai maye gurbin haɗi ne mai ƙarfi zuwa wannan kwafin a ƙarƙashin sunan fayil ɗin aiwatarwa daga jerin, misali `.../cod26-cod.exe`. Tsarin fayil da ba zai iya ƙirƙirar haɗin mai ƙarfi ba — ko ya isa iyakar haɗi — yana samun kwafi na yau da kullum a maimakon haka, don haka wannan tanadin sarari ne, ba buƙata ba.
+3. Shirin maye gurbin ba ya yin komai sai dai ya mallaki taga ɗaya na matakin sama, an ajiye shi nesa da allon don ba za ka taɓa ganinsa ba. Decoy da gangan yana amfani da ƙaramin tsari mai taga don ganowa.
+4. Discord yawanci yana nuna wasan a matsayin ayyukanka na yanzu cikin kusan daƙiƙa 15, ko da yake yana iya ɗaukar minti ɗaya. Tare da *lokaci mai wayo* a kunne da log ɗin Discord, Decoy yana ganin wannan lokacin a cikin log ɗin gida na Discord kuma yana fara kirgawa a lokacin. Yana komawa zuwa farawa bayan daƙiƙa 90, kuma yana farawa nan take idan babu log.
+5. Idan lokaci ya ƙare ko ka danna tsayawa, Decoy yana ƙare tsarin kuma yana share fayil ɗin. Ana fara masu maye gurbin da ID ɗin tsarin iyaye kuma suna fita da kansu idan wannan tsarin ya tafi; suna kuma zama cikin abin aiki na Windows, kuma Decoy yana share abin da ya rage a farkon. Don haka babu mai maye gurbin da zai iya ci gaba da gudana bayan an rufe Decoy, ko menene dalili.
 
 ## Shigarwa
 
 Zaɓi ɗaya daga shafin [Releases](../../../../releases):
 
-| Saukewa | Domin |
+| Saukewa | Don |
 |---|---|
-| `Decoy_x.y.z_x64-setup.exe` | **Mai sakawa.** Ga kowane mai amfani, ba a buƙatar haƙƙin mai gudanarwa (admin), yana ƙara shigarwar menu na Fara da mai cirewa. |
-| `Decoy_x.y.z_x64-portable.zip` | **Mai ɗaukuwa.** Bude zip a ko'ina kuma gudanar da `decoy.exe`. Duk bayanai suna zama a cikin babban fayil ɗin `data` kusa da shi, ba a rubuta komai a bayanan martaba na mai amfani ba. Share babban fayil ɗin don cire shi. |
+| `Decoy_x.y.z_x64-setup.exe` | **Mai shigarwa.** Ga kowane mai amfani, ba ya buƙatar haƙƙin admin, yana ƙara shigarwar menu na Fara da mai cirewa. |
+| `Decoy_x.y.z_x64-portable.zip` | **Mai ɗauka.** Buɗe shi a ko'ina kuma gudanar da `decoy.exe`. Duk bayanai suna zama a cikin babban fayil ɗin `data` da ke gefensa, babu abin da ake rubutawa a cikin bayanan mai amfani. Share babban fayil ɗin don cire shi. |
 
-Tabbatar da saukewa tare da `SHA256SUMS.txt` (`Get-FileHash <file>` a PowerShell).
+Tabbatar da saukewa da `SHA256SUMS.txt` (`Get-FileHash <file>` a PowerShell).
 
-Windows SmartScreen na iya yin gargaɗi game da mawallafin da ba a sani ba saboda ba a sanya hannun lambar gini ba; zaɓi *Ƙarin bayani → Gudanar da ko ta yaya* idan kun amince da ginin.
+Windows SmartScreen na iya yin gargaɗi game da mai wallafa da ba a sani ba saboda ba a sanya hannu kan builds ɗin ba; zaɓi *Ƙarin bayani → Gudanar duk da haka* idan ka amince da build ɗin.
 
-Abubuwan da ake buƙata: Windows 10 ko 11 (64-bit) tare da lokacin aiki na WebView2 (an riga an haɗa shi a cikin Windows 11 da sabuntawar Windows 10 na baya-bayan nan).
+Buƙatu: Windows 10 ko 11 (64-bit) tare da WebView2 runtime (an riga an haɗa shi a Windows 11 da sabbin sabuntawar Windows 10).
 
 ## Amfani
 
-1. Buɗe **Dakin karatu** kuma bincika wasa, ko danna `Ctrl` + `K` daga ko'ina.
-2. Danna wasa. A cikin allon da ke hannun dama zaɓi tsarin da mintuna nawa za a riƙe shi (ayyukan Discord yawanci suna neman 15).
-3. Danna **Fara decoy**. Discord zai nuna wasan bayan ƴan daƙiƙa.
-4. Kalli shi a ƙarƙashin **Mai gudana**, dakatar da ɗaya ko duka a kowane lokaci, ko kawai bar Decoy a cikin tire.
+1. Buɗe **Ɗakin karatu** ka nemi wasa, ko danna `Ctrl` + `K` daga ko'ina.
+2. Danna wasa. A cikin kwamitin da ke hannun dama zaɓi tsarin da adadin mintuna da za a riƙe shi. Kowane cikakken lamba daga **1 zuwa 240** yana aiki; tsoho shine **16**, ba 15 ba: ayyuka suna neman minti 15 na wasa, amma Discord yana buƙatar har minti ɗaya don lura da sabon wasa, don haka daidai 15 bai isa ba.
+3. Danna **Fara mai maye gurbin**. Discord yawanci yana nuna wasan cikin kusan daƙiƙa 15. Idan akwai log ɗin Discord, zoben yana juyawa yayin da Decoy ke jiran Discord ya tabbatar da mai maye gurbin, sannan yana kirgawa; idan babu log, kirgawa yana farawa nan take. Idan babu tabbaci cikin daƙiƙa 90, kirgawa yana farawa duk da haka.
+4. Kalli shi a ƙarƙashin **Yana gudana**, tsayar da ɗaya ko duka a kowane lokaci, ko bar Decoy a cikin tray.
 
-Wasannin da shigarwarsu ta Discord ba ta da fayiloli masu aiwatarwa har yanzu an ɓoye su ta tsohuwa (ba za a iya gano su ba). Kunna *Nuna wasanni marasa exe* don ganin su; ana sabunta jerin kowace rana, don haka suna samuwa da zaran Discord ya ƙara tsari.
+Idan Decoy ya sami kwafin wasan da aka shigar a cikin ɗakin karatu na yau da kullum, kwamitin yana ba da **Buɗe babban fayil ɗin wasan** kuma. Wannan sauƙi ne kawai; sunan tsarin ne Discord ke ganowa, ba fayilolin wasan ba.
+
+Wasannin da shigarwar Discord ɗinsu ba ta da fayilolin aiwatarwa har yanzu ana ɓoye su ta tsohuwa (ba za a iya gano su ba). Kunna *Nuna wasannin da ba su da exe* don gan su. Ana sabunta jerin idan manhajar ta loda shi kuma ajiyar ta wuce kwana ɗaya, ko idan ka danna *Sabunta bayanan*; bayan sabuntawa, wasannin da Discord ya ba da fayil ɗin aiwatarwa tun daga nan suna samuwa.
+
+### Lab: wasanni da yawa a lokaci ɗaya
+
+Akwai ɓoyayyen shafin **Lab** (danna *Saituna* sau goma da sauri). Kana zaɓar adadin wasannin da za a fara kawai; wasannin kansu suna tafiya a **tsarin haruffa**, rukuni bayan rukuni: fara 100, daga baya wani 100, kuma rukuni na gaba yana ci gaba kai tsaye bayan wasan ƙarshe na wanda ya gabata. Decoy yana tuna matsayi tsakanin ƙaddamarwa, yana nuna yadda ka yi nisa (*An yi zuwa yanzu: N cikin M*) kuma yana da maɓallin *Sake farawa*. Ana tsallake wasannin da ke gudana, kuma a ƙarshen jerin yana komawa farkon.
+
+Wasan da ya kasa farawa ana sake gwada shi ƙayyadadden adadin lokuta sannan a ajiye shi don zaman, don haka ba zai iya jinkirta al'ada na haruffa ba; sake gwadawa yana amfani da ƙayyadadden kaso na rukuni kawai. *Sake farawa* yana share matsayi, jerin sake gwadawa da wasannin da aka ajiye. Stop All — a cikin Lab, a shafin *Yana gudana* ko daga tire — yana soke rukuni da ke fara farawa, kuma sabon rukuni yana jira har sai wannan tsayawa ya ƙare. Duba *Sanannun iyakoki* a ƙasa don iyakokin da ke kare Discord.
 
 ### Layin umarni
 
@@ -94,72 +103,105 @@ Wasannin da shigarwarsu ta Discord ba ta da fayiloli masu aiwatarwa har yanzu an
 decoy.exe --launch "<executable path from the Discord list>" [minutes]
 ```
 
-Yana fara decoy nan da nan, misali `decoy.exe --launch "robloxplayerbeta.exe" 15`.
+Yana fara mai maye gurbin nan take, misali `decoy.exe --launch "robloxplayerbeta.exe"` (minti 16) ko `decoy.exe --launch "robloxplayerbeta.exe" 30`. `minutes` na zaɓi ne: tsoho **16** ne kuma kewayon da aka yarda **1–240** ne. Idan Decoy yana gudana, ana ba da umarnin ga wannan misali, don haka babu kwafi na biyu ko gunkin tray da zai fara; misalin da ke gudana yana fara mai maye gurbin.
 
 ## Gina daga tushe
 
-Abubuwan da ake buƙata: [Node.js](https://nodejs.org) 20+, tsayayyen kayan aiki na [Rust](https://rustup.rs) (makasudin MSVC) tare da kayan aikin gina Visual Studio C++, da lokacin aiki na WebView2.
+Buƙatu: [Node.js](https://nodejs.org) `^20.19.0 || >=22.12.0` (kewayon da ke cikin `package.json`), ingantaccen [Rust](https://rustup.rs) toolchain (manufar MSVC) tare da kayan aikin gina Visual Studio C++, da WebView2 runtime.
 
 ```bash
 git clone https://github.com/leon03131/Decoy.git
 cd Decoy
 npm install
 
-npm run tauri dev      # gudanar a yanayin ci gaba tare da sake lodawa mai zafi
-npm run tauri build    # samar da mai sakawa a cikin src-tauri/target/release/bundle/nsis
+npm run tauri dev      # gudanar a yanayin haɓakawa tare da sake lodawa mai zafi
+npm run build:local    # gina mai shigar da NSIS na gida ba tare da kayan sabuntawa ba -> src-tauri/target/release/bundle/nsis
 ```
 
-Duba masu amfani:
+`npm run build:local` yana kashe ƙirƙirar kayan sabuntawa kawai (sa hannun `.sig`). Mai sabuntawa da ke cikin manhajar yana ci gaba da aiki kuma yana amincewa da maɓallin jama'a na hukuma, don haka sakin hukuma zai iya maye gurbin kwafin da aka gina a gida. Don kiyaye gininka, kashe *Sabuntawa ta atomatik* kuma kada ka yi amfani da *Duba yanzu*, *Sauke* ko *Sake farawa da sabunta* don sakin hukuma.
+
+`npm run tauri build` yana ƙara ƙirƙirar fayilolin sabuntawa da aka sanya hannu da ake amfani da su don sakewa don haka yana buƙatar maɓallin sa hannu na mai kulawa (duba [docs/RELEASING.md](../RELEASING.md)).
+
+Bincike masu amfani (manyan da CI ke gudanarwa):
 
 ```bash
-npm run check-locales  # inganta kowane fayil ɗin fassara akan ru.json
-npx tsc --noEmit       # duba nau'in frontend
+npm run check-locales              # tabbatar da fayilolin harshe da ru.json; maɓallan da suka ɓace gargaɗi ne
+npm run check-locales -- --strict  # kasa kuma kan fassarorin da suka ɓace
+npm run check-readmes              # tabbatar da layin harshe, hanyoyin haɗi da hotuna na README
+npm run build                      # duba nau'i da haɗa frontend
+cargo fmt --manifest-path src-tauri/Cargo.toml -- --check
+cargo clippy --manifest-path src-tauri/Cargo.toml -- -D warnings
 cargo check --manifest-path src-tauri/Cargo.toml
+# decoy stub ba manufa ce ta Cargo ba, don haka fmt/clippy/check na sama ba sa rufe shi
+rustfmt --edition 2021 --check src-tauri/stub/stub.rs
+rustc --edition 2021 -D warnings --emit=metadata -o "$TEMP/decoy-stub-check.rmeta" src-tauri/stub/stub.rs
 ```
 
-Bayanan kula: ana haɗa decoy exe ta `src-tauri/build.rs` tare da bayyananniyar `rustc` daga `src-tauri/stub/stub.rs` sannan a saka shi a cikin app ɗin. Lokacin da frontend ke gudana a cikin burauza na yau da kullun (`npm run dev`) ana amfani da ƙaramin mock backend (`src/mock.ts`), wanda yake da amfani don aiki akan UI.
+Babu wani rukunin gwajin unit ko UI daban; waɗannan binciken da gudanar da manhajar da hannu shine abin da ake tabbatar da canji da shi. Umarnin kai tsaye `rustfmt` da `rustc` ana buƙatar su ne kawai idan ka taɓa stub; suna rubuta `.rmeta` na ɗan lokaci a wajen ajiya.
+
+Bayanai: ana gina exe ɗin mai maye gurbin ta `src-tauri/build.rs` da `rustc` na yau da kullum daga `src-tauri/stub/stub.rs` sannan a saka shi cikin manhajar. Idan frontend yana gudana a cikin burauza na yau da kullum (`npm run dev`), ana amfani da ƙaramin mock backend (`src/mock.ts`), wanda ke da amfani don aiki a kan fasalin. Yana fitar da tsarin rayuwar tsayawa iri ɗaya da ainihin backend, gami da *Dakatar da duka* da shigar da aka kwaikwaya: `run-stopping` (keɓaɓɓen id na tsayawa, heartbeat mai maimaitawa) → `run-stopped` don gudanar da suka mutu da gaske kawai (bisa maɓalli, ko `*` kawai lokacin da aka tsayar da duka) → `run-stop-settled` da wannan id a matsayin ƙarshen shingen tsayawa, ko da wasu matakai ba su iya tsayawa ba. Lab yana sakin shingen tsayawa a `run-stop-settled`, ba a `run-stopped` ba.
 
 ## Fassarori
 
-Rubutun UI suna zaune a cikin [`src/locales`](../../src/locales), fayil ɗin JSON ɗaya a kowane yare (`en.json`, `ru.json`, ...).
-Ƙara yare yana nufin ƙara fayil; babu canjin lamba. Duba [docs/TRANSLATING.md](../TRANSLATING.md) don tsarin fayil, buƙatar shirye-shiryen amfani don fassarar na'ura da rubutun ingantawa. Fassarorin wannan README suna zuwa `docs/i18n/README.<code>.md`.
+Rubutun fasalin suna cikin [`src/locales`](../../src/locales), fayil ɗin JSON ɗaya ga kowane harshe (`en.json`, `ru.json`, ...). Ƙara harshe yana nufin ƙara fayil; babu canjin lamba. Fassarorin wannan README suna cikin `docs/i18n`, kuma layin harshe a saman kowane README ana ƙirƙirar shi da `npm run readme-langs`.
+
+Ka ga kuskure a harshenka? Pull request da ke gyara ƴan layuka shine gudummawa mafi amfani. Duba [docs/TRANSLATING.md](../TRANSLATING.md) don tsarin fayil, umarnin da aka shirya don fassarar na'ura da rubutun tabbatarwa.
+
+Mai shigar da kansa yana samuwa a Turanci da Rashanci; manhajar tana cikin duk harsuna. Rubutun da Windows ba shi da font ɗin tsarin don su (da wuya) suna komawa ga maye gurbin font ɗin Windows kansa.
 
 ## Tsarin aiki
 
 ```
-src/                    Frontend na React + TypeScript
-  components/           Dakin karatu, allon daki-daki, saituna, ...
-  locales/              fayilolin fassara (JSON guda ɗaya a kowane yare)
-  i18n-core.ts          lodawa da binciken yare
-  store.ts              halin aikace-aikacen (zustand)
-src-tauri/              Backend na Rust (Tauri 2)
-  src/lib.rs            bayanan wasa, hanyoyin decoy, tire
-  stub/stub.rs          shirin maye gurbi da aka saka
-scripts/                rubutun mataimaka (inganta yanki)
-docs/                   jagorar fassara, hotunan allo
+src/                    frontend na React + TypeScript
+  components/           ɗakin karatu, bayanan wasa, yana gudana, saituna, Lab, UI na gama gari
+  locales/              fayilolin fassara (JSON ɗaya ga kowane harshe)
+  api.ts                kira mai nau'i zuwa backend ɗin Rust
+  i18n-core.ts          lodawa harshe a hankali da neman rubutu
+  store.ts              yanayin manhajar (zustand)
+  mock.ts               mock backend don aiki a kan UI a burauza
+src-tauri/              backend ɗin Rust (Tauri 2)
+  src/lib.rs            katalog ɗin wasa, rayuwar mai maye gurbin, tray, lokaci mai wayo, CLI
+  src/update.rs         sabuntawa da aka sanya hannu, mataimakin sabuntawa mai ɗauka da dawo da shi
+  stub/stub.rs          shirin maye gurbin da ake sakawa
+  build.rs              yana gina stub ɗin da rustc na yau da kullum
+  windows/              zanen NSIS da ƙugiyoyin mai shigarwa
+scripts/                mataimakan saki, siga, harshe da README
+docs/                   jagororin fassara/saki, hotunan allo, README da aka fassara
 ```
 
 ## Sirri
 
-- Decoy yana amfani da hanyar sadarwa ne kawai don saukar da jerin abubuwan ganowa na Discord na fili (a farkon farawa, sannan aƙalla sau ɗaya a rana ko lokacin da kuka danna sabuntawa) kuma, don nunawa, gumakan wasa da zane-zane daga CDN na jama'a na Discord.
-- Ba ya karantawa, adanawa ko aika token ɗinku na Discord ko kowane bayanan asusu, kuma ba ya magana da abokin ciniki na Discord.
-- Ana adana saituna (abubuwan da aka fi so, yare, tsawon lokaci) a cikin ma'ajiyar WebView ta app; ma'ajiyar jerin wasannin da fayilolin decoy na wucin gadi suna zaune a cikin `%LOCALAPPDATA%\app.decoy.desktop`.
-- Babu bincike (analytics), babu rahoton faɗuwa, babu asusu.
+- Decoy yana amfani da hanyar sadarwa don sauke jerin gano na jama'a na Discord kawai (a farkon farawa, da kuma daga baya idan manhajar ta loda jerin kuma kwafin ajiya ya wuce kwana ɗaya, ko idan ka danna *Sabunta bayanan*), don nuna gumakan wasa da zane daga CDN na jama'a na Discord, da neman sabuntawa a cikin sakewar GitHub na wannan ajiya (a farawa da kowane awa 6 idan *Sabuntawa ta atomatik* a kunne, ko idan ka danna *Duba yanzu*; ana duba fayilolin sabuntawa da sa hannu kafin a shigar da komai).
+- Ba ya taɓa token ɗinka ko asusun Discord. Lokaci mai wayo yana karanta fayil ɗin gida ɗaya, log ɗin Discord kansa (`%APPDATA%\discord\logs\renderer_js.log`, har da nau'ikan PTB/Canary), kawai don ganin layukan da ke faɗin wane wasa Discord ke nunawa. Babu abin da ake adanawa ko aikawa daga wannan fayil. Kashe *Lokaci mai wayo* a Saituna kuma Decoy ba zai taɓa buɗe shi ba.
+- Ana rubuta kurakurai a cikin `decoy.log` na gida a babban fayil ɗin bayanai na manhajar (`%LOCALAPPDATA%\app.decoy.desktop` don kwafin da aka shigar, `data` kusa da `decoy.exe` don mai ɗauka). Idan ya wuce kusan 512 KB, ana canza tsohon fayil ɗin zuwa `decoy.log.old` kuma sabon ya fara. Log ɗin yana ɗauke da saƙonnin kuskure na Decoy kansa masu hatimin lokaci kawai — ba abin da ke cikin log ɗin renderer na Discord ba — kuma ba a taɓa loda shi ba.
+- Ana adana saituna (abubuwan da aka fi so, harshe, tsawon lokaci) a cikin ma'ajiyar WebView na manhajar; ajiyar jerin wasa, fayilolin maye gurbin na wucin gadi da `decoy.log` suna cikin `%LOCALAPPDATA%\app.decoy.desktop` (ko `data` kusa da exe ɗin mai ɗauka).
+- Babu nazari, babu rahoton faɗuwa, babu asusu.
 
 ## Sanannun iyakoki
 
-- Discord na iya canza yadda ganowa ke aiki a kowane lokaci. Idan decoy ya daina gane shi, da fatan za a buɗe matsala (issue).
-- Wasu ayyukan suna buƙatar fiye da tsari mai gudana (misali kasancewa a cikin wani ƙwarewa na dandalin wasa). Decoy yana yin koyi da tsarin ne kawai.
-- Ba za a iya gano shigarwar da ba su da fayiloli masu aiwatarwa a cikin jerin Discord ba.
-- Manhajar tsaro a wasu lokuta tana sanya tuta a kan ƙananan fayiloli masu aiwatarwa marasa sa hannu waɗanda ke zaune ba tare da aiki ba a ƙwaƙwalwar ajiya. Decoy shine buɗaɗɗen tushe kuma an gina shi daga `src-tauri/stub/stub.rs`; zaku iya haɗa shi da kanku.
+- Discord na iya canza yadda ake ganowa a kowane lokaci. Idan ba a gane mai maye gurbin ba, buɗe issue.
+- Lokaci mai wayo ya dogara da abin da Discord ke rubutawa a log ɗinsa, kuma Discord yana yin log ɗin wasan da yake nunawa a yanzu kawai. Idan ba zai iya tabbatar da mai maye gurbin cikin daƙiƙa 90 ba, Decoy yana fara kirgawa duk da haka; idan babu log, kirgawa yana farawa nan take. Rukunan Lab ba sa amfani da shi.
+- **Masu maye gurbin da yawa a lokaci ɗaya na iya cutar da Discord kanta.** Discord yana bin diddigin da ba da rahoton kowane wasan da ya gano, don haka kowane mai maye gurbin yana ɗaukar aiki ga Discord kuma. Wani lokaci, masu maye gurbin 5,000 da aka fara tare sun tura renderer ɗin Discord sama da 10 GB RAM kuma cikin maimaita faɗuwa kowane daƙiƙa 30, wanda ya tafi ne kawai bayan an sake saita bayanansa na gida. Don haka ɓoyayyen Lab yana fara masu maye gurbin sannu-sannu, yana barin aƙalla 1,000 ta tsohuwa, yana nuna amfani da ƙwaƙwalwar Discord kai tsaye kuma yana tsayar da kowane mai maye gurbin idan wannan ƙwaƙwalwar ta yi tsalle. Kayan tsaro ne, ba tabbaci ba; buɗe manyan lambobi a kan haɗarinka. Windows kanta na iya ƙin ƙirƙirar ƙarin tagogi bayan wasu dubbai.
+- **Sabuntawar da za a iya ɗauka suna buƙatar izinin rubutu** zuwa babban fayil ɗin da ke ɗauke da `decoy.exe`. Mai taimako yana maye gurbin fayil ɗin aiwatarwa bayan Decoy ya fita kuma yana sake gwadawa idan an kulle na ɗan lokaci har zuwa minti ɗaya, amma software na rigakafin ƙwayoyin cuta na iya hana maye gurbin. Ana nuna gazawa a cikin akwatin saƙo; ana adana tsohon exe a matsayin kwafin dawowa guda ɗaya `decoy.exe.old`, kuma mai taimako yana ƙoƙarin sake farawa da shi.
+- Wasu ayyuka suna buƙatar fiye da tsarin da ke gudana (misali kasancewa cikin wani ƙwarewa na musamman na dandalin wasa). Decoy yana kwaikwayon tsarin kawai.
+- Shigarwar da ba su da fayilolin aiwatarwa a jerin Discord ba za a iya gano su ba.
+- Software na tsaro wani lokaci yana nuna ƙananan fayilolin aiwatarwa marasa sa hannu waɗanda ke zaune a kwance a ƙwaƙwalwa. Mai maye gurbin buɗaɗɗen tushe ne kuma an gina shi daga `src-tauri/stub/stub.rs`; za ka iya gina shi da kanka.
+
+### Idan Discord ya taɓa makale (amfani da ƙwaƙwalwa mai yawa, faɗuwa akai-akai)
+
+Wannan shine ya gyara shi bayan abin da ya faru da masu maye gurbin 5,000, kuma ana iya dawo da shi domin ba a share komai ba:
+
+1. Tsayar da duk masu maye gurbin a Decoy (ko rufe shi) kuma fita daga Discord gaba ɗaya, har daga tray ɗin tsarin.
+2. A cikin `%APPDATA%\discord`, canza sunan manyan fayilolin `Local Storage` (kuma, idan bai isa ba, `module_data`, `Session Storage` da `Cache`) zuwa wani abu kamar `Local Storage.bak`.
+3. Sake buɗe Discord. Wataƙila za ka sake shiga. Kada ka mayar da manyan fayilolin `.bak`; za ka iya share su da zarar Discord ya daidaita.
 
 ## Gudummawa
 
-Ana maraba da rahotannin kurakurai, ra'ayoyi da fassarori. Da fatan za a karanta [CONTRIBUTING.md](../../CONTRIBUTING.md) da farko.
+Ana maraba da rahoton kuskure, ra'ayoyi da fassarori. Da fatan ka fara karanta [CONTRIBUTING.md](../../CONTRIBUTING.md).
 
 ## Gargaɗi
 
-Ana ba da Decoy "kamar yadda yake" don dalilai na sirri, ilimi da gwaji. Yin koyi da wasan da ke gudana na iya keta Sharuɗɗan Sabis na Discord ko na mawallafin wasan, kuma yana iya haifar da mataki a kan asusunku. Kai kaɗai ne ke da alhakin yadda kake amfani da shi. "Discord" da duk sunayen wasanni da tambari alamun kasuwanci ne na masu su kuma ana amfani da su anan ne kawai don gano software ɗin da suke komawa zuwa gare ta.
+Ana ba da Decoy "yadda yake" don dalilai na sirri, ilimi da gwaji. Kwaikwayon wasa da ke gudana na iya karya Sharuɗɗan Sabis na Discord ko na mai wallafa wasan, kuma yana iya haifar da mataki a kan asusunka. Kai kaɗai ne ke da alhakin yadda kake amfani da shi. "Discord" da duk sunayen wasanni da tambura sunayen kasuwanci ne na masu su, kuma ana amfani da su a nan kawai don gane software ɗin da suke nufi.
 
 ## Lasisi
 

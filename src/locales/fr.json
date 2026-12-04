@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} jeux ont désormais des fichiers exe : {names}",
   "toast.refreshAdded": "Base mise à jour : +{n} nouveaux jeux",
   "toast.refreshUpToDate": "La base de données est déjà à jour",
+  "toast.langError": "Impossible de passer la langue à {lang}.",
   "nav.lab": "Labo",
   "lab.title": "Labo",
   "lab.subtitle": "Un onglet secret : lance plusieurs leurres à la fois.",

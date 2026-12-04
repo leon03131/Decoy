@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} ойында exe файллар сых килділер: {names}",
   "toast.refreshAdded": "База нааҷыланды: +{n} наа ойын",
   "toast.refreshUpToDate": "База амды нааҷы",
+  "toast.langError": "Тілді {lang} тіліне алыстырып полбады.",
   "nav.lab": "Лаборатория",
   "lab.title": "Лаборатория",
   "lab.subtitle": "Чазырығ вкладка: пір туста кӧп заглушка сығарча.",

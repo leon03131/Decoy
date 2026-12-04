@@ -15,78 +15,87 @@
 
 # Decoy
 
-**Discord bir oyunun işlediğini sansın deyni küçük stand-in proțesslär.**
+**Discord'a bir oyunun işlediyni sandıran küçük yer tutucu proceslär.**
 
-![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-7c6cf6)
-![Built with](https://img.shields.io/badge/built%20with-Tauri%202%20%2B%20Rust-7c6cf6)
-![License](https://img.shields.io/badge/license-MIT-7c6cf6)
-
-<img src="../screenshots/library.jpg" width="860" alt="Bıldırkı oyunnarlan hem resimnerlän Decoy bibliotekası" />
+![Platforma](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-7c6cf6)
+![Yapıldı](https://img.shields.io/badge/built%20with-Tauri%202%20%2B%20Rust-7c6cf6)
+![Litsenziya](https://img.shields.io/badge/license-MIT-7c6cf6)
 
 </div>
 
-Decoy, bir oyunun exe adı altında pencereli, zararsız bir stand-in proțessini işlär durumda tutêr, ölä ki Discord-un oyun tanıma sistemi sizi o oyunu oynêêr gibi gösterer. Asıl oyunu hiç kurmaa yaki başlatmaa lääzım diil, bu üzerä diskinizdä büük fayllar er tutmêêr.
+Decoy, bir oyunun icra edilebilir faylının adı altında zararsız, pencereli bir yer tutucu prosesi işletir, böylece Discord'un oyun deteksiyonu sizi o oyunu oynuyor olarak gösterir. Gerçek oyunu hiçbir zaman kurmanız ya da başlatmanız gerekmez, bu yüzden diskınızda büyük bir şey kalmaz.
 
-O **Discord-un tanıyabildiği her oyunu** (yaklaşık 25.000 zapis) biler, çünkü Discord-un kendi açık tanıma dizimini okuyêr hem onu kendiliğindän eni tutêr.
+**Discord'un tanıyabildiyi her oyunu** bilir, çünkü Discord'un kendi açık deteksiya listesini okur ve onu kendi başına güncel tutar. Bu yazıldığı sırada bu, Windows icra edilebilir faylı bilinen yaklaşık 10.000 oyundur; sayı Discord'un listesi değiştikçe değişir.
 
 > [!WARNING]
-> İşleyän oyunu taklit etmää Discord-un Kullanış Şartlarına karşı gelebilir hem Decoy-u **kendi riskinizä** kullanırsınız.
-> Bu proyekt Discord Inc. şirketinä baalı diil, onun tarafından onaylanmadı yaki desteklenmedi. Bakınız [Cuvapçılıktan vazgeçmäk](#cuvapçılıktan-vazgeçmäk).
+> İşleyen bir oyunu taklit etmek Discord'un Kullanım Şartlarına aykırı olabilir ve Decoy'u **kendi riskinizle** kullanırsınız.
+> Bu proje Discord Inc. ile bağlı değildir, onun tarafından onaylanmamıştır ve ona bağlanmamıştır. Bakınız [Cuvapçılıktan vazgeçmäk](#cuvapçılıktan-vazgeçmäk).
 
 ## Özelliklär
 
-- **Discord-un tanıyabildiği hepsi şey.** Oyun dizimi Discord-un açık tanıma uç noktasından indiriler, lokal olarak keşlener hem her gün enilenir. Eni oyunnar hem eni eklenmiş exe faylları kendiliğindän görünür.
-- **Hızınıza uyan aaramak.** Binlärlän oyun arasında oyun adına yaki exe-yä görä tez aaramak, plitka yaki kompakt dizim görünüşü, biyenilännär hem “Bıldırkı” sırası.
-- **Bir basmak.** Oyunu seçin, exe faylını seçin (birdän çoksa), ne kadar vakit tutulacağını seçin hem başlatmaa basın. Geri sayım halkası hem bildiri vakit bitincä haber verer.
-- **Arkasında hiç bir iz bırakmêêr.** Bir decoy sade işlediği vakit yaşêêr: minik exe başlatılarkan yaratılar hem durdurularkan siliner. Çıkarkan hepsi şey durdurular, avariyadan kalan artıklar da bir dahaki başlatmada süpürüler.
-- **Sessiz.** Sistem tray-ında yaşêêr; decoy-ların kendisi için hiç bir pencere yaki görev paneli düümesi yok.
-- **Açık çevirilär.** İnterfeys sade JSON fayllarınnan yönetiler, bu üzerä eni dil eklemää sade bir fayldan ibarettir. İngiliz hem Rus dilleri içindädir.
-- **Konfidențiallık.** Esap yok, Discord tokeni yok, telemetriya yok. Bakınız [Konfidențiallık](#konfidențiallık).
+- **Discord'un tanıyabildiyi her şey.** Oyun listesi Discord'un açık deteksiya endpoint'inden indirilir ve yerel olarak keşlenir. Keş, app onu yüklediğinde kontrol edilir: bir günden eskiyse yeniden indirilir ve istediğiniz zaman *Veri tabanını güncelle* düğmesine basabilirsiniz. Yeni oyunlar ve icra edilebilir fayllar bu yenilemeden sonra görünür; app açıkken arka planda günlük bir taymer yoktur.
+- **Ayak uyduran arama.** Binlerce oyun arasında oyun adı ya da icra edilebilir fayl ile anında arama, ızgara ya da kompakt liste görünümü, favorilär ve bir "Son kullanılanlar" sırası.
+- **Oyununuzu bulur.** Gerçek bir kopya yaygın bir kütüphanede (Steam, Epic, Xbox ya da olağan bir Program Files klasörü) duruyorsa, detay paneli klasörü bulur ve *Oyun klasörünü aç* seçeneğini sunar. Bu sadece bir kolaylıktır: yer tutucu oyun fayllarına hiçbir zaman ihtiyaç duymaz.
+- **Tek tık.** Bir oyun seçin, icra edilebilir faylı seçin (birkaç tane varsa), ne kadar tutulacağını seçin — 1'den 240'a kadar her tam dakika sayısı, varsayılan 16 — ve başlat'a basın. Bir geri sayım halkası ve bir bildirim süre dolduğunda size söyler.
+- **Akıllı taymer.** Discord yeni bir oyunu genellikle yaklaşık 15 saniyede fark eder, ama bir dakikaya kadar sürebilir. Discord'un yerel logu mevcut olduğunda, geri sayım o log yer tutucuyu gösterdiğinde başlar; Discord 90 saniye içinde onaylamazsa geri sayım yine de başlar. Discord logu yoksa geri sayım hemen başlar. Varsayılan süre 16 dakikadır: tipik bir "15 dakika oyna" görevi için 15 artı bir dakika marj.
+- **Arkasında hiçbir şey bırakmaz, asla takılıp kalmaz.** Bir yer tutucu sadece işlerken vardır: küçük exe başlatmada oluşturulur ve durdurmada silinir. Yer tutucular Decoy'dan daha uzun yaşayamaz: o kapanınca, çökünce ya da Task Manager'dan öldürülünce kendileri çıkarlar ve geriye kalan her şey bir sonraki açılışta süpürülür.
+- **Kendini güvenli bir şekilde günceller.** Yeni sürümler GitHub'da bulunur, arka planda indirilir ve siz onayladığınızda kurulur. Her güncelleme önce dijital bir imzaya karşı kontrol edilir. Taşınabilir kopyalar yeni bir `decoy.exe` hazırlar ve doğrular, önceki exe'yi tek bir `decoy.exe.old` geri dönüş kopyası olarak tutar ve Decoy çıktıktan sonra bir yardımcının yürütülebilir dosyayı atomik olarak değiştirmesine izin verir; yardımcı geçici bir dosya kilidi durumunda bir dakikaya kadar yeniden dener. Değiştirme başarısız olursa yardımcı hatayı gösterir ve önceki exe'yi yeniden başlatmaya çalışır; kurulu kopyalar imzalı yükleyiciyi çalıştırır.
+- **Sessiz.** Sistem tepsisinde yaşar, yer tutucuların kendisi için pencere ya da görev çubuğu düğmesi yoktur.
+- **178 dil konuşur.** Arayüz ve bu README 170+ dile, sağdan sola yazılanlar dahil, çevrilmiştir. Neredeyse tamamı makine çevirisidir, bu yüzden düzeltmeler çok memnuniyetle karşılanır. Bir dil eklemek tek bir JSON faylıdır ve app sadece seçtiğiniz dili yükler.
+- **Özel.** Hesap yok, Discord tokeni yok, telemetri yok. Küçük bir yerel hata logu bilgisayarınızdan asla çıkmaz. Bakınız [Konfidențiallık](#konfidențiallık).
 
 ## Ekran resimneri
 
 <table>
   <tr>
-    <td width="50%"><img src="../screenshots/search.jpg" alt="Hepsi oyunnarda tez aaramak" /><br /><sub>Discord-un tanıyabildiği hepsi oyunnarda <b>Tez aaramak</b></sub></td>
-    <td width="50%"><img src="../screenshots/running.jpg" alt="Geri sayım halkalı işleyän bir decoy" /><br /><sub><b>Bir basmak.</b> Geri sayım decoy-un ne kadar vakti kaldığını gösterer</sub></td>
+    <td width="50%"><img src="../screenshots/library.jpg" alt="Son oyunlar ve görsellerle Decoy kütüphanesi" /><br /><sub><b>Kütüphane</b> görseller, favorilär ve Son kullanılanlar sırası ile</sub></td>
+    <td width="50%"><img src="../screenshots/search.jpg" alt="Tüm oyunlarda anında arama" /><br /><sub><b>Anında arama</b> Discord'un tanıyabildiyi her oyun arasında</sub></td>
   </tr>
   <tr>
-    <td width="50%"><img src="../screenshots/favorites.jpg" alt="Biyenilännär" /><br /><sub>En çok kullandığınız oyunnar için <b>Biyenilännär</b></sub></td>
-    <td width="50%"><img src="../screenshots/settings.jpg" alt="Dil seçicili Kurulumnar" /><br /><sub>Dil seçicisi hem adetteki vakit bulunêr <b>Kurulumnar</b></sub></td>
+    <td width="50%"><img src="../screenshots/running.jpg" alt="Geri sayım halkası ile işleyen bir yer tutucu" /><br /><sub><b>Tek tık.</b> Bir geri sayım yer tutucunun ne kadar kaldığını gösterir</sub></td>
+    <td width="50%"><img src="../screenshots/favorites.jpg" alt="Favorilär" /><br /><sub><b>Favorilär</b> en çok kullandığınız oyunlar için</sub></td>
   </tr>
 </table>
 
 ## Nasıl işleyer
 
-1. Discord, kompyuterinizdä işleyän proțesslerä bakıp onların exe adlarını açık bir dizimlän (`/api/v9/applications/detectable`) karşılaştırarak sizin bir oyun oynadığınıza karar verer.
-2. Decoy bu dizimi indirer hem seçtiğiniz oyun için dizimdeki exe adını kullanarak (örnein `.../cod26-cod.exe`) küçük bir stand-in programını (yaklaşık 120 KB, Rust dilindä yazılmış hem Decoy içinä gömülmüş) geçici bir klasörä kopiyalêêr.
-3. Stand-in, ekrandan pek uzaa erleştirilmiş bir üst düzey pencereye saabi olmaktan başka hiç bir şey yapmêêr, siz onu hiç görmeersiniz. Discord sade bir penceresi olan proțessleri tanıyêr, bu sebeptän da pencereli olmayan proțesslär hesaba alınmêêr.
-4. Yaklaşık 15 saniyedä Discord oyunu sizin şindiki zanaatınız gibi gösterer.
-5. Taymer bitincä yaki durdura basınca Decoy proțessi bitirer hem faylı siler. Bir Windows iş obyekti (job object), Decoy çöksä bilä decoy-ların Decoy-lan barabar ölmesini garanti eder.
+1. Discord, bilgisayarınızda işleyen proseslere bakarak ve onların icra edilebilir fayl adlarını açık bir listeyle karşılaştırarak bir oyun oynadığınıza karar verir (`/api/v9/applications/detectable`).
+2. Decoy o listeyi indirir ve seçtiğiniz oyun için küçük bir yer tutucu programı (yaklaşık 120 KB, Rust ile yazılmış ve Decoy'a gömülmüş) bir kez geçici bir klasöre yazar. Her yer tutucu, listedeki icra edilebilir fayl adı altında o kopyaya bir sabit bağdır, örneğin `.../cod26-cod.exe`. Sabit bağ oluşturamayan — ya da bağ sınırına ulaşan — dosya sistemleri normal bir kopya alır, yani bu bir yer tasarrufudur, zorunluluk değil.
+3. Yer tutucu, ekranın çok dışına park edilmiş tek bir üst düzey pencereye sahip olmaktan başka hiçbir şey yapmaz, böylece onu asla görmezsiniz. Decoy algılama için bilerek küçük, pencereli bir süreç kullanır.
+4. Discord oyunu genellikle yaklaşık 15 saniye içinde mevcut aktiviteniz olarak gösterir, ama bir dakikaya kadar sürebilir. *Akıllı taymer* açıkken ve bir Discord logu varsa, Decoy o anı Discord'un kendi yerel logunda görür ve geri sayımı o zaman başlatır. 90 saniye sonra başlatmaya geri döner ve log yoksa hemen başlar.
+5. Taymer bittiğinde ya da durdurmaya bastığınızda, Decoy prosesi bitirir ve faylı siler. Yer tutucular ebeveynlerinin proses kimliği ile başlatılır ve o proses gittiğinde kendileri çıkarlar; ayrıca bir Windows job nesnesinde otururlar ve Decoy açılışta artıkları süpürür. Böylece Decoy kapandıktan sonra, sebebi ne olursa olsun, hiçbir yer tutucu işler durumda kalamaz.
 
 ## Kurmak
 
 [Releases](../../../../releases) sayfasından birini seçin:
 
-| İndirmää | Neyä görä |
+| İndirme | İçin |
 |---|---|
-| `Decoy_x.y.z_x64-setup.exe` | **Kurucu.** Kullanıcı başına kurulur, administrator hakları istemeer, Başlat menüsü zapisi hem sökücü program ekler. |
-| `Decoy_x.y.z_x64-portable.zip` | **Portativ.** İstediğiniz erä çıkarın hem `decoy.exe` faylını çalıştırın. Hepsi data onun yanındaki `data` klasöründä kalır, kullanıcı profilinizä hiç bir şey yazılmêêr. Çıkarmaa deyni klasörü silmää yeter. |
+| `Decoy_x.y.z_x64-setup.exe` | **Kurucu.** Kullanıcı başına, yönetici hakkı gerekmez, Başlat menüsü girdisi ve kaldırıcı ekler. |
+| `Decoy_x.y.z_x64-portable.zip` | **Taşınabilir.** Herhangi bir yere açın ve `decoy.exe` çalıştırın. Tüm veriler yanındaki `data` klasöründe kalır, kullanıcı profilinize hiçbir şey yazılmaz. Kaldırmak için klasörü silin. |
 
-İndirilmiş faylı `SHA256SUMS.txt` faylınnan yoklayın (PowerShell-dä `Get-FileHash <file>`).
+İndirmeyi `SHA256SUMS.txt` ile doğrulayın (PowerShell'de `Get-FileHash <file>`).
 
-Windows SmartScreen tanınmayan tipograf bildirisi gösterebilir, çünkü yığımnar kod imzalı diil; yığıma inanırsanız *More info → Run anyway* (*Taa çok bilgi → Gene da çalıştır*) seçin.
+Windows SmartScreen, build'ler kod imzalı olmadığı için bilinmeyen bir yayıncı hakkında uyarabilir; build'e güveniyorsanız *Daha fazla bilgi → Yine de çalıştır* seçeneğini seçin.
 
-Lääzımnıqlar: Windows 10 yaki 11 (64-bit) WebView2 runtime-lan barabar (Windows 11-dä hem son Windows 10 enilemelerindä bar).
+Gereksinimler: Windows 10 ya da 11 (64-bit) ve WebView2 runtime (Windows 11 ile son Windows 10 güncellemelerinde zaten var).
 
 ## Kullanış
 
-1. **Biblioteka** açın hem oyunu aarayın, yaki istediginiz erdän `Ctrl` + `K` basın.
-2. Bir oyuna basın. Saa panelda proțessi hem kaç minuta tutulacağını seçin (Discord görevleri adettä 15 istär).
-3. **Decoy başlatmaa** basın. Birkaç saniyedän sora Discord oyunu gösterecek.
-4. Onu **İşleyän** altında izleyin, istediginiz vakit birini yaki hepsini durdurun, yaki Decoy-u sade tray-da bırakın.
+1. **Kütüphane**'yi açın ve bir oyun arayın ya da her yerden `Ctrl` + `K` basın.
+2. Bir oyuna tıklayın. Sağdaki panelde prosesi ve kaç dakika tutulacağını seçin. **1 ile 240** arasındaki her tam sayı olur; varsayılan **16**'dır, 15 değil: görevler 15 dakika oyun ister, ama Discord'un yeni bir oyunu fark etmesi bir dakikaya kadar sürebilir, bu yüzden tam 15 yeterli değildir.
+3. **Yer tutucuyu başlat** düğmesine basın. Discord oyunu genellikle yaklaşık 15 saniye içinde gösterir. Bir Discord logu varsa, Decoy Discord onaylayana kadar halka döner, sonra geri sayar; log yoksa geri sayım hemen başlar. 90 saniye içinde onay gelmezse geri sayım yine de başlar.
+4. Onu **İşleyir** altında izleyin, istediğiniz zaman birini ya da hepsini durdurun veya Decoy'u tepside bırakın.
 
-Discord zapislärindä taa exe faylı olmayan oyunnar adettä saklıdır (onlar tanınamaz). Onları görmää deyni *Exe-siz oyunnarı göstermää* açın; dizim her gün enilenir, bu üzerä Discord bir proțess ekledii gibi hazır olacêklar.
+Decoy oyunun kurulu bir kopyasını yaygın bir kütüphanede bulursa, panel ayrıca **Oyun klasörünü aç** seçeneğini sunar. Bu sadece bir kolaylıktır; Discord'un tanıdığı şey oyun faylları değil, prosesin adıdır.
+
+Discord girdisinde henüz icra edilebilir fayl olmayan oyunlar varsayılan olarak gizlidir (tanınamazlar). Onları görmek için *Exe'siz oyunları göster* seçeneğini açın. Liste, app onu yüklediğinde ve keş bir günden eskiyse ya da *Veri tabanını güncelle* düğmesine bastığınızda yenilenir; yenilemeden sonra Discord'un o zamandan beri icra edilebilir fayl verdiği oyunlar kullanılabilir olur.
+
+### Lab: aynı anda çok oyun
+
+Gizli bir **Lab** sekmesi vardır (*Ayarlar*'a hızlıca on kez dokunun). Sadece kaç oyunun başlatılacağını seçersiniz; oyunların kendisi **alfabetik sırayla**, parti parti gider: 100 başlatın, sonra bir 100 daha, ve sonraki parti öncekinin son oyunundan hemen sonra devam eder. Decoy konumu açılışlar arasında hatırlar, ne kadar ilerlediğinizi gösterir (*Şu ana kadar: M'den N*) ve bir *Baştan başla* düğmesi vardır. Zaten işleyen oyunlar atlanır ve listenin sonunda başa döner.
+
+Başlatılamayan bir oyun sınırlı sayıda yeniden denenir ve sonra oturum için park edilir, böylece normal alfabetik partileri geciktiremez; yeniden denemeler bir partinin yalnızca sınırlı bir bölümünü kullanır. *Baştan başla* konumu, yeniden deneme sırasını ve park edilmiş oyunları temizler. Stop All — Lab'de, *İşleyir* sayfasında veya sistem tepsisinden — hâlâ başlayan bir partiyi iptal eder ve yeni bir parti bu durma bitene kadar bekler. Discord'u koruyan sınırlar için aşağıdaki *Belli kısıtlamalar* bölümüne bakın.
 
 ### Komanda satırı
 
@@ -94,71 +103,105 @@ Discord zapislärindä taa exe faylı olmayan oyunnar adettä saklıdır (onlar 
 decoy.exe --launch "<executable path from the Discord list>" [minutes]
 ```
 
-Bir decoy-u tez başlatêr, örnein `decoy.exe --launch "robloxplayerbeta.exe" 15`.
+Bir yer tutucuyu hemen başlatır, örneğin `decoy.exe --launch "robloxplayerbeta.exe"` (16 dakika) ya da `decoy.exe --launch "robloxplayerbeta.exe" 30`. `minutes` isteğe bağlıdır: varsayılan **16**, kabul edilen aralık **1–240**. Decoy zaten işliyorsa komut o örneğe verilir, böylece ikinci bir kopya ya da tepsi simgesi başlamaz; işleyen örnek yer tutucuyu başlatır.
 
 ## Kaynak koddan toplamaa
 
-Ön koşullar: [Node.js](https://nodejs.org) 20+, stabil [Rust](https://rustup.rs) alet takımı (MSVC target) Visual Studio C++ toplama aletlerinnän barabar, hem WebView2 runtime.
+Gereksinimler: [Node.js](https://nodejs.org) `^20.19.0 || >=22.12.0` (`package.json`'daki aralık), kararlı [Rust](https://rustup.rs) araç zinciri (MSVC hedefi), Visual Studio C++ build araçları ve WebView2 runtime.
 
 ```bash
 git clone https://github.com/leon03131/Decoy.git
 cd Decoy
 npm install
 
-npm run tauri dev      # run in development mode with hot reload
-npm run tauri build    # produce the installer in src-tauri/target/release/bundle/nsis
+npm run tauri dev      # sıcak yeniden yükleme ile geliştirme modunda çalıştır
+npm run build:local    # güncelleyici artifaktları olmadan yerel NSIS kurucu oluştur -> src-tauri/target/release/bundle/nsis
 ```
 
-Faydalı yoklamalar:
+`npm run build:local` sadece güncelleyici artifaktlarının (`.sig` güncelleme imzalarının) oluşturulmasını kapatır. App'e gömülü güncelleyici etkin kalır ve resmî açık anahtara güvenir, bu yüzden resmî bir sürüm yerel olarak derlenmiş bir kopyayı değiştirebilir. Kendi build'inizi korumak için *Otomatik güncellemeler*'i kapatın ve resmî bir sürüm için *Şimdi kontrol et*, *İndir* ya da *Yeniden başlat ve güncelle* seçeneklerini kullanmayın.
+
+`npm run tauri build` ayrıca sürümler için kullanılan imzalı güncelleme fayllarını oluşturur ve bu yüzden bakıcının imza anahtarına ihtiyaç duyar (bakınız [docs/RELEASING.md](../RELEASING.md)).
+
+Faydalı kontroller (CI'nin çalıştırdığı başlıcaları):
 
 ```bash
-npm run check-locales  # validate every translation file against ru.json
-npx tsc --noEmit       # type-check the frontend
+npm run check-locales              # dil fayllarını ru.json'a karşı doğrula; eksik anahtarlar uyarıdır
+npm run check-locales -- --strict  # eksik çevirilerde de başarısız ol
+npm run check-readmes              # README dil çubuklarını, bağlantıları ve resimleri doğrula
+npm run build                      # tip kontrolü ve frontend'i paketle
+cargo fmt --manifest-path src-tauri/Cargo.toml -- --check
+cargo clippy --manifest-path src-tauri/Cargo.toml -- -D warnings
 cargo check --manifest-path src-tauri/Cargo.toml
+# decoy stub bir Cargo hedefi değildir, bu nedenle yukarıdaki fmt/clippy/check onu kapsamaz
+rustfmt --edition 2021 --check src-tauri/stub/stub.rs
+rustc --edition 2021 -D warnings --emit=metadata -o "$TEMP/decoy-stub-check.rmeta" src-tauri/stub/stub.rs
 ```
 
-Notlar: decoy exe faylı `src-tauri/build.rs` tarafından düz `rustc` ilän `src-tauri/stub/stub.rs` üstündän toplanêr hem sora uygulama içinä gömüler. Frontend sade bir brauzerdä işleyerkän (`npm run dev`), UI üstündä çalışmaa kolaylaştıran küçük bir mock backend (`src/mock.ts`) kullanılêr.
+Ayrı bir birim ya da UI test takımı yoktur; bu kontroller ve app'in elle çalıştırılması bir değişikliğin doğrulanma yoludur. Doğrudan `rustfmt` ve `rustc` komutları yalnızca stub üzerinde çalışırken gereklidir; depo dışında geçici bir `.rmeta` yazarlar.
+
+Notlar: yer tutucu exe `src-tauri/build.rs` tarafından `src-tauri/stub/stub.rs`'den düz `rustc` ile derlenir ve sonra app'e gömülür. Frontend düz bir tarayıcıda çalıştığında (`npm run dev`), küçük bir mock backend (`src/mock.ts`) kullanılır; bu, arayüz üzerinde çalışmak için kullanışlıdır. Gerçek backend ile aynı durdurma yaşam döngüsünü yayar; Stop All ve simüle edilen kurulum için de: `run-stopping` (benzersiz durdurma id'si, yinelenen heartbeat) → `run-stopped` yalnızca gerçekten ölmüş çalışmalar için (anahtar başına veya yalnızca her şey durduğunda `*`) → `run-stop-settled` aynı id ile bariyerin terminali olarak, bazı süreçler durdurulamasa bile. Lab durdurma bariyerini `run-stop-settled` ile bırakır, `run-stopped` ile değil.
 
 ## Çevirilär
 
-İnterfeys metinneri [`src/locales`](../../src/locales) klasöründä, herbir dil için bir JSON faylı olarak bulunêr (`en.json`, `ru.json`, ...). Dil eklemää bir fayl eklemää demektir; kod diişmesi lääzım diil. Fayl formatı, maşina çevirisi için hazır prompt hem kontrol skripti için [docs/TRANSLATING.md](../TRANSLATING.md) faylına bakın. Bu README-nin çevirileri `docs/i18n/README.<code>.md` içine gider.
+Arayüz metinleri [`src/locales`](../../src/locales) içindedir, her dil için bir JSON faylı (`en.json`, `ru.json`, ...). Bir dil eklemek bir fayl eklemek demektir; kod değişikliği yok. Bu README'nin çevirileri `docs/i18n` içindedir ve her README'nin en üstündeki dil çubuğu `npm run readme-langs` ile oluşturulur.
+
+Kendi dilinizde bir hata mı gördünüz? Birkaç satırı düzelten bir pull request en faydalı katkıdır. Fayl biçimi, makine çevirisi için hazır komutlar ve doğrulama betikleri için [docs/TRANSLATING.md](../TRANSLATING.md) bölümüne bakın.
+
+Kurucunun kendisi İngilizce ve Rusça olarak mevcuttur; app tüm dillerde. Windows'un sistem fontu olmayan yazılar (çok nadir) Windows'un kendi font değiştirmesine geri döner.
 
 ## Proyekt düzeni
 
 ```
 src/                    React + TypeScript frontend
-  components/           Library, detail panel, settings, ...
-  locales/              translation files (one JSON per language)
-  i18n-core.ts          language loading and lookup
-  store.ts              application state (zustand)
+  components/           kütüphane, oyun detayları, işleyir, ayarlar, Lab, paylaşılan UI
+  locales/              çeviri faylları (her dil için bir JSON)
+  api.ts                Rust backend'e tipli çağrılar
+  i18n-core.ts          tembel dil yükleme ve metin arama
+  store.ts              app durumu (zustand)
+  mock.ts               tarayıcıda UI üzerinde çalışmak için mock backend
 src-tauri/              Rust backend (Tauri 2)
-  src/lib.rs            game database, decoy processes, tray
-  stub/stub.rs          the stand-in program that gets embedded
-scripts/                helper scripts (locale validation)
-docs/                   translating guide, screenshots
+  src/lib.rs            oyun kataloğu, yer tutucu yaşam döngüsü, tepsi, akıllı taymer, CLI
+  src/update.rs         imzalı güncellemeler, taşınabilir güncelleme yardımcısı ve kurtarma
+  stub/stub.rs          gömülen yer tutucu program
+  build.rs              stub'ı düz rustc ile derler
+  windows/              NSIS görselleri ve kurucu kancaları
+scripts/                sürüm, yayın, dil ve README yardımcıları
+docs/                   çeviri/yayın kılavuzları, ekran resimleri, çevrilmiş README'ler
 ```
 
 ## Konfidențiallık
 
-- Decoy șebekeyi sade Discord-un açık tanıma dizimini indirmää deyni (ilk başta, sora gündä en çok bir kerä yaki enilemää basarkan) hem, göstermäk için, Discord-un açık CDN-indän oyun nışannarını hem resimnerini almaa deyni kullanêr.
-- Discord tokeninizi yaki hiç bir akkaunt bilgisini okumêêr, saklamêêr hem yollamêêr, hem da Discord klientinnän konuşmêêr.
-- Kurulumnar (biyenilännär, dil, vakitlär) uygulamanın WebView deposunda lokal olarak saklanêr; oyun dizimi keşi hem geçici decoy faylları `%LOCALAPPDATA%\app.decoy.desktop` klasöründä bulunur.
-- Analitika yok, kaza raporları yok, akkaunt yok.
+- Decoy ağı sadece Discord'un açık deteksiya listesini indirmek (ilk açılışta ve sonra app listeyi yüklediğinde keşlenmiş kopya bir günden eskiyse ya da *Veri tabanını güncelle* düğmesine bastığınızda), Discord'un açık CDN'inden oyun simgeleri ve görselleri göstermek ve bu deponun GitHub sürümlerinde güncelleme aramak (açılışta ve *Otomatik güncellemeler* açıkken her 6 saatte, ya da *Şimdi kontrol et* düğmesine bastığınızda; güncelleme faylları kurulmadan önce imzaya karşı kontrol edilir) için kullanır.
+- Discord tokeninize ya da hesabınıza asla dokunmaz. Akıllı taymer tek bir yerel faylı, Discord'un kendi logunu (`%APPDATA%\discord\logs\renderer_js.log`, PTB/Canary varyantları da), sadece Discord'un hangi oyunu gösterdiğini söyleyen satırları görmek için okur. O fayldan hiçbir şey saklanmaz ya da bir yere gönderilmez. Ayarlar'da *Akıllı taymer*'i kapatın, Decoy onu asla açmaz.
+- Hatalar app'in veri klasöründeki yerel `decoy.log` dosyasına yazılır (kurulu kopya için `%LOCALAPPDATA%\app.decoy.desktop`, taşınabilir için `decoy.exe` yanındaki `data`). Yaklaşık 512 KB'ı geçince eski fayl `decoy.log.old` olarak yeniden adlandırılır ve yeni bir tane başlar. Log sadece Decoy'un kendi zaman damgalı hata mesajlarını içerir — asla Discord'un renderer logunun içeriğini — ve asla yüklenmez.
+- Ayarlar (favorilär, dil, süreler) app'in WebView deposunda yerel olarak saklanır; oyun listesi keşi, geçici yer tutucu faylları ve `decoy.log` `%LOCALAPPDATA%\app.decoy.desktop` (ya da taşınabilir exe yanındaki `data`) içindedir.
+- Analitik yok, çökme raporu yok, hesap yok.
 
 ## Belli kısıtlamalar
 
-- Discord tanıma metodunu istedii vakit diiştirebilir. Decoy tanınmamaa başlarsa, yalvarêrız bir problem (issue) açın.
-- Kimi zanaatlar işleyän bir proțess-tän taa çok şey istär (örnein bir oyun platformunun belli bir olayının içindä bulunmaa). Decoy sade proțessi taklit eder.
-- Discord dizimindä exe faylı olmayan oyunnar tanınamaz.
-- Güvenlik programnarı yufka oturên imzasız küçük exe fayllarını şüpheli olarak nışannayabilir. Decoy açık kaynaklıdır hem `src-tauri/stub/stub.rs` faylından toplanêr; kendiniz da toplayabilirsiniz.
+- Discord deteksiyonun nasıl çalıştığını istediği zaman değiştirebilir. Bir yer tutucu artık tanınmıyorsa lütfen bir issue açın.
+- Akıllı taymer Discord'un loguna yazdıklarına bağlıdır ve Discord sadece o anda gösterdiği oyunu loglar. Bir yer tutucuyu 90 saniye içinde onaylayamazsa, Decoy geri sayımı yine de başlatır; log yoksa geri sayım hemen başlar. Lab'deki partiler onu kullanmaz.
+- **Aynı anda çok sayıda yer tutucu Discord'un kendisine zarar verebilir.** Discord tanıdığı her oyunu izler ve bildirir, bu yüzden her yer tutucu Discord'a da iş yükü getirir. Bir kez, birlikte başlatılan 5.000 yer tutucu Discord'un renderer'ını 10 GB RAM'in üzerine ve her 30 saniyede bir çökme döngüsüne soktu; bu ancak yerel verileri sıfırlandıktan sonra geçti. Bu yüzden gizli Lab yer tutucuları kademeli başlatır, varsayılan olarak en fazla 1.000'e izin verir, Discord'un bellek kullanımını canlı gösterir ve o bellek sıçrarsa tüm yer tutucuları durdurur. Bu bir güvenlik ağıdır, garanti değil; daha yüksek sayıları açmak kendi riskinizdedir. Windows'un kendisi de birkaç binden sonra daha fazla pencere oluşturmayı reddedebilir.
+- **Taşınabilir güncellemeler `decoy.exe`'yi içeren klasöre yazma erişimi gerektirir.** Yardımcı, Decoy çıktıktan sonra yürütülebilir dosyayı değiştirir ve geçici bir kilit durumunda bir dakikaya kadar yeniden dener, ancak antivirüs yazılımı değiştirmeyi yine de engelleyebilir. Bir hata bir ileti kutusunda gösterilir; önceki exe tek `decoy.exe.old` geri dönüş kopyası olarak saklanır ve yardımcı onu yeniden başlatmaya çalışır.
+- Bazı aktiviteler işleyen bir prosesten fazlasını gerektirir (örneğin bir oyun platformunun belirli bir deneyiminin içinde olmak). Decoy sadece prosesi taklit eder.
+- Discord listesinde icra edilebilir faylı olmayan girdiler tanınamaz.
+- Güvenlik yazılımı bazen bellekte boşta duran küçük imzasız icra edilebilir faylları işaretler. Yer tutucu açık kaynaktır ve `src-tauri/stub/stub.rs`'den derlenir; kendiniz derleyebilirsiniz.
+
+### Discord bir gün takılırsa (muazzam bellek kullanımı, tekrar tekrar çökme)
+
+5.000 yer tutucu olayından sonra bunu düzelten şey buydu ve hiçbir şey silinmediği için geri alınabilir:
+
+1. Decoy'daki tüm yer tutucuları durdurun (ya da onu kapatın) ve Discord'dan tamamen çıkın, sistem tepsisinden de.
+2. `%APPDATA%\discord` içinde `Local Storage` klasörünü (ve yetmezse `module_data`, `Session Storage` ve `Cache`) `Local Storage.bak` gibi bir şeye yeniden adlandırın.
+3. Discord'u yeniden başlatın. Yeniden giriş yapmanız gerekebilir. `.bak` klasörlerini geri taşımayın; Discord kararlı olduğunda onları silebilirsiniz.
 
 ## Proyektä katılmaa
 
-Yannışlıklar için bildirilär, fikirler hem çevirilär hoş geldilär. Yalvarêrız ilkin [CONTRIBUTING.md](../../CONTRIBUTING.md) okuyun.
+Hata raporları, fikirler ve çeviriler memnuniyetle karşılanır. Lütfen önce [CONTRIBUTING.md](../../CONTRIBUTING.md) okuyun.
 
 ## Cuvapçılıktan vazgeçmäk
 
-Decoy kisisel, üürenmäk hem test etmäk niyetlerinnän "nasıl bar ölä" veriler. İşleyän oyunu taklit etmää Discord-un yaki oyun tipografının Kullanış Şartlarını bozabilir hem akkauntunuza karşı iş görmää getirebilir. Onu nasıl kullanırsınız sade siz cuvapçısınız. "Discord" hem hepsi oyun adları hem logoları saapilerinin ticarat markalarıdır hem burada sade anlatılan programmayı bildirmää deyni kullanılmıştır.
+Decoy kişisel, eğitim ve test amaçları için "olduğu gibi" sunulur. İşleyen bir oyunu taklit etmek Discord'un ya da oyunun yayıncısının Kullanım Şartlarını ihlal edebilir ve hesabınıza karşı işlem yapılmasına yol açabilir. Onu nasıl kullandığınızdan yalnızca siz sorumlusunuz. "Discord" ile tüm oyun adları ve logoları ilgili sahiplerinin ticari markalarıdır ve burada sadece atıfta bulundukları yazılımı tanımlamak için kullanılır.
 
 ## Lițenziya
 

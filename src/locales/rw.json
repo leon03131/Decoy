@@ -120,6 +120,7 @@
   "toast.refreshGained": "Imikino {n} yabonye amadosiye ya exe: {names}",
   "toast.refreshAdded": "Ububikoshingiro bwavuguruwe: +{n} imikino mishya",
   "toast.refreshUpToDate": "Ububikoshingiro buravuguruye busanzwe",
+  "toast.langError": "Ntibyashobotse guhindura ururimi mu {lang}.",
   "nav.lab": "Laboratwari",
   "lab.title": "Laboratwari",
   "lab.subtitle": "Ahadusanzwe hihishe: hatangiza decoy nyinshi icyarimwe.",

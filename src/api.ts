@@ -1,11 +1,40 @@
 import { invoke as tauriInvoke } from "@tauri-apps/api/core";
-import { mockInvoke } from "./mock";
+import { listen, type UnlistenFn } from "@tauri-apps/api/event";
+import { mockInvoke, mockListen } from "./mock";
 
 const inTauri = typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
 const invoke = <T>(cmd: string, args?: Record<string, unknown>): Promise<T> =>
   import.meta.env.DEV && !inTauri ? mockInvoke(cmd, args) : tauriInvoke<T>(cmd, args);
 
-export interface Exe {
+type Unlisten = () => void;
+
+/**
+ * Listens to a backend event through Tauri, or to the matching simulated event in the browser mock.
+ * The returned unsubscribe is safe to call before the async Tauri registration has resolved.
+ */
+export function onAppEvent<T>(event: string, handler: (payload: T) => void): Unlisten {
+  if (!inTauri) return import.meta.env.DEV ? mockListen(event, handler) : () => {};
+  let unlisten: UnlistenFn | null = null;
+  let disposed = false;
+  try {
+    void listen<T>(event, (e) => handler(e.payload))
+      .then((un) => {
+        if (disposed) un();
+        else unlisten = un;
+      })
+      .catch(() => {});
+  } catch {
+    return () => {};
+  }
+  return () => {
+    disposed = true;
+    const un = unlisten;
+    unlisten = null;
+    un?.();
+  };
+}
+
+interface Exe {
   name: string;
   launcher: boolean;
 }
@@ -22,7 +51,6 @@ export interface GamesPayload {
   games: Game[];
   fetchedMs: number;
   addedCount: number;
-  added: string[];
   gained: string[];
 }
 
@@ -42,10 +70,8 @@ export interface RunInfo {
   smart: boolean;
 }
 
-export interface UpdateInfo {
+interface UpdateInfo {
   version: string;
-  current: string;
-  notes: string | null;
   /** the files are already downloaded and verified */
   ready: boolean;
 }
@@ -69,8 +95,6 @@ export const api = {
   appInfo: () => invoke<{ version: string; portable: boolean; dataDir: string }>("app_info"),
   setTrayLabels: (show: string, stop: string, quit: string) => invoke<void>("set_tray_labels", { show, stop, quit }),
   openPath: (path: string) => invoke<void>("open_path", { path }),
-  openStubsDir: () => invoke<void>("open_stubs_dir"),
-  clearStubs: () => invoke<void>("clear_stubs"),
   findInstalled: (exes: string[]) => invoke<string | null>("find_installed", { exes }),
 };
 

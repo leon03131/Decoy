@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n}টা গেমে exe ফাইল পালে: {names}",
   "toast.refreshAdded": "ডাটাবেছ আপডেট হ'ল: +{n}টা নতুন গেম",
   "toast.refreshUpToDate": "ডাটাবেছ ইতিমধ্যে আপ-টু-ডেট হৈ আছে",
+  "toast.langError": "ভাষাটো {lang} লৈ সলনি কৰিব পৰা নগ'ল।",
   "nav.lab": "পৰীক্ষাগাৰ",
   "lab.title": "পৰীক্ষাগাৰ",
   "lab.subtitle": "এটা গোপন টেব: একেলগে বহুতো Decoy আৰম্ভ কৰে।",

@@ -11,155 +11,198 @@
 
 <div align="center">
 
-<img src="../../app-icon.png" width="96" alt="Decoy logosı" />
+<img src="../../app-icon.png" width="96" alt="Decoy logo" />
 
 # Decoy
 
-**Discord oyunnıñ çalışqanını tüşünsin dep qullanılğan kiçkene yer tutıcı ceryanlar.**
+**Дискордны оюн чалышкъаныны тюшюнмеге меджбур этеджек кичкене стенд-ин джерьянлары.** .
 
 ![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-7c6cf6)
 ![Built with](https://img.shields.io/badge/built%20with-Tauri%202%20%2B%20Rust-7c6cf6)
 ![License](https://img.shields.io/badge/license-MIT-7c6cf6)
 
-<img src="../screenshots/library.jpg" width="860" alt="Soñki oyunlar ve resimlerinen Decoy kitaphanesi" />
-
 </div>
 
-Decoy, oyunnıñ icra etilici fayl adı altında zararsız, pencereli yer tutıcı bir ceryannı çalışıp turğan vaziyette tuta; böyleliknen Discord-nıñ oyun tayin etüv hususiyeti sizni o oyunnı oynay dep bildire. Asıl oyunnı qurmaq ya da başlatmaq asıl kerek degil, şunıñ içün diskiñizde büyük fayllar saqlanmay.
+Decoy оюннынъ эда этильген ады алтында зарарсыз, пенджерели ер туткъан джерьянны чалышмакъта, шунынъ ичюн Discord оюн тапмасы сизни о оюнны ойнагъанынъыз акъкъында хабер эте. Акъикъий оюнны ич бир вакъыт ерлештирмек я да чалыштырмакъ керекмей, шунынъ ичюн дискинъизде буюк бир шей отурмай.
 
-Ul **Discord tayin ete bilgen er bir oyunnı** bile (teqriben 25 000 qayıt), çünki Discord-nıñ umumiy tayin etüv cedvelini oquy ve onı öz-özünden küncel tuta.
+О, **эр бир оюнны Дискорд тапып ола.** акъкъында биле, чюнки о, Discord-нынъ озь джемаат тапув джедвелини окъуй ве оны озь-озюнден земаневий тута. Бу макъалени язгъан вакъытта яни белли Windows иджра этиджи файлы олгъан 10 бинъге якъын оюн; ракъам Дискорднынъ джедвели денъишкен сайын денъише.
 
 > [!WARNING]
-> Çalışıp turğan oyunnı taqlid etmek Discord-nıñ Hizmet şartlarına zıt ola bilir ve Decoy-nı **öz mesuliyetiñizge** qullana bilesiñiz.
-> Bu leyha Discord Inc. şirketinen bağlı degil, olar tarafından tasdıqlanmağan ya da desteklenmegen. [Mesuliyetten vazgeçüv](#mesuliyetten-vazgeçüv) qısmına baqıñız.
+> Чапкъан оюнны яланлаштырмакъ Discordнынъ Хызмет шартларына къаршы чыкъа биле ве сиз Decoy **озь хавфынъгъа** къулланасыз. Бу лейха Discord Inc. иле багълы дегиль, тасдикъланмагъан ве багълы дегиль.Бакъынъыз [Джевапкярлыкътан вазгечюв](#джевапкярлыкътан-вазгечюв).
 
-## Hususiyetler
+## Хусусиетлери
 
-- **Discord tayin ete bilgen er şey.** Oyunlar cedveli Discord-nıñ umumiy tayin etüv noqtasından endirile, yerli olaraq keşlene ve er kün yañartıla. Yañı oyunlar ve yañı qoşulğan icra faylları öz-özünden peyda ola.
-- **Tez qıdıruv.** Biñlerce oyun arasında oyun adına ya da icra faylına köre bir lahzada qıdıruv, kafel ya da kompakt cedvel körülüşi, saylamalar ve “Yaqında qullanılğanlar” satırı.
-- **Bir basuvda.** Oyunnı saylañız, icra faylını saylañız (bir qaç dane olsa), qaç daqqa tutulacağını belgileñiz ve başlatıñız. Keri sayuv halqası ve bildirme vaqıt bitkende sizge haber berir.
-- **Artında iç bir iz qaldırmay.** Decoy tek çalışqan vaqtında yaşay: kiçkene exe başlatılğanda yaratıla ve toqtatılğanda yoq etile. Çıqqanıñızda er şey toqtatıla, avahtan qalğan artıqlar ise nevbetteki başlatuvda temizlene.
-- **Sessiz.** Sistem treyinde yaşay; decoy-larnıñ özleri içün iç bir pencere ya da vazifeler panelinde tuğmeler yoqtır.
-- **Açıq tercimeler.** Arayüz adiy JSON fayllarınen idare etile, şu sebepten yañı til qoşuv tek bir fayldan ibarettir. İnglizce ve Rusça qoşulğan.
-- **Gizli.** Esap yoq, Discord tokeni yoq, telemetriya yoq. [Gizlilik](#gizlilik) qısmına baqıñız.
+- **Эр шейни Дискорд тапып ола.** Оюн джедвели Discord джемаат тапув сонъки нокътасындан юклене ве ерли кешлене. Кэш оны къулланма юклегенде тешкериле: эгер о бир куньден зияде олса, о кене юклене, ве эр вакъыт *Малюмат базасыны янъыландырынъыз.* басмакъ мумкюн. О янъыланувдан сонъ янъы оюнлар ве иджра этиджилер пейда ола; ярдымджы программа ачыкъ олгъанда, фон куньделик таймер ёкъ.
+- **Оны девам эттирген къыдырув.** Бинълернен оюнлар, сетка я да компакт джедвеллернинъ корюниши, севимлилер ве «Сонъки» сатыры боюнджа оюн ады я да эда этильген оюнлар боюнджа андан-анда къыдырув.
+- **Озь оюнынъны тапа.** Эгер акъикъий нусха умумий китапханеде (Steam, Epic, Xbox я да адий Program Files папкасында) отурса, тафсилятлар панелинде папка тапыла ве *Оюн папкасыны ачынъыз.* теклиф этиле. Бу тек къолайлыкъ: алдатыджыгъа оюн файллары ич бир вакъыт керекмей.
+- **Бир басув.** Оюнны сечип алынъыз, иджра этильген файлны сечип алынъыз (эгер олар бир къач олса), оны не къадар вакъыт сакъламакъ кереклигини сечип алынъыз — 1-ден 240-къадже эр анги бутюн дакъкъа, стандарт оларакъ 16 — ве старт кнопкасыны басынъыз. Терс сайув юзюги ве хабер вакъыт не вакъыт биткенини бильдире.
+- **Акъыллы таймер.** Discord адет узьре янъы оюнны 15 саниеде сезе, амма бир дакъкъагъадже вакъыт ала биле. Дискорднынъ ерли журналы олгъанда, о журнал алдатыджыны косьтерген сонъ, кери сайув башлана; эгер Discord 90 саниеде тасдыкъламагъан олса, эр алда кери сайув башлана. Дискорд журналы олмаса, кери сайув деръал башлана. Стандарт девамлылыгъы 16 дакъкъа: типик «15 дакъкъа ойна» вазифеси ичюн 15 ве бир дакъкъалыкъ четлик.
+- **Артында бир шей къалдырмай, ич бир вакъыт тыкъылмай.** Деко тек чалышкъан вакъытта бар: кичкене exe стартта яратыла ве токътагъанда ёкъ этиле. Деколар Decoy яшап оламайлар: о къапалгъанда, йыкъылгъанда я да «Вазифе менеджеринден» ольдюрильгенде, олар озьлери чыкъып кетелер, къалгъан эр шей исе невбеттеки чыкъышта сюпюриле.
+- **Озюни янъылай, аман-аман.** Янъы версиялар GitHub-да тапыла, олар фонда юклене ве тасдыкълагъан сонъ ерлештириле. Эр бир янъыланув башта ракъамлы имзагъа коре тешкериле. Ташыма копиялар янъы `decoy.exe` стадиялаштыралар ве тешкерелер, эвельки exe-ни бир `decoy.exe.old` роллбек копиясы оларакъ сакълайлар ве Decoy чыкъкъан сонъ ярдымджы эда этиджини атомлы шекильде денъиштирсин, файл къапагъыны бир дакъкъагъа къадар текрар тешкеререк. Денъиштирюв олмаса, ярдымджы хатаны косьтере ве эвельки exe-ни текрар чалыштырмагъа тырыша; ерлештирильген копиялар имзалангъан ерлештирювджини чалыштыра.
+- **Яваш.** Система тепсисинде яшай, озьлери ичюн пенджерелер ве вазифелер панелининъ дёгмелери ёкъ.
+- **178 тильде лаф эте.** Интерфейс ве бу README 170+ тиллерге, шу джумледен сагъдан солгъа тиллерге терджиме этиле. Онынъ деерлик эписи машинада терджиме этильген, шунынъ ичюн тюзетювлер пек къаршылана. Тиль къошмакъ — бу бир JSON файлы, ве къулланма тек сиз сечип алгъан тильни юклей.
+- **Хусусий.** Эсап ёкъ, Дискорд токены ёкъ, телеметрия ёкъ. Кичик ерли хата журналы ич бир вакъыт ПК-ден чыкъмай. [Гизлилик .](#гизлилик) -ге бакъынъыз.
 
-## Ekran körünişleri
+## Экран тасвирлери
 
 <table>
   <tr>
-    <td width="50%"><img src="../screenshots/search.jpg" alt="Bütün oyunlar boyunça tez qıdıruv" /><br /><sub>Discord tayin ete bilgen bütün oyunlar boyunça <b>tez qıdıruv</b></sub></td>
-    <td width="50%"><img src="../screenshots/running.jpg" alt="Keri sayuv halqasınen çalışqan decoy" /><br /><sub><b>Bir basuvda.</b> Keri sayuv decoy-ğa qaç vaqıt qalğanını köstere</sub></td>
+    <td width="50%"><img src="../screenshots/library.jpg" alt="Decoy library with recent games and artwork" /><br /><sub><b>Китапхане</b> ресимлернен, севимлилернен ве бир Якъында олгъан сыра</sub></td>
+    <td width="50%"><img src="../screenshots/search.jpg" alt="Instant search across every game" /><br /><sub><b>Андан-анда къыдырув.</b> эр бир оюн боюнджа Дискорд тапып ола .</sub></td>
   </tr>
   <tr>
-    <td width="50%"><img src="../screenshots/favorites.jpg" alt="Saylama" /><br /><sub>Eñ çoq qullanğan oyunlarıñız içün <b>Saylama</b></sub></td>
-    <td width="50%"><img src="../screenshots/settings.jpg" alt="Til saylağacınen sazlamalar" /><br /><sub>Til saylağacı ve standart müddetnen <b>Sazlamalar</b></sub></td>
+    <td width="50%"><img src="../screenshots/running.jpg" alt="A running decoy with a countdown ring" /><br /><sub><b>Бир басув.</b> Терс сайув алдатыджынынъ не къадар вакъыт къалгъаныны косьтере .</sub></td>
+    <td width="50%"><img src="../screenshots/favorites.jpg" alt="Favorites" /><br /><sub><b>Севимлилер</b> энъ чокъ къуллангъан оюнлар ичюн</sub></td>
   </tr>
 </table>
 
-## Nasıl çalışa
+## О насыл чалышкъаныны
 
-1. Discord kompyuteriñizde çalışıp turğan ceryanlarnı közden keçirip ve olarnıñ icra fayl adlarını umumiy bir cedvelnen (`/api/v9/applications/detectable`) qıyaslap, oyun oynap turğanıñızğa qarar bere.
-2. Decoy bu cedvelni endire ve siz saylağan oyun içün cedveldeki icra fayl adını qullanıp (meselâ `.../cod26-cod.exe`), kiçkene bir yer tutıcı programmanı (teqriben 120 KB, Rust tilinde язылğan ve Decoy içine yerleştirilgen) muvaqqat bir cıldqa köçüre.
-3. Yer tutıcı, siz asıl körmezsiñiz dep ekrannıñ çoq uzağına yerleştirilgen tek bir üst-seviye penceresine saip olmaqtan başqa iç bir şey yapmay. Discord tek penceresi olğan ceryanlarnı tanıya, şu sebepten butünley penceresiz ceryanlar köz ögüne alınmay.
-4. Teqriben 15 saniye içinde Discord oyunnı şimdiki faaliyetiñiz olaraq köstere.
-5. Taymer bitkende ya da siz toqtat tuğmesine basqanda, Decoy ceryannı toqtata ve faylnı yoq ete. Windows iş obyekti (job object), Decoy bozulsa bile decoy-larnıñ Decoy ile beraber toqtatılmasını teminley.
+1. Discord сизинъ ПК-де чалышкъан джерьянларгъа бакъып, оларнынъ эда этильген адларыны джемаат джедвелинен (`/api/v9/applications/detectable`) тенъештирмек ёлунен сиз оюн ойнагъанынъызны къарарлаштыра.
+2. Decoy о джедвелни юклей ве сиз сечип алгъан оюн ичюн бир кере мувакъкъат папкагъа кичкене стенд-ин программасыны (120 КБ якъын, Rust тилинде язылгъан ве Decoy ичине къоюлгъан) яза. Эр бир алдатыджы джедвелден иджра этильген ад алтында о копиягъа къатты багълантыдыр, меселя `.../cod26-cod.exe`. Къатты багълантылар яратып оламагъан — я да багъланты сынъырына етти — файл системалары онынъ ерине адий копия алалар, демек бу ерни экономия этмектир, талап дегиль.
+3. Стенд-ин экрандан узакъта токътагъан бир юксек севиедеки пенджеренинъ саиби олмакътан башкъа бир шей япмай, шунынъ ичюн оны ич бир вакъыт корьмейсинъ. Decoy аныкълав ичюн атайын кичик пенджерели джерьянны къуллана.
+4. Discord адет узьре оюнны сизинъ шимдики фаалиетинъиз оларакъ тахминен 15 саниеде косьтере, амма бу бир дакъкъагъадже девам эте биле. *акъыллы таймер* якъылгъан ве Discord журналы олгъанда, Decoy о аньни Discord озь ерли журналында коре ве сонъра кери сайувны башлай. О, 90 саниеде кери сайувны башламакъкъа къайтып тюше ве ич бир журнал олмагъанда деръал башлай.
+5. Таймер биткен сонъ я да токътамакъны баскъанда, Decoy джерьянны битире ве файлны ёкъ эте. Деколар озь ана-бабасынынъ процесс id-синен башлана ве о джерьян битсе, озьлери чыкъалар; олар да Windows иш объектинде отуралар, ве Decoy башлангъычта къалгъан ашны сипире. Демек, Decoy къапатылгъан сонъ, себеби не олса олсун, ич бир алдатыджы чапып къалдырылмаз.
 
-## Quruviyet
+## Орнатмакъ
 
-[Releases](../../../../releases) saifesinden birini saylañız:
+[Релизлер](../../../../releases) саифесинден бирини сечип алынъыз:
 
-| Endirüv | Ne içün |
+| Юклемек. | Ичюн. |
 |---|---|
-| `Decoy_x.y.z_x64-setup.exe` | **Qurucı.** Er qullanıcı içün, memur aqları talep etilmey, Başlat menüsine qayıt ve yoq etici qoşa. |
-| `Decoy_x.y.z_x64-portable.zip` | **Portativ.** Qayerge isteseñiz çıqarıñız ve `decoy.exe` çalıştırıñız. Bütün malümat programma yanındaki `data` cıldında saqlana, qullanıcı profiliñizge iç bir şey yazılmay. Çoqurmaq içün cıldnı silmek yeterlidir. |
+| `Decoy_x.y.z_x64-setup.exe`. | **Монтажджы.** Эр бир къулланыджыгъа, администратор акълары керекмей, «Пуск» менюсининъ язувыны ве чыкъарувны къоша. |
+| `Decoy_x.y.z_x64-portable.zip`. | **Ташыма.** Эр ерде фермуарны ачып, `decoy.exe` чапынъыз. Бутюн малюмат онынъ янындаки `data` папкада къала, къулланыджы профильинъизге бир шей язылмай. Оны чыкъармакъ ичюн папканы ёкъ этинъиз. |
 
-Endirilgen faylnı `SHA256SUMS.txt` vastasınen teşkeriñiz (PowerShell-de `Get-FileHash <file>`).
+Юкленген шейни `SHA256SUMS.txt` (PowerShell программасында `Get-FileHash <file>`) иле тасдыкъла.
 
-Derlemeler kod imzasına saip olmağanı içün Windows SmartScreen tanılmağan neşirci tenbiyesini köstere bilir; derlemege inansañız *Daa çoq malümat → Er alda çalıştır* seçeneğini saylañız.
+Windows SmartScreen танылмагъан неширджи акъкъында хабердар эте биле, чюнки къурулышлар коднен имзаланмагъан; эгер къурулышкъа ишансанъ, *Даа чокъ малюмат → Не де олса чапынъыз* сечип ал.
 
-Talaplar: WebView2 icra vaqtı muhiti olğan Windows 10 ya da 11 (64-bit) (Windows 11-ge ve yañı Windows 10 yañartuvlarına endi kirsetilgen).
+Талаплар: WebView2 чалышув вакъты олгъан Windows 10 я да 11 (64-битли) (Windows 11 ве Windows 10-нынъ сонъки янъыланмаларында энди кирсетильген).
 
-## Qullanuv
+## Къулланув
 
-1. **Kitaphane**-ni açıñız ve oyun qıdırıñız, ya da er qaysı yerden `Ctrl` + `K` basıñız.
-2. Oyunğa basıñız. Oñdaki panelde ceryannı ve qaç daqqa tutulacağını saylañız (Discord faaliyetleri ekseriya 15 daqqa istey).
-3. **Decoy başlat** tuğmesine basıñız. Discord bir qaç saniyeden soñ oyunnı kösterir.
-4. Onı **Çalışqan** bölüginde taqip etiñiz, istenilgen vaqıtta birini ya da episini toqtatıñız, ya da Decoy-nı sistem treyinde qaldırıñız.
+1. **Китапхане** ачып, оюнны къыдырынъыз, я да эр ерден `Ctrl` + `K` басынъыз.
+2. Бир де бир оюнны басынъыз. Сагъ тарафтаки панельде джерьянны ве оны къач дакъкъа тутмакъ кереклигини сечип алынъыз. **1 ден 240 гъадже.** дан эр анги бутюн сайы чалышыр; стандарт оларакъ **16**, 15 дегиль: вазифелер 15 дакъкъа ойнамакъны талап этелер, амма Discord янъы оюнны сезмек ичюн бир дакъкъагъадже керек, демек, там 15 етерли дегиль.
+3. **Башламакъ алдатыджы.** басынъыз. Дискорд адет узьре оюнны 15 саниеде якъын вакъыт ичинде косьтере. Дискорд журналы олгъанда, Decoy Дискорд алдатыджыны тасдыкъламакъны беклегенде, юзюк айлана, сонъра ашагъы сайып башлай; журнал олмаса, деръал кери сайув башлана. Эгер 90 саниеде тасдыкъ кельмесе, эр алда кери сайув башлана.
+4. Оны **Чапмакъ.** ашагъыда бакъынъыз, бирини я да эписини эр вакъыт токътатынъыз я да тек Decoy тепсиде къалдырынъыз.
 
-Discord qayıtlarında icra faylı alâ daa olmağan oyunlar standart olaraq gizlene (olar tayin etilemey). Olarnı körmek içün *Exe olmağan oyunlarnı köster* seçeneğini açıñız; cedvel er kün yañartıla, şunıñ içün Discord ceryan qoşqan kibi deral qullanışlı olurlar.
+Эгер Decoy умумий китапханеде оюннынъ ерлештирильген копиясыны тапса, панель де **Оюн папкасыны ачынъыз.** теклиф эте. Бу тек бир къолайлыкътыр; джерьяннынъ ады – бу Discord тапкъан шей, оюн файллары дегиль.
 
-### Emir satırı
+Discord язувында даа ич бир тюрлю эда этильген файллар олмагъан оюнлар стандарт оларакъ гизлене (оларны тапмакъ мумкюн дегиль). Оларны корьмек ичюн *Эксесиз оюнларны косьтермек.* якъынъыз. Тизме, къулланма юкленгенде ве кеш бир куньден зияде олгъанда, я да *Малюмат базасыны янъыландырынъыз.* басылгъанда янъылана; янъылангъан сонъ, Discord о вакъыттан берли эда этиджи файлны берген оюнлар пейда ола.
+
+### Лаборатория: бир кереден чокъ оюнлар
+
+Гизли **Лаборатория** ярлыгъы бар (*Параметрлер* тез-тез он кере басынъыз). Сен тек къач оюн башламакъ кереклигини сечесинъ; оюнларнынъ озьлери **элифбе тертиби**, партиядан партиягъа кетелер: 100 башлай, сонъра даа 100, невбеттеки партия исе эвельки партиянынъ сонъки оюнындан сонъ тап девам эте. Decoy атувлар арасындаки ерни хатырлай, не къадар узакъкъа кеткенинъни косьтере (*Шимдиге къадар япылгъан: М нинъ N.*) ве *Янъыдан башла.* дёгмеси бар. Энди чалышкъан оюнлар атыла, джедвелнинъ сонъунда исе о, сарыла.
+
+Башламагъан оюн санъы сынъырлы кере текрарлана ве сонъра бу сеанс ичюн токътатыла, шунынъ ичюн ол адатий элифбе партияларыны тутамаз; текрарлавлар партиянынъ тек сынъырлы бир къысмыны къуллана. *Янъыдан башла* ерни, текрарлав нёбетин ве токътатылгъан оюнларны темизлей. *Episini toqtat* — Лабораторияда, Ишлеген саифада я да трейден — энди башлангъан партияны лягъу эте, ве янъы партия о токътав биткендже беклей. Дискордны къорчалагъан сынъырлар акъкъында ашагъыдаки *Белли сынъырлавлар.* бакъынъыз.
+
+### Буйрукъ сатыры
 
 ```
-decoy.exe --launch "<Discord cedvelinden icra faylı yolu>" [minutes]
+decoy.exe --launch "<executable path from the Discord list>" [minutes]
 ```
 
-Decoy-nı deral başlata, meselâ `decoy.exe --launch "robloxplayerbeta.exe" 15`.
+Догърудан-догъру алдатыджыны башлай, меселя, `decoy.exe --launch "robloxplayerbeta.exe"` (16 дакъкъа) я да `decoy.exe --launch "robloxplayerbeta.exe" 30`. `minutes` ихтиярийдир: стандарт **16**, къабул этильген диапазон исе **1–240**. Эгер Decoy энди чалышса, эмир о нусхагъа бериле, демек, экинджи копия я да тепси левхасы башланмай; чалышкъан нумюне алдатыджыны башлай.
 
-## Menbadan derlev
+## Менбадан къурмакъ
 
-Talaplar: [Node.js](https://nodejs.org) 20+, Visual Studio C++ qurucı aletlerinen sabit [Rust](https://rustup.rs) alet zıncırı (MSVC hedefi) ve WebView2 icra vaqtı.
+Шартлар: [Node.js](https://nodejs.org) `^20.19.0 || >=22.12.0` (`package.json` ичиндеки диапазон), Visual Studio C++ къуруджылыкъ алетлеринен тургъун [Rust](https://rustup.rs) алетлер зынджыры (MSVC макъсады) ве WebView2 чалышув вакъты.
 
 ```bash
 git clone https://github.com/leon03131/Decoy.git
 cd Decoy
 npm install
 
-npm run tauri dev      # hot reload ile inkişaf rejiminde çalıştır
-npm run tauri build    # src-tauri/target/release/bundle/nsis içinde qurucını icat et
+npm run tauri dev      # run in development mode with hot reload
+npm run build:local    # build a local NSIS installer without updater artifacts -> src-tauri/target/release/bundle/nsis
 ```
 
-Faydalı teşkerüvler:
+`npm run build:local` тек янъыландырыджы артефактларнынъ яратылувыны сёндюре (`.sig` янъыландырыджы имзалары). Къолланмагъа къоюлгъан янъыландырыджы фааль къала ве ресмий джемаат анахтарына ишана, шунынъ ичюн ресмий чыкъыш ерли къурулгъан копиянынъ ерини ала биле. Озь къурулышынъызны сакъламакъ ичюн *Автоматик янъыланмалар.* сёндюринъиз ве ресмий чыкъыш ичюн *Шимди тешкеринъиз.*, *Юклемек.* я да *Янъыдан башла ве янъыландыр.* къулланманъ.
+
+`npm run tauri build` къошма оларакъ чыкъышлар ичюн къулланылгъан имзалангъан янъыланув файлларыны ярата ве шунынъ ичюн хызметчининъ имза анахтарына мухтадж (бакъ. [docs/RELEASING.md](../RELEASING.md)).
+
+Файдалы тешкерювлер (эсаслары CI чалышалар):
 
 ```bash
-npm run check-locales  # ru.json-ğa qarşı er bir tercime faylını teşker
-npx tsc --noEmit       # frontend tip teşkerüvi
+npm run check-locales              # validate locale files against ru.json; missing keys are warnings
+npm run check-locales -- --strict  # also fail on missing translations (CI runs this)
+npm run check-readmes              # validate README language bars, links and images
+npm run build                      # type-check and bundle the frontend
+cargo fmt --manifest-path src-tauri/Cargo.toml -- --check
+cargo clippy --manifest-path src-tauri/Cargo.toml -- -D warnings
 cargo check --manifest-path src-tauri/Cargo.toml
+
+# the decoy stub is not a Cargo target, so fmt/clippy/check above do not cover it
+rustfmt --edition 2021 --check src-tauri/stub/stub.rs
+rustc --edition 2021 -D warnings --emit=metadata -o "$TEMP/decoy-stub-check.rmeta" src-tauri/stub/stub.rs
 ```
 
-Qaydlar: decoy exe faylı `src-tauri/build.rs` vastasınen adiy `rustc` ile `src-tauri/stub/stub.rs` menbasından derlene ve soñra uyğulamağa kirsetile. Frontend adiy brauzerde çalıştırılğanda (`npm run dev`), arayüz üstünde çalışmağa qolaylıq berici kiçkene sohta backend (`src/mock.ts`) qullanıla.
+Айры бирлем я да UI тестлернинъ джыйынтыгъы ёкъ; бу тешкерювлер ве къулланманынъ эльнен чалыштырылмасы денъишювнинъ тасдыкълангъан шейлеридир. Догърудан-догъру `rustfmt` ве `rustc` командалары тек stub-ны денъиштиргенде керек; олар репозиторийден тышда вакъытый `.rmeta` язалар.
 
-## Tercimeler
+Ишаретлер: алдатыджы exe `src-tauri/build.rs` иле `src-tauri/stub/stub.rs` дан адий `rustc` иле тертип этиле ве сонъра уйдурмагъа къоюла. Фронтенд адий браузерде (`npm run dev`) чалышкъанда, кичик макет бекэнд (`src/mock.ts`) къулланыла, бу исе истималджы интерфейси узеринде чалышмакъ ичюн эльверишлидир. О, акъикъий бекэнд киби айны догъултув омюр циклыны чыкъара, *Episini toqtat* ве симуляция ерлештирюв ичюн де: `run-stopping` (тек бир toqtatuv id, текрарлангъан heartbeat) → `run-stopped` тек акъикъатта ölgen ишлемелер ичюн (анъач боюнджа, я да `*` тек эписи тохтагъанда) → `run-stop-settled` айны id иле барьернинъ терминали оларакъ, базы процесслер тохтатыламаса да. Lab тохтатув барьерини `run-stop-settled` иле ача, `run-stopped` иле дегиль.
 
-Arayüz satırları [`src/locales`](../../src/locales) cıldında, er bir til içün bir JSON faylı olaraq buluna (`en.json`, `ru.json`, ...). Til qoşmaq tek bir fayl qoşmaq demek; kod deñişmesi kerek degil. Fayl formatı, maşina tercimesi içün azır istem ve teşkerüv skripti içün [docs/TRANSLATING.md](../TRANSLATING.md) faylına baqıñız. Bu README tercimeleri `docs/i18n/README.<code>.md` içine kire.
+## Терджимелер
 
-## Leyha tertibi
+UI сатырлары [`src/locales`](../../src/locales), эр бир тильде бир JSON файлында яшайлар (`en.json`, `ru.json`, ...). Тиль къошмакъ – бу файл къошмакъ демектир; код денъишмей. Бу READMEнинъ терджимелери `docs/i18n` иле яшай, эр бир READMEнинъ энъ тёпесиндеки тиль панелинде исе `npm run readme-langs` иле мейдангъа кетириле.
+
+Тилинъизде янълыш таптынъызмы? Бир къач сатырны беклеген чекюв риджасы – бу энъ файдалы къошумдыр. Файл форматы, машина терджимеси ичюн къулланмагъа азыр риджалар ве тасдыкълав скриптлери акъкъында [docs/TRANSLATING.md](../TRANSLATING.md) бакъынъыз.
+
+Монтажджынынъ озю инглиз ве рус тиллеринде бар; ярдымджы программа бутюн тиллерде. Windows-та система шрифти олмагъан (чокъ сийрек) скриптлер Windows-нынъ озь шрифтини денъиштирювине къайтып келелер.
+
+## Проектнинъ планы
 
 ```
 src/                    React + TypeScript frontend
-  components/           Kitaphane, tafsilât paneli, sazlamalar, ...
-  locales/              tercime faylları (er bir til içün bir JSON)
-  i18n-core.ts          til yüklenüvi ve qıdıruvi
-  store.ts              uyğulama alı (zustand)
+  components/           library, game details, running, settings, Lab, shared UI
+  locales/              translation files (one JSON per language)
+  api.ts                typed calls into the Rust backend
+  i18n-core.ts          lazy language loading and text lookup
+  store.ts              application state (zustand)
+  mock.ts               mock backend for working on the UI in a browser
 src-tauri/              Rust backend (Tauri 2)
-  src/lib.rs            oyun bazası, decoy ceryanları, trey
-  stub/stub.rs          kirsetilgen yer tutıcı programma
-scripts/                yardımcı skriptler (locale teşkerüvi)
-docs/                   tercime qavuzı, ekran körünişleri
+  src/lib.rs            game catalog, decoy lifecycle, tray, smart timer, CLI
+  src/update.rs         signed updates, portable update helper and recovery
+  stub/stub.rs          the stand-in program that gets embedded
+  build.rs              compiles the stub with plain rustc
+  windows/              NSIS artwork and installer hooks
+scripts/                release, version, locale and README helpers
+docs/                   translating/releasing guides, screenshots, translated READMEs
 ```
 
-## Gizlilik
+## Гизлилик
 
-- Decoy ağı tek Discord-nıñ umumiy tayin etüv cedvelini endirmek içün (ilk başlatuvda, soñra kününe eñ çoq bir kere ya da yañartuv tuğmesine basqanda) ve, kösterilüv içün, oyun timsalleri ile resimlerini Discord-nıñ umumiy CDN-inden almaq içün qullana.
-- O, sizniñ Discord tokeniñizni ya da iç bir esap malümatıñıznı oqumay, saqlamay ve yollamay, ve Discord istemcisinen laflaşmay.
-- Sazlamalar (saylama, til, müddetler) uyğulamanıñ WebView saqlavında yerli saqlana; oyun cedveli keşi ve muvaqqat decoy faylları `%LOCALAPPDATA%\app.decoy.desktop` içinde yaşay.
-- Analitika yoq, bozuluv esabatları yoq, esaplar yoq.
+- Decoy агъны тек учь шей ичюн къуллана: Discord джемаат тапув джедвелини юклемек, Discord джемаат CDN-ден оюн левхаларыны ве ресимлерни косьтермек ве бу хазиненинъ GitHub чыкъышларыны янъыланмаларгъа бакъып тешкермек. Тизме биринджи башлангъычта, сонъра исе, эр вакъыт, къулланма оны юклегенде ве кешленген копия бир куньден эски олгъанда, я да «Малюмат базасыны янъыландыр» ярдымынен юклене. Янъыланмалар старт вакътында ве эр 6 саатте Автоматик янъыланмалар якъылгъанда я да «Шимди тешкер» ярдымынен тешкериле; янъыланув файллары бир шей ерлештирильмезден эвель имзагъа коре тешкериле.
+- О, ич бир вакъыт сизинъ Discord токенинъизге я да эсабынъызгъа токъунмай. Акъыллы таймер бир ерли файлны, Discordнынъ озь журналыны (`%APPDATA%\discord\logs\renderer_js.log`, айны вакъытта PTB/Canary вариантларыны) окъуй, тек Discord къайсы оюнны косьтергенини язгъан сатырларны коре. О файлдан бир шей сакъланмай ве ич бир ерге ёлланмай. «Параметрлер»де *Акъыллы таймер.* ни сёндюр ве Decoy оны ич бир вакъыт ачмай.
+- Хаталар къулланманынъ малюмат папкасындаки ерли `decoy.log` языла (`%LOCALAPPDATA%\app.decoy.desktop` ерлештирильген копия ичюн, `data` `decoy.exe` янында ташымал копия ичюн). О, 512 КБ якъынындан кечкен сонъ, эски файлнынъ ады `decoy.log.old` ола ве янъысы башлана. Журнал тек Decoy озь вакъыт тамгъасынен хата хаберлерини къабул эте — ич бир вакъыт Discord рендер журналынынъ мундериджеси ёкъ — ве ич бир вакъыт юкленмей.
+- Параметрлер (севимлилер, тиль, девамлылыкълар) ерли алда къулланманынъ WebView сакълавында сакълана; оюн джедвелининъ кеши, мувакъкъат алдатыджы файллар ве `decoy.log` `%LOCALAPPDATA%\app.decoy.desktop` (я да `data` ташымал exe янында) ичинде яшайлар.
+- Аналитика ёкъ, авале акъкъында хабер ёкъ, эсап ёкъ.
 
-## Belgili sıñırlamalar
+## Белли сынъырлавлар
 
-- Discord tayin etüv usulını istenilgen vaqıtta deñiştire bilir. Eger decoy tanılmay başlasa, lütfen bir mesele (issue) açıñız.
-- Bazı faaliyetler çalışan ceryandan ziyadesini talep ete (meselâ bir oyun platformasınıñ mahsus bir tecribesiniñ içinde bulunuv). Decoy tek ceryannı taqlid ete.
-- Discord cedvelinde icra faylı olmağan qayıtlar tayin etilemey.
-- Havfsızlıq yazılımları hafızada boş turğan imzasız kiçkene icra fayllarını vaqıt-vaqıt şübheli olaraq işaretley bilir. Decoy açıq menbalıdır ve `src-tauri/stub/stub.rs` faylından qurula; onı özüñiz de derley bilesiñiz.
+- Дискорд эр вакъыт тапув насыл чалышкъаныны денъиштире биле. Эгер бир де бир алдатыджы танылмакъ токътаса, риджа этем, бир сан ачынъыз.
+- Акъыллы таймер Discord озь журналына не язгъанына багълы, Discord исе тек шимди косьтерген оюнны язып ала. Эгер о, 90 саниеде бир де бир алдатыджыны тасдыкълап оламаса, Decoy эр алда кери сайувны башлай; журнал олмаса, деръал кери сайув башлана. Лабораториядаки партиялар оны къулланмайлар.
+- **Бир кереден чокъ алдатыджылар Дискорднынъ озюне зарар кетире биле.** Discord тапкъан эр бир оюнны излей ве хабер эте, шунынъ ичюн эр бир алдатыджы Discord ишине де тура. Бир кере берабер башлагъан 5 бинъ алдатыджы Discord рендерини 10 ГБ оператив акъыллы джемиден кечип, эр 30 саниеде авале циклине айдады, бу исе тек онынъ ерли малюматлары янъыдан къоюлгъан сонъ кетти. Бунынъ ичюн гизли Лаборатория алдатыджыларны яваш-яваш башлай, стандарт оларакъ энъ чокъ 1000 алдатыджыгъа рухсет бере, Discordнынъ хатырлав къулланувыны джанлы эфирде косьтере ве эгер о хатырлав секирсе, эр бир алдатыджыны токътатып тура. О, кефалет дегиль де, хавфсызлыкъ агъдыр; юксек ракъамларнынъ килитини ачмакъ озь хавфынъда. Windowsнынъ озю де бир къач бинъден сонъ даа чокъ пенджерелер яратмакътан ред эте биле.
+- **Ташымал янъыланмаларгъа язув акъкъы керек.** `decoy.exe` туткъан папкагъа. Ярдымджы Decoy чыкъыштан сонъ иджра этильген файлны денъиштире ве файл къапагъыны бир дакъкъагъа къадар текрар тешкере, лякин антивирус программасы денъиштирювни даа къапатып ола. Хата бильдирюв пенджересинде косьтериле; эвельки exe тек `decoy.exe.old` роллбек копиясы оларакъ сакълана, ве ярдымджы оны текрар чалыштырмагъа тырыша.
+- Базы фаалиетлерге тек чапув джерьяны керек (меселя, оюн платформасынынъ белли бир теджрибесининъ ичинде олмакъ). Decoy тек джерьянны такълит эте.
+- Discord джедвелинде эда этильген файллар олмагъан язувларны тапмакъ мумкюн дегиль.
+- Хавфсызлыкъ программасы ара-сыра хатырлавда бош отургъан имзасыз кичик иджра этиджи файлларны бельгилей. Деко ачыкъ менбалы ве `src-tauri/stub/stub.rs` дан къурулгъан; оны озюнъиз тертип эте билесинъиз.
 
-## İssedar oluv
+### Эгер Дискорд бир вакъыт тыкъылса (буюк хатырлав къулланув, кене-кене йыкъылув)
 
-Hata esabatları, fikirler ve tercimeler hoş qarşılana. Lütfen evelâ [CONTRIBUTING.md](../../CONTRIBUTING.md) faylını oquñız.
+Бу 5 бинъ алдатыджы вакъиадан сонъ оны тюзеткен шейдир, ве о, кери къайтарыла, чюнки бир шей ёкъ этильмей:
 
-## Mesuliyetten vazgeçüv
+1. Decoy ичинде бутюн алдатыджыларны токътатынъыз (я да оны къапатынъыз) ве Discord-дан бутюнлей, шу джумледен система тепсисинден де чыкъынъыз.
+2. `%APPDATA%\discord` ерде `Local Storage` (ве, эгер бу етерли олмаса, `module_data`, `Session Storage` ве `Cache`) папкаларнынъ адыны `Local Storage.bak` киби бир шейге денъиштиринъиз.
+3. Дискордны кене башла. Сизге кене кирмек керек оладжакъ. `.bak` папкаларны кери авуштырма; оларны Discord стабиль олгъан сонъ ёкъ этмек мумкюн.
 
-Decoy şahsiy, tasil ve sınaq maqsadları içün “olğanı kibi” temin etile. Çalışıp turğan oyunnı taqlid etmek Discord-nıñ ya da oyun neşircesiniñ Hizmet şartlarını bozabilir ve esabıñızğa qarşı tedbirlerge yol aça bilir. Onı nasıl qullanğanıñız içün tek özüñiz mesulsiz. “Discord” ve bütün oyun adları ile logoları öz saipleriniñ ticariy markalarıdır ve mında tek atıfta bulunılğan yazılımnı tayin etmek içün qullanılğan.
+## Иштирак этмек
 
-## Litsenziya
+Хата акъкъында хаберлер, гъаелер ве терджимелер къаршылана. Лютфен, башта [CONTRIBUTING.md](../../CONTRIBUTING.md) окъунъыз.
+
+## Джевапкярлыкътан вазгечюв
+
+Decoy шахсий, тасиль ве тест макъсатларында «олгъан киби» бериле. Чапкъан оюнны такълит этмек Discord я да оюннынъ неширджиси хызмет шартларыны боза биле ве сизинъ эсабынъызгъа къаршы арекетке кетире биле. Оны насыл къуллангъанынъ ичюн тек сен месульсинъ. «Discord» ве бутюн оюн адлары ве логотиплери озь саиплерининъ тиджарет бельгилеридир ве мында тек олар мураджаат этеджек программаны бельгилемек ичюн къулланыла.
+
+## Лицензия
 
 [MIT](../../LICENSE)

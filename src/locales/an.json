@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} chuegos han obteniu fichers exe: {names}",
   "toast.refreshAdded": "Base de datos actualizada: +{n} nuevos chuegos",
   "toast.refreshUpToDate": "A base de datos ya ye actualizada",
+  "toast.langError": "No s'ha puesto cambiar la luenga a {lang}.",
   "nav.lab": "Laboratorio",
   "lab.title": "Laboratorio",
   "lab.subtitle": "Una pestanya secreta: prencipia quantos decoys a la vegada.",

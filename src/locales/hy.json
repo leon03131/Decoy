@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} խաղ ստացել է exe ֆայլեր. {names}",
   "toast.refreshAdded": "Շտեմարանը թարմացվեց. +{n} նոր խաղ",
   "toast.refreshUpToDate": "Շտեմարանն արդեն ամենաթարմ վիճակում է",
+  "toast.langError": "Չհաջողվեց լեզուն փոխել {lang} լեզվի։",
   "nav.lab": "Լաբորատորիա",
   "lab.title": "Լաբորատորիա",
   "lab.subtitle": "Գաղտնի ներդիր. միանգամից գործարկում է բազմաթիվ Decoy-ներ:",

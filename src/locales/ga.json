@@ -120,6 +120,7 @@
   "toast.refreshGained": "Fuair {n} cluiche comhaid exe: {names}",
   "toast.refreshAdded": "Bunachar sonraí nuashonraithe: +{n} cluiche nua",
   "toast.refreshUpToDate": "Tá an bunachar sonraí cothrom le dáta cheana féin",
+  "toast.langError": "Níorbh fhéidir an teanga a athrú go {lang}.",
   "nav.lab": "Saotharlann",
   "lab.title": "Saotharlann",
   "lab.subtitle": "Cluaisín rúnda: tosaíonn sé go leor decoys ag an am céanna.",

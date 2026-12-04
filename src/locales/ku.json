@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} lîstik pelên exe bi dest xistin: {names}",
   "toast.refreshAdded": "Datapêgeh hate nûkirin: +{n} lîstikên nû",
   "toast.refreshUpToDate": "Datapêgeh jixwe rojane ye",
+  "toast.langError": "Ziman nehate guhertin bo {lang}.",
   "nav.lab": "Laboratuwar",
   "lab.title": "Laboratuwar",
   "lab.subtitle": "Hilpekînek veşartî: gelek decoyan bi carekê dide destpêkirin.",

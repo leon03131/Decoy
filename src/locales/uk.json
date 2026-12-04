@@ -120,6 +120,7 @@
   "toast.refreshGained": "У {n} ігор з'явилися exe: {names}",
   "toast.refreshAdded": "Базу оновлено: +{n} нових ігор",
   "toast.refreshUpToDate": "База вже актуальна",
+  "toast.langError": "Не вдалося перемкнути мову на {lang}.",
   "nav.lab": "Лабораторія",
   "lab.title": "Лабораторія",
   "lab.subtitle": "Секретна вкладка: запускає багато заглушок за один раз.",

@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} gwari a gafas restrow exe: {names}",
   "toast.refreshAdded": "Sel-data nowedhhes: +{n} gwari nowydh",
   "toast.refreshUpToDate": "An sel-data yw nowedhhes dres eghen dija",
+  "toast.langError": "Ny yllis chanjya an yeth dhe {lang}.",
   "nav.lab": "Arbrovva",
   "lab.title": "Arbrovva",
   "lab.subtitle": "Tavlen gehelys: a dhalleth lies decoy war-barth.",

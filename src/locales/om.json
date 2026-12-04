@@ -120,6 +120,7 @@
   "toast.refreshGained": "Taphoonni {n} faayiloota exe argataniiru: {names}",
   "toast.refreshAdded": "Kuusaan daataa haaromfameera: taphoota haaraa +{n}",
   "toast.refreshUpToDate": "Kuusaan daataa kanaan dura haaromfameera",
+  "toast.langError": "Afaan gara {lang} jijjiiruu hin dandeenye.",
   "nav.lab": "Laabii",
   "lab.title": "Laabii",
   "lab.subtitle": "Tabii iccitiiti: decoywwan baay'ee al-tokkotti jalqaba.",

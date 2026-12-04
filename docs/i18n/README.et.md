@@ -15,78 +15,86 @@
 
 # Decoy
 
-**Väikesed asendusprotsessid, mis panevad Discordi arvama, et mäng töötab.**
+**Pisikesed stand-in protsessid, mis panevad Discordi arvama, et mäng töötab.**
 
-![Platvorm](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-7c6cf6)
-![Ehitatud teegiga](https://img.shields.io/badge/built%20with-Tauri%202%20%2B%20Rust-7c6cf6)
-![Litsents](https://img.shields.io/badge/license-MIT-7c6cf6)
-
-<img src="../screenshots/library.jpg" width="860" alt="Decoy teek hiljutiste mängude ja kujundusega" />
+![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-7c6cf6)
+![Built with](https://img.shields.io/badge/built%20with-Tauri%202%20%2B%20Rust-7c6cf6)
+![License](https://img.shields.io/badge/license-MIT-7c6cf6)
 
 </div>
 
-Decoy hoiab töös ohutut, aknaga asendusprotsessi mängu käivitatava faili nime all, nii et Discordi mängutuvastus näitab, et mängid seda mängu. Sul pole kunagi vaja päris mängu installida ega käivitada, seega ei võta miski kettal ruumi.
+Decoy hoiab mängu käivitatava nime all ohutut aknaga kohatäiteprotsessi, nii et Discordi mängutuvastus teatab, et mängite seda mängu. Te ei pea kunagi päris mängu installima ega käivitama, nii et teie kettale ei mahu midagi suurt.
 
-See teab **kõiki mänge, mida Discord suudab tuvastada** (umbes 25 000 kirjet), sest see loeb Discordi enda avalikku tuvastusloendit ja hoiab seda automaatselt ajakohasena.
+See teab **iga mäng, mida Discord suudab tuvastada** kohta, sest loeb Discordi enda avalikku tuvastusloendit ja hoiab seda ise ajakohasena. Kirjutamise ajal oli see teadaoleva Windowsi käivitatava failiga umbes 10 000 mängu; number muutub, kui Discordi loend muutub.
 
 > [!WARNING]
-> Töötava mängu teesklemine võib olla vastuolus Discordi teenusetingimustega ja kasutad Decoyt **omal vastutusel**.
-> See projekt ei ole seotud ettevõttega Discord Inc., toetatud ega heaks kiidetud selle poolt. Vaata [Lahtiütlus](#lahtiütlus).
+> Jooksumängu teesklemine võib olla vastuolus Discordi teenusetingimustega ja te kasutate Decoy **omal riisikol**. See projekt ei ole Discord Inc.-ga seotud, selle poolt heaks kiidetud ega sellega seotud. Vt [Vastutusest loobumine](#vastutusest-loobumine).
 
-## Funktsioonid
+## Omadused
 
-- **Kõik, mida Discord suudab tuvastada.** Mängude loend laaditakse alla Discordi avalikust tuvastuslõpp-punktist, vahemällu salvestatakse kohapeal ja värskendatakse iga päev. Uued mängud ja värskelt lisatud käivitatavad failid ilmuvad iseenesest.
-- **Otsing, mis peab sammu.** Kiire otsing mängu või käivitatava faili nime järgi tuhandete mängude seast, ruudustik või kompaktne loendivaade, lemmikud ja „Hiljutised“ rida.
-- **Üks klõps.** Vali mäng, vali käivitatav fail (kui neid on mitu), määra kestus ja vajuta käivita. Pöördloenduse ring ja teavitus annavad teada, kui aeg saab täis.
-- **Ei jäta jälgi.** Decoy eksisteerib ainult töötamise ajal: pisike exe luuakse käivitamisel ja kustutatakse peatamisel. Kõik peatatakse väljumisel ja krahhist jäänud jäägid koristatakse järgmisel käivitamisel.
-- **Märkamatu.** Asub süsteemisalves, asendusprotsesside endi jaoks pole aknaid ega tegumiriba nuppe.
-- **Avatud tõlked.** Kasutajaliidest juhivad lihtsad JSON-failid, seega uue keele lisamine tähendab vaid ühe faili lisamist. Inglise ja vene keel on kaasas.
-- **Privaatne.** Pole kontot, Discordi pääsutõendit ega telemeetriat. Vaata [Privaatsus](#privaatsus).
+- **Kõik, mida Discord suudab tuvastada.** Mängude loend laaditakse alla Discordi avaliku tuvastamise lõpp-punktist ja salvestatakse kohapeal vahemällu. Vahemälu kontrollitakse rakenduse laadimisel: kui see on üle päeva vana, laaditakse see uuesti alla ja saate igal ajal vajutada *Uuenda andmebaasi*. Pärast seda värskendamist ilmuvad uued mängud ja käivitatavad failid; pole taustal igapäevast taimerit, kui rakendus jääb avatuks.
+- **Otsing, mis hoiab sammu.** Kiire otsing mängu nime või käivitatava faili järgi tuhandete mängude, ruudustiku või kompaktse loendivaate, lemmikute ja rea „Viimased” hulgast.
+- **Leiab teie mängu.** Kui päris koopia asub ühises teegis (Steam, Epic, Xbox või tavalises kaustas Program Files), leiab üksikasjade paneel kausta ja pakub *Avage mängu kaust*. See on ainult mugavus: peibutis ei vaja kunagi mängufaile.
+- **Üks klõps.** Valige mäng, valige käivitatav fail (kui neid on mitu), valige, kui kaua seda hoida – mis tahes täisarv minutit 1 kuni 240, vaikimisi 16 – ja vajutage nuppu Start. Pöördloendushelin ja märguanne annavad teile teada, kui aeg on täis.
+- **Nutikas taimer.** Discord märkab uut mängu tavaliselt umbes 15 sekundiga, kuid selleks võib kuluda kuni minut. Kui Discordi kohalik logi on saadaval, algab loendus siis, kui see logi näitab peibutist; kui Discord ei ole seda 90 sekundi jooksul kinnitanud, algab pöördloendus nagunii. Ilma Discordi logita algab loendus kohe. Vaikekestus on 16 minutit: 15 tüüpilise ülesande "mängi 15 minutit" jaoks pluss minut varu.
+- **Ei jäta midagi maha, ei jää kunagi kinni.** Peibutus on olemas ainult selle töötamise ajal: väike exe luuakse käivitamisel ja kustutatakse peatamisel. Peibutusvahendid ei saa Decoy üle elada: nad väljuvad ise, kui see sulgub, jookseb kokku või suletakse tegumihaldurist ning kõik, mis üle jääb, pühitakse ära järgmisel käivitamisel.
+- **Uuendab ennast turvaliselt.** Uued versioonid leitakse GitHubist, laaditakse taustal alla ja installitakse kinnitamisel. Iga värskendust kontrollitakse esmalt digitaalallkirjaga. Kaasaskantavad koopiad koostavad ja kontrollivad uue `decoy.exe`, hoiavad eelmist exe-faili ühe `decoy.exe.old` tagasipööramiskoopiana ja lasevad abimehel käivitatava faili pärast Decoy väljumist aatomselt asendada, proovides ajutise faililuku korral kuni minut uuesti. Kui asendamine ebaõnnestub, näitab abimees viga ja proovib eelmise exe uuesti käivitada; installitud koopiad käivitavad allkirjastatud paigaldaja.
+- **Vaikne.** Elab süsteemses salves, peibutusvahendite jaoks pole aknaid ega tegumiriba nuppe.
+- **Räägib 178 keelt.** Liides ja see README on tõlgitud enam kui 170 keelde, sealhulgas paremalt vasakule. Peaaegu kõik see on masintõlgitud, seega on parandused väga teretulnud. Keele lisamine on üks JSON-fail ja rakendus laadib ainult teie valitud keele.
+- **Privaatne.** Pole kontot, pole Discordi tunnust ega telemeetriat. Väike kohalik vealogi ei lahku kunagi teie arvutist. Vaadake [Privaatsus](#privaatsus).
 
 ## Ekraanipildid
 
 <table>
   <tr>
-    <td width="50%"><img src="../screenshots/search.jpg" alt="Kiire otsing kõigi mängude seast" /><br /><sub><b>Kiire otsing</b> kõigi mängude seast, mida Discord suudab tuvastada</sub></td>
-    <td width="50%"><img src="../screenshots/running.jpg" alt="Töötav decoy pöördloenduse ringiga" /><br /><sub><b>Üks klõps.</b> Pöördloendus näitab, kui palju aega on decoy protsessil jäänud</sub></td>
+    <td width="50%"><img src="../screenshots/library.jpg" alt="Decoy library with recent games and artwork" /><br /><sub><b>Raamatukogu</b> kunstiteoste, lemmikute ja hiljutise reaga</sub></td>
+    <td width="50%"><img src="../screenshots/search.jpg" alt="Instant search across every game" /><br /><sub><b>Kiire otsing</b> kõigis mängudes, mida Discord suudab tuvastada</sub></td>
   </tr>
   <tr>
-    <td width="50%"><img src="../screenshots/favorites.jpg" alt="Lemmikud" /><br /><sub><b>Lemmikud</b> enim kasutatud mängude jaoks</sub></td>
-    <td width="50%"><img src="../screenshots/settings.jpg" alt="Seaded keelevalijaga" /><br /><sub><b>Seaded</b> keelevalija ja vaikimisi kestusega</sub></td>
+    <td width="50%"><img src="../screenshots/running.jpg" alt="A running decoy with a countdown ring" /><br /><sub><b>Üks klõps.</b> Pöördloendus näitab, kui kaua peibutis on jäänud</sub></td>
+    <td width="50%"><img src="../screenshots/favorites.jpg" alt="Favorites" /><br /><sub><b>Lemmikud</b> mängude jaoks, mida enim kasutate</sub></td>
   </tr>
 </table>
 
-## Kuidas see töötab
+## Kuidas see toimib
 
-1. Discord otsustab, et mängid mängu, vaadates sinu arvutis töötavaid protsesse ja võrreldes nende käivitatavate failide nimesid avaliku loendiga (`/api/v9/applications/detectable`).
-2. Decoy laadib selle loendi alla ja kopeerib sinu valitud mängu jaoks pisikese asendusprogrammi (umbes 120 KB, kirjutatud Rustis ja manustatud Decoysse) ajutisse kausta, kasutades loendis olevat käivitatava faili nime, näiteks `.../cod26-cod.exe`.
-3. Asendusprogramm ei tee muud, kui omab ühte ülataseme akent, mis on paigutatud ekraanilt kaugele välja, nii et sa ei näe seda kunagi. Discord tuvastab ainult akent omavaid protsesse, mistõttu täiesti aknata protsesse ignoreeritakse.
-4. Umbes 15 sekundi jooksul kuvab Discord mängu sinu praeguse tegevusena.
-5. Kui taimer lõpeb või vajutad peatamist, lõpetab Decoy protsessi ja kustutab faili. Windowsi „job object“ tagab, et asendusprotsessid suletakse koos Decoyga, isegi kui see kokku jookseb.
+1. Discord otsustab, et mängite mängu, vaadates arvutis töötavaid protsesse ja võrdledes nende täitmisnimesid avaliku loendiga (`/api/v9/applications/detectable`).
+2. Decoy laadib selle loendi alla ja kirjutab teie valitud mängu jaoks väikese stand-in programmi (umbes 120 KB, kirjutatud Rust keeles ja manustatud jaotisesse Decoy) üks kord ajutisse kausta. Iga peibutis on kõva link sellele koopiale loendis oleva käivitatava nime all, näiteks `.../cod26-cod.exe`. Failisüsteemid, mis ei saa luua kõvasid linke või on saavutanud linkide piirangu, saavad selle asemel tavalise koopia, nii et see on ruumi kokkuhoid, mitte nõue.
+3. Stand-in ei tee muud, kui omab ühte ülemise tasandi akent, mis on pargitud ekraanist kaugele, et te seda kunagi ei näeks. Decoy kasutab tuvastamiseks teadlikult väikest aknaga protsessi.
+4. Discord näitab mängu tavaliselt teie praeguse tegevusena umbes 15 sekundi jooksul, kuigi selleks võib kuluda kuni minut. Kui *nutikas taimer* on sisse lülitatud ja Discordi logi on saadaval, näeb Decoy seda hetke Discordi enda kohalikus logis ja alustab seejärel loendust. See lülitub tagasi loendusse 90 sekundi pärast ja käivitub kohe, kui logi pole olemas.
+5. Kui taimer lõpeb või vajutate stopp, lõpetab Decoy protsessi ja kustutab faili. Peibutustööd käivitatakse nende vanema protsessi ID-ga ja väljuvad ise, kui see protsess on lõppenud; nad istuvad ka Windowsi tööobjektis ja Decoy pühib alguses ülejäägid. Seega ei saa pärast Decoy sulgemist ühtegi peibutusvahendit tööle jätta, olenemata põhjusest.
 
-## Paigaldamine
+## Installige
 
-Vali sobiv lehelt [Releases](../../../../releases):
+Valige üks lehelt [Väljaanded](../../../../releases):
 
-| Allalaadimine | Sihtotstarve |
+| Laadi alla | Sest |
 |---|---|
-| `Decoy_x.y.z_x64-setup.exe` | **Paigaldaja.** Kasutajapõhine, administraatori õigusi pole vaja, lisab Start-menüü kirje ja eemaldaja. |
-| `Decoy_x.y.z_x64-portable.zip` | **Kaasaskantav.** Paki lahti kuhu tahes ja käivita `decoy.exe`. Kõik andmed jäävad selle kõrval olevasse kausta `data`, sinu kasutajaprofiili ei kirjutata midagi. Eemaldamiseks kustuta kaust. |
+| `Decoy_x.y.z_x64-setup.exe` | **Installer.** Kasutaja kohta, administraatoriõigusi pole vaja, lisab menüü Start kirje ja desinstalliprogrammi. |
+| `Decoy_x.y.z_x64-portable.zip` | **Kaasaskantav.** Pakkige lahti kõikjal ja käivitage `decoy.exe`. Kõik andmed jäävad selle kõrval olevasse kausta `data`, teie kasutajaprofiilile ei kirjutata midagi. Kustutage kaust selle eemaldamiseks. |
 
-Kontrolli allalaadimist failiga `SHA256SUMS.txt` (PowerShellis `Get-FileHash <fail>`).
+Kinnitage allalaadimine klahviga `SHA256SUMS.txt` (PowerShellis `Get-FileHash <file>`).
 
-Windows SmartScreen võib hoiatada tundmatu avaldaja eest, kuna järgud ei ole koodiallkirjastatud; vali *Lisateave → Käivita ikkagi*, kui usaldad järku.
+Windows SmartScreen võib hoiatada tundmatu väljaandja eest, kuna järgud ei ole koodiga allkirjastatud; valige *Rohkem infot → Jookse ikkagi*, kui usaldate ehitamist.
 
-Nõuded: Windows 10 või 11 (64-bitine) koos WebView2 käituskeskkonnaga (juba kaasas operatsioonisüsteemis Windows 11 ja hiljutistes Windows 10 värskendustes).
+Nõuded: Windows 10 või 11 (64-bitine) koos WebView2 käitusajaga (juba Windows 11-s ja hiljutistes Windows 10 värskendustes).
 
 ## Kasutamine
 
-1. Ava **Teek** ja otsi mängu või vajuta ükskõik kust klahvikombinatsiooni `Ctrl` + `K`.
-2. Klõpsa mängule. Vali parempoolses paneelis protsess ja kui mitu minutit seda töös hoida (Discordi tegevused nõuavad tavaliselt 15 minutit).
-3. Vajuta **Käivita Decoy**. Discord kuvab mängu paari sekundi pärast.
-4. Jälgi seda vaates **Töös**, peata üks või kõik igal ajal või jäta Decoy lihtsalt süsteemisalve.
+1. Avage **Raamatukogu** ja otsige mängu või vajutage kõikjal klahve `Ctrl` + `K`.
+2. Klõpsake mängul. Parempoolsel paneelil valige protsess ja mitu minutit seda hoida. Suvaline täisarv alates **1 kuni 240** töötab; Vaikimisi on **16**, mitte 15: ülesanded nõuavad 15 minutit mänguaega, kuid Discord vajab uue mängu märkamiseks kuni minutit, seega täpselt 15-st ei piisa.
+3. Vajutage **Alusta peibutamist**. Discord näitab mängu tavaliselt umbes 15 sekundi jooksul. Kui Discordi logi on olemas, pöörleb rõngas, kuni Decoy ootab, kuni Discord peibutust kinnitab, ja seejärel loendab; ilma logita algab loendus kohe. Kui 90 sekundi jooksul kinnitust ei saabu, algab pöördloendus nagunii.
+4. Vaadake seda tähise **Jooksmine** all, peatage üks või kõik igal ajal või jätke Decoy salve.
 
-Mängud, mille Discordi kirjes pole veel käivitatavaid faile, on vaikimisi peidetud (neid ei saa tuvastada). Lülita sisse *Kuva ilma exe-ta mängud*, et neid näha; loendit värskendatakse iga päev, nii et need muutuvad kättesaadavaks kohe, kui Discord lisab protsessi.
+Kui Decoy leiab ühisest teegist mängu installitud koopia, pakub paneel ka numbrit **Avage mängu kaust**. See on ainult mugavus; protsessi nimi on see, mille Discord tuvastab, mitte mängufailid.
+
+Mängud, mille Discordi kirjel pole veel käivitatavaid faile, on vaikimisi peidetud (neid ei saa tuvastada). Nende nägemiseks lülitage sisse *Näita mänge ilma exe-ta*. Loendit värskendatakse, kui rakendus selle laadib ja vahemälu on rohkem kui päeva vana või kui vajutate *Uuenda andmebaasi*; pärast värskendamist muutuvad kättesaadavaks mängud, millele Discord on vahepeal andnud käivitatava faili.
+
+### Lab: palju mänge korraga
+
+Seal on peidetud vahekaart **Lab** (puudutage kümme korda kiiresti nuppu *Seaded*). Valite ainult, kui palju mänge alustada; mängud ise lähevad sisse **tähestikuline järjekord**, partii partii järel: alusta 100, hiljem veel 100 ja järgmine partii jätkub kohe pärast eelmise mängu viimast mängu. Decoy jätab meelde asukoha käivitamiste vahel, näitab, kui kaugele olete jõudnud (*Seni tehtud: N/M*) ja sellel on nupp *Alusta otsast*. Juba käimasolevad mängud jäetakse vahele ja loendi lõppu kerkib see ümber.
+
+Mängu, mida ei õnnestu käivitada, proovitakse piiratud arv kordi uuesti ja seejärel pargitakse see sessiooniks, et see ei jääks tavalisi tähestikulisi partiisid pidurdama; korduskatsed kasutavad ainult piiratud osa partiist. *Alusta otsast* tühjendab positsiooni, korduskatsejärjekorra ja pargitud mängud. Stop kõik – Labis, lehel *Jooksmine* või süsteemisalvest – tühistab partii, mis alles käivitub, ja uus partii ootab, kuni see peatus on lõppenud. Discordi kaitsvate piirangute kohta vaadake allpool *Teadaolevad piirangud*.
 
 ### Käsurida
 
@@ -94,11 +102,11 @@ Mängud, mille Discordi kirjes pole veel käivitatavaid faile, on vaikimisi peid
 decoy.exe --launch "<executable path from the Discord list>" [minutes]
 ```
 
-Käivitab decoy kohe, näiteks `decoy.exe --launch "robloxplayerbeta.exe" 15`.
+Alustab kohe peibutust, näiteks `decoy.exe --launch "robloxplayerbeta.exe"` (16 minutit) või `decoy.exe --launch "robloxplayerbeta.exe" 30`. `minutes` on valikuline: vaikeväärtus on **16** ja aktsepteeritud vahemik on **1–240**. Kui Decoy juba töötab, antakse käsk sellele eksemplarile, seega ei käivitu teist koopiat ega salveikoon; jooksev eksemplar alustab peibutust.
 
-## Ehitamine lähtekoodist
+## Ehitage allikast
 
-Eeltingimused: [Node.js](https://nodejs.org) 20+, stabiilne [Rust](https://rustup.rs) tööriistakomplekt (MSVC sihtmärk) koos Visual Studio C++ ehitustööriistadega ja WebView2 käituskeskkond.
+Eeltingimused: [Node.js](https://nodejs.org) `^20.19.0 || >=22.12.0` (vahemik `package.json`), stabiilne [Rust](https://rustup.rs) tööriistaahel (MSVC sihtmärk) koos Visual Studio C++ ehitustööriistadega ja WebView2 käitusaeg.
 
 ```bash
 git clone https://github.com/leon03131/Decoy.git
@@ -106,59 +114,93 @@ cd Decoy
 npm install
 
 npm run tauri dev      # run in development mode with hot reload
-npm run tauri build    # produce the installer in src-tauri/target/release/bundle/nsis
+npm run build:local    # build a local NSIS installer without updater artifacts -> src-tauri/target/release/bundle/nsis
 ```
 
-Kasulikud kontrollid:
+`npm run build:local` lülitab välja ainult värskendaja artefaktide loomise (värskendussignatuurid `.sig`). Rakendusse sisseehitatud värskendaja jääb aktiivseks ja usaldab ametlikku avalikku võtit, nii et ametlik väljalase võib asendada kohalikult ehitatud koopia. Oma järgu säilitamiseks lülitage välja *Automaatsed värskendused* ja ärge kasutage ametliku väljaande jaoks nuppe *Kontrollige kohe*, *Laadi alla* ega *Taaskäivitage ja värskendage*.
+
+`npm run tauri build` loob lisaks väljaannete jaoks kasutatavad allkirjastatud värskendusfailid ja vajab seetõttu hooldaja allkirjastamisvõtit (vt [docs/RELEASING.md](../RELEASING.md)).
+
+Kasulikud kontrollid (peamised, mida CI töötab):
 
 ```bash
-npm run check-locales  # validate every translation file against ru.json
-npx tsc --noEmit       # type-check the frontend
+npm run check-locales              # validate locale files against ru.json; missing keys are warnings
+npm run check-locales -- --strict  # also fail on missing translations
+npm run check-readmes              # validate README language bars, links and images
+npm run build                      # type-check and bundle the frontend
+cargo fmt --manifest-path src-tauri/Cargo.toml -- --check
+cargo clippy --manifest-path src-tauri/Cargo.toml -- -D warnings
 cargo check --manifest-path src-tauri/Cargo.toml
+# decoy-stub ei ole Cargo-sihtmärk, seega ülalolev fmt/clippy/check ei kata seda
+rustfmt --edition 2021 --check src-tauri/stub/stub.rs
+rustc --edition 2021 -D warnings --emit=metadata -o "$TEMP/decoy-stub-check.rmeta" src-tauri/stub/stub.rs
 ```
 
-Märkused: decoy exe kompileeritakse failiga `src-tauri/build.rs` tavalise `rustc` abil failist `src-tauri/stub/stub.rs` ja manustatakse seejärel rakendusse. Kui esisüsteem töötab tavalises brauseris (`npm run dev`), kasutatakse väikest mock-tagasüsteemi (`src/mock.ts`), mis on mugav kasutajaliidese kallal töötamiseks.
+Eraldi üksust ega kasutajaliidese testkomplekti pole; need kontrollid ja rakenduse käsitsi käitamine on see, millega muudatused kinnitatakse. Otsesed `rustfmt` ja `rustc` käsud on vajalikud ainult stubi muutmisel; need kirjutavad ajutise `.rmeta` väljapoole hoidlat.
+
+Märkused: peibutus-exe kompileerib `src-tauri/build.rs` ja tavaline `rustc` alates `src-tauri/stub/stub.rs` ja manustatakse seejärel rakendusse. Kui kasutajaliides töötab tavalises brauseris (`npm run dev`), kasutatakse väikest taustaprogrammi (`src/mock.ts`), mis on kasutajaliidese kallal töötamiseks mugav. See saadab sama peatumistsükli nagu tegelik taustaprogramm, sealhulgas Stop kõik ja simuleeritud installi puhul: `run-stopping` (kordumatu peatumise id, korduv südamelöök) → `run-stopped` ainult tõesti lõppenud käivituste jaoks (võtme kaupa või `*` ainult siis, kui kõik on peatatud) → `run-stop-settled` sama id-ga kui barjääri terminal, isegi kui mõnda protsessi ei õnnestunud peatada. Lab vabastab oma peatumisbarjääri `run-stop-settled` korral, mitte `run-stopped` korral.
 
 ## Tõlked
 
-Kasutajaliidese tekstid asuvad kaustas [`src/locales`](../../src/locales), üks JSON-fail iga keele kohta (`en.json`, `ru.json`, ...). Keele lisamine tähendab faili lisamist; koodimuudatusi pole vaja. Failivormingu, masintõlke jaoks valmis viiba ja valideerimisskripti leiad failist [docs/TRANSLATING.md](../TRANSLATING.md). Selle README tõlked lähevad asukohta `docs/i18n/README.<code>.md`.
+Kasutajaliidese stringid on [`src/locales`](../../src/locales), üks JSON-fail keele kohta (`en.json`, `ru.json`, ...). Keele lisamine tähendab faili lisamist; koodi ei muudeta. Selle README tõlked on saadaval keeles `docs/i18n` ja iga README ülaosas oleva keeleriba genereerib `npm run readme-langs`.
 
-## Projekti ülesehitus
+Kas märkasite oma keeles viga? Tõmbetaotlus, mis parandab paar rida, on kõige kasulikum panus. Vt [docs/TRANSLATING.md](../TRANSLATING.md) failivormingu, masintõlke kasutusvalmis viipade ja valideerimisskriptide kohta.
+
+Installer ise on saadaval inglise ja vene keeles; rakendus on kõigis keeltes. Skriptid, mille jaoks Windowsil pole süsteemifonti (väga harva), langevad tagasi Windowsi enda fontide asendamisele.
+
+## Projekti paigutus
 
 ```
 src/                    React + TypeScript frontend
-  components/           Library, detail panel, settings, ...
+  components/           library, game details, running, settings, Lab, shared UI
   locales/              translation files (one JSON per language)
-  i18n-core.ts          language loading and lookup
+  api.ts                typed calls into the Rust backend
+  i18n-core.ts          lazy language loading and text lookup
   store.ts              application state (zustand)
+  mock.ts               mock backend for working on the UI in a browser
 src-tauri/              Rust backend (Tauri 2)
-  src/lib.rs            game database, decoy processes, tray
+  src/lib.rs            game catalog, decoy lifecycle, tray, smart timer, CLI
+  src/update.rs         signed updates, portable update helper and recovery
   stub/stub.rs          the stand-in program that gets embedded
-scripts/                helper scripts (locale validation)
-docs/                   translating guide, screenshots
+  build.rs              compiles the stub with plain rustc
+  windows/              NSIS artwork and installer hooks
+scripts/                release, version, locale and README helpers
+docs/                   translating/releasing guides, screenshots, translated READMEs
 ```
 
 ## Privaatsus
 
-- Decoy kasutab võrku ainult Discordi avaliku tuvastusloendi allalaadimiseks (esimesel käivitamisel, seejärel maksimaalselt kord päevas või värskendamisnupu vajutamisel) ning kuvamiseks vajalike mänguikoonide ja kujunduse laadimiseks Discordi avalikust CDN-ist.
-- See ei loe, salvesta ega saada sinu Discordi pääsutõendit ega kontoandmeid ning see ei suhtle Discordi kliendiga.
-- Seaded (lemmikud, keel, kestused) salvestatakse kohapeal rakenduse WebView salvestusruumis; mänguloendi vahemälu ja ajutised decoy failid asuvad asukohas `%LOCALAPPDATA%\app.decoy.desktop`.
-- Ei mingit analüütikat, krahhiraporteid ega kontosid.
+- Decoy kasutab võrku ainult kolmeks asjaks: Discordi avaliku tuvastusloendi allalaadimiseks, Discordi avaliku CDN-i mängude ikoonide ja kunstiteoste kuvamiseks ning selle hoidla GitHubi väljaannete värskenduste kontrollimiseks. Loend laaditakse alla esimesel käivitamisel ja hiljem alati, kui rakendus selle laadib ja vahemällu salvestatud koopia on vanem kui päev või kui vajutate Värskenda andmebaasi. Värskendusi kontrollitakse käivitamisel ja iga 6 tunni järel, kui automaatsed värskendused on sisse lülitatud või kui vajutate Kontrolli kohe; värskendusfailid kontrollitakse enne millegi installimist allkirja alusel.
+- See ei puuduta kunagi teie Discordi märki ega kontot. Nutikas taimer loeb ühte kohalikku faili, Discordi enda logi (`%APPDATA%\discord\logs\renderer_js.log`, ka PTB/Canary variandid), et näha vaid ridu, mis näitavad, millist mängu Discord näitab. Midagi sellest failist ei salvestata ega saadeta kuhugi. Lülitage seade *Nutikas taimer* välja ja Decoy ei ava seda kunagi.
+- Vead kirjutatakse rakenduse andmekaustas olevale kohalikule numbrile `decoy.log` (installitud koopia puhul `%LOCALAPPDATA%\app.decoy.desktop`, kaasaskantava koopia puhul `data` `decoy.exe` kõrval). Kui see kasvab üle umbes 512 KB, nimetatakse vana faili ümber `decoy.log.old` ja algab uus. Logi sisaldab ainult Decoy enda ajatempliga veateateid – mitte kunagi Discordi renderduslogi sisu – ja seda ei laadita kunagi üles.
+- Seaded (lemmikud, keel, kestused) salvestatakse lokaalselt rakenduse WebView salvestusruumi; mängude loendi vahemälu, ajutised peibutusfailid ja `decoy.log` asuvad asukohas `%LOCALAPPDATA%\app.decoy.desktop` (või `data` kaasaskantava exe kõrval).
+- Ei mingit analüüsi, krahhiaruannet ega kontosid.
 
 ## Teadaolevad piirangud
 
-- Discord võib tuvastamise toimimist igal ajal muuta. Kui decoy'd enam ei tuvastata, ava palun probleemikirje (issue).
-- Mõned tegevused vajavad enamat kui lihtsalt töötavat protsessi (näiteks viibimine mänguplatvormi kindlas kogemuses). Decoy jäljendab ainult protsessi.
-- Kirjeid, millel puuduvad käivitatavad failid Discordi loendis, ei saa tuvastada.
-- Turbetarkvara võib aeg-ajalt märgistada väikeseid allkirjastamata käivitatavaid faile, mis seisavad jõude mälus. Decoy on avatud lähtekoodiga ja ehitatud failist `src-tauri/stub/stub.rs`; saad selle ise kompileerida.
+- Discord võib tuvastamise toimimist igal ajal muuta. Kui peibutusvahendi äratundmine lakkab, avage probleem.
+- Nutikas taimer sõltub sellest, mida Discord oma logisse kirjutab, ja Discord logib ainult seda mängu, mida ta parasjagu näitab. Kui see ei suuda peibutust 90 sekundi jooksul kinnitada, alustab Decoy pöördloendust nagunii; ilma logita algab loendus kohe. Laboris olevad partiid seda ei kasuta.
+- **Paljud peibutusvahendid korraga võivad kahjustada Discordi ennast.** Discord jälgib ja annab aru iga tuvastatud mängust, nii et iga peibutis maksab ka Discordi töö. Kord ajasid 5000 koos käivitatud peibutusseadet Discordi renderdaja 10 GB RAM-i ja iga 30 sekundi järel krahhi, mis kadus alles pärast kohalike andmete lähtestamist. Peidetud labor alustab seetõttu peibutusi järk-järgult, lubab vaikimisi maksimaalselt 1000, näitab Discordi mälukasutust reaalajas ja peatab iga peibutusviisi, kui see mälu hüppab. See on turvavõrk, mitte garantii; suuremate numbrite avamine on teie enda riisikol. Windows ise võib ka mõne tuhande pärast keelduda rohkemate akende loomisest.
+- **Kaasaskantavad värskendused vajavad kirjutamisõigust** kausta, milles on `decoy.exe`. Abimees asendab käivitatava faili pärast Decoy väljumist ja proovib ajutise luku korral kuni minut uuesti, kuid viirusetõrjetarkvara võib asendamise siiski blokeerida. Ebaõnnestumine kuvatakse teateaknas; eelmine exe säilitatakse ainsa `decoy.exe.old` tagasipööramiskopeeriana ja abimees proovib selle uuesti käivitada.
+- Mõned tegevused vajavad enamat kui jooksvat protsessi (näiteks mänguplatvormi konkreetses kogemuses viibimine). Decoy ainult imiteerib protsessi.
+- Discordi loendi käivitatavate failideta kirjeid ei saa tuvastada.
+- Turvatarkvara märgistab aeg-ajalt väikesed allkirjastamata käivitatavad failid, mis on mälus jõude. Peibutus on avatud lähtekoodiga ja ehitatud alates `src-tauri/stub/stub.rs`; saate selle ise koostada.
+
+### Kui Discord kunagi takerdub (tohutu mälukasutus, jookseb ikka ja jälle kokku)
+
+See parandas selle pärast 5000 peibutusjuhtumit ja see on pöörduv, kuna midagi ei kustutata:
+
+1. Peatage Decoy kõik peibutised (või sulgege see) ja sulgege Discord täielikult, sealhulgas süsteemses salves.
+2. Nimetage kaustas `%APPDATA%\discord` ümber kaustad `Local Storage` (ja kui sellest ei piisa, siis `module_data`, `Session Storage` ja `Cache`) ümber millekski `Local Storage.bak`.
+3. Käivitage uuesti Discord. Võimalik, et peate uuesti sisse logima. Ärge liigutage `.bak` kaustu tagasi; saate need kustutada, kui Discord on stabiilne.
 
 ## Panustamine
 
-Veateated, ideed ja tõlked on teretulnud. Palun loe kõigepealt läbi [CONTRIBUTING.md](../../CONTRIBUTING.md).
+Veaaruanded, ideed ja tõlked on teretulnud. Palun lugege kõigepealt [CONTRIBUTING.md](../../CONTRIBUTING.md).
 
-## Lahtiütlus
+## Vastutusest loobumine
 
-Decoy on pakutud põhimõttel „nagu on“ isiklikuks, hariduslikuks ja testimise eesmärgil. Töötava mängu jäljendamine võib rikkuda Discordi või mängu avaldaja teenusetingimusi ning võib kaasa tuua meetmeid sinu konto vastu. Vastutad selle kasutamise eest ainuisikuliselt. „Discord“ ja kõik mängude nimed ning logod on nende vastavate omanike kaubamärgid ja neid kasutatakse siin ainult viidatava tarkvara tuvastamiseks.
+Decoy pakutakse isiklikul, hariduslikul ja testimise eesmärgil "nagu on". Jooksva mängu jäljendamine võib rikkuda Discordi või mängu väljaandja teenusetingimusi ja viia teie konto vastu meetmete võtmiseni. Ainult teie vastutate selle eest, kuidas seda kasutate. "Discord" ja kõik mängude nimed ja logod on nende vastavate omanike kaubamärgid ja neid kasutatakse siin ainult selleks, et tuvastada tarkvara, millele need viitavad.
 
 ## Litsents
 

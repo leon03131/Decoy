@@ -1,6 +1,8 @@
 import { useRef } from "react";
+import { createPortal } from "react-dom";
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import { AnimatePresence, motion } from "framer-motion";
+import { isRtl } from "../i18n-core";
 import { useT } from "../i18n";
 import { useStore, View } from "../store";
 import { I } from "./ui";
@@ -36,7 +38,7 @@ const LAB: (typeof NAV)[number] = { id: "lab", key: "nav.lab", icon: I.flask };
 
 export function Sidebar() {
   const t = useT();
-  const { view, setView, running, discordUp, secret, setSecret, toast } = useStore();
+  const { view, setView, running, discordUp, secret, setSecret, toast, lang } = useStore();
   const taps = useRef<number[]>([]);
 
   const open = (id: View) => {
@@ -56,11 +58,16 @@ export function Sidebar() {
     <nav className="sidebar">
       <div className="nav-list">
         {(secret ? [...NAV, LAB] : NAV).map((n) => (
-          <button key={n.id} className={"nav-item" + (n.id === "lab" ? " lab" : "") + (view === n.id ? " active" : "")} onClick={() => open(n.id)}>
+          <button
+            key={n.id}
+            className={"nav-item" + (n.id === "lab" ? " lab" : "") + (view === n.id ? " active" : "")}
+            onClick={() => open(n.id)}
+            aria-current={view === n.id ? "page" : undefined}
+          >
             {view === n.id && <motion.span layoutId="nav-pill" className="nav-pill" transition={{ type: "spring", stiffness: 600, damping: 44 }} />}
             <span className="nav-ico">{n.icon({ size: 17 })}</span>
             <span className="nav-label">{t(n.key)}</span>
-            {n.id === "running" && running.length > 0 && <span className="nav-badge">{running.length}</span>}
+            {n.id === "running" && running.length > 0 && <span className="nav-badge">{running.length.toLocaleString(lang)}</span>}
           </button>
         ))}
       </div>
@@ -76,25 +83,40 @@ export function Sidebar() {
 }
 
 export function Toasts() {
-  const { toasts, dismissToast } = useStore();
-  return (
-    <div className="toasts">
+  const t = useT();
+  const { toasts, dismissToast, lang } = useStore();
+  const exitX = isRtl(lang) ? -30 : 30;
+  // Portaled out of .app so an open dialog's inert app does not disable the live region or its buttons.
+  return createPortal(
+    <div className="toasts" aria-live="polite" aria-relevant="additions text">
       <AnimatePresence>
         {toasts.map((x) => (
           <motion.div
             key={x.id}
             className={"toast " + x.kind}
+            role={x.kind === "error" ? "alert" : undefined}
+            aria-atomic="true"
             initial={{ opacity: 0, y: 12, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, x: 30 }}
+            exit={{ opacity: 0, x: exitX }}
             transition={{ type: "spring", stiffness: 500, damping: 36 }}
             onClick={() => dismissToast(x.id)}
           >
             <span className="toast-ico">{x.kind === "error" ? <I.warn size={14} /> : <I.check size={14} />}</span>
             <span>{x.text}</span>
+            <button
+              className="toast-close"
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                dismissToast(x.id);
+              }}
+              aria-label={t("detail.close")}
+            ><I.close size={12} /></button>
           </motion.div>
         ))}
       </AnimatePresence>
-    </div>
+    </div>,
+    document.body,
   );
 }

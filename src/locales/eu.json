@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} jokok exe fitxategiak lortu dituzte: {names}",
   "toast.refreshAdded": "Datu-basea eguneratuta: +{n} joko berri",
   "toast.refreshUpToDate": "Datu-basea egunean dago jada",
+  "toast.langError": "Ezin izan da hizkuntza {lang} hizkuntzara aldatu.",
   "nav.lab": "Laborategia",
   "lab.title": "Laborategia",
   "lab.subtitle": "Fitxa sekretua: Decoy asko abiarazten ditu aldi berean.",

@@ -120,6 +120,7 @@
   "toast.refreshGained": "Kua whiwhi kōnae exe ngā kēmu e {n}: {names}",
   "toast.refreshAdded": "Kua whakahoutia te pātengi raraunga: +{n} ngā kēmu hōu",
   "toast.refreshUpToDate": "Kua whakahoutia kē te pātengi raraunga",
+  "toast.langError": "Kāore i taea te huri i te reo ki {lang}.",
   "nav.lab": "Tātai Rangahau",
   "lab.title": "Tātai Rangahau",
   "lab.subtitle": "He ripa muna: ka whakarewa i ngā decoy maha i te wā kotahi.",

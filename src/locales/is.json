@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} leikir fengu exe-skrár: {names}",
   "toast.refreshAdded": "Gagnagrunnur uppfærður: +{n} nýir leikir",
   "toast.refreshUpToDate": "Gagnagrunnurinn er þegar uppfærður",
+  "toast.langError": "Ekki tókst að skipta tungumálinu yfir á {lang}.",
   "nav.lab": "Tilraunastofa",
   "lab.title": "Tilraunastofa",
   "lab.subtitle": "Leynilegur flipi: ræsir mörg decoy samtímis.",

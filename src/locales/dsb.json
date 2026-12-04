@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} graśow jo dostało dataje exe: {names}",
   "toast.refreshAdded": "Datowa banka zaktualizěrowana: +{n} nowych graśow",
   "toast.refreshUpToDate": "Datowa banka jo južo aktualna",
+  "toast.langError": "Rěc njejo se dała na {lang} pśestajiś.",
   "nav.lab": "Laboratorij",
   "lab.title": "Laboratorij",
   "lab.subtitle": "Tajny rejtark: startujo wjele decoyow naraz.",

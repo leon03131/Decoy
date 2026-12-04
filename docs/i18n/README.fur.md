@@ -15,78 +15,87 @@
 
 # Decoy
 
-**Pitsui procès sustitutîfs che a fasin crodi a Discord che un zûc al sedi in esecuzion.**
+**Piciuç innomenâts procès sostitutîfs che a fasin a Discorde crodi che un zûc al sedi in esecuzion.**
 
-![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-7c6cf6)
-![Built with](https://img.shields.io/badge/built%20with-Tauri%202%20%2B%20Rust-7c6cf6)
-![License](https://img.shields.io/badge/license-MIT-7c6cf6)
-
-<img src="../screenshots/library.jpg" width="860" alt="Librarie di Decoy cui zûcs recents e imagjins artistichis" />
+![Plateforme](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-7c6cf6)
+![Fat cun](https://img.shields.io/badge/built%20with-Tauri%202%20%2B%20Rust-7c6cf6)
+![Licence](https://img.shields.io/badge/license-MIT-7c6cf6)
 
 </div>
 
-Decoy al ten in esecuzion un inofensîf procès finto proviodût di un barcon cul non dal file esecutibil di un zûc, di mût che la rilevazion dai zûcs di Discord e mostri che tu stâs zuiant a chel zûc. Nol covente mai instalâ o inviâ il zûc reâl, duncje nuie di grant nol reste tal disc.
+Decoy al ten in procès sostitutîf inocu cun finiestre in esecuzion sot dal non dal eseguibil di un zûc, cussì che la rilevazion dai zûcs di Discorde e segnale che tu stâs zuiant a chel zûc. No tu â mai bisugne di instalâ o inviâ il vêr zûc, duncje nissune robe grande e reste sul to disc.
 
-Al cognòs **ogni zûc che Discord al pues rilevâ** (cirche 25.000 vôs) parcè che al lei la liste publiche di rilevazion di Discord e le ten inzornade di bessôl.
+Al cognòs **dut i zûcs che Discorde al pues rilevâ**, parcè che al lei la liste publiche di rilevazion di Discorde e le ten in zornade di bessôl. Tal moment de scriture a son cirche 10.000 zûcs cuntun eseguibil di Windows cognossût; il numar al cambie cu la liste di Discorde.
 
 > [!WARNING]
-> Falsificâ un zûc in esecuzion al pues lâ cuintri des Condizions di Servizi di Discord e tu dopris Decoy **a to pericul e risi**.
-> Chest progjet nol è afiliât, sostignût o colegât a Discord Inc. Viôt la [Declarazion di no responsabilitât](#declarazion-di-no-responsabilitât).
+> Fâ finta di vê un zûc in esecuzion al pues jessi cuintri i tiermins di servizi di Discorde e tu dopris Decoy **a risc cul to**.
+> Chest progjet nol è afiliât, aprovât ni leât a Discorde Inc. Cjale [Declarazion di no responsabilitât](#declarazion-di-no-responsabilitât).
 
 ## Funzionalitâts
 
-- **Dut ce che Discord al pues rilevâ.** La liste dai zûcs e ven discjamade dal pont finâl public di rilevazion di Discord, salvade te memorie locâl e inzornade ogni zornade. I gnûfs zûcs e i esecutibii zontâts di fresc a vegnin fûr di bessôi.
-- **Ciere che e ten il pas.** Ricercje istantanie par non dal zûc o dal esecutibil framieç di miârs di zûcs, viodude a gridele o a liste compate, preferîts e une rie cui “Recents”.
-- **Cun un clic.** Sielç un zûc, sielç il file esecutibil (se a 'nd è plui di un), sielç trop tignîlu atîf e frache invie. Un anel cuntun cont indenant e une notifiche ti visaran cuant che il timp al è finît.
-- **Nol lasse nuie daûr.** Un decoy al esist dome intant che al zire: il piçul file exe al ven creât cuant che si invie e scancelât cuant che si ferme. Dut al ven fermât cuant che tu sieris, e i vançs di une sieradure inspietade a vegnin netâts al prossim inviament.
-- **Cidin.** Al reste te vascje di sisteme, cence nissun barcon o boton te sbare des aplicazions pai decoy stes.
-- **Traduzions viertis.** La interface e je regolade par mieç di semplis file JSON, duncje zontâ une lenghe al vûl dî zontâ un sôl file. L'ingles e il rus a son za includûts.
-- **Privat.** Nissun account, nissun token di Discord, nissune telemetrie. Viôt [Riservatece](#riservatece).
+- **Dut ce che Discorde al pues rilevâ.** La liste dai zûcs e ven discjariade dal endpoint public di rilevazion di Discorde e metude in cache in locâl. La cache e ven controlade cuant che la applicazion le cjame: se le è plui vecje di un dì, e ven discjariade di gnûf, e tu puedis fracâ *Inzorne la base di dâts* cuant che tu vûs. Zûcs e eseguibii gnûfs a vegnin fûr dopo chel inzornament; no è nissun timer zornadîr in sotfontant fin cuant che la aplicazion e reste vierte.
+- **Ricercje che e ten il pass.** Ricercje istantanie par non dal zûc o dal eseguibil tra miârs di zûcs, viodude a grilie o in liste compate, preferîts e une rie «Recents».
+- **Al cjate il to zûc.** Se une copie vere e je in une biblioteche comune (Steam, Epic, Xbox o une normâl cartele Program Files), il panel dai detais al cjate la cartele e al propon *Vierç la cartele dal zûc*. Chest al è dome un comod: il sostitutîf nol à mai bisugne dai files dal zûc.
+- **Un clic.** Sielç un zûc, sielç l'eseguibil (se a son plui di un), sielç cuant dûrâlu — un numar intîr di minûts di 1 a 240, 16 par default — e frache invie. Un anel di cont a tor e une notifiche ti disin cuant che il timp al è finît.
+- **Timer spert.** Discorde di solit al indale un zûc gnûf in cirche 15 seconts, ma al pues meti fin a un minût. Cuant che il regjistri locâl di Discorde al è disponibil, il cont a tor al scomence cuant che chel regjistri al mostre il sostitutîf; se Discorde nol à confermât dentri 90 seconts, il cont a tor al scomence istès. Cence regjistri di Discorde, al scomence di cuest. La duree predefinide e je di 16 minûts: 15 par un compit tipic «zuiâ 15 minûts» plui un minût di margin.
+- **Nol lasse nule e nol reste mai blocât.** Un sostitutîf al esist dome cuant che al zuiar: il piçul exe al ven creât al invi e al ven eliminât al fermâ. I sostitutîfs no puedin vivi plui di Decoy: a van fûr di bessôl cuant che chel si sier, al crashe o al ven copât dal Gestôr dai compits, e ce che al reste al ven netât al invi seguit.
+- **Si inzorne in sigurece.** Lis gnûfs versions a vegnin cjatadis su GitHub, discjariadis in sotfont e instaladis cuant che tu confermis. Ogni inzornament al ven controlât prime cuintri une firme digjitâl. Lis copiis portatil a parecjn e a verificin un gnûf `decoy.exe`, a tenin l'exe precedent come uniche copie di tornade `decoy.exe.old` e a lasin che un assistent al sostituissi l'eseguibil in mût atomic dopo che Decoy al è jessût, tornant a provâ in câs di bloc temporani dal file fin a une minude. Se la sostituzion e falìs, l'assistent al mostre l'erôr e al cîr di tornâ a inviâ l'exe precedent; lis copiis instaladis a eseguin l'instaladôr firmât.
+- **Chet.** Al vîf te zone di notifiche, cence finiestris o botons de sbare des fonzions pai sostitutîfs stes.
+- **Al fevele 178 lenghis.** La interface e chest README a son tradots in plui di 170 lenghis, ancje di drete a çampe. Quasi dut al è tradot a machine, duncje i corezions a son benvignudis. Zontâ une lenghe al è un sôl file JSON, e la aplicazion e cjame dome la lenghe che tu sielis.
+- **Privât.** Nissun cont, nissun token di Discorde, nissune telemetrie. Un piçul regjistri di erôrs locâl nol lasse mai il to PC. Cjale [Riservatece](#riservatece).
 
 ## Schirmitadis
 
 <table>
   <tr>
-    <td width="50%"><img src="../screenshots/search.jpg" alt="Ricercje istantanie framieç di ogni zûc" /><br /><sub><b>Ricercje istantanie</b> framieç di ducj i zûcs che Discord al pues rilevâ</sub></td>
-    <td width="50%"><img src="../screenshots/running.jpg" alt="Un decoy in esecuzion cuntun anel di cont indenant" /><br /><sub><b>Cun un clic.</b> Un cont indenant al mostre trop timp che i reste al decoy</sub></td>
+    <td width="50%"><img src="../screenshots/library.jpg" alt="Biblioteche di Decoy cun zûcs recents e imagjins" /><br /><sub><b>Biblioteche</b> cun imagjins, preferîts e une rie Recents</sub></td>
+    <td width="50%"><img src="../screenshots/search.jpg" alt="Ricercje istantanie tra ducj i zûcs" /><br /><sub><b>Ricercje istantanie</b> tra ducj i zûcs che Discorde al pues rilevâ</sub></td>
   </tr>
   <tr>
+    <td width="50%"><img src="../screenshots/running.jpg" alt="Un sostitutîf in esecuzion cuntun anel di cont a tor" /><br /><sub><b>Un clic.</b> Un cont a tor al mostre cuant che al reste al sostitutîf</sub></td>
     <td width="50%"><img src="../screenshots/favorites.jpg" alt="Preferîts" /><br /><sub><b>Preferîts</b> pai zûcs che tu dopris di plui</sub></td>
-    <td width="50%"><img src="../screenshots/settings.jpg" alt="Impostazions cul seletôr de lenghe" /><br /><sub><b>Impostazions</b> cul seletôr de lenghe e la durade predefinide</sub></td>
   </tr>
 </table>
 
 ## Cemût che al funzione
 
-1. Discord al decid che tu stâs zuiant a un zûc cjalant i procès in esecuzion tal to PC e confrontant i lôr nons di file esecutibil cuntune liste publiche (`/api/v9/applications/detectable`).
-2. Decoy al discjame chê liste e, pal zûc che tu sielzis, al copie un piçul program sostitutîf (cirche 120 KB, scrit in Rust e incorporât dentri di Decoy) intune cartele temporanie doprant il non dal file esecutibil de liste, par esempli `.../cod26-cod.exe`.
-3. Il program sostitutîf nol fâs nuie altri che jessi paron di un barcon di prin nivel, parcat a vonde fûr dal schermi par no fâstilu mai viodi. Discord al ricognòs dome un procès che al à un barcon, reson par cui un procès dal dut cence barcons al ven ignorât.
-4. Intun cuindis di seconts Discord al mostre il zûc come la tô ativitât corinte.
-5. Cuant che il timer al scjât o tu frachis ferme, Decoy al termine il procès e al elimine il file. Un ogjet di lavôr di Windows (job object) al garantìs che i decoy a terminin insiemi cun Decoy, ancje tal câs che al colassi.
+1. Discorde al decît che tu stâs zuiant a un zûc cjalant i procès in esecuzion sul to PC e comparant i nons dai lôr eseguibii cuntune liste publiche (`/api/v9/applications/detectable`).
+2. Decoy al discjare che la liste e, pal zûc che tu sielis, al scrîf une volte un piçul program sostitutîf (cirche 120 KB, scrit in Rust e integrât in Decoy) intune cartele temporanie. Ogni sostitutîf al è un leam dûr a chele copie sot dal non dal eseguibil de liste, par esempli `.../cod26-cod.exe`. I sistemis di files che no puedin creâ leams dûrs — o che a son rivâts al limit — a ricivin une copie normâl, duncje chest al è un sparagn di spazi, no un obblig.
+3. Il sostitutîf nol fâs altri che vê une finiestre di prin nivel, parcade lontane fûr dal scherm cussì che tu no le viodis mai. Decoy al dopre di propòsit un piçul procès cun finiestre pe rilevazion.
+4. Discorde di solit al mostre il zûc come ativitât atuâl in cirche 15 seconts, ancje se al pues meti fin a un minût. Cun il *timer spert* ativ e un regjistri di Discorde disponibil, Decoy al viod il moment tal regjistri locâl di Discorde e al scomence il cont a tor alore. Al torne a scomençâ dopo 90 seconts e al scomence di cuest cuant che no è nissun regjistri.
+5. Cuant che il timer al finìs o tu frachis fermâ, Decoy al termine il procès e al elimine il file. I sostitutîfs a vegnin inviâts cul id dal procès pari e a van fûr di bessôl cuant che chel procès nol è plui; a stan ancje intun ogjet job di Windows, e Decoy al nete i rests al invi. Cussì nissun sostitutîf al pues restâ in esecuzion dopo che Decoy al è siarât, par cualsisei reson.
 
 ## Instalazion
 
-Sielç un file de pagjine des [Releases](../../../../releases):
+Sielç un de pagjine [Releases](../../../../releases):
 
-| Discjame | Par |
+| Discjariament | Par |
 |---|---|
-| `Decoy_x.y.z_x64-setup.exe` | **Program di instalazion.** Par singul utent, nol covente nissun derit di aministradôr, al zonte une vôs tal menù Start e un program par disinstalâ. |
-| `Decoy_x.y.z_x64-portable.zip` | **Portatil.** Disimpaquete dulà che tu vûls e invie `decoy.exe`. Ducj i dâts a restin te cartele `data` dongje, nuie nol ven scrit tal to profîl utent. Scancele la cartele par gjavâlu. |
+| `Decoy_x.y.z_x64-setup.exe` | **Instaladôr.** Par utent, cence dirits di aministradôr, al zonte une vôs tal menu Invie e un disinstaladôr. |
+| `Decoy_x.y.z_x64-portable.zip` | **Portatil.** Decomprese dulà che tu vûs e esecu `decoy.exe`. Ducj i dâts a restin te cartele `data` dongje, nule al ven scrit tal to profîl utent. Elimine la cartele par gjavâlu. |
 
-Verifiche la integritât dal discjariament cun `SHA256SUMS.txt` (`Get-FileHash <file>` in PowerShell).
+Verifiche un discjariament cun `SHA256SUMS.txt` (`Get-FileHash <file>` in PowerShell).
 
-Windows SmartScreen al podarès visâ cuntun avertiment su di un editôr no cognossût parcè che i file no son firmâts cun certificat digjitâl; sielç *Plui informazions → Eseguis comunque* se tu âs fidance tal pachet.
+Windows SmartScreen al pues avisâ di un editor no cognossût, parcè che i builds no son firmâts; sielç *Plui informazions → Esecu istès* se tu ti fidis dal build.
 
-Rechisîts: Windows 10 o 11 (a 64 bit) cul runtime WebView2 (za includût dentri di Windows 11 e tai inzornaments recents di Windows 10).
+Requisîts: Windows 10 o 11 (64 bit) cul runtime WebView2 (za includût in Windows 11 e tai inzornaments resents di Windows 10).
 
 ## Utilizazion
 
-1. Vierç la **Librarie** e cîr un zûc, o frache `Ctrl` + `K` di dulà che si vûl.
-2. Fâs clic suntun zûc. Tal panel a drete sielç il procès e trops minûts tignîlu (lis missions di Discord di solit a domandin 15 minûts).
-3. Frache **Fâs partî il decoy**. Discord al mostrarà il zûc dopo cualchi secont.
-4. Controlelu sot **In esecuzion**, fermint un o ducj in ogni moment, o lasse dome Decoy te vascje di sisteme.
+1. Vierç **Biblioteche** e cirche un zûc, o frache `Ctrl` + `K` di dulà che tu vûs.
+2. Frache sun un zûc. Tal panel a drete sielç il procès e cuant minûts tenilu. Ogni intîr di **1 a 240** al va ben; il default al è **16**, no 15: i compits a domandin 15 minûts di zûc, ma Discorde al à bisugne di fin a un minût par indalâ un zûc gnûf, duncje propit 15 nol baste.
+3. Frache **Invier il sostitutîf**. Discorde di solit al mostre il zûc in cirche 15 seconts. Cuant che al è un regjistri di Discorde, l'anel al zire fin cuant che Discorde al conferme il sostitutîf, po al conte a tor; cence regjistri, il cont a tor al scomence di cuest. Se no rive nissune conferme dentri 90 seconts, il cont a tor al scomence istès.
+4. Tenlu di voli sot **In esecuzion**, ferme un o ducj cuant che tu vûs, o lasse Decoy te zone di notifiche.
 
-I zûcs che te vôs di Discord no àn anc esecutibii a son platâts in mût predefinît (no puedin jessi rilevâts). Ative *Mostre i zûcs cence exe* par viodiju; la liste e ven inzornade ogni zornade, duncje a deventaran disponibii a pene che Discord al zontarà un procès.
+Se Decoy al cjate une copie instalade dal zûc in une biblioteche comune, il panel al propon ancje **Vierç la cartele dal zûc**. Chel al è dome un comod; ce che Discorde al rileve al è il non dal procès, no i files dal zûc.
+
+I zûcs che te lor vôs di Discorde no àn ancjemò eseguibii a son platâts par default (no puedin jessi rilevâts). Ative *Mostre i zûcs cence exe* par viodiju. La liste e ven inzornade cuant che la aplicazion le cjame e la cache e je plui vecje di un dì, o cuant che tu frachis *Inzorne la base di dâts*; dopo un inzornament, i zûcs che Discorde al à di chel moment dât un eseguibil a deventin disponibii.
+
+### Lab: plui zûcs in dindi
+
+Al è un panel platât **Lab** (frache *Impostazions* dîs voltis a svelte). Tu sielis dome cuant zûcs inviâ; i zûcs stes a van in **ordin alfabetic**, grup dopo grup: invie 100, plui tart altris 100, e il grup seguit al continue propit dopo l'ultim zûc dal precedent. Decoy al ricuarde la posizion tra i inviis, al mostre cuant che tu sês rivât (*Fin cumò: N di M*) e al à un boton *Torne a scomençâ*. I zûcs za in esecuzion a vegnin saltâts, e ae fin de liste si torne dal inizi.
+
+Un zûc che nol rive a partî al ven tornât a provâ un numar limitât di voltis e po al ven parcât pe session, cussì che nol pues frenâ i grops alfabetics normâi; i ritents a doprin dome une part limitade di un grup. *Torne a scomençâ* al nete la posizion, la code di ritents e i zûcs parcâts. Stop All — tal Lab, te pagjine *In esecuzion* o de tray — al anule un grup che al è ancjemò da partî, e un gnûf grup al spiete fin che chel stop al è finît. Cjale *Limitazions cognossudis* sot par i limits che a protezin Discorde.
 
 ### Rie di comant
 
@@ -94,71 +103,105 @@ I zûcs che te vôs di Discord no àn anc esecutibii a son platâts in mût pred
 decoy.exe --launch "<executable path from the Discord list>" [minutes]
 ```
 
-Al fâs partî subit un decoy, par esempli `decoy.exe --launch "robloxplayerbeta.exe" 15`.
+Al invie un sostitutîf di cuest, par esempli `decoy.exe --launch "robloxplayerbeta.exe"` (16 minûts) o `decoy.exe --launch "robloxplayerbeta.exe" 30`. `minutes` al è opzionâl: il default al è **16** e la rose acetade e je **1–240**. Se Decoy al è za in esecuzion, il comant al ven passât a chel esemplâr, duncje no partissin une seconde copie ni une icone te zone di notifiche; l'esemplâr in esecuzion al invie il sostitutîf.
 
 ## Compilazion dal codiç sorzint
 
-Prerechisîts: [Node.js](https://nodejs.org) 20+, la toolchain stabile di [Rust](https://rustup.rs) (target MSVC) cui Visual Studio C++ Build Tools, e il runtime WebView2.
+Requisîts: [Node.js](https://nodejs.org) `^20.19.0 || >=22.12.0` (la rose in `package.json`), la chadene [Rust](https://rustup.rs) stabîl (target MSVC) cui struments di compilazion Visual Studio C++ e il runtime WebView2.
 
 ```bash
 git clone https://github.com/leon03131/Decoy.git
 cd Decoy
 npm install
 
-npm run tauri dev      # run in development mode with hot reload
-npm run tauri build    # produce the installer in src-tauri/target/release/bundle/nsis
+npm run tauri dev      # esecu in modalitât di svilup cun ricjariament a cjalt
+npm run build:local    # costruis un instaladôr NSIS locâl cence artifacts di inzornament -> src-tauri/target/release/bundle/nsis
 ```
 
-Controi utii:
+`npm run build:local` al distude dome la creazion dai artifacts di inzornament (lis firmis `.sig`). Il inzornadôr integrât te aplicazion al reste atîf e si fide de clâf publiche uficiâl, duncje une version uficiâl e pues sostituî une copie compilade in locâl. Par tignî il to build, distude *Inzornaments automatiscs* e no doprâ *Controlâ cumò*, *Discjarie* o *Torne invie e inzorne* par une version uficiâl.
+
+`npm run tauri build` al crede ancjemò i files di inzornament firmâts doprâts pes versions e al à duncje bisugne de clâf di firme dal mantignidôr (cjale [docs/RELEASING.md](../RELEASING.md)).
+
+Controls utii (i principâi che la CI e eseguìs):
 
 ```bash
-npm run check-locales  # validate every translation file against ru.json
-npx tsc --noEmit       # type-check the frontend
+npm run check-locales              # valide i files des lenghis cuintri ru.json; clâfs mancjantis a son avis
+npm run check-locales -- --strict  # falìs ancje pes traduzions mancjantis
+npm run check-readmes              # valide baris des lenghis, leams e imagjins dai README
+npm run build                      # controlli dai tips e bundle dal frontend
+cargo fmt --manifest-path src-tauri/Cargo.toml -- --check
+cargo clippy --manifest-path src-tauri/Cargo.toml -- -D warnings
 cargo check --manifest-path src-tauri/Cargo.toml
+# il stub dal decoy nol è un obietîf Cargo, duncje fmt/clippy/check parsore no lu cuvierzin
+rustfmt --edition 2021 --check src-tauri/stub/stub.rs
+rustc --edition 2021 -D warnings --emit=metadata -o "$TEMP/decoy-stub-check.rmeta" src-tauri/stub/stub.rs
 ```
 
-Notis: il file exe dal decoy al ven compilât di `src-tauri/build.rs` cul sempliç `rustc` a partî di `src-tauri/stub/stub.rs` e dopo incorporât te aplicazion. Cuant che il frontend al zire intun navigadôr normâl (`npm run dev`) al ven doprât un piçul backend finto (`src/mock.ts`), util par lavorâ su la interface utent.
+No è une suite separade di tests unitaris o di UI; chescj controls e un inviament manuâl de aplicazion a son ce che al verifiche un cambiament. I comants dirêts `rustfmt` e `rustc` a coventin dome cuant che tu tocjin il stub; a scrivin un `.rmeta` temporani fûr dal dipuesit.
+
+Nots: il exe dal sostitutîf al ven compilât di `src-tauri/build.rs` cun `rustc` sempliç di `src-tauri/stub/stub.rs` e po integrât te aplicazion. Cuant che il frontend al zire intun navigadôr normâl (`npm run dev`), al ven doprât un piçul backend finût (`src/mock.ts`), che al è comod par lavorâ su la interface. Al mande il stes cicli di vite de fermade dal backend ver, ancje par *Ferma dut* e la instalazion simulade: `run-stopping` (id di fermade unic, heartbeat ripetût) → `run-stopped` dome pai esecuzions che a son vere muartis (par clâf, o `*` dome cuant che dut al è ferm) → `run-stop-settled` cul stes id come terminal de la barriere, ancje cuant che cualchi procès nol è stât fermât. Il Lab al lasse lâ la sô barriere di fermade su `run-stop-settled`, no su `run-stopped`.
 
 ## Traduzions
 
-Lis stringhis de interface a son logadis in [`src/locales`](../../src/locales), un file JSON par ogni lenghe (`en.json`, `ru.json`, ...). Zontâ une lenghe al vûl dî zontâ un file, cence nissune modifiche al codiç. Cjale [docs/TRANSLATING.md](../TRANSLATING.md) pal formât dal file, un prompt pront par jessi doprât pe traduzion automatiche e il script di validazion. Lis traduzions di chest README a van metudis in `docs/i18n/README.<code>.md`.
+Lis stringhis de interface a stan in [`src/locales`](../../src/locales), un file JSON par lenghe (`en.json`, `ru.json`, ...). Zontâ une lenghe al vûl dî zontâ un file; nissun cambiament di codiç. Lis traduzions di chest README a stan in `docs/i18n`, e la sbare des lenghis in sima di ogni README e ven gjenerade di `npm run readme-langs`.
+
+Tu âs cjatât un erôr te tô lenghe? Une pull request che e coreç cualchi rie e je la contribuzion plui utile. Cjale [docs/TRANSLATING.md](../TRANSLATING.md) pal formât dai files, i prompts pronts pe traduzion a machine e i scripts di validazion.
+
+Il instaladôr stes al è disponibil in inglês e rus; la aplicazion e je in dutis lis lenghis. Lis scrituris che Windows nol à un font di sisteme par lôr (raris) a tornin al cambi di font di Windows.
 
 ## Struture dal progjet
 
 ```
-src/                    React + TypeScript frontend
-  components/           Library, detail panel, settings, ...
-  locales/              translation files (one JSON per language)
-  i18n-core.ts          language loading and lookup
-  store.ts              application state (zustand)
-src-tauri/              Rust backend (Tauri 2)
-  src/lib.rs            game database, decoy processes, tray
-  stub/stub.rs          the stand-in program that gets embedded
-scripts/                helper scripts (locale validation)
-docs/                   translating guide, screenshots
+src/                    frontend React + TypeScript
+  components/           biblioteche, detais dal zûc, in esecuzion, impostazions, Lab, UI comun
+  locales/              files di traduzion (un JSON par lenghe)
+  api.ts                clamadis tipizadis al backend Rust
+  i18n-core.ts          cjariament indolent des lenghis e ricercje dal test
+  store.ts              stât de aplicazion (zustand)
+  mock.ts               backend finût par lavorâ su la UI intun navigadôr
+src-tauri/              backend Rust (Tauri 2)
+  src/lib.rs            catalog dai zûcs, cicli di vite dai sostitutîfs, zone di notifiche, timer spert, CLI
+  src/update.rs         inzornaments firmâts, assistent di inzornament portatil e ricuper
+  stub/stub.rs          il program sostitutîf che al ven integrât
+  build.rs              al compile il stub cun rustc sempliç
+  windows/              imagjins NSIS e gancs dal instaladôr
+scripts/                assistents di version, publicazion, lenghis e README
+docs/                   vuidis di traduzion e publicazion, schirmitadis, README tradots
 ```
 
 ## Riservatece
 
-- Decoy al dopre la rêt dome par discjamâ la liste publiche di rilevazion di Discord (al prin inviament, e dopo al massim une volte al dì o cuant che tu frachis inziorne) e, par visualizazion, lis iconis e lis imagjins dai zûcs de CDN publiche di Discord.
-- Nol lei, nol salve e nol invie il to token di Discord o dâts dal account, e nol fevele cul client di Discord.
-- Lis impostazions (preferîts, lenghe, duradis) a son salvadis in locâl te memorie WebView de aplicazion; la memorie locâl de liste dai zûcs e i file temporanis dai decoy a son logâts in `%LOCALAPPDATA%\app.decoy.desktop`.
-- Nissune analitiche, nissun rapuart di colàs, nissun account.
+- Decoy al dopre la rêt dome par discjariâ la liste publiche di rilevazion di Discorde (al prin invi, e plui tart cuant che la aplicazion e cjame la liste e la copie in cache e je plui vecje di un dì, o cuant che tu frachis *Inzorne la base di dâts*), par mostrâ lis iconis e imagjins dai zûcs dal CDN public di Discorde, e par cirî inzornaments tes versions GitHub di chest repository (al invi e ogni 6 oris cuant che *Inzornaments automatiscs* al è atîf, o cuant che tu frachis *Controlâ cumò*; i files di inzornament a vegnin controlâts cuintri la firme prime di instalâ nule).
+- Nol toche mai il to token o cont di Discorde. Il timer spert al lei un sôl file locâl, il regjistri di Discorde (`%APPDATA%\discord\logs\renderer_js.log`, ancje lis variantis PTB/Canary), dome par viodi lis riis che a disin cuâl zûc Discorde al mostre. Nule di chel file al ven conservât o inviât. Distude *Timer spert* tes impostazions e Decoy nol vierzarà mai chel file.
+- I erôrs a vegnin scrîts intun `decoy.log` locâl te cartele dai dâts de aplicazion (`%LOCALAPPDATA%\app.decoy.desktop` par une copie instalade, `data` dongje di `decoy.exe` par une portatil). Cuant che al passe cirche 512 KB, il vecjo file al ven clamât `decoy.log.old` e un gnûf al scomence. Il regjistri al à dome i messaçs di erôr datâts di Decoy — mai il contignût dal regjistri dal renderer di Discorde — e nol ven mai cjariât in rêt.
+- I impostazions (preferîts, lenghe, dureis) a vegnin conservadis in locâl tal storage WebView de aplicazion; la cache de liste dai zûcs, i files temporanis dai sostitutîfs e `decoy.log` a stan in `%LOCALAPPDATA%\app.decoy.desktop` (o `data` dongje dal exe portatil).
+- Nissune analitiche, nissun rapuart di crash, nissun cont.
 
 ## Limitazions cognossudis
 
-- Discord al pues cambiâ il mût di rilevazion in ogni moment. Se un decoy nol ven plui ricognossût, par plasê vierç une segnalazion (issue).
-- Cualchi ativitât e à bisugne di alc in plui di un sempliç procès in esecuzion (par esempli jessi dentri di une particolâr esperience suntune plateforme di zûc). Decoy al imite dome il procès.
-- Lis vôs cence esecutibii te liste di Discord no puedin jessi rilevadis.
-- Des voltis i software di sigurece a segnalin piçui esecutibii no firmâts che a stan cidinâts te memorie. Il decoy al è open source e costruît a partî di `src-tauri/stub/stub.rs`; tu puedis compilâlu tu stes.
+- Discorde al pues cambiâ il funzionament de rilevazion cuant che al vûl. Se un sostitutîf nol ven plui ricognossût, vierç une issue.
+- Il timer spert al dipint di ce che Discorde al scrîf tal so regjistri, e Discorde al regjistre dome il zûc che al mostre in chel moment. Se nol pues confermâ un sostitutîf dentri 90 seconts, Decoy al scomence istès il cont a tor; cence regjistri, al scomence di cuest. I grups dal Lab no lu doprin.
+- **Tancj sostitutîfs in dindi a puedin fâ mâl a Discorde stes.** Discorde al seguìs e al segnale ogni zûc che al rileve, duncje ogni sostitutîf al cueste lavôr ancje a Discorde. Une volte, 5.000 sostitutîfs inviâts insieme a àn puartât il renderer di Discorde sore 10 GB di RAM e intun cicli di crash ogni 30 seconts, che al è passât dome dopo che i sôs dâts locâi a son stâts zerâts. Par chel il Lab platât al invie i sostitutîfs a pôc a pôc, al permet al massim 1.000 par default, al mostre in direte l'ûs di memorie di Discorde e al ferme ducj i sostitutîfs se chele memorie e saute. Al è une rêt di sigurece, no une garanzie; sblocâ numars plui alts al è a risc to. Ancje Windows al pues refudâ di creâ plui finiestris dopo cualchi miâr.
+- **I inzornaments portatii a àn bisugne di access di scriture** ae cartele che e ten `decoy.exe`. L'assistent al sostituìs l'eseguibil dopo che Decoy al è jessût e al torne a provâ in câs di bloc temporani fin a une minude, ma i antivirus a puedin ancjemò blocâ la sostituzion. Un faliment al ven mostrât intun cuest di messaç; il exe precedent al ven tignût come uniche copie di tornade `decoy.exe.old`, e l'assistent al cîr di tornâ a inviâlu.
+- Cualchi ativitât e à bisugne di plui di un procès in esecuzion (par esempli jessi dentri di une esperience particolâr di une plateforme di zûcs). Decoy al imite dome il procès.
+- Lis vôs cence eseguibii te liste di Discorde no puedin jessi rilevadis.
+- I programs di sigurece di volte a segnalin piçui eseguibii no firmâts che a stan inerts in memorie. Il sostitutîf al è open source e al ven fat di `src-tauri/stub/stub.rs`; tu puedis compilâlu di bessôl.
+
+### Se Discorde si bloche (memorie enorme, crash di continu)
+
+Chest al è ce che al à tornât a fâlu funzionâ dopo il incident dai 5.000 sostitutîfs, e al è reversibil parcè che nule al ven eliminât:
+
+1. Ferme ducj i sostitutîfs in Decoy (o siarelu) e lasse Discorde dal dut, ancje de zone di notifiche.
+2. In `%APPDATA%\discord`, cambie non aes cartelis `Local Storage` (e, se nol baste, `module_data`, `Session Storage` e `Cache`) in cualchi robe come `Local Storage.bak`.
+3. Torne invie Discorde. Tu puedis vê bisugne di tornâ a jentrâ. No tornâ a meti lis cartelis `.bak`; tu puedis eliminâlis cuant che Discorde al è stabîl.
 
 ## Contribuî
 
-Segnalazions di erôrs, ideis e traduzions a son simpri benvignudis. Par plasê lei prime [CONTRIBUTING.md](../../CONTRIBUTING.md).
+Rapuarts di bugs, ideis e traduzions a son benvignûts. Prime cjale [CONTRIBUTING.md](../../CONTRIBUTING.md).
 
 ## Declarazion di no responsabilitât
 
-Decoy al è furnît “cussì com'al è” par fins personâi, educatîfs e di prove. Imitâ un zûc in esecuzion al podarès violâ lis Condizions di Servizi di Discord o dal editôr dal zûc, e al podarès puartâ a azions cuintri dal to account. Tu sês l'unic responsabil di cemût che tu lu dopris. “Discord” e ducj i nons e i loghi dai zûcs a son marchis regjistradis dai rispetîfs proprietaris e a son doprâts culì dome par identificâ il software a cui si riferissin.
+Decoy al ven furnît «cussì com al è» par fins personâi, educatîfs e di prove. Imitâ un zûc in esecuzion al pues violâ i tiermins di servizi di Discorde o dal editor dal zûc e puarte a azions cuintri il to cont. Tu sês il sôl responsabil di cemût che tu lu dopris. «Discord» e ducj i nons e i logos dai zûcs a son marchis dai lôr rispetîfs propietaris e a vegnin doprâts ca dome par identificâ il software che a si riferissin.
 
 ## Licence
 

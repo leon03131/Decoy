@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} ጸወታታት ናይ exe ፋይላት ረኺቦም: {names}",
   "toast.refreshAdded": "መዝገብ ተሓዲሱ: +{n} ሓደስቲ ጸወታታት",
   "toast.refreshUpToDate": "እቲ መዝገብ ድሮ እዋናዊ እዩ ዘሎ",
+  "toast.langError": "ቋንቋ ናብ {lang} ክቕየር ኣይተኻእለን።",
   "nav.lab": "Lab",
   "lab.title": "Lab",
   "lab.subtitle": "ስዉር ክፍሊ: ብዙሓት decoys ብሓንሳብ የብግስ።",

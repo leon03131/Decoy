@@ -120,6 +120,7 @@
   "toast.refreshGained": "Дар {n} бозӣ файлҳои exe пайдо шуданд: {names}",
   "toast.refreshAdded": "Пойгоҳ нав карда шуд: +{n} бозии нав",
   "toast.refreshUpToDate": "Пойгоҳ аллакай навтарин аст",
+  "toast.langError": "Забонро ба {lang} иваз карда натавонистем.",
   "nav.lab": "Озмоишгоҳ",
   "lab.title": "Озмоишгоҳ",
   "lab.subtitle": "Варақаи махфӣ: ҳамзамон якбора якчанд decoy-ро оғоз мекунад.",

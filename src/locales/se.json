@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} spealu ožžo exe-fiillaid: {names}",
   "toast.refreshAdded": "Diehtovuođđu ođasmahttojuvvon: +{n} ođđa spealu",
   "toast.refreshUpToDate": "Diehtovuođđu lea dál juo áigeguovdil",
+  "toast.langError": "Ii sáhttán molssodit giela {lang} giellii.",
   "nav.lab": "Laboratoria",
   "lab.title": "Laboratoria",
   "lab.subtitle": "Čiegus gaskaballu: álggaha máŋga decoy oktanaga.",

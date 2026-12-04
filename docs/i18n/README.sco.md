@@ -15,96 +15,87 @@
 
 # Decoy
 
-**Wee staund-in processes that makk Discord think a gemm is rinnin.**
+**Wee staun-in processes that gar Discord think a gemme is rinnin.**
 
 ![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-7c6cf6)
 ![Built with](https://img.shields.io/badge/built%20with-Tauri%202%20%2B%20Rust-7c6cf6)
 ![License](https://img.shields.io/badge/license-MIT-7c6cf6)
 
-<img src="../screenshots/library.jpg" width="860" alt="Decoy leebrar wi laitest gemms an airtwark" />
-
 </div>
 
-Decoy keeps a skaithless, windaed placeholder process rinnin unner a gemm's executable name, sae Discord's
-gemm detection reports ye as playin that gemm. Ye niver need tae instaw or stairt the rail gemm, sae
-nocht muckle sits on yer disk.
+Decoy keeps a guidless, windaeed staun-in process rinnin unner a gemme's executable name, sae Discord's gemme detection reports ye as playin that gemme. Ye niver need tae install or launch the real gemme, sae naethin big sits on yer disk.
 
-It kens aboot **ilka gemm Discord can detect** (aboot 25,000 entries) acause it reads Discord's ain
-public detection leet an keeps it up tae date bi itsel.
+It kens **ivery gemme Discord can detect** acause it reads Discord's ain public detection list an keeps it up tae date itsel. At the time o writin that is aboot 10,000 gemmes wi a kent Windows executable; the nummer chynges as Discord's list chynges.
 
 > [!WARNING]
-> Fakin a rinnin gemm can gang agane Discord's Terms of Service an ye uise Decoy **at yer ain risk**.
-> This project is no affiliatit wi, endorsit bi or connectit tae Discord Inc. See [Disclaimer](#disclaimer).
+> Feckin a rinnin gemme can gang agin Discord's Terms o Service an ye uise Decoy **at yer ain risk**.
+> This project isna affiliated wi, endorsed by or connectit tae Discord Inc. See [Disclaumer](#disclaumer).
 
 ## Featurs
 
-- **Awthing Discord can detect.** The gemm leet is dounlaadit frae Discord's public detection endpoint, cached
-  locally an eikit daily. New gemms an newly eikit executables kythe on their ain.
-- **Lukin that keeps up.** Instant serch bi gemm name or executable athort thoosands o gemms, grid or compact
-  leet view, favourits an a "Laitest" raw.
-- **Ae dunt.** Wale a gemm, wale the executable (gin there are sindry), choose hou lang tae haud it an dunt stairt.
-  A coontdoun ring an a notification tell ye whan the time is up.
-- **Leaves nocht ahint.** A decoy anely exists whiles it rins: the wee exe is creatit on stairt an deletit on
-  haud. Awthing is haudit whan ye quit, an orrels frae a crash are soopit on the neist stairt.
-- **Quait.** Bides in the seestem tray, nae windaes or taskbar buttons for the decoys themsels.
-- **Apen translâtions.** The interface is driven bi plain JSON files, sae eikin a leid is a single file.
-  English an Russian are includit.
-- **Private.** Nae accoont, nae Discord token, nae telemetry. See [Privacy](#privacy).
+- **Iverything Discord can detect.** The gemme list is dounloadit frae Discord's public detection endpoint an cachet locally. The cache is checked whan the app loads it: gin it is mair nor a day auld, it is dounloadit again, an ye can press *Update database* at ony time. New gemmes an executables appear efter that refresh; there is **na** backgrund daily timer while the app stays open.
+- **Luikin that keeps up.** Instant luikin by gemme name or executable across thoosands o gemmes, grid or compact list view, favourites an a "Recent" rae.
+- **Finds yer gemme.** Gin a real copy sits in a common librar (Steam, Epic, Xbox or a usual Program Files folder), the detail panel finds the folder an offers *Open gemme folder*. This is a convenience anely: the decoy niver needs the gemme files.
+- **Ae click.** Pick a gemme, pick the executable (gin there are several), choose hou lang tae keep it — ony hail nummer o minutes frae 1 tae 240, 16 by default — an press stairt. A coontdoun ring an a notification tell ye whan the time is up.
+- **Smairt timer.** Discord uisually notices a new gemme in aboot 15 seconds, but can tak up tae a minute. Whan Discord's local log is available, the coontdoun starts ance that log shaws the decoy; gin Discord hasna confirmed it within 90 seconds, the coontdoun starts onywey. Withoot a Discord log, the coontdoun starts immediate. The default duration is 16 minutes: 15 for a teepical "play for 15 minutes" task plus a minute o margin.
+- **Leaves naethin ahint, niver gets stuck.** A decoy anely exists while it rins: the wee exe is creatit on stairt an deletit on stop. Decoys canna outleeve Decoy: they quit by themsels whan it closes, crashes or is killt frae Task Manager, an onything left ower is swept on the next launch.
+- **Updates itsel, safely.** New versions are fund on GitHub, dounloadit in the backgrund an installed whan ye confirm. Ivery update is checked agin a digital signature first. Portable copies stage an verify a new `decoy.exe`, keep the previous exe as ae `decoy.exe.old` rollback copy, an lat a helper replace the executable atomically efter Decoy exits, retryin a transient file lock fur up tae a minute. Gin the replacement fails, the helper shaws the error an tries tae restart the previous exe; installed copies rin the signed installer.
+- **Quait.** Lives in the system tray, na windaes or taskbar buttons for the decoys themsels.
+- **Speaks 178 leids.** The interface an this README are translated intae 170+ leids, includin right-tae-left anes. Maist o it is machine-translated, sae corrections are verra walcome. Addin a leid is a single JSON file, an the app anely loads the leid ye pick.
+- **Private.** Nae accoont, nae Discord token, nae telemetry. A wee local error log niver leaves yer PC. See [Privacy](#privacy).
 
-## Screenshots
+## Screenys
 
 <table>
   <tr>
-    <td width="50%"><img src="../screenshots/search.jpg" alt="Instant serch athort ilka gemm" /><br /><sub><b>Instant serch</b> athort ilka gemm Discord can detect</sub></td>
-    <td width="50%"><img src="../screenshots/running.jpg" alt="A rinnin decoy wi a coontdoun ring" /><br /><sub><b>Ae dunt.</b> A coontdoun shaws hou lang the decoy has laft</sub></td>
+    <td width="50%"><img src="../screenshots/library.jpg" alt="Decoy librar wi recent gemmes an airtwork" /><br /><sub><b>Librar</b> wi airtwork, favourites an a Recent rae</sub></td>
+    <td width="50%"><img src="../screenshots/search.jpg" alt="Instant luikin across ivery gemme" /><br /><sub><b>Instant luikin</b> across ivery gemme Discord can detect</sub></td>
   </tr>
   <tr>
-    <td width="50%"><img src="../screenshots/favorites.jpg" alt="Favourits" /><br /><sub><b>Favourits</b> for the gemms ye uise maist</sub></td>
-    <td width="50%"><img src="../screenshots/settings.jpg" alt="Settins wi the leid picker" /><br /><sub><b>Settins</b> wi a leid picker an stannin duration</sub></td>
+    <td width="50%"><img src="../screenshots/running.jpg" alt="A rinnin decoy wi a coontdoun ring" /><br /><sub><b>Ae click.</b> A coontdoun shaws hou lang the decoy has left</sub></td>
+    <td width="50%"><img src="../screenshots/favorites.jpg" alt="Favourites" /><br /><sub><b>Favourites</b> for the gemmes ye uise maist</sub></td>
   </tr>
 </table>
 
 ## Hou it warks
 
-1. Discord decides that ye are playin a gemm bi luikin at the processes rinnin on yer PC an comparin their
-   executable names wi a public leet (`/api/v9/applications/detectable`).
-2. Decoy dounlaads that leet an, for the gemm ye wale, copies a wee staund-in program (aboot 120 KB, written in
-   Rust an embeddit intae Decoy) tae a temporary fauder uisin the executable name frae the leet, for ensaumple
-   `.../cod26-cod.exe`.
-3. The staund-in dis nocht cep awn ae tap-level windae, pairkit faur aff-screen sae ye niver see it. Discord
-   anely recognizes a process that awns a windae, whilk is why a hail windaeless process is ignort.
-4. Within rochly 15 seconds Discord shaws the gemm as yer praesent activity.
-5. Whan the timer ends or ye dunt haud, Decoy ends the process an deletes the file. A Windows job object maks
-   siccar decoys dee thegither wi Decoy, e'en gin it crashes.
+1. Discord decides that ye are playin a gemme by luikin at the processes rinnin on yer PC an comparin their executable names wi a public list (`/api/v9/applications/detectable`).
+2. Decoy dounloads that list an, for the gemme ye pick, writes a wee staun-in program (aboot 120 KB, written in Rust an embedded intae Decoy) ance intae a temporary folder. Ilka decoy is a hard link tae that copy unner the executable name frae the list, for example `.../cod26-cod.exe`. Filesystems that canna create hard links — or hae hit a link leemit — get a normal copy instead, sae this is a space savin, no a requirement.
+3. The staun-in dis naethin except awn ae tap-level windae, parked faur aff-screen sae ye niver see it. Decoy deliberately uises a wee windaed process fur detection.
+4. Discord uisually shaws the gemme as yer current activity within aboot 15 seconds, tho it can tak up tae a minute. Wi the *Smairt timer* on an a Discord log available, Decoy sees that moment in Discord's ain local log an starts the coontdoun then. It falls back tae stairtin the coontdoun efter 90 seconds, an starts immediate whan nae log exists.
+5. Whan the timer ends or ye press stop, Decoy ends the process an deletes the file. Decoys are stairtit wi their parent's process id an exit on their ain whan that process is gane; they also sit in a Windows job object, an Decoy sweeps leftovers at stairt. Sae na decoy can be left rinnin efter Decoy is closed, whatever the reason.
 
 ## Instaw
 
-Wale ane frae the [Releases](../../../../releases) page:
+Pick ane frae the [Releases](../../../../releases) page:
 
-| Dounlaad | For |
+| Dounload | For |
 |---|---|
-| `Decoy_x.y.z_x64-setup.exe` | **Instawer.** Per-uiser, nae administrator richts needit, eiks a Stairt menu entry an an uninstawer. |
-| `Decoy_x.y.z_x64-portable.zip` | **Portable.** Unzip oniegate an rin `decoy.exe`. Aw data bides in the `data` fauder neist tae it, nocht is written tae yer uiser profile. Delete the fauder tae remove it. |
+| `Decoy_x.y.z_x64-setup.exe` | **Installer.** Per-uiser, na administrator rights needed, adds a Stairt menu entry an an uninstaller. |
+| `Decoy_x.y.z_x64-portable.zip` | **Portable.** Unzip onywhere an rin `decoy.exe`. Aw data stays in the `data` folder next tae it, naethin is written tae yer uiser profile. Delete the folder tae remove it. |
 
-Verify a dounlaad wi `SHA256SUMS.txt` (`Get-FileHash <file>` in PowerShell).
+Verify a dounload wi `SHA256SUMS.txt` (`Get-FileHash <file>` in PowerShell).
 
-Windows SmartScreen micht warn anent an unkent publisher acause the bigs are no code signed; wale
-*Mair info → Rin oniegate* gin ye lippen the big.
+Windows SmartScreen may warn aboot an unrecognised publisher acause the builds are no code signed; choose *Mair info → Rin onywey* gin ye trust the build.
 
-Requirements: Windows 10 or 11 (64-bit) wi the WebView2 runtime (awready includit in Windows 11 an recent
-Windows 10 updates).
+Requirements: Windows 10 or 11 (64-bit) wi the WebView2 runtime (already includit in Windows 11 an recent Windows 10 updates).
 
-## Uisage
+## Uiss
 
-1. Apen **Leebrar** an serch for a gemm, or dunt `Ctrl` + `K` frae oniegate.
-2. Dunt a gemm. In the panel on the richt wale the process an hou monie minutes tae haud it (Discord activities
-   maistly speir for 15).
-3. Dunt **Stairt decoy**. Discord will shaw the gemm efter a puckle seconds.
-4. Watch it unner **Rinnin**, haud ane or aw at onie time, or jist leave Decoy in the tray.
+1. Open **Librar** an luik for a gemme, or press `Ctrl` + `K` frae onywhere.
+2. Click a gemme. In the panel on the right choose the process an hou mony minutes tae haud it. Ony hail nummer frae **1 tae 240** warks; the default is **16**, no 15: tasks ask for 15 minutes o play, but Discord needs up tae a minute tae notice a new gemme, sae exactly 15 is no eneuch.
+3. Press **Stairt decoy**. Discord uisually shaws the gemme within aboot 15 seconds. Whan a Discord log is present, the ring spins while Decoy waits for Discord tae confirm the decoy, then coonts doun; withoot a log, the coontdoun starts immediate. Gin na confirmation arrives within 90 seconds, the coontdoun starts onywey.
+4. Watch it unner **Rinnin**, stop ane or aw at ony time, or juist leave Decoy in the tray.
 
-Gemms whas Discord entry has nae executables yet are hid bi defowt (they canna be detectit). Turn on
-*Shaw gemms athoot exe* tae see them; the leet is eikit daily, sae they come available as suin as Discord eiks
-a process.
+Gin Decoy finds an installed copy o the gemme in a common librar, the panel also offers **Open gemme folder**. That is anely a convenience; the process's name is whit Discord detects, no the gemme files.
+
+Gemmes whase Discord entry has na executables yet are hidden by default (they canna be detected). Turn on *Shaw gemmes withoot exe* tae see them. The list is refreshed whan the app loads it an the cache is mair nor a day auld, or whan ye press *Update database*; efter a refresh, gemmes that Discord has syne gien an executable become available.
+
+### Lab: mony gemmes at ance
+
+There is a hidden **Lab** tab (tap *Settins* ten times quickly). Ye choose anely hou mony gemmes tae stairt; the gemmes themsels gang in **alphabetic order**, batch efter batch: stairt 100, later anither 100, an the next batch continues richt efter the last gemme o the previous ane. Decoy minds the poseetion atween launches, shaws hou faur ye got (*Dune sae faur: N o M*) an has a *Stairt ower* button. Gemmes that are already rinnin are skipped, an at the end o the list it wraps aroond.
+
+A gemme that fails tae stairt is retried a bundit nummer o times an then pairkt fur the session, sae it canna haud up the normal alphabetic batches; retries uise anely a leemitit share o a batch. *Stairt ower* clears the poseetion, the retry queue an the pairkt gemmes. *Haud aw* — in the Lab, on the **Rinnin** page or frae the tray — cancels a batch that is still stairtin, an a new batch waits till that stop has feenished. See *Kent limitations* ablow fur the leemits that protect Discord.
 
 ### Command line
 
@@ -112,85 +103,108 @@ a process.
 decoy.exe --launch "<executable path from the Discord list>" [minutes]
 ```
 
-Stairts a decoy richt awa, for ensaumple `decoy.exe --launch "robloxplayerbeta.exe" 15`.
+Stairts a decoy straucht awa, for example `decoy.exe --launch "robloxplayerbeta.exe"` (16 minutes) or `decoy.exe --launch "robloxplayerbeta.exe" 30`. `minutes` is optional: the default is **16**, an the acceptit range is **1–240**. Gin Decoy is already rinnin, the command is haundit tae that instance, sae na second copy or tray icon stairts; the rinnin instance stairts the decoy.
 
-## Big frae soorce
+## Biggin frae source
 
-Prerequisites: [Node.js](https://nodejs.org) 20+, the stable [Rust](https://rustup.rs) toolchain (MSVC target) wi
-the Visual Studio C++ big tools, an the WebView2 runtime.
+Prerequisites: [Node.js](https://nodejs.org) `^20.19.0 || >=22.12.0` (the range in `package.json`), the stable [Rust](https://rustup.rs) toolchain (MSVC target) wi the Visual Studio C++ build tools, an the WebView2 runtime.
 
 ```bash
 git clone https://github.com/leon03131/Decoy.git
 cd Decoy
 npm install
 
-npm run tauri dev      # rin in development mode wi hot reload
-npm run tauri build    # produce the instawer in src-tauri/target/release/bundle/nsis
+npm run tauri dev      # run in development mode with hot reload
+npm run build:local    # build a local NSIS installer without updater artifacts -> src-tauri/target/release/bundle/nsis
 ```
 
-Uisefu checks:
+`npm run build:local` turns aff anely the creation o updater artifacts (the `.sig` update signatures). The updater built intae the app stays active an trusts the official public key, sae an official release can replace a locally built copy. Tae keep yer ain build, turn aff *Automatic updates* an dae no uise *Check nou*, *Dounload* or *Restairt an update* for an official release.
+
+`npm run tauri build` additionally creates the signed update files uised for releases an therefore needs the maintainer's signing key (see [docs/RELEASING.md](../RELEASING.md)).
+
+Uisefu checks (the main anes CI rins):
 
 ```bash
-npm run check-locales  # validate ilka translâtion file agane ru.json
-npx tsc --noEmit       # type-check the frontend
+npm run check-locales              # validate locale files against ru.json; missing keys are warnings
+npm run check-locales -- --strict  # also fail on missing translations (CI runs this)
+npm run check-readmes              # validate README language bars, links and images
+npm run build                      # type-check and bundle the frontend
+cargo fmt --manifest-path src-tauri/Cargo.toml -- --check
+cargo clippy --manifest-path src-tauri/Cargo.toml -- -D warnings
 cargo check --manifest-path src-tauri/Cargo.toml
+
+# the decoy stub is not a Cargo target, so fmt/clippy/check above do not cover it
+rustfmt --edition 2021 --check src-tauri/stub/stub.rs
+rustc --edition 2021 -D warnings --emit=metadata -o "$TEMP/decoy-stub-check.rmeta" src-tauri/stub/stub.rs
 ```
 
-Notes: the decoy exe is compiled bi `src-tauri/build.rs` wi plain `rustc` frae `src-tauri/stub/stub.rs` an then
-embeddit intae the app. Whan the frontend rins in a plain browser (`npm run dev`) a wee mock backend
-(`src/mock.ts`) is uised, whilk is handy for warkin on the UI.
+There is na separate unit or UI test suite; these checks plus a manual rin o the app are whit a chynge is verified wi. The direct `rustfmt` an `rustc` commands are anely needit whan ye touch the stub; they write a temporary `.rmeta` ootside the repository.
 
-## Translâtions
+Notes: the decoy exe is compiled by `src-tauri/build.rs` wi plain `rustc` frae `src-tauri/stub/stub.rs` an then embedded intae the app. Whan the frontend rins in a plain browser (`npm run dev`) a wee mock backend (`src/mock.ts`) is uised, which is handy for warkin on the UI. It emits the same stop lifecycle as the real backend, includin fur *Haud aw* an the seimulated install: `run-stopping` (a unique stop id, repeated heartbeat) → `run-stopped` juist fur runs that are actually deid (keyed, or `*` juist when aw are stapped) → `run-stop-settled` wi the same id as the terminal barrier, even when some processes couldnae be stapped. The Lab releases its stop barrier on `run-stop-settled`, no on `run-stopped`.
 
-The UI strings bide in [`src/locales`](../../src/locales), ae JSON file per leid (`en.json`, `ru.json`, ...).
-Eikin a leid means eikin a file; nae code chynges. See [docs/TRANSLATING.md](../TRANSLATING.md) for the file
-format, a ready-tae-uise prompt for machine translâtion an the validation script. Translâtions o this README gang tae
-`docs/i18n/README.<code>.md`.
+## Owersettins
+
+The UI strings live in [`src/locales`](../../src/locales), ae JSON file per leid (`en.json`, `ru.json`, ...). Addin a leid means addin a file; na code chynges. Translations o this README live in `docs/i18n`, an the leid bar at the verra tap o ivery README is generatit by `npm run readme-langs`.
+
+Spottit a mistake in yer leid? A pull request that fixes a few lines is the maist uisefu contribution there is.
+See [docs/TRANSLATING.md](../TRANSLATING.md) for the file format, ready-tae-uise prompts for machine translation an the validation scripts.
+
+The installer itsel is available in Inglis an Roushian; the app is in aw leids. Scripts that Windows has na system font for (verra rare) faa back tae Windows' ain font substitution.
 
 ## Project ootlay
 
 ```
 src/                    React + TypeScript frontend
-  components/           Leebrar, detail panel, settins, ...
-  locales/              translâtion files (ae JSON per leid)
-  i18n-core.ts          leid laidin an luikup
+  components/           library, game details, running, settings, Lab, shared UI
+  locales/              translation files (one JSON per language)
+  api.ts                typed calls into the Rust backend
+  i18n-core.ts          lazy language loading and text lookup
   store.ts              application state (zustand)
+  mock.ts               mock backend for working on the UI in a browser
 src-tauri/              Rust backend (Tauri 2)
-  src/lib.rs            gemm database, decoy processes, tray
-  stub/stub.rs          the staund-in program that gets embeddit
-scripts/                helper scripts (locale validation)
-docs/                   translatin guide, screenshots
+  src/lib.rs            game catalog, decoy lifecycle, tray, smart timer, CLI
+  src/update.rs         signed updates, portable update helper and recovery
+  stub/stub.rs          the stand-in program that gets embedded
+  build.rs              compiles the stub with plain rustc
+  windows/              NSIS artwork and installer hooks
+scripts/                release, version, locale and README helpers
+docs/                   translating/releasing guides, screenshots, translated READMEs
 ```
 
 ## Privacy
 
-- Decoy anely uises the netwark tae dounlaad Discord's public detection leet (on first stairt, then at maist aince a day
-  or whan ye dunt eik) an, for display, gemm icons an airtwark frae Discord's public CDN.
-- It disna read, store or send yer Discord token or onie accoont data, an it disna talk tae the Discord client.
-- Settins (favourits, leid, durations) are stowed locally in the app's WebView storage; the gemm leet cache an
-  temporary decoy files bide in `%LOCALAPPDATA%\app.decoy.desktop`.
+- Decoy anely uises the network tae dounload Discord's public detection list (on first stairt, an later whan the app loads the list an the cached copy is mair nor a day auld, or whan ye press *Update database*), tae display gemme icons an airtwork frae Discord's public CDN, an tae luik for updates on this repository's GitHub releases (at stairtup an ivery 6 hours whan *Automatic updates* is on, or whan ye press *Check nou*; update files are checked agin a signature afore onything is installed).
+- It niver touches yer Discord token or accoont. The smairt timer reads ae local file, Discord's ain log (`%APPDATA%\discord\logs\renderer_js.log`, also the PTB/Canary variants), anely tae see the lines that say whit gemme Discord is shawin. Naethin frae that file is stored or sent onywhere. Turn aff *Smairt timer* in Settins an Decoy niver opens it.
+- Errors are written tae a local `decoy.log` in the app's data folder (`%LOCALAPPDATA%\app.decoy.desktop` for an installed copy, `data` next tae `decoy.exe` for a portable ane). Ance it graws past aboot 512 KB, the auld file is renamed tae `decoy.log.old` an a new ane starts. The log contains anely Decoy's ain timestamped error messages — niver the contents o Discord's renderer log — an is niver uplaidit.
+- Settins (favourites, leid, durations) are stored locally in the app's WebView storage; the gemme list cache, temporary decoy files an `decoy.log` live in `%LOCALAPPDATA%\app.decoy.desktop` (or `data` next tae the portable exe).
 - Nae analytics, nae crash reportin, nae accoonts.
 
 ## Kent limitations
 
-- Discord can chynge hou detection warks at onie time. Gin a decoy stops bein recognizit, please apen an issue.
-- Some activities need mair nor a rinnin process (for ensaumple bein inside a pairticular experience o a gemm
-  platform). Decoy anely imitates the process.
-- Entries athoot executables in Discord's leet canna be detectit.
-- Security saftware whiles flags wee unsigned executables that sit idil in memory. The decoy is apen soorce
-  an biggit frae `src-tauri/stub/stub.rs`; ye can compile it yersel.
+- Discord can chynge hou detection warks at ony time. Gin a decoy stops bein recognised, please open an issue.
+- The smairt timer depends on whit Discord writes tae its log, an Discord anely logs the gemme it currently shaws. Gin it canna confirm a decoy within 90 seconds, Decoy starts the coontdoun onywey; withoot a log, the coontdoun starts immediate. Batches in the Lab dae no uise it.
+- **Mony decoys at ance can hurt Discord itsel.** Discord tracks an reports ivery gemme it detects, sae ilka decoy costs Discord wark tae. Ance, 5,000 decoys stairtit thegither drave Discord's renderer past 10 GB o RAM an intae a crash loop ivery 30 seconds, which anely went awa efter its local data was reset. The hidden Lab therefore stairts decoys gradually, allows at maist 1,000 by default, shaws Discord's memory uise live an stops ivery decoy gin that memory jumps. It is a safety net, no a guarantee; unlockin heicher nummers is at yer ain risk. Windows itsel may also refuse tae create mair windaes efter some thoosands.
+- **Portable updates need write access** tae the folder that hauds `decoy.exe`. The helper replaces the executable efter Decoy exits an retries a transient lock fur up tae a minute, but antivirus software can still block the replacement. A failure is shawn in a message box; the previous exe is kept as the single `decoy.exe.old` rollback copy, an the helper tries tae restart it.
+- Some activities need mair nor a rinnin process (for example bein inside a particular experience o a gemme platform). Decoy anely imitates the process.
+- Entries withoot executables in Discord's list canna be detected.
+- Security software occasionally flags wee unsigned executables that sit idle in memory. The decoy is open source an built frae `src-tauri/stub/stub.rs`; ye can compile it yersel.
 
-## Giein a haund
+### Gin Discord iver gets stuck (huge memory uise, crashin again an again)
 
-Bug reports, ideas an translâtions are walcome. Please read [CONTRIBUTING.md](../../CONTRIBUTING.md) first.
+This is whit repaired it efter the 5,000-decoy incident, an it is reversible acause naethin is deletit:
 
-## Disclaimer
+1. Stop aw decoys in Decoy (or close it) an quit Discord completely, includin frae the system tray.
+2. In `%APPDATA%\discord`, rename the folders `Local Storage` (an, gin that is no eneuch, `module_data`, `Session Storage` an `Cache`) tae somethin like `Local Storage.bak`.
+3. Stairt Discord again. Ye may hae tae log in again. Dae no muiv the `.bak` folders back; ye can delete them ance Discord is stable.
 
-Decoy is providit "as is" for personal, educational an testin purposes. Imitatin a rinnin gemm micht brak the
-Terms of Service o Discord or o the gemm's publisher, an micht lead tae action agane yer accoont. Ye alane are
-responsible for hou ye uise it. "Discord" an aw gemm names an logos are trademarks o their respective awners an
-are uised heer anely tae identify the saftware they refer tae.
+## Contreebutin
 
-## License
+Bug reports, ideas an translations are walcome. Please read [CONTRIBUTING.md](../../CONTRIBUTING.md) first.
+
+## Disclaumer
+
+Decoy is providit "as is" for personal, educational an testin purposes. Imitatin a rinnin gemme may violate the Terms o Service o Discord or o the gemme's publisher, an may lead tae action agin yer accoont. Ye alane are responsible for hou ye uise it. "Discord" an aw gemme names an logos are trademaurks o their respective awners an are uised here anely tae identify the software they refer tae.
+
+## Licence
 
 [MIT](../../LICENSE)

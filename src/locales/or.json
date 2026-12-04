@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} ଖେଳ exe ଫାଇଲ୍ ପାଇଲା: {names}",
   "toast.refreshAdded": "ଡାଟାବେସ୍ ଅପଡେଟ୍ ହେଲା: +{n} ନୂତନ ଖେଳ",
   "toast.refreshUpToDate": "ଡାଟାବେସ୍ ପୂର୍ବରୁ ଅଦ୍ୟତନ (ଅପ୍-ଟୁ-ଡେଟ୍) ଅଛି",
+  "toast.langError": "ଭାଷାକୁ {lang} କୁ ବଦଳାଇ ପାରିଲା ନାହିଁ।",
   "nav.lab": "ଲ୍ୟାବ୍",
   "lab.title": "ଲ୍ୟାବ୍",
   "lab.subtitle": "ଏକ ଗୁପ୍ତ ଟ୍ୟାବ୍: ଏକାସାଙ୍ଗରେ ଅନେକ Decoy ଆରମ୍ଭ କରେ।",

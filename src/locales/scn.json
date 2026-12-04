@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} jòcura àppiru file exe: {names}",
   "toast.refreshAdded": "Basa di dati aggiurnata: +{n} novi jòcura",
   "toast.refreshUpToDate": "La basa di dati è già aggiurnata",
+  "toast.langError": "Mpussìbbili canciari la lingua n {lang}.",
   "nav.lab": "Lab",
   "lab.title": "Lab",
   "lab.subtitle": "Na scheda sicreta: fa partiri assai decoy nzèmmula.",

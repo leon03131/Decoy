@@ -120,6 +120,7 @@
   "toast.refreshGained": "Dipapadi tse {n} di fumane difaele tsa exe: {names}",
   "toast.refreshAdded": "Database e ntjhafaditswe: +{n} dipapadi tse ntjha",
   "toast.refreshUpToDate": "Database e se e ntse e le nakong",
+  "toast.langError": "Ha e a kgona ho fetola puo ho {lang}.",
   "nav.lab": "Lab",
   "lab.title": "Lab",
   "lab.subtitle": "Tab ya lekunutu: e qala di-decoy tse ngata ka nako e le nngwe.",

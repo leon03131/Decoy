@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} gieus han survegnì datotecas exe: {names}",
   "toast.refreshAdded": "Banca da datas actualisada: +{n} novs gieus",
   "toast.refreshUpToDate": "La banca da datas è gia actuala",
+  "toast.langError": "Impussibel da midar la lingua en {lang}.",
   "nav.lab": "Labor",
   "lab.title": "Labor",
   "lab.subtitle": "In tab secret: avia blers decoys en ina giada.",

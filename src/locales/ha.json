@@ -120,6 +120,7 @@
   "toast.refreshGained": "Wasanni {n} sun sami fayilolin exe: {names}",
   "toast.refreshAdded": "An sabunta bayanan bayanai: +{n} sabbin wasanni",
   "toast.refreshUpToDate": "Bayanan bayanai sun riga sun zama na zamani",
+  "toast.langError": "Ba a iya canza harshe zuwa {lang} ba.",
   "nav.lab": "Lab",
   "lab.title": "Lab",
   "lab.subtitle": "Tebur na sirri: yana fara decoys da yawa a lokaci guda.",

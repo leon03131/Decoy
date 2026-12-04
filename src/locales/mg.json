@@ -120,6 +120,7 @@
   "toast.refreshGained": "Lalao {n} no nahazo rakitra exe: {names}",
   "toast.refreshAdded": "Nohavaozina ny tahirin-kevitra: lalao vaovao +{n}",
   "toast.refreshUpToDate": "Efa manara-penitra ny tahirin-kevitra",
+  "toast.langError": "Tsy afaka nanova ny teny ho {lang}.",
   "nav.lab": "Laboratoara",
   "lab.title": "Laboratoara",
   "lab.subtitle": "Tabilao miafina: mandefa decoys maro miaraka.",

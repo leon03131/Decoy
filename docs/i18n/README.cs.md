@@ -11,82 +11,90 @@
 
 <div align="center">
 
-<img src="../../app-icon.png" width="96" alt="Logo Decoy" />
+<img src="../../app-icon.png" width="96" alt="Decoy logo" />
 
 # Decoy
 
-**Drobné zástupné procesy, díky kterým si Discord myslí, že běží hra.**
+**Drobné náhradní procesy, díky kterým si Discord myslí, že hra běží.**
 
 ![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-7c6cf6)
 ![Built with](https://img.shields.io/badge/built%20with-Tauri%202%20%2B%20Rust-7c6cf6)
 ![License](https://img.shields.io/badge/license-MIT-7c6cf6)
 
-<img src="../screenshots/library.jpg" width="860" alt="Knihovna Decoy s nedávnými hrami a obrázky" />
-
 </div>
 
-Decoy udržuje v chodu neškodný zástupný proces s oknem pod názvem spustitelného souboru hry, takže detekce her v Discordu hlásí, že danou hru hrajete. Skutečnou hru nemusíte nikdy instalovat ani spouštět, takže na vašem disku nezabírá žádné místo.
+Decoy udržuje neškodný proces zástupného symbolu v okně spuštěný pod názvem spustitelného souboru hry, takže detekce hry Discord vás nahlásí, že hrajete tuto hru. Nikdy nemusíte instalovat nebo spouštět skutečnou hru, takže na vašem disku nic velkého nesedí.
 
-Ví o **každé hře, kterou Discord dokáže detekovat** (zhruba 25 000 položek), protože čte vlastní veřejný detekční seznam Discordu a sám jej udržuje aktuální.
+Ví o **každá hra Discord dokáže detekovat**, protože čte vlastní veřejný detekční seznam Discordu a sám jej udržuje aktuální. V době psaní tohoto článku to je asi 10 000 her se známým spustitelným souborem Windows; číslo se mění se změnou seznamu Discordu.
 
 > [!WARNING]
-> Předstírání běžící hry může být v rozporu se smluvními podmínkami Discordu a Decoy používáte **na vlastní nebezpečí**.
-> Tento projekt není spojen se společností Discord Inc., není jí podporován ani schválen. Viz [Vyloučení odpovědnosti](#vyloučení-odpovědnosti).
+> Předstírání běžící hry může být v rozporu s podmínkami služby Discord a vy používáte Decoy **na vlastní nebezpečí**. Tento projekt není spojen s Discord Inc, není s ním podporován ani s ním není spojen. Viz [Zřeknutí se odpovědnosti](#zřeknutí-se-odpovědnosti).
 
-## Funkce
+## Vlastnosti
 
-- **Vše, co Discord dokáže detekovat.** Seznam her se stahuje z veřejného koncového bodu Discordu pro detekci, ukládá se do místní mezipaměti a denně se obnovuje. Nové hry a nově přidané spustitelné soubory se objevují automaticky.
-- **Vyhledávání, které drží krok.** Okamžité vyhledávání podle názvu hry nebo spustitelného souboru mezi tisíci her, zobrazení v mřížce nebo kompaktním seznamu, oblíbené položky a řádek „Nedávné“.
-- **Jedno kliknutí.** Vyberte hru, zvolte spustitelný soubor (pokud je jich více), zvolte, jak dlouho má běžet, a stiskněte spustit. Odpočítávací kruh a oznámení vás upozorní, až čas vyprší.
-- **Nezanechává po sobě nic.** Návnada existuje pouze po dobu svého běhu: drobný exe soubor se vytvoří při spuštění a smaže při zastavení. Vše se ukončí při zavření aplikace a případné zbytky po pádu se uklidí při dalším spuštění.
-- **Nenápadný.** Běží v oznamovací oblasti (system tray), žádná okna ani tlačítka na hlavním panelu pro samotné procesy návnady.
-- **Otevřené překlady.** Rozhraní je řízeno čistými JSON soubory, takže přidání jazyka znamená přidání jediného souboru. Angličtina a ruština jsou součástí.
-- **Soukromý.** Žádný účet, žádný token Discordu, žádná telemetrie. Viz [Soukromí](#soukromí).
+- **Vše, co Discord dokáže zjistit.** Seznam her se stáhne z veřejného detekčního koncového bodu Discordu a uloží se do místní mezipaměti. Mezipaměť se kontroluje, když ji aplikace načte: pokud je starší než jeden den, stáhne se znovu a můžete kdykoli stisknout *Aktualizovat databázi*. Po tomto obnovení se objeví nové hry a spustitelné soubory; neexistuje žádný denní časovač na pozadí, zatímco aplikace zůstává otevřená.
+- **Vyhledávání, které drží krok.** Okamžité vyhledávání podle názvu hry nebo spustitelného programu v tisících her, zobrazení mřížky nebo kompaktního seznamu, oblíbených položek a řádku „Nedávné“.
+- **Najde vaši hru.** Pokud je skutečná kopie umístěna ve společné knihovně (Steam, Epic, Xbox nebo obvyklá složka Program Files), panel podrobností najde složku a nabídne *Otevřete složku hry*. Toto je pouze pohodlí: návnada nikdy nepotřebuje herní soubory.
+- **Jedno kliknutí.** Vyberte hru, vyberte spustitelný soubor (pokud jich je několik), zvolte, jak dlouho jej chcete uchovávat – libovolný celý počet minut od 1 do 240, standardně 16 – a stiskněte start. Odpočítávací kroužek a upozornění vám sdělí, kdy čas vypršel.
+- **Chytrý časovač.** Discord si obvykle všimne nové hry asi za 15 sekund, ale může to trvat až minutu. Když je k dispozici místní protokol Discordu, odpočítávání začne, jakmile tento protokol ukáže návnadu; pokud to Discord nepotvrdí do 90 sekund, odpočítávání se stejně spustí. Bez Discord logu začne odpočítávání okamžitě. Výchozí doba trvání je 16 minut: 15 pro typický úkol „hrát 15 minut“ plus minuta rezervy.
+- **Nic nezanechá, nikdy se nezasekne.** Návnada existuje pouze tehdy, když běží: malé exe se vytvoří při spuštění a smaže při zastavení. Návnady nemohou přežít Decoy: ukončí se samy, když se zavře, zhroutí nebo je zabit ze Správce úloh, a vše, co zbyde, je smeteno při příštím spuštění.
+- **Aktualizuje se sám, bezpečně.** Nové verze jsou nalezeny na GitHubu, staženy na pozadí a nainstalovány, když potvrdíte. Každá aktualizace je nejprve porovnána s digitálním podpisem. Přenosné kopie uspořádají a ověří nové `decoy.exe`, ponechají předchozí exe jako jednu `decoy.exe.old` rollback kopii a po ukončení Decoy nechají pomocníka atomicky nahradit spustitelný soubor, přičemž dočasné uzamčení souboru zkouší znovu až po dobu jedné minuty. Pokud nahrazení selže, pomocník zobrazí chybu a pokusí se znovu spustit předchozí exe; nainstalované kopie spustí podepsaný instalační program.
+- **Ticho.** Žije v systémové liště, žádná okna nebo tlačítka na hlavním panelu pro samotné návnady.
+- **Hovoří 178 jazyky.** Rozhraní a tento README jsou přeloženy do více než 170 jazyků, včetně těch zprava doleva. Téměř vše je strojově přeloženo, takže opravy jsou velmi vítány. Přidání jazyka je jeden soubor JSON a aplikace načte pouze jazyk, který vyberete.
+- **Soukromé.** Žádný účet, žádný token Discord, žádná telemetrie. Malý místní protokol chyb nikdy neopustí váš počítač. Viz [soukromí](#soukromí).
 
 ## Snímky obrazovky
 
 <table>
   <tr>
-    <td width="50%"><img src="../screenshots/search.jpg" alt="Okamžité vyhledávání ve všech hrách" /><br /><sub><b>Okamžité vyhledávání</b> ve všech hrách, které Discord dokáže detekovat</sub></td>
-    <td width="50%"><img src="../screenshots/running.jpg" alt="Běžící decoy s odpočítávacím kruhem" /><br /><sub><b>Jedno kliknutí.</b> Odpočet ukazuje, kolik času návnadě zbývá</sub></td>
+    <td width="50%"><img src="../screenshots/library.jpg" alt="Decoy library with recent games and artwork" /><br /><sub><b>Knihovna</b> s uměleckými díly, oblíbenými položkami a poslední řadou</sub></td>
+    <td width="50%"><img src="../screenshots/search.jpg" alt="Instant search across every game" /><br /><sub><b>Okamžité vyhledávání</b> v každé hře dokáže Discord detekovat</sub></td>
   </tr>
   <tr>
-    <td width="50%"><img src="../screenshots/favorites.jpg" alt="Oblíbené" /><br /><sub><b>Oblíbené</b> pro hry, které používáte nejčastěji</sub></td>
-    <td width="50%"><img src="../screenshots/settings.jpg" alt="Nastavení s výběrem jazyka" /><br /><sub><b>Nastavení</b> s výběrem jazyka a výchozí dobou trvání</sub></td>
+    <td width="50%"><img src="../screenshots/running.jpg" alt="A running decoy with a countdown ring" /><br /><sub><b>Jedno kliknutí.</b> Odpočítávání ukazuje, jak dlouho návnada zbývá</sub></td>
+    <td width="50%"><img src="../screenshots/favorites.jpg" alt="Favorites" /><br /><sub><b>Oblíbené</b> pro hry, které používáte nejčastěji</sub></td>
   </tr>
 </table>
 
 ## Jak to funguje
 
-1. Discord zjišťuje, že hrajete hru, kontrolou procesů běžících na vašem PC a porovnáváním názvů jejich spustitelných souborů s veřejným seznamem (`/api/v9/applications/detectable`).
-2. Decoy tento seznam stáhne a pro vybranou hru zkopíruje drobný zástupný program (zhruba 120 KB, napsaný v Rustu a integrovaný v aplikaci Decoy) do dočasné složky pod názvem spustitelného souboru ze seznamu, například `.../cod26-cod.exe`.
-3. Tento zástupný program nedělá nic kromě udržování jednoho okna nejvyšší úrovně umístěného daleko mimo obrazovku, takže jej nikdy neuvidíte. Discord rozpoznává pouze procesy, které vlastní okno – proces zcela bez oken ignoruje.
-4. Během přibližně 15 sekund Discord zobrazí hru jako vaši aktuální aktivitu.
-5. Když časovač vyprší nebo stisknete zastavit, Decoy proces ukončí a soubor smaže. Objekt úlohy systému Windows (job object) zajišťuje, že se návnady ukončí společně s Decoy, i kdyby aplikace neočekávaně spadla.
+1. Discord rozhodne, že hrajete hru, tak, že se podívá na procesy běžící na vašem PC a porovná jejich názvy spustitelných souborů s veřejným seznamem (`/api/v9/applications/detectable`).
+2. Decoy stáhne tento seznam a pro hru, kterou si vyberete, zapíše malý záložní program (asi 120 KB, napsaný v Rustu a vložený do Decoy) do dočasné složky. Každá návnada je pevný odkaz na tuto kopii pod názvem spustitelného souboru ze seznamu, například `.../cod26-cod.exe`. Souborové systémy, které nemohou vytvářet pevné odkazy – nebo dosáhly limitu odkazů – místo toho dostanou normální kopii, takže se jedná o úsporu místa, nikoli o požadavek.
+3. Zástupce nedělá nic jiného než vlastní jedno okno nejvyšší úrovně, zaparkované daleko mimo obrazovku, takže ho nikdy neuvidíte. Decoy k detekci záměrně používá malý proces s oknem.
+4. Discord obvykle zobrazuje hru jako vaši aktuální aktivitu do 15 sekund, i když to může trvat až minutu. Se zapnutým *chytrý časovač* a dostupným záznamem Discordu Decoy uvidí tento okamžik ve vlastním místním záznamu Discordu a poté spustí odpočítávání. Po 90 sekundách se vrátí zpět ke spuštění odpočítávání a spustí se okamžitě, když neexistuje žádný protokol.
+5. Když časovač skončí nebo stisknete stop, Decoy ukončí proces a smaže soubor. Návnady se spouštějí s ID procesu jejich rodiče a opouštějí se samy, když je tento proces pryč; také sedí v objektu úlohy Windows a Decoy zamete zbytky na začátku. Takže po zavření Decoy nelze nechat běžet žádnou návnadu, ať už je důvod jakýkoli.
 
-## Instalace
+## Instalovat
 
-Vyberte si na stránce [Releases](../../../../releases):
+Vyberte si jeden ze stránky [Vydání](../../../../releases):
 
-| Ke stažení | Určení |
+| Stáhnout | pro |
 |---|---|
-| `Decoy_x.y.z_x64-setup.exe` | **Instalátor.** Pro jednoho uživatele, bez nutnosti administrátorských práv, přidá položku do nabídky Start a odinstalátor. |
-| `Decoy_x.y.z_x64-portable.zip` | **Přenosná verze (Portable).** Rozbalte kamkoli a spusťte `decoy.exe`. Všechna data zůstávají ve složce `data` vedle něj, do vašeho uživatelského profilu se nic nezapisuje. Chcete-li ji odstranit, stačí složku smazat. |
+| `Decoy_x.y.z_x64-setup.exe` | **Instalátor.** Pro uživatele, nejsou potřeba žádná práva správce, přidá položku nabídky Start a odinstalační program. |
+| `Decoy_x.y.z_x64-portable.zip` | **Přenosný.** Rozbalte kdekoli a spusťte `decoy.exe`. Všechna data zůstávají ve složce `data` vedle, nic se nezapisuje do vašeho uživatelského profilu. Chcete-li složku odstranit, smažte ji. |
 
-Stažený soubor ověřte pomocí `SHA256SUMS.txt` (`Get-FileHash <file>` v PowerShellu).
+Ověřte stažení pomocí `SHA256SUMS.txt` (`Get-FileHash <file>` v PowerShellu).
 
-Windows SmartScreen může varovat před nerozpoznaným vydavatelem, protože sestavení nejsou digitálně podepsána. Pokud sestavení důvěřujete, zvolte *Další informace → Přesto spustit*.
+Windows SmartScreen může varovat před nerozpoznaným vydavatelem, protože sestavení nejsou podepsána kódem; zvolte *Další informace → Přesto spustit*, pokud důvěřujete sestavení.
 
-Požadavky: Windows 10 nebo 11 (64bitové) s modulem runtime WebView2 (již součástí Windows 11 a nedávných aktualizací systému Windows 10).
+Požadavky: Windows 10 nebo 11 (64bitový) s runtime WebView2 (již součástí Windows 11 a nedávných aktualizací Windows 10).
 
-## Použití
+## Využití
 
-1. Otevřete **Knihovnu** a vyhledejte hru, nebo odkudkoli stiskněte `Ctrl` + `K`.
-2. Klikněte na hru. V panelu vpravo vyberte proces a počet minut, po které má běžet (aktivity v Discordu obvykle vyžadují 15).
-3. Stiskněte **Spustit návnadu**. Discord hru zobrazí po několika sekundách.
-4. Sledujte proces v sekci **Běžící**, kdykoli můžete jeden nebo všechny zastavit, nebo nechte Decoy běžet v oznamovací oblasti.
+1. Otevřete **Knihovna** a vyhledejte hru, nebo kdekoli stiskněte `Ctrl` + `K`.
+2. Klikněte na hru. V panelu napravo vyberte proces a kolik minut jej chcete držet. Jakékoli celé číslo od **1 až 240** funguje; výchozí hodnota je **16**, ne 15: úkoly vyžadují 15 minut hraní, ale Discord potřebuje až minutu, aby si všiml nové hry, takže přesně 15 nestačí.
+3. Stiskněte **Spustit návnadu**. Discord obvykle zobrazuje hru do 15 sekund. Když je přítomen záznam Discordu, prsten se točí, zatímco Decoy čeká, až Discord potvrdí návnadu, a poté odpočítává; bez protokolu začne odpočítávání okamžitě. Pokud do 90 sekund nepřijde žádné potvrzení, odpočítávání se stejně spustí.
+4. Sledujte to pod **Běh**, zastavte jeden nebo všechny kdykoli, nebo nechte Decoy v zásobníku.
 
-Hry, jejichž záznam v Discordu zatím nemá žádné spustitelné soubory, jsou ve výchozím nastavení skryté (nelze je detekovat). Chcete-li je zobrazit, zapněte volbu *Zobrazit hry bez exe*; seznam se denně obnovuje, takže budou k dispozici, jakmile Discord příslušný proces přidá.
+Pokud Decoy najde nainstalovanou kopii hry ve společné knihovně, panel nabídne také **Otevřete složku hry**. To je pouze pohodlí; Discord detekuje název procesu, nikoli herní soubory.
+
+Hry, jejichž položka Discord dosud neobsahuje žádné spustitelné soubory, jsou ve výchozím nastavení skryté (nelze je detekovat). Chcete-li je zobrazit, zapněte *Zobrazit hry bez exe*. Seznam se obnoví, když jej aplikace načte a mezipaměť je starší než jeden den, nebo když stisknete *Aktualizovat databázi*; po aktualizaci se hry, kterým Discord od té doby dal spustitelný soubor, zpřístupní.
+
+### Laboratoř: mnoho her najednou
+
+Je zde skrytá záložka **Lab** (desetkrát rychle klepněte na *Nastavení*). Můžete si vybrat pouze počet her, které chcete spustit; samotné hry jdou v **abecední pořadí**, dávka po dávce: začněte 100, později dalších 100 a další dávka pokračuje hned po poslední hře předchozí. Decoy si pamatuje pozici mezi spuštěními, ukazuje, jak daleko jste se dostali (*Dosud hotovo: N z M*) a má tlačítko *Začněte znovu*. Hry, které již běží, jsou přeskočeny a na konci seznamu se to zabalí.
+
+Hra, která se nepodaří spustit, se opakuje omezený početkrát a poté se pro tuto relaci zaparkuje, takže nemůže zdržovat běžné abecední dávky; opakování využívají jen omezený podíl dávky. *Začněte znovu* vymaže pozici, frontu opakování i zaparkované hry. *Zastavit vše* — v Laboratoři, na stránce běhu nebo z oznamovací oblasti — zruší dávku, která se ještě spouští, a nová dávka počká, dokud toto zastavení neskončí. Viz *Známá omezení* níže, kde jsou uvedeny limity, které chrání Discord.
 
 ### Příkazový řádek
 
@@ -94,11 +102,11 @@ Hry, jejichž záznam v Discordu zatím nemá žádné spustitelné soubory, jso
 decoy.exe --launch "<executable path from the Discord list>" [minutes]
 ```
 
-Spustí návnadu okamžitě, například `decoy.exe --launch "robloxplayerbeta.exe" 15`.
+Okamžitě spustí návnadu, například `decoy.exe --launch "robloxplayerbeta.exe"` (16 minut) nebo `decoy.exe --launch "robloxplayerbeta.exe" 30`. `minutes` je nepovinné: výchozí je **16** a akceptovaný rozsah je **1–240**. Pokud Decoy již běží, příkaz je předán této instanci, takže se nespustí žádná druhá kopie ani ikona na panelu; běžící instance spustí návnadu.
 
-## Sestavení ze zdrojového kódu
+## Sestavte ze zdroje
 
-Požadavky: [Node.js](https://nodejs.org) 20+, stabilní toolchain [Rust](https://rustup.rs) (cíl MSVC) s nástroji pro sestavení Visual Studio C++ a runtime WebView2.
+Předpoklady: [Node.js](https://nodejs.org) `^20.19.0 || >=22.12.0` (rozsah v `package.json`), stabilní nástrojový řetězec [Rust](https://rustup.rs) (cíl MSVC) s nástroji pro sestavení Visual Studio C++ a runtime WebView2.
 
 ```bash
 git clone https://github.com/leon03131/Decoy.git
@@ -106,59 +114,94 @@ cd Decoy
 npm install
 
 npm run tauri dev      # run in development mode with hot reload
-npm run tauri build    # produce the installer in src-tauri/target/release/bundle/nsis
+npm run build:local    # build a local NSIS installer without updater artifacts -> src-tauri/target/release/bundle/nsis
 ```
 
-Užitečné kontroly:
+`npm run build:local` vypne pouze vytváření aktualizačních artefaktů (aktualizační signatury `.sig`). Aktualizátor zabudovaný do aplikace zůstává aktivní a důvěřuje oficiálnímu veřejnému klíči, takže oficiální vydání může nahradit lokálně vytvořenou kopii. Chcete-li si ponechat vlastní sestavení, vypněte *Automatické aktualizace* a nepoužívejte *Zkontrolujte nyní*, *Stáhnout* nebo *Restartujte a aktualizujte* pro oficiální vydání.
+
+`npm run tauri build` navíc vytváří podepsané aktualizační soubory používané pro vydání, a proto potřebuje podpisový klíč správce (viz [docs/RELEASING.md](../RELEASING.md)).
+
+Užitečné kontroly (hlavní kontroly CI):
 
 ```bash
-npm run check-locales  # validate every translation file against ru.json
-npx tsc --noEmit       # type-check the frontend
+npm run check-locales              # validate locale files against ru.json; missing keys are warnings
+npm run check-locales -- --strict  # also fail on missing translations (CI runs this)
+npm run check-readmes              # validate README language bars, links and images
+npm run build                      # type-check and bundle the frontend
+cargo fmt --manifest-path src-tauri/Cargo.toml -- --check
+cargo clippy --manifest-path src-tauri/Cargo.toml -- -D warnings
 cargo check --manifest-path src-tauri/Cargo.toml
+
+# the decoy stub is not a Cargo target, so fmt/clippy/check above do not cover it
+rustfmt --edition 2021 --check src-tauri/stub/stub.rs
+rustc --edition 2021 -D warnings --emit=metadata -o "$TEMP/decoy-stub-check.rmeta" src-tauri/stub/stub.rs
 ```
 
-Poznámky: Spustitelný soubor pro decoy je kompilován pomocí `src-tauri/build.rs` běžným `rustc` ze souboru `src-tauri/stub/stub.rs` a poté vložen do aplikace. Když frontend běží v běžném prohlížeči (`npm run dev`), používá se malý napodobený backend (`src/mock.ts`), což je praktické pro práci na uživatelském rozhraní.
+Neexistuje žádná samostatná jednotka nebo testovací sada uživatelského rozhraní; tyto kontroly plus ruční spuštění aplikace jsou tím, čím se změna ověřuje. Přímé příkazy `rustfmt` a `rustc` jsou potřeba jen když upravujete stub; zapisují dočasný `.rmeta` mimo repozitář.
+
+Poznámky: decoy exe je zkompilován `src-tauri/build.rs` s prostým `rustc` z `src-tauri/stub/stub.rs` a poté vložen do aplikace. Když frontend běží v obyčejném prohlížeči (`npm run dev`), používá se malý falešný backend (`src/mock.ts`), který se hodí pro práci na uživatelském rozhraní. Vydává stejný cyklus zastavení jako skutečný backend, včetně *Zastavit vše* a simulované instalace: `run-stopping` (jedinečné id zastavení, opakovaný heartbeat) → `run-stopped` pouze pro skutečně ukončená spuštění (po klíči, nebo `*` jen když je vše zastaveno) → `run-stop-settled` se stejným id jako terminál bariéry, i když se některé procesy nepodařilo zastavit. Lab uvolní svou bariéru zastavení na `run-stop-settled`, ne na `run-stopped`.
 
 ## Překlady
 
-Texty uživatelského rozhraní se nacházejí v [`src/locales`](../../src/locales), jeden JSON soubor pro každý jazyk (`en.json`, `ru.json`, ...). Přidání jazyka znamená přidání souboru; nejsou potřeba žádné změny v kódu. Formát souboru, připravené zadání pro strojový překlad a ověřovací skript naleznete v [docs/TRANSLATING.md](../TRANSLATING.md). Překlady tohoto souboru README patří do `docs/i18n/README.<code>.md`.
+Řetězce uživatelského rozhraní žijí v [`src/locales`](../../src/locales), jeden soubor JSON na jazyk (`en.json`, `ru.json`, ...). Přidání jazyka znamená přidání souboru; žádné změny kódu. Překlady tohoto README jsou k dispozici v `docs/i18n` a jazyková lišta v horní části každého README je generována `npm run readme-langs`.
 
-## Struktura projektu
+Našli jste chybu ve svém jazyce? Požadavek na stažení, který opraví několik řádků, je tím nejužitečnějším, jaký existuje. Viz [docs/TRANSLATING.md](../TRANSLATING.md) pro formát souboru, připravené k použití výzvy pro strojový překlad a ověřovací skripty.
+
+Samotný instalační program je k dispozici v angličtině a ruštině; aplikace je ve všech jazycích. Skripty, pro které systém Windows nemá žádné systémové písmo (velmi vzácné), se vrátí k vlastní náhradě písem systému Windows.
+
+## Uspořádání projektu
 
 ```
 src/                    React + TypeScript frontend
-  components/           Library, detail panel, settings, ...
+  components/           library, game details, running, settings, Lab, shared UI
   locales/              translation files (one JSON per language)
-  i18n-core.ts          language loading and lookup
+  api.ts                typed calls into the Rust backend
+  i18n-core.ts          lazy language loading and text lookup
   store.ts              application state (zustand)
+  mock.ts               mock backend for working on the UI in a browser
 src-tauri/              Rust backend (Tauri 2)
-  src/lib.rs            game database, decoy processes, tray
+  src/lib.rs            game catalog, decoy lifecycle, tray, smart timer, CLI
+  src/update.rs         signed updates, portable update helper and recovery
   stub/stub.rs          the stand-in program that gets embedded
-scripts/                helper scripts (locale validation)
-docs/                   translating guide, screenshots
+  build.rs              compiles the stub with plain rustc
+  windows/              NSIS artwork and installer hooks
+scripts/                release, version, locale and README helpers
+docs/                   translating/releasing guides, screenshots, translated READMEs
 ```
 
 ## Soukromí
 
-- Decoy využívá síť pouze ke stažení veřejného seznamu detekce Discordu (při prvním spuštění a poté maximálně jednou denně nebo po kliknutí na obnovení) a pro zobrazení ikon a obrázků her z veřejné CDN sítě Discordu.
-- Nečte, neukládá ani neodesílá váš Discord token ani žádná data účtu a nekomunikuje s klientem Discordu.
-- Nastavení (oblíbené položky, jazyk, doby trvání) se ukládají lokálně v úložišti WebView aplikace; mezipaměť seznamu her a dočasné soubory návnad se nacházejí v `%LOCALAPPDATA%\app.decoy.desktop`.
-- Žádná analytika, žádná hlášení o chybách, žádné uživatelské účty.
+- Decoy používá síť pouze ke třem věcem: ke stažení veřejného seznamu detekcí Discordu, zobrazení herních ikon a uměleckých děl z veřejného CDN Discordu a ke kontrole aktualizací GitHub vydání tohoto úložiště. Seznam se stáhne při prvním spuštění a později vždy, když jej aplikace načte a kopie uložená v mezipaměti je starší než jeden den, nebo když stisknete Aktualizovat databázi. Aktualizace jsou kontrolovány při spuštění a každých 6 hodin, když jsou automatické aktualizace zapnuté, nebo když stisknete Zkontrolovat nyní; aktualizační soubory jsou před instalací čehokoli ověřeny pomocí podpisu.
+- Nikdy se to nedotkne vašeho tokenu Discord nebo účtu. Inteligentní časovač čte jeden místní soubor, vlastní log Discordu (`%APPDATA%\discord\logs\renderer_js.log`, také PTB/Canary varianty), jen aby viděl řádky, které říkají, která hra Discord ukazuje. Nic z tohoto souboru se nikam neukládá ani neodesílá. Vypněte *Chytrý časovač* v Nastavení a Decoy jej nikdy neotevře.
+- Chyby se zapisují do místního `decoy.log` v datové složce aplikace (`%LOCALAPPDATA%\app.decoy.desktop` pro nainstalovanou kopii, `data` vedle `decoy.exe` pro přenosnou). Jakmile překročí velikost přibližně 512 kB, starý soubor se přejmenuje na `decoy.log.old` a spustí se nový. Protokol obsahuje pouze vlastní chybové zprávy s časovým razítkem Decoy — nikdy obsah protokolu rendereru Discordu — a nikdy se nenahrává.
+- Nastavení (oblíbené položky, jazyk, trvání) jsou uložena místně v úložišti aplikace WebView; mezipaměť seznamu her, dočasné návnady a `decoy.log` žije v `%LOCALAPPDATA%\app.decoy.desktop` (nebo `data` vedle přenosného exe).
+- Žádné analýzy, žádné hlášení o selhání, žádné účty.
 
 ## Známá omezení
 
-- Discord může způsob detekce kdykoli změnit. Pokud přestane být decoy rozpoznáván, otevřete prosím hlášení o problému (issue).
-- Některé aktivity vyžadují více než jen běžící proces (například přítomnost v konkrétním režimu či hře v rámci herní platformy). Decoy napodobuje pouze proces.
-- Záznamy bez spustitelných souborů v seznamu Discordu nelze detekovat.
-- Bezpečnostní software může občas označit malé nepodepsané spustitelné soubory, které nečinně běží v paměti. Decoy je open source a je sestaven ze souboru `src-tauri/stub/stub.rs`; můžete si jej zkompilovat sami.
+- Discord může kdykoli změnit způsob detekce. Pokud návnada přestane být rozpoznána, otevřete problém.
+- Inteligentní časovač závisí na tom, co Discord zapisuje do svého protokolu, a Discord zaznamenává pouze hru, kterou aktuálně zobrazuje. Pokud nemůže potvrdit návnadu do 90 sekund, Decoy stejně spustí odpočítávání; bez protokolu začne odpočítávání okamžitě. Dávky v laboratoři to nepoužívají.
+- **Mnoho návnad najednou může poškodit samotný Discord.** Discord sleduje a hlásí každou hru, kterou detekuje, takže každá návnada stojí Discord také práci. Jednou, 5 000 spuštěných návnad společně vyhnalo vykreslovací modul Discordu přes 10 GB RAM a každých 30 sekund se dostal do havarijní smyčky, která zmizela až po resetování místních dat. Skrytá laboratoř proto spouští návnady postupně, ve výchozím nastavení povoluje maximálně 1 000, živě ukazuje využití paměti Discordu a zastavuje každou návnadu, pokud tato paměť přeskočí. Je to záchranná síť, nikoli záruka; odemknutí vyšších čísel je na vlastní nebezpečí. Samotná Windows také mohou po několika tisících odmítnout vytvořit další okna.
+- **Přenosné aktualizace vyžadují přístup pro zápis** do složky, která obsahuje `decoy.exe`. Pomocník nahradí spustitelný soubor po ukončení Decoy a dočasné uzamčení zkouší znovu až po dobu jedné minuty, ale antivirový software může nahrazení přesto zablokovat. Selhání se zobrazí v okně se zprávou; předchozí exe je zachován jako jediná `decoy.exe.old` rollback kopie a pomocník se ho pokusí znovu spustit.
+- Některé aktivity vyžadují více než jen běžící proces (například být uvnitř konkrétního prostředí herní platformy). Decoy pouze napodobuje proces.
+- Položky bez spustitelných souborů v seznamu Discordu nelze detekovat.
+- Bezpečnostní software občas označí malé nepodepsané spustitelné soubory, které jsou nečinné v paměti. Návnada je open source a postavená z `src-tauri/stub/stub.rs`; můžete si to sestavit sami.
 
-## Jak přispět
+### Pokud se Discord někdy zasekne (velké využití paměti, padá znovu a znovu)
 
-Hlášení chyb, nápady a překlady jsou vítány. Přečtěte si prosím nejprve [CONTRIBUTING.md](../../CONTRIBUTING.md).
+To je to, co to opravilo po incidentu s 5 000 návnadami, a je to vratné, protože se nic nesmaže:
 
-## Vyloučení odpovědnosti
+1. Zastavte všechny návnady v Decoy (nebo jej zavřete) a zcela ukončete Discord, včetně ze systémové lišty.
+2. V `%APPDATA%\discord` přejmenujte složky `Local Storage` (a pokud to nestačí, `module_data`, `Session Storage` a `Cache`) na něco jako `Local Storage.bak`.
+3. Spusťte znovu Discord. Možná se budete muset znovu přihlásit. Nepřesouvejte složky `.bak` zpět; můžete je smazat, jakmile bude Discord stabilní.
 
-Decoy je poskytován „tak, jak je“, pro osobní, vzdělávací a testovací účely. Předstírání spuštěné hry může porušovat smluvní podmínky služby Discord nebo vydavatele hry a může vést k opatřením proti vašemu účtu. Za způsob použití nesete výhradní odpovědnost vy sami. „Discord“ a všechny názvy a loga her jsou ochrannými známkami příslušných vlastníků a jsou zde použity pouze k identifikaci softwaru, na který odkazují.
+## Přispívání
+
+Hlášení chyb, nápady a překlady jsou vítány. Nejprve si prosím přečtěte [CONTRIBUTING.md](../../CONTRIBUTING.md).
+
+## Zřeknutí se odpovědnosti
+
+Decoy je poskytováno „tak jak je“ pro osobní, vzdělávací a testovací účely. Napodobování běžící hry může porušovat podmínky služby Discord nebo vydavatele hry a může vést k žalobě proti vašemu účtu. Vy sami jste zodpovědní za to, jak jej používáte. „Discord“ a všechny názvy her a loga jsou ochrannými známkami příslušných vlastníků a jsou zde použity pouze k identifikaci softwaru, na který odkazují.
 
 ## Licence
 

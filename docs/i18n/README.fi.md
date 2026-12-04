@@ -15,78 +15,87 @@
 
 # Decoy
 
-**Pieniä valeprosesseja, jotka saavat Discordin luulemaan pelin olevan käynnissä.**
+**Pieniä sijaisprosesseja, jotka saavat Discordin luulemaan, että peli on käynnissä.**
 
 ![Alusta](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-7c6cf6)
-![Rakennettu työkalulla](https://img.shields.io/badge/built%20with-Tauri%202%20%2B%20Rust-7c6cf6)
+![Tehty](https://img.shields.io/badge/built%20with-Tauri%202%20%2B%20Rust-7c6cf6)
 ![Lisenssi](https://img.shields.io/badge/license-MIT-7c6cf6)
-
-<img src="../screenshots/library.jpg" width="860" alt="Decoy-kirjasto viimeaikaisine peleineen ja kuvituksineen" />
 
 </div>
 
-Decoy pitää käynnissä vaarattoman ikkunallisen valeprosessin pelin suoritettavan tiedoston nimellä, jolloin Discordin pelintunnistus näyttää sinun pelaavan kyseistä peliä. Oikeaa peliä ei tarvitse koskaan asentaa tai käynnistää, joten levytilaa ei kulu turhaan.
+Decoy pitää vaarattoman, ikkunallisen paikkamerkkiprosessin käynnissä pelin suoritettavan tiedoston nimellä, jotta Discordin pelintunnistus näyttää sinut pelaavan kyseistä peliä. Sinun ei tarvitse koskaan asentaa tai käynnistää oikeaa peliä, joten levylle ei jää mitään suurta.
 
-Se tuntee **jokaisen pelin, jonka Discord voi tunnistaa** (noin 25 000 kohdetta), koska se lukee Discordin omaa julkista tunnistuslistaa ja pitää sen automaattisesti ajan tasalla.
+Se tuntee **jokaisen pelin, jonka Discord voi tunnistaa**, koska se lukee Discordin oman julkisen tunnistusluettelon ja pitää sen ajan tasalla itsestään. Tätä kirjoitettaessa niitä on noin 10 000 peliä, joilla on tunnettu Windows-suoritettava tiedosto; määrä muuttuu Discordin luettelon mukana.
 
 > [!WARNING]
-> Käynnissä olevan pelin jäljitteleminen voi olla Discordin käyttöehtojen vastaista, ja käytät Decoyta **omalla vastuullasi**.
-> Tämä projekti ei ole sidoksissa Discord Inc. -yhtiöön, eikä se ole sen tukema tai hyväksymä. Katso [Vastuuvapauslauseke](#vastuuvapauslauseke).
+> Käynnissä olevan pelin teeskenteleminen voi rikkoa Discordin käyttöehtoja, ja käytät Decoyta **omalla vastuullasi**.
+> Tämä projekti ei ole sidoksissa Discord Inc.:hen eikä sen hyväksymä tai yhdistetty siihen. Katso [Vastuuvapauslauseke](#vastuuvapauslauseke).
 
 ## Ominaisuudet
 
-- **Kaikki, mitä Discord voi tunnistaa.** Peliluettelo ladataan Discordin julkisesta tunnistusrajapinnasta, tallennetaan välimuistiin paikallisesti ja päivitetään päivittäin. Uudet pelit ja äskettäin lisätyt suoritettavat tiedostot ilmestyvät näkyviin automaattisesti.
-- **Pysyy mukana haussa.** Välitön haku pelin tai suoritettavan tiedoston nimellä tuhansien pelien joukosta, ruudukko- tai tiivis luettelonäkymä, suosikit ja ”Viimeisimmät”-rivi.
-- **Yhdellä napsautuksella.** Valitse peli, valitse suoritettava tiedosto (jos niitä on useita), valitse kesto ja paina käynnistä. Ajastinrengas ja ilmoitus kertovat, kun aika on kulunut umpeen.
-- **Ei jätä jälkiä.** Valeprosessi on olemassa vain suorituksen aikana: pieni exe luodaan käynnistettäessä ja poistetaan pysäytettäessä. Kaikki pysäytetään sovelluksesta poistuttaessa, ja mahdolliset kaatumisen jäljiltä jääneet tiedostot siivotaan seuraavalla käynnistyskerralla.
-- **Huomaamaton.** Toimii ilmoitusalueella, eikä itse valeprosesseille näytetä ikkunoita tai tehtäväpalkin painikkeita.
-- **Avoimet käännökset.** Käyttöliittymä toimii tavallisten JSON-tiedostojen pohjalta, joten kielen lisääminen vaatii vain yhden tiedoston. Englanti ja venäjä ovat mukana valmiina.
-- **Yksityinen.** Ei käyttäjätiliä, ei Discord-tunnistetta, ei telemetriaa. Katso [Yksityisyys](#yksityisyys).
+- **Kaikki, mitä Discord voi tunnistaa.** Peliluettelo ladataan Discordin julkisesta tunnistuspäätepisteestä ja välimuistitetaan paikallisesti. Välimuisti tarkistetaan, kun sovellus lataa sen: jos se on yli vuorokauden vanha, se ladataan uudelleen, ja voit painaa *Päivitä tietokanta* milloin tahansa. Uudet pelit ja suoritettavat tiedostot ilmestyvät päivityksen jälkeen; taustalla ei ole päivittäistä ajastinta, kun sovellus on auki.
+- **Haku, joka pysyy mukana.** Välitön haku pelin nimellä tai suoritettavalla tiedostolla tuhansien pelien joukosta, ruudukko- tai tiivis luettelonäkymä, suosikit ja "Viimeisimmät"-rivi.
+- **Löytää pelisi.** Jos oikea kopio on tavallisessa kirjastossa (Steam, Epic, Xbox tai tavallinen Program Files -kansio), tietopaneeli löytää kansion ja tarjoaa *Avaa pelikansio*. Tämä on vain mukavuus: Decoy ei koskaan tarvitse pelitiedostoja.
+- **Yhdellä klikkauksella.** Valitse peli, valitse suoritettava tiedosto (jos niitä on useita), valitse kesto — mikä tahansa kokonainen minuuttimäärä 1–240, oletuksena 16 — ja paina käynnistä. Lähtölaskentarengas ja ilmoitus kertovat, kun aika on täynnä.
+- **Älykäs ajastin.** Discord huomaa uuden pelin yleensä noin 15 sekunnissa, mutta voi kestää jopa minuutin. Kun Discordin paikallinen loki on saatavilla, lähtölaskenta alkaa, kun loki näyttää Decoyn; jos Discord ei vahvista sitä 90 sekunnissa, laskenta alkaa silti. Ilman lokia laskenta alkaa heti. Oletuskesto on 16 minuuttia: 15 tavalliseen "pelaa 15 minuuttia" -tehtävään ja minuutti marginaalia.
+- **Ei jätä jälkiä, ei juutu.** Decoy on olemassa vain käydessään: pieni exe luodaan käynnistyksessä ja poistetaan pysäytyksessä. Decoyt eivät voi elää Decoyta pidempään: ne lopettavat itsensä, kun se suljetaan, kaatuu tai tapetaan Tehtävienhallinnasta, ja jäljelle jääneet siivotaan seuraavalla käynnistyksellä.
+- **Päivittää itsensä turvallisesti.** Uudet versiot löydetään GitHubista, ladataan taustalla ja asennetaan vahvistuksellasi. Jokainen päivitys tarkistetaan ensin digitaalista allekirjoitusta vastaan. Siirrettävät kopiot valmistelevat ja vahvistavat uuden `decoy.exe`:n, pitävät edellisen exen yhtenä `decoy.exe.old`-palautuskopiona ja antavat apurin vaihtaa suoritettavan tiedoston atomisesti Decoyn sulkeuduttua, yrittäen uudelleen väliaikaisen tiedostolukon kohdalla jopa minuutin ajan. Jos vaihto epäonnistuu, apuri näyttää virheen ja yrittää käynnistää edellisen exen uudelleen; asennetut kopiot suorittavat allekirjoitetun asentajan.
+- **Hiljainen.** Asuu järjestelmän tarjottimessa; itse Decoyilla ei ole ikkunoita tai tehtäväpalkin painikkeita.
+- **Puhuu 178 kieltä.** Käyttöliittymä ja tämä README on käännetty yli 170 kielelle, myös oikealta vasemmalle kirjoitettaville. Lähes kaikki on konekäännettyä, joten korjaukset ovat erittäin tervetulleita. Kielen lisääminen on yksi JSON-tiedosto, ja sovellus lataa vain valitsemasi kielen.
+- **Yksityinen.** Ei tiliä, ei Discord-tunnusta, ei telemetriaa. Pieni paikallinen virheloki ei koskaan poistu tietokoneeltasi. Katso [Tietosuoja](#tietosuoja).
 
 ## Kuvakaappaukset
 
 <table>
   <tr>
-    <td width="50%"><img src="../screenshots/search.jpg" alt="Pikahaku kaikista peleistä" /><br /><sub><b>Pikahaku</b> kaikista peleistä, jotka Discord voi tunnistaa</sub></td>
-    <td width="50%"><img src="../screenshots/running.jpg" alt="Käynnissä oleva valeprosessi ja ajastinrengas" /><br /><sub><b>Yhdellä napsautuksella.</b> Ajastin näyttää, kuinka paljon aikaa valeprosessilla on jäljellä</sub></td>
+    <td width="50%"><img src="../screenshots/library.jpg" alt="Decoy-kirjasto ja viimeisimmät pelit" /><br /><sub><b>Kirjasto</b> kuvituksineen, suosikkeineen ja Viimeisimmät-riveineen</sub></td>
+    <td width="50%"><img src="../screenshots/search.jpg" alt="Välitön haku kaikista peleistä" /><br /><sub><b>Välitön haku</b> jokaisen pelin joukosta, jonka Discord voi tunnistaa</sub></td>
   </tr>
   <tr>
-    <td width="50%"><img src="../screenshots/favorites.jpg" alt="Suosikit" /><br /><sub><b>Suosikit</b> useimmin käyttämillesi peleille</sub></td>
-    <td width="50%"><img src="../screenshots/settings.jpg" alt="Asetukset ja kielenvalitsin" /><br /><sub><b>Asetukset</b> kielenvalitsimella ja oletuskestolla</sub></td>
+    <td width="50%"><img src="../screenshots/running.jpg" alt="Käynnissä oleva Decoy ja lähtölaskentarengas" /><br /><sub><b>Yhdellä klikkauksella.</b> Lähtölaskenta näyttää, kuinka kauan Decoya on jäljellä</sub></td>
+    <td width="50%"><img src="../screenshots/favorites.jpg" alt="Suosikit" /><br /><sub><b>Suosikit</b> peleille, joita käytät eniten</sub></td>
   </tr>
 </table>
 
 ## Miten se toimii
 
-1. Discord päättelee sinun pelaavan peliä tarkastelemalla tietokoneellasi käynnissä olevia prosesseja ja vertaamalla niiden suoritettavien tiedostojen nimiä julkiseen luetteloon (`/api/v9/applications/detectable`).
-2. Decoy lataa kyseisen luettelon ja kopioi valitsemallesi pelille pienen sijaisohjelman (noin 120 kt, kirjoitettu Rustilla ja upotettu Decoyhin) väliaikaiseen kansioon luettelossa olevalla suoritettavan tiedoston nimellä, esimerkiksi `.../cod26-cod.exe`.
-3. Sijaisohjelma ei tee muuta kuin omistaa yhden ylätason ikkunan, joka on sijoitettu kauas näytön ulkopuolelle, jotta et koskaan näe sitä. Discord tunnistaa vain prosessin, jolla on ikkuna, minkä vuoksi täysin ikkunattomat prosessit jätetään huomiotta.
-4. Noin 15 sekunnin kuluessa Discord näyttää pelin nykyisenä aktiviteettinasi.
-5. Kun ajastin päättyy tai painat pysäytyspainiketta, Decoy lopettaa prosessin ja poistaa tiedoston. Windowsin job object -mekanismi varmistaa, että valeprosessit sulkeutuvat aina yhdessä Decoyn kanssa, vaikka se kaatuisi.
+1. Discord päättelee pelaamisesi katsomalla tietokoneellasi käynnissä olevia prosesseja ja vertaamalla niiden suoritettavien tiedostojen nimiä julkiseen luetteloon (`/api/v9/applications/detectable`).
+2. Decoy lataa luettelon ja kirjoittaa valitsemallesi pelille pienen sijaisohjelman (noin 120 kt, Rustilla kirjoitettu ja Decoyhin upotettu) kerran väliaikaiseen kansioon. Jokainen Decoy on kova linkki siihen kopioon luettelon suoritettavan tiedoston nimellä, esimerkiksi `.../cod26-cod.exe`. Tiedostojärjestelmät, jotka eivät voi luoda kovia linkkejä — tai ovat saavuttaneet linkkirajan — saavat tavallisen kopion, joten tämä on tilansäästöä, ei vaatimus.
+3. Sijaisohjelma ei tee muuta kuin omistaa yhden ylätason ikkunan, joka on pysäköity kauas näytön ulkopuolelle, jotta et koskaan näe sitä. Decoy käyttää tarkoituksella pientä ikkunallista prosessia tunnistukseen.
+4. Discord näyttää pelin yleensä nykyisenä toimintanasi noin 15 sekunnissa, vaikka se voi kestää minuutin. Kun *älykäs ajastin* on päällä ja Discordin loki saatavilla, Decoy näkee hetken Discordin omasta paikallisesta lokista ja aloittaa lähtölaskennan silloin. Se aloittaa laskennan joka tapauksessa 90 sekunnin kuluttua ja heti, jos lokia ei ole.
+5. Kun ajastin päättyy tai painat pysäytä, Decoy lopettaa prosessin ja poistaa tiedoston. Decoyt käynnistetään vanhemman prosessitunnuksella ja poistuvat itsestään, kun se prosessi on poissa; ne ovat myös Windowsin job-objektissa, ja Decoy siivoaa jäänteet käynnistyksessä. Niinpä mikään Decoy ei voi jäädä käyntiin Decoyn sulkeuduttua, syystä riippumatta.
 
 ## Asennus
 
-Valitse haluamasi vaihtoehto [Releases](../../../../releases) -sivulta:
+Valitse yksi [Releases](../../../../releases)-sivulta:
 
-| Lataus | Soveltuvuus |
+| Lataus | Tarkoitettu |
 |---|---|
-| `Decoy_x.y.z_x64-setup.exe` | **Asennusohjelma.** Käyttäjäkohtainen, ei vaadi järjestelmänvalvojan oikeuksia, lisää Käynnistä-valikon kuvakkeen ja poisto-ohjelman. |
-| `Decoy_x.y.z_x64-portable.zip` | **Kannettava.** Pura mihin tahansa ja käynnistä `decoy.exe`. Kaikki tiedot säilytetään sen vieressä olevassa `data`-kansiossa, mitään ei kirjoiteta käyttäjäprofiiliisi. Poista kansio poistaaksesi sovelluksen. |
+| `Decoy_x.y.z_x64-setup.exe` | **Asennin.** Käyttäjäkohtainen, ei järjestelmänvalvojan oikeuksia, lisää Käynnistä-valikon merkinnän ja poistajan. |
+| `Decoy_x.y.z_x64-portable.zip` | **Siirrettävä.** Pura minne tahansa ja aja `decoy.exe`. Kaikki tiedot pysyvät sen vieressä olevassa `data`-kansiossa, eikä käyttäjäprofiiliisi kirjoiteta mitään. Poista kansio poistaaksesi sen. |
 
-Tarkista ladatun tiedoston eheys `SHA256SUMS.txt`-tiedoston avulla (`Get-FileHash <tiedosto>` PowerShellissä).
+Tarkista lataus tiedostolla `SHA256SUMS.txt` (`Get-FileHash <file>` PowerShellissä).
 
-Windows SmartScreen saattaa varoittaa tuntemattomasta julkaisijasta, koska koontiversioita ei ole koodiallekirjoitettu; valitse *Lisätietoja → Suorita silti*, jos luotat versioon.
+Windows SmartScreen voi varoittaa tuntemattomasta julkaisijasta, koska koontiversioita ei ole allekirjoitettu; valitse *Lisätietoja → Suorita silti*, jos luotat koontiversioon.
 
-Järjestelmävaatimukset: Windows 10 tai 11 (64-bittinen) ja WebView2-suoritusympäristö (sisältyy jo Windows 11:een ja tuoreisiin Windows 10 -päivityksiin).
+Vaatimukset: Windows 10 tai 11 (64-bittinen) ja WebView2-ajonaikainen ympäristö (sisältyy jo Windows 11:een ja viimeisimpiin Windows 10 -päivityksiin).
 
 ## Käyttö
 
-1. Avaa **Kirjasto** ja hae peliä tai paina `Ctrl` + `K` missä tahansa sovelluksessa.
-2. Napsauta peliä. Valitse oikeanpuoleisesta paneelista prosessi ja se, kuinka monta minuuttia sitä pidetään käynnissä (Discordin aktiviteetit vaativat yleensä 15 minuuttia).
-3. Napsauta **Käynnistä decoy**. Discord näyttää pelin muutaman sekunnin kuluttua.
-4. Seuraa tilaa osiossa **Käynnissä**, pysäytä yksi tai kaikki milloin tahansa, tai jätä Decoy ilmoitusalueelle.
+1. Avaa **Kirjasto** ja hae peliä tai paina `Ctrl` + `K` mistä tahansa.
+2. Napsauta peliä. Valitse oikeanpuoleisesta paneelista prosessi ja minuuttimäärä. Mikä tahansa kokonaisluku **1–240** käy; oletus on **16**, ei 15: tehtävät pyytävät 15 minuutin pelaamista, mutta Discord tarvitsee jopa minuutin uuden pelin huomaamiseen, joten täsmälleen 15 ei riitä.
+3. Paina **Käynnistä Decoy**. Discord näyttää pelin yleensä noin 15 sekunnissa. Kun Discordin loki on olemassa, rengas pyörii, kunnes Discord vahvistaa Decoyn, ja laskee sitten alaspäin; ilman lokia laskenta alkaa heti. Jos vahvistusta ei tule 90 sekunnissa, laskenta alkaa silti.
+4. Seuraa sitä **Käynnissä**-kohdassa, pysäytä yksi tai kaikki milloin tahansa tai jätä Decoy vain tarjottimeen.
 
-Pelit, joiden Discord-tiedoissa ei vielä ole suoritettavia tiedostoja, on piilotettu oletuksena (niitä ei voida tunnistaa). Ota käyttöön *Näytä pelit ilman exeä* nähdäksesi ne; luettelo päivitetään päivittäin, joten ne tulevat saataville heti, kun Discord lisää prosessin.
+Jos Decoy löytää asennetun pelikopion tavallisesta kirjastosta, paneeli tarjoaa myös **Avaa pelikansio**. Se on vain mukavuus; Discordin tunnistama asia on prosessin nimi, ei pelitiedostot.
+
+Pelit, joiden Discord-merkinnällä ei vielä ole suoritettavia tiedostoja, on piilotettu oletuksena (niitä ei voi tunnistaa). Kytke *Näytä pelit ilman exeä* nähdäksesi ne. Luettelo päivitetään, kun sovellus lataa sen ja välimuisti on yli vuorokauden vanha, tai kun painat *Päivitä tietokanta*; päivityksen jälkeen pelit, joille Discord on sittemmin antanut suoritettavan tiedoston, tulevat saataville.
+
+### Lab: monta peliä kerralla
+
+On piilotettu **Lab**-välilehti (napauta *Asetukset* kymmenen kertaa nopeasti). Valitset vain, kuinka monta peliä käynnistetään; itse pelit etenevät **aakkosjärjestyksessä**, erä erältä: käynnistä 100, myöhemmin toiset 100, ja seuraava erä jatkuu heti edellisen viimeisen pelin jälkeen. Decoy muistaa sijainnin käynnistysten välillä, näyttää kuinka pitkälle pääsit (*Tähän mennessä: N / M*) ja siinä on *Aloita alusta* -painike. Käynnissä olevat pelit ohitetaan, ja luettelon lopussa jatketaan alusta.
+
+Peliä, joka ei käynnisty, yritetään uudelleen rajoitetun määrän kertoja ja se pysäköidään sitten istunnon ajaksi, jotta se ei voi viivyttää tavallisia aakkosellisia eriä; uudelleenyritykset käyttävät vain rajoitetun osan erästä. *Aloita alusta* tyhjentää sijainnin, uudelleenyritysjonon ja pysäköidyt pelit. Stop All – Labissa, sivulla *Käynnissä* tai tarjottimelta – peruuttaa erän, joka on vielä käynnistymässä, ja uusi erä odottaa, kunnes tuo pysäytys on valmis. Katso alta *Tunnetut rajoitukset* -kohdasta Discordia suojaavat rajat.
 
 ### Komentorivi
 
@@ -94,71 +103,105 @@ Pelit, joiden Discord-tiedoissa ei vielä ole suoritettavia tiedostoja, on piilo
 decoy.exe --launch "<executable path from the Discord list>" [minutes]
 ```
 
-Käynnistää valeprosessin välittömästi, esimerkiksi `decoy.exe --launch "robloxplayerbeta.exe" 15`.
+Käynnistää Decoyn heti, esimerkiksi `decoy.exe --launch "robloxplayerbeta.exe"` (16 minuuttia) tai `decoy.exe --launch "robloxplayerbeta.exe" 30`. `minutes` on valinnainen: oletus on **16** ja sallittu vaihteluväli **1–240**. Jos Decoy on jo käynnissä, komento annetaan sille instanssille, joten toista kopiota tai tarjotinvyöhykekuvaketta ei käynnistetä; käynnissä oleva instanssi käynnistää Decoyn.
 
 ## Kokoaminen lähdekoodista
 
-Esivaatimukset: [Node.js](https://nodejs.org) 20+, vakaa [Rust](https://rustup.rs) -työkaluketju (MSVC-kohde) sekä Visual Studion C++ -käännöstyökalut ja WebView2-suoritusympäristö.
+Vaatimukset: [Node.js](https://nodejs.org) `^20.19.0 || >=22.12.0` (`package.json`:n vaihteluväli), vakaa [Rust](https://rustup.rs)-työkaluketju (MSVC-kohde) Visual Studio C++ -koontityökaluineen ja WebView2-ajonaikainen ympäristö.
 
 ```bash
 git clone https://github.com/leon03131/Decoy.git
 cd Decoy
 npm install
 
-npm run tauri dev      # run in development mode with hot reload
-npm run tauri build    # produce the installer in src-tauri/target/release/bundle/nsis
+npm run tauri dev      # aja kehitystilassa hot reloadilla
+npm run build:local    # rakenna paikallinen NSIS-asennin ilman päivitystiedostoja -> src-tauri/target/release/bundle/nsis
 ```
 
-Hyödyllisiä tarkistuksia:
+`npm run build:local` poistaa käytöstä vain päivitystiedostojen (`.sig`-allekirjoitusten) luomisen. Sovellukseen sisäänrakennettu päivittäjä pysyy aktiivisena ja luottaa viralliseen julkiseen avaimeen, joten virallinen julkaisu voi korvata paikallisesti rakennetun kopion. Jos haluat pitää oman koontiversiosi, kytke *Automaattiset päivitykset* pois äläkä käytä *Tarkista nyt*, *Lataa* tai *Käynnistä uudelleen ja päivitä* virallisen julkaisun kohdalla.
+
+`npm run tauri build` luo lisäksi allekirjoitetut päivitystiedostot julkaisuja varten ja tarvitsee siksi ylläpitäjän allekirjoitusavaimen (katso [docs/RELEASING.md](../RELEASING.md)).
+
+Hyödylliset tarkistukset (tärkeimmät, joita CI ajaa):
 
 ```bash
-npm run check-locales  # validate every translation file against ru.json
-npx tsc --noEmit       # type-check the frontend
+npm run check-locales              # validoi kielitiedostot ru.jsonia vastaan; puuttuvat avaimet ovat varoituksia
+npm run check-locales -- --strict  # epäonnistu myös puuttuvista käännöksistä
+npm run check-readmes              # validoi README-kielipalkit, linkit ja kuvat
+npm run build                      # tyyppitarkistus ja frontendin niputus
+cargo fmt --manifest-path src-tauri/Cargo.toml -- --check
+cargo clippy --manifest-path src-tauri/Cargo.toml -- -D warnings
 cargo check --manifest-path src-tauri/Cargo.toml
+# decoy-stub ei ole Cargo-kohde, joten yllä oleva fmt/clippy/check ei kata sitä
+rustfmt --edition 2021 --check src-tauri/stub/stub.rs
+rustc --edition 2021 -D warnings --emit=metadata -o "$TEMP/decoy-stub-check.rmeta" src-tauri/stub/stub.rs
 ```
 
-Huomautuksia: valeprosessin exe käännetään tiedostolla `src-tauri/build.rs` käyttäen tavallista `rustc`-kääntäjää lähdekoodista `src-tauri/stub/stub.rs`, ja se upotetaan sovellukseen. Kun käyttöliittymää suoritetaan tavallisessa selaimessa (`npm run dev`), käytetään pientä mock-taustajärjestelmää (`src/mock.ts`), mikä on kätevää käyttöliittymän kehitystyössä.
+Erillistä yksikkö- tai käyttöliittymätestisarjaa ei ole; nämä tarkistukset ja sovelluksen manuaalinen ajo ovat se, millä muutos varmennetaan. Suorat `rustfmt`- ja `rustc`-komennot tarvitaan vain, kun muutat stubia; ne kirjoittavat väliaikaisen `.rmeta`-tiedoston tietovaraston ulkopuolelle.
+
+Huomautuksia: Decoy-exe käännetään `src-tauri/build.rs`:ssä tavallisella `rustc`:llä tiedostosta `src-tauri/stub/stub.rs` ja upotetaan sitten sovellukseen. Kun frontend toimii tavallisessa selaimessa (`npm run dev`), käytetään pientä mock-taustaohjelmaa (`src/mock.ts`), mikä on kätevää käyttöliittymän parissa työskentelyyn. Se lähettää saman pysäytyselinkaaren kuin oikea taustaohjelma, myös Stop All- ja simuloidun asennuksen kohdalla: `run-stopping` (yksilöllinen pysäytys-id, toistuva heartbeat) → `run-stopped` vain todella kuolleille ajoille (avaimittain tai `*` vain kun kaikki on pysäytetty) → `run-stop-settled` samalla id:llä esteen terminalina, vaikka joitakin prosesseja ei saatu pysäytettyä. Lab vapauttaa pysäytysesteensä `run-stop-settled`-tapahtumalla, ei `run-stopped`-tapahtumalla.
 
 ## Käännökset
 
-Käyttöliittymän merkkijonot sijaitsevat hakemistossa [`src/locales`](../../src/locales), yksi JSON-tiedosto kieltä kohden (`en.json`, `ru.json`, ...). Kielen lisääminen tarkoittaa vain uuden tiedoston lisäämistä ilman koodimuutoksia. Katso tiedostomuoto, valmis kehote konekääntämistä varten sekä tarkistusskripti ohjeesta [docs/TRANSLATING.md](../TRANSLATING.md). Tämän README-tiedoston käännökset tallennetaan polkuun `docs/i18n/README.<code>.md`.
+Käyttöliittymän merkkijonot ovat kansiossa [`src/locales`](../../src/locales), yksi JSON-tiedosto kieltä kohden (`en.json`, `ru.json`, ...). Kielen lisääminen tarkoittaa tiedoston lisäämistä; koodimuutoksia ei tarvita. Tämän README:n käännökset ovat kansiossa `docs/i18n`, ja jokaisen README:n yläreunan kielipalkki luodaan komennolla `npm run readme-langs`.
+
+Huomasitko virheen omassa kielessäsi? Pull request, joka korjaa muutaman rivin, on hyödyllisin mahdollinen panos. Katso tiedostomuoto, valmiit kehotteet konekäännökseen ja validointiskriptit kohdasta [docs/TRANSLATING.md](../TRANSLATING.md).
+
+Asennin on saatavilla englanniksi ja venäjäksi; sovellus on kaikilla kielillä. Kirjoitusjärjestelmät, joille Windowsilla ei ole järjestelmäfonttia (hyvin harvinaista), käyttävät Windowsin omaa fonttikorvausta.
 
 ## Projektin rakenne
 
 ```
-src/                    React + TypeScript frontend
-  components/           Library, detail panel, settings, ...
-  locales/              translation files (one JSON per language)
-  i18n-core.ts          language loading and lookup
-  store.ts              application state (zustand)
-src-tauri/              Rust backend (Tauri 2)
-  src/lib.rs            game database, decoy processes, tray
-  stub/stub.rs          the stand-in program that gets embedded
-scripts/                helper scripts (locale validation)
-docs/                   translating guide, screenshots
+src/                    React + TypeScript -frontend
+  components/           kirjasto, pelin tiedot, käynnissä, asetukset, Lab, yhteinen UI
+  locales/              käännöstiedostot (yksi JSON kieltä kohden)
+  api.ts                tyypitetyt kutsut Rust-taustaohjelmaan
+  i18n-core.ts          kielen lataus tarpeen mukaan ja tekstin haku
+  store.ts              sovelluksen tila (zustand)
+  mock.ts               mock-taustaohjelma UI:n työstämiseen selaimessa
+src-tauri/              Rust-taustaohjelma (Tauri 2)
+  src/lib.rs            peliluettelo, Decoyn elinkaari, tarjotin, älykäs ajastin, CLI
+  src/update.rs         allekirjoitetut päivitykset, siirrettävän version päivitysapuri ja palautus
+  stub/stub.rs          upotettava sijaisohjelma
+  build.rs              kääntää stubin tavallisella rustc:llä
+  windows/              NSIS-kuvitus ja asentimen koukut
+scripts/                julkaisu-, versio-, kieli- ja README-apurit
+docs/                   kääntämis- ja julkaisuoppaat, kuvakaappaukset, käännetyt READMEt
 ```
 
-## Yksityisyys
+## Tietosuoja
 
-- Decoy käyttää verkkoyhteyttä vain Discordin julkisen tunnistusluettelon lataamiseen (ensimmäisellä käynnistyskerralla, sen jälkeen korkeintaan kerran päivässä tai päivitystä painettaessa) sekä pelikuvakkeiden ja kuvitusten näyttämiseen Discordin julkisesta CDN-verkosta.
-- Se ei lue, tallenna tai lähetä Discord-tunnistettasi tai mitään tilitietojasi, eikä se kommunikoi Discord-asiakasohjelman kanssa.
-- Asetukset (suosikit, kieli, kestot) tallennetaan paikallisesti sovelluksen WebView-tallennustilaan; peliluettelon välimuisti ja tilapäiset valeprosessitiedostot sijaitsevat kansiossa `%LOCALAPPDATA%\app.decoy.desktop`.
-- Ei analytiikkaa, ei kaatumisraportointia, ei käyttäjätilejä.
+- Decoy käyttää verkkoa vain Discordin julkisen tunnistusluettelon lataamiseen (ensimmäisellä käynnistyksellä ja myöhemmin, kun sovellus lataa luettelon ja välimuisti on yli vuorokauden vanha, tai kun painat *Päivitä tietokanta*), pelikuvakkeiden ja -kuvitusten näyttämiseen Discordin julkisesta CDN:stä sekä päivitysten etsimiseen tämän repositorion GitHub-julkaisuista (käynnistyksessä ja 6 tunnin välein, kun *Automaattiset päivitykset* on päällä, tai kun painat *Tarkista nyt*; päivitystiedostot tarkistetaan allekirjoitusta vastaan ennen asennusta).
+- Se ei koskaan koske Discord-tunnukseesi tai -tiliisi. Älykäs ajastin lukee yhtä paikallista tiedostoa, Discordin omaa lokia (`%APPDATA%\discord\logs\renderer_js.log`, myös PTB/Canary-muunnelmat), vain nähdäkseen rivit, jotka kertovat, mitä peliä Discord näyttää. Siitä tiedostosta ei tallenneta mitään eikä lähetetä mihinkään. Kytke *Älykäs ajastin* pois asetuksista, niin Decoy ei koskaan avaa sitä.
+- Virheet kirjoitetaan paikalliseen `decoy.log`-tiedostoon sovelluksen datakansiossa (`%LOCALAPPDATA%\app.decoy.desktop` asennetussa kopiossa, `decoy.exe`:n vieressä oleva `data` siirrettävässä). Kun se kasvaa yli noin 512 kt:n, vanha tiedosto nimetään uudelleen `decoy.log.old`:ksi ja uusi alkaa. Loki sisältää vain Decoyn omat aikaleimatut virheilmoitukset — ei koskaan Discordin renderöijän lokin sisältöä — eikä sitä koskaan ladata palvelimelle.
+- Asetukset (suosikit, kieli, kestot) tallennetaan paikallisesti sovelluksen WebView-tallennustilaan; peliluettelon välimuisti, tilapäiset Decoy-tiedostot ja `decoy.log` sijaitsevat kansiossa `%LOCALAPPDATA%\app.decoy.desktop` (tai siirrettävän exen vieressä olevassa `data`-kansiossa).
+- Ei analytiikkaa, ei kaatumisraportteja, ei tilejä.
 
 ## Tunnetut rajoitukset
 
-- Discord voi muuttaa tunnistuksen toimintatapaa milloin tahansa. Jos valeprosessia ei enää tunnisteta, avaa ongelmaraportti (issue).
-- Jotkin aktiviteetit vaativat enemmän kuin pelkän käynnissä olevan prosessin (esimerkiksi olemisen tietyssä pelialustan pelitilassa tai kokemuksessa). Decoy jäljittelee vain prosessia.
-- Kohteita, joilla ei ole suoritettavia tiedostoja Discordin luettelossa, ei voida tunnistaa.
-- Tietoturvaohjelmat saattavat toisinaan varoittaa pienistä allekirjoittamattomista suoritettavista tiedostoista, jotka ovat käyttämättöminä muistissa. Decoy on avointa lähdekoodia ja se rakennetaan tiedostosta `src-tauri/stub/stub.rs`; voit kääntää sen itse.
+- Discord voi muuttaa tunnistuksen toimintaa milloin tahansa. Jos Decoya ei enää tunnisteta, avaa issue.
+- Älykäs ajastin riippuu siitä, mitä Discord lokiinsa kirjoittaa, ja Discord lokittaa vain sen pelin, jonka se kulloinkin näyttää. Jos se ei voi vahvistaa Decoya 90 sekunnissa, Decoy aloittaa laskennan silti; ilman lokia laskenta alkaa heti. Labin erät eivät käytä sitä.
+- **Monet Decoyt kerralla voivat vahingoittaa Discordia itseään.** Discord seuraa ja raportoi jokaisen tunnistamansa pelin, joten jokainen Decoy aiheuttaa työtä myös Discordille. Kerran 5 000 Decoyn yhtäaikainen käynnistys vei Discordin renderöijän yli 10 GB:n RAMiin ja 30 sekunnin kaatymissilmukkaan, joka poistui vasta sen paikallisten tietojen nollauksen jälkeen. Siksi piilotettu Lab käynnistää Decoyt vähitellen, sallii oletuksena enintään 1 000, näyttää Discordin muistinkäytön reaaliajassa ja pysäyttää jokaisen Decoyn, jos muisti hyppää. Se on turvaverkko, ei tae; suurempien lukujen avaaminen on omalla vastuullasi. Windows itsekin voi kieltäytyä luomasta lisää ikkunoita joidenkin tuhansien jälkeen.
+- **Siirrettävät päivitykset tarvitsevat kirjoitusoikeuden** kansioon, jossa `decoy.exe` on. Apuri vaihtaa suoritettavan tiedoston Decoyn sulkeuduttua ja yrittää uudelleen väliaikaisen lukon kohdalla jopa minuutin ajan, mutta virustorjuntaohjelma voi silti estää vaihdon. Epäonnistuminen näytetään viestiruudussa; edellinen exe säilytetään yhtenä `decoy.exe.old`-palautuskopiona, ja apuri yrittää käynnistää sen uudelleen.
+- Jotkin aktiviteetit vaativat enemmän kuin käynnissä olevan prosessin (esimerkiksi tietyssä pelialustan kokemuksessa oleminen). Decoy jäljittelee vain prosessia.
+- Merkinnät, joilla ei ole suoritettavia tiedostoja Discordin luettelossa, eivät ole tunnistettavissa.
+- Tietoturvaohjelmistot merkitsevät joskus pieniä allekirjoittamattomia suoritettavia tiedostoja, jotka istuvat joutilaina muistissa. Decoy on avointa lähdekoodia ja rakennettu tiedostosta `src-tauri/stub/stub.rs`; voit kääntää sen itse.
+
+### Jos Discord joskus juuttuu (valtava muistinkäyttö, toistuva kaatuminen)
+
+Tämä korjasi sen 5 000 Decoyn tapauksen jälkeen, ja se on peruttavissa, koska mitään ei poisteta:
+
+1. Pysäytä kaikki Decoyt Decoyssa (tai sulje se) ja lopeta Discord kokonaan, myös järjestelmän tarjottimesta.
+2. Nimeä `%APPDATA%\discord`-kansiossa kansiot `Local Storage` (ja jos se ei riitä, `module_data`, `Session Storage` ja `Cache`) uudelleen esimerkiksi `Local Storage.bak`.
+3. Käynnistä Discord uudelleen. Sinun on ehkä kirjauduttava uudelleen. Älä siirrä `.bak`-kansioita takaisin; voit poistaa ne, kun Discord on vakaa.
 
 ## Osallistuminen
 
-Virheraportit, kehitysideat ja käännökset ovat tervetulleita. Lue ensin [CONTRIBUTING.md](../../CONTRIBUTING.md).
+Virheilmoitukset, ideat ja käännökset ovat tervetulleita. Lue ensin [CONTRIBUTING.md](../../CONTRIBUTING.md).
 
 ## Vastuuvapauslauseke
 
-Decoy toimitetaan ”sellaisena kuin se on” henkilökohtaiseen, koulutukselliseen ja testaustarkoitukseen. Käynnissä olevan pelin jäljitteleminen saattaa rikkoa Discordin tai pelijulkaisijan käyttöehtoja ja voi johtaa tiliisi kohdistuviin toimenpiteisiin. Olet yksin vastuussa sen käytöstä. ”Discord” ja kaikki pelien nimet sekä logot ovat omistajiensa tavaramerkkejä, ja niitä käytetään tässä yhteydessä vain viittaamaan kyseisiin ohjelmistoihin.
+Decoy tarjotaan "sellaisenaan" henkilökohtaisiin, koulutuksellisiin ja testaustarkoituksiin. Käynnissä olevan pelin jäljitteleminen voi rikkoa Discordin tai pelin julkaisijan käyttöehtoja ja johtaa toimiin tiliäsi vastaan. Vastaat yksin siitä, miten sitä käytät. "Discord" ja kaikki pelien nimet ja logot ovat omistajiensa tavaramerkkejä, ja niitä käytetään tässä vain viittaamaan ohjelmistoon, jota ne tarkoittavat.
 
 ## Lisenssi
 

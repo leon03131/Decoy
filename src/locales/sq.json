@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} lojëra morën skedarë exe: {names}",
   "toast.refreshAdded": "Baza e të dhënave u përditësua: +{n} lojëra të reja",
   "toast.refreshUpToDate": "Baza e të dhënave është tashmë e përditësuar",
+  "toast.langError": "Nuk mund të ndërrohej gjuha në {lang}.",
   "nav.lab": "Laboratori",
   "lab.title": "Laboratori",
   "lab.subtitle": "Një skedë sekrete: nis shumë decoy njëherësh.",

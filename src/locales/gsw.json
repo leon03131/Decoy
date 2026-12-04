@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} Spili hend exe-Dateie übercho: {names}",
   "toast.refreshAdded": "Datebank aktualisiert: +{n} neui Spili",
   "toast.refreshUpToDate": "D Datebank isch scho uf em neuschte Stand",
+  "toast.langError": "Sprach het nid chönne uf {lang} umgstellt wärde.",
   "nav.lab": "Labor",
   "lab.title": "Labor",
   "lab.subtitle": "En gheimne Tab: startet ganz vill Decoys ufs Mal.",

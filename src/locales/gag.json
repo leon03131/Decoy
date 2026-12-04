@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} oyun exe faylı kazandı: {names}",
   "toast.refreshAdded": "Baza enilendi: +{n} eni oyun",
   "toast.refreshUpToDate": "Baza şindi da eni",
+  "toast.langError": "Dili {lang} dilinə geçirmäk mümkün olmadı.",
   "nav.lab": "Laboratoriya",
   "lab.title": "Laboratoriya",
   "lab.subtitle": "Saklı vkladka: bir kerettä çok decoy başlatêr.",

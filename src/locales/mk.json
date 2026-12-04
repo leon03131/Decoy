@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} игри добија exe датотеки: {names}",
   "toast.refreshAdded": "Базата е ажурирана: +{n} нови игри",
   "toast.refreshUpToDate": "Базата е веќе ажурирана",
+  "toast.langError": "Јазикот не можеше да се префрли на {lang}.",
   "nav.lab": "Лабораторија",
   "lab.title": "Лабораторија",
   "lab.subtitle": "Таен таб: стартува многу decoys одеднаш.",

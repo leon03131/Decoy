@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} налксематне туртов савсть exe: {names}",
   "toast.refreshAdded": "Базась одкстнезь: +{n} од налксемат",
   "toast.refreshUpToDate": "Базась нейгак од",
+  "toast.langError": "Келесь {lang} кельс аф полавтовсь.",
   "nav.lab": "Лаборатория",
   "lab.title": "Лаборатория",
   "lab.subtitle": "Салавань вкладка: нолды ламо печтькст весть.",

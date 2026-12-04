@@ -121,6 +121,7 @@
   "toast.refreshGained": "{n} ގޭމަކަށް exe ފައިލް ލިބިއްޖެ: {names}",
   "toast.refreshAdded": "ޑޭޓާބޭސް އަދާހަމަކުރެވިއްޖެ: +{n} އާ ގޭމް",
   "toast.refreshUpToDate": "ޑޭޓާބޭސް މިހާރުވެސް ވަނީ އެންމެ ފަހުގެ ހާލަތުގައެވެ",
+  "toast.langError": "ބަސް {lang} އަށް ބަދަލެއް ނުކުރެވުނު.",
   "nav.lab": "ލެބް",
   "lab.title": "ލެބް",
   "lab.subtitle": "ސިއްރު ޓެބެއް: އެއްފަހަރާ ގިނަ decoy ތަކެއް ފަށައެވެ.",

@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} games è exe-bestanden ekehe: {names}",
   "toast.refreshAdded": "Database biehewerkt: +{n} nieuwe games",
   "toast.refreshUpToDate": "De database is aol glad bie de tied",
+  "toast.langError": "Kon nie de taele nae {lang} ommezetten.",
   "nav.lab": "Lab",
   "lab.title": "Lab",
   "lab.subtitle": "'n Geheime tab: start veêl decoys tegeliek.",

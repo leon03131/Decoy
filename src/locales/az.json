@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} oyun exe faylı əldə etdi: {names}",
   "toast.refreshAdded": "Baza yeniləndi: +{n} yeni oyun",
   "toast.refreshUpToDate": "Baza artıq ən son versiyadadır",
+  "toast.langError": "Dili {lang} dilinə dəyişmək mümkün olmadı.",
   "nav.lab": "Laboratoriya",
   "lab.title": "Laboratoriya",
   "lab.subtitle": "Gizli bölmə: eyni anda bir çox decoy başladır.",

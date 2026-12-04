@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} pukllaykuna exe willañiqiyuq kapunku: {names}",
   "toast.refreshAdded": "Willakuykuna kunanchasqa: +{n} musuq pukllaykuna",
   "toast.refreshUpToDate": "Willakuykunaqa kunanchasqañam kachkan",
+  "toast.langError": "Manam atikunchu simita {lang}man tikrayta.",
   "nav.lab": "Llamk'ana wasi",
   "lab.title": "Llamk'ana wasi",
   "lab.subtitle": "Pakasqa k'iti: achka decoykunata hukllapiraq qallarin.",

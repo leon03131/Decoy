@@ -1,32 +1,77 @@
 name: CI
 
+# Pull requests and pushes to main only read the repository; nothing here needs write access.
 on:
   push:
     branches: [main]
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   check:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-node@v4
+      # Third-party actions are pinned to full commit SHAs (GitHub secure-use guidance). The comment
+      # keeps the release tag readable for people and for Dependabot.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
-          node-version: 20
+          persist-credentials: false
+
+      - name: Validate PowerShell release scripts (syntax only, Windows PowerShell)
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $failed = $false
+          foreach ($file in @('scripts/make-release.ps1', 'scripts/make-installer-art.ps1')) {
+            $tokens = $null
+            $errors = $null
+            [System.Management.Automation.Language.Parser]::ParseFile((Resolve-Path -LiteralPath $file).Path, [ref]$tokens, [ref]$errors) | Out-Null
+            foreach ($parseError in $errors) {
+              Write-Host "::error file=$file,line=$($parseError.Extent.StartLineNumber),col=$($parseError.Extent.StartColumnNumber)::$($parseError.Message)"
+              $failed = $true
+            }
+          }
+          if ($failed) { exit 1 }
+
+      - name: Validate PowerShell release scripts (syntax only, PowerShell 7)
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $failed = $false
+          foreach ($file in @('scripts/make-release.ps1', 'scripts/make-installer-art.ps1')) {
+            $tokens = $null
+            $errors = $null
+            [System.Management.Automation.Language.Parser]::ParseFile((Resolve-Path -LiteralPath $file).Path, [ref]$tokens, [ref]$errors) | Out-Null
+            foreach ($parseError in $errors) {
+              Write-Host "::error file=$file,line=$($parseError.Extent.StartLineNumber),col=$($parseError.Extent.StartColumnNumber)::$($parseError.Message)"
+              $failed = $true
+            }
+          }
+          if ($failed) { exit 1 }
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '20.19'
           cache: npm
 
-      - uses: dtolnay/rust-toolchain@stable
+      # dtolnay/rust-toolchain requires a SHA pin to be inside the history of its master branch.
+      # This is a master commit; the toolchain is set explicitly instead of relying on a branch ref.
+      - uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # master (toolchain: stable)
+        with:
+          toolchain: stable
+          components: rustfmt, clippy
 
-      - uses: swatinem/rust-cache@v2
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
           workspaces: src-tauri
 
       - name: Install dependencies
         run: npm ci
 
-      - name: Validate translations
-        run: npm run check-locales
+      - name: Validate translations (strict)
+        run: npm run check-locales -- --strict
 
       - name: Validate README translations (language bars, links, images)
         run: npm run check-readmes
@@ -34,5 +79,24 @@ jobs:
       - name: Build frontend (type-check + bundle)
         run: npm run build
 
+      - name: Check Rust formatting
+        run: cargo fmt --manifest-path src-tauri/Cargo.toml -- --check
+
+      - name: Lint the Rust backend
+        run: cargo clippy --manifest-path src-tauri/Cargo.toml -- -D warnings
+
       - name: Check the Rust backend
         run: cargo check --manifest-path src-tauri/Cargo.toml
+
+      # stub/stub.rs is compiled by build.rs, not as a Cargo target, so fmt/clippy/check above do
+      # not cover it. Compile to metadata only, with the output outside the source tree.
+      - name: Check the decoy stub (rustfmt + rustc warnings)
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $out = Join-Path $env:RUNNER_TEMP 'decoy-stub-check'
+          New-Item -ItemType Directory -Path $out -Force | Out-Null
+          rustfmt --edition 2021 --check src-tauri/stub/stub.rs
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          rustc --edition 2021 -D warnings --emit=metadata -o (Join-Path $out 'stub.rmeta') src-tauri/stub/stub.rs
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} оюнга exe файлдар немешкен: {names}",
   "toast.refreshAdded": "База чаарлаттынган: +{n} чаа оюн",
   "toast.refreshUpToDate": "База чаарлаттынган хевээр",
+  "toast.langError": "Дылды {lang} дылче шилчидип шыдавады.",
   "nav.lab": "Лаборатория",
   "lab.title": "Лаборатория",
   "lab.subtitle": "Чажыт вкладка: бир доктаамал үеде хөй заглушкаларны ажылдадыр.",

@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} ghjochi anu ricevutu schedarii exe: {names}",
   "toast.refreshAdded": "Basa di dati aghjurnata: +{n} ghjochi novi",
   "toast.refreshUpToDate": "A basa di dati hè dighjà aghjurnata",
+  "toast.langError": "Ùn si pò cambià a lingua in {lang}.",
   "nav.lab": "Laburariu",
   "lab.title": "Laburariu",
   "lab.subtitle": "Un listellu secretu: lancia parechji decoy à tempu.",

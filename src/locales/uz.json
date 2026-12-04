@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} ta o‘yinga exe fayllar qo‘shildi: {names}",
   "toast.refreshAdded": "Baza yangilandi: +{n} ta yangi o‘yin",
   "toast.refreshUpToDate": "Baza allaqachon eng so‘nggi holatda",
+  "toast.langError": "Tilni {lang} tiliga almashtirib bo‘lmadi.",
   "nav.lab": "Laboratoriya",
   "lab.title": "Laboratoriya",
   "lab.subtitle": "Yashirin bo‘lim: bir vaqtning o‘zida ko‘plab decoy’larni ishga tushiradi.",

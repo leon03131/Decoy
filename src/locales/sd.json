@@ -121,6 +121,7 @@
   "toast.refreshGained": "{n} راندين کي exe فائلون ملي ويون: {names}",
   "toast.refreshAdded": "ڊيٽابيس اپڊيٽ ٿي ويو: +{n} نيون رانديون",
   "toast.refreshUpToDate": "ڊيٽابيس اڳ ئي اپڊيٽ ٿيل آهي",
+  "toast.langError": "ٻولي {lang} ۾ تبديل ڪري نه سگهيو.",
   "nav.lab": "ليب",
   "lab.title": "ليب",
   "lab.subtitle": "هڪ ڳجهو ٽئب: هڪ ئي وقت ڪيترائي decoys شروع ڪري ٿو.",

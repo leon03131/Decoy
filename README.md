@@ -21,16 +21,15 @@
 ![Built with](https://img.shields.io/badge/built%20with-Tauri%202%20%2B%20Rust-7c6cf6)
 ![License](https://img.shields.io/badge/license-MIT-7c6cf6)
 
-<img src="docs/screenshots/library.jpg" width="860" alt="Decoy library with recent games and artwork" />
-
 </div>
 
 Decoy keeps a harmless, windowed placeholder process running under a game's executable name, so Discord's
 game detection reports you as playing that game. You never need to install or launch the real game, so
 nothing big sits on your disk.
 
-It knows about **every game Discord can detect** (about 25,000 entries) because it reads Discord's own
-public detection list and keeps it up to date by itself.
+It knows about **every game Discord can detect** because it reads Discord's own public detection list and keeps it
+up to date by itself. At the time of writing that is about 10,000 games with a known Windows executable; the number
+changes as Discord's list changes.
 
 > [!WARNING]
 > Faking a running game can go against Discord's Terms of Service and you use Decoy **at your own risk**.
@@ -38,35 +37,47 @@ public detection list and keeps it up to date by itself.
 
 ## Features
 
-- **Everything Discord can detect.** The game list is downloaded from Discord's public detection endpoint, cached
-  locally and refreshed daily. New games and newly added executables show up on their own.
+- **Everything Discord can detect.** The game list is downloaded from Discord's public detection endpoint and cached
+  locally. The cache is checked when the app loads it: if it is more than a day old, it is downloaded again, and you
+  can press *Update database* at any time. New games and executables appear after that refresh; there is no
+  background daily timer while the app stays open.
 - **Search that keeps up.** Instant search by game name or executable across thousands of games, grid or compact
   list view, favorites and a "Recent" row.
-- **One click.** Pick a game, pick the executable (if there are several), choose how long to keep it and press start.
-  A countdown ring and a notification tell you when the time is up.
-- **Smart timer.** Discord needs a while to notice a new game, so the countdown can start only once Discord has actually
-  seen the decoy (the default time is 16 minutes: 15 for a typical "play for 15 minutes" task plus a minute of margin).
+- **Finds your game.** If a real copy sits in a common library (Steam, Epic, Xbox or a usual Program Files folder),
+  the detail panel finds the folder and offers *Open game folder*. This is a convenience only: the decoy never needs
+  the game files.
+- **One click.** Pick a game, pick the executable (if there are several), choose how long to keep it — any whole
+  number of minutes from 1 to 240, 16 by default — and press start. A countdown ring and a notification tell you
+  when the time is up.
+- **Smart timer.** Discord usually notices a new game in about 15 seconds, but can take up to a minute. When Discord's
+  local log is available, the countdown starts once that log shows the decoy; if Discord has not confirmed it within
+  90 seconds, the countdown starts anyway. Without a Discord log, the countdown starts immediately. The default
+  duration is 16 minutes: 15 for a typical "play for 15 minutes" task plus a minute of margin.
 - **Leaves nothing behind, never gets stuck.** A decoy only exists while it runs: the tiny exe is created on start and
   deleted on stop. Decoys cannot outlive Decoy: they quit by themselves when it closes, crashes or is killed from Task
   Manager, and anything left over is swept on the next launch.
 - **Updates itself, safely.** New versions are found on GitHub, downloaded in the background and installed when you
-  confirm. Every update is checked against a digital signature first (installed and portable copies both).
+  confirm. Every update is checked against a digital signature first. Portable copies stage and verify a new
+  `decoy.exe`, keep the previous exe as one `decoy.exe.old` rollback copy, and let a helper replace the executable
+  atomically after Decoy exits, retrying a transient file lock for up to a minute. If the replacement fails, the
+  helper shows the error and tries to restart the previous exe; installed copies run the signed installer.
 - **Quiet.** Lives in the system tray, no windows or taskbar buttons for the decoys themselves.
 - **Speaks 178 languages.** The interface and this README are translated into 170+ languages, including right-to-left
   ones. Almost all of it is machine-translated, so corrections are very welcome. Adding a language is a single JSON
   file, and the app only loads the language you pick.
-- **Private.** No account, no Discord token, no telemetry. See [Privacy](#privacy).
+- **Private.** No account, no Discord token, no telemetry. A small local error log never leaves your PC. See
+  [Privacy](#privacy).
 
 ## Screenshots
 
 <table>
   <tr>
+    <td width="50%"><img src="docs/screenshots/library.jpg" alt="Decoy library with recent games and artwork" /><br /><sub><b>Library</b> with artwork, favorites and a Recent row</sub></td>
     <td width="50%"><img src="docs/screenshots/search.jpg" alt="Instant search across every game" /><br /><sub><b>Instant search</b> across every game Discord can detect</sub></td>
-    <td width="50%"><img src="docs/screenshots/running.jpg" alt="A running decoy with a countdown ring" /><br /><sub><b>One click.</b> A countdown shows how long the decoy has left</sub></td>
   </tr>
   <tr>
+    <td width="50%"><img src="docs/screenshots/running.jpg" alt="A running decoy with a countdown ring" /><br /><sub><b>One click.</b> A countdown shows how long the decoy has left</sub></td>
     <td width="50%"><img src="docs/screenshots/favorites.jpg" alt="Favorites" /><br /><sub><b>Favorites</b> for the games you use most</sub></td>
-    <td width="50%"><img src="docs/screenshots/settings.jpg" alt="Settings with the language picker" /><br /><sub><b>Settings</b> with a language picker and default duration</sub></td>
   </tr>
 </table>
 
@@ -74,13 +85,16 @@ public detection list and keeps it up to date by itself.
 
 1. Discord decides that you are playing a game by looking at the processes running on your PC and comparing their
    executable names with a public list (`/api/v9/applications/detectable`).
-2. Decoy downloads that list and, for the game you pick, copies a tiny stand-in program (about 120 KB, written in
-   Rust and embedded into Decoy) to a temporary folder using the executable name from the list, for example
-   `.../cod26-cod.exe`.
-3. The stand-in does nothing except own one top-level window, parked far off-screen so you never see it. Discord
-   only recognizes a process that owns a window, which is why a completely windowless process is ignored.
-4. Within roughly 15 seconds Discord shows the game as your current activity. With the *smart timer* on, Decoy sees
-   that moment in Discord's own local log and starts the countdown then.
+2. Decoy downloads that list and, for the game you pick, writes a tiny stand-in program (about 120 KB, written in
+   Rust and embedded into Decoy) once into a temporary folder. Each decoy is a hard link to that copy under the
+   executable name from the list, for example `.../cod26-cod.exe`. Filesystems that cannot create hard links — or
+   have hit a link limit — get a normal copy instead, so this is a space saving, not a requirement.
+3. The stand-in does nothing except own one top-level window, parked far off-screen so you never see it. Decoy
+   deliberately uses a tiny windowed process for detection.
+4. Discord usually shows the game as your current activity within about 15 seconds, though it can take up to a
+   minute. With the *smart timer* on and a Discord log available, Decoy sees that moment in Discord's own local log
+   and starts the countdown then. It falls back to starting the countdown after 90 seconds, and starts immediately
+   when no log exists.
 5. When the timer ends or you press stop, Decoy ends the process and deletes the file. Decoys are started with their
    parent's process id and exit on their own when that process is gone; they also sit in a Windows job object, and
    Decoy sweeps leftovers at start. So no decoy can be left running after Decoy is closed, whatever the reason.
@@ -105,16 +119,21 @@ Windows 10 updates).
 ## Usage
 
 1. Open **Library** and search for a game, or press `Ctrl` + `K` from anywhere.
-2. Click a game. In the panel on the right choose the process and how many minutes to hold it. The default is **16**,
-   not 15: tasks ask for 15 minutes of play, but Discord needs up to a minute to notice a new game, so exactly 15 is
-   not enough.
-3. Press **Start decoy**. Discord will show the game after a few seconds; the ring first spins while Decoy waits for
-   Discord to notice it, then counts down.
+2. Click a game. In the panel on the right choose the process and how many minutes to hold it. Any whole number from
+   **1 to 240** works; the default is **16**, not 15: tasks ask for 15 minutes of play, but Discord needs up to a
+   minute to notice a new game, so exactly 15 is not enough.
+3. Press **Start decoy**. Discord usually shows the game within about 15 seconds. When a Discord log is present, the
+   ring spins while Decoy waits for Discord to confirm the decoy, then counts down; without a log, the countdown
+   starts immediately. If no confirmation arrives within 90 seconds, the countdown starts anyway.
 4. Watch it under **Running**, stop one or all at any time, or just leave Decoy in the tray.
 
+If Decoy finds an installed copy of the game in a common library, the panel also offers **Open game folder**. That is
+only a convenience; the process’s name is what Discord detects, not the game files.
+
 Games whose Discord entry has no executables yet are hidden by default (they cannot be detected). Turn on
-*Show games without exe* to see them; the list is refreshed daily, so they become available as soon as Discord adds
-a process.
+*Show games without exe* to see them. The list is refreshed when the app loads it and the cache is more than a day
+old, or when you press *Update database*; after a refresh, games that Discord has since given an executable become
+available.
 
 ### Lab: many games at once
 
@@ -122,7 +141,13 @@ There is a hidden **Lab** tab (tap *Settings* ten times quickly). You choose onl
 themselves go in **alphabetical order**, batch after batch: start 100, later another 100, and the next batch continues
 right after the last game of the previous one. Decoy remembers the position between launches, shows how far you got
 (*Done so far: N of M*) and has a *Start over* button. Games that are already running are skipped, and at the end of
-the list it wraps around. See *Known limitations* below for the limits that protect Discord.
+the list it wraps around.
+
+A game that fails to start is retried a bounded number of times and then parked for the session, so it cannot hold up
+the normal alphabetical batches; retries use only a limited share of a batch. *Start over* clears the position, the
+retry queue and the parked games. Stop All — in the Lab, on the Running page or from the tray — cancels a batch that
+is still starting, and a new batch waits until that stop has finished. See *Known limitations* below for the limits
+that protect Discord.
 
 ### Command line
 
@@ -130,12 +155,15 @@ the list it wraps around. See *Known limitations* below for the limits that prot
 decoy.exe --launch "<executable path from the Discord list>" [minutes]
 ```
 
-Starts a decoy straight away, for example `decoy.exe --launch "robloxplayerbeta.exe" 15`.
+Starts a decoy straight away, for example `decoy.exe --launch "robloxplayerbeta.exe"` (16 minutes) or
+`decoy.exe --launch "robloxplayerbeta.exe" 30`. `minutes` is optional: the default is **16**, and the accepted range
+is **1–240**. If Decoy is already running, the command is handed to that instance, so no second copy or tray icon
+starts; the running instance starts the decoy.
 
 ## Build from source
 
-Prerequisites: [Node.js](https://nodejs.org) 20+, the stable [Rust](https://rustup.rs) toolchain (MSVC target) with
-the Visual Studio C++ build tools, and the WebView2 runtime.
+Prerequisites: [Node.js](https://nodejs.org) `^20.19.0 || >=22.12.0` (the range in `package.json`), the stable
+[Rust](https://rustup.rs) toolchain (MSVC target) with the Visual Studio C++ build tools, and the WebView2 runtime.
 
 ```bash
 git clone https://github.com/leon03131/Decoy.git
@@ -143,25 +171,44 @@ cd Decoy
 npm install
 
 npm run tauri dev      # run in development mode with hot reload
-npm run build:local    # build the installer without update signing -> src-tauri/target/release/bundle/nsis
+npm run build:local    # build a local NSIS installer without updater artifacts -> src-tauri/target/release/bundle/nsis
 ```
 
-`npm run tauri build` makes the signed update files used for releases and therefore needs the maintainer's signing key
-(see [docs/RELEASING.md](docs/RELEASING.md)); for your own builds use `build:local`. A build you make yourself cannot
-install maintainer updates, and an official update would replace it; turn off *Automatic updates* in Settings if you
-want to keep your own build.
+`npm run build:local` turns off only the creation of updater artifacts (the `.sig` update signatures). The updater
+built into the app stays active and trusts the official public key, so an official release can replace a locally
+built copy. To keep your own build, turn off *Automatic updates* and do not use *Check now*, *Download* or *Restart
+and update* for an official release.
 
-Useful checks:
+`npm run tauri build` additionally creates the signed update files used for releases and therefore needs the
+maintainer's signing key (see [docs/RELEASING.md](docs/RELEASING.md)).
+
+Useful checks (the main ones CI runs):
 
 ```bash
-npm run check-locales  # validate every translation file against ru.json
-npx tsc --noEmit       # type-check the frontend
+npm run check-locales              # validate locale files against ru.json; missing keys are warnings
+npm run check-locales -- --strict  # also fail on missing translations (CI runs this)
+npm run check-readmes              # validate README language bars, links and images
+npm run build                      # type-check and bundle the frontend
+cargo fmt --manifest-path src-tauri/Cargo.toml -- --check
+cargo clippy --manifest-path src-tauri/Cargo.toml -- -D warnings
 cargo check --manifest-path src-tauri/Cargo.toml
+
+# the decoy stub is not a Cargo target, so fmt/clippy/check above do not cover it
+rustfmt --edition 2021 --check src-tauri/stub/stub.rs
+rustc --edition 2021 -D warnings --emit=metadata -o "$TEMP/decoy-stub-check.rmeta" src-tauri/stub/stub.rs
 ```
+
+There is no separate unit or UI test suite; these checks plus a manual run of the app are what a change is verified
+with. The direct `rustfmt` and `rustc` commands are only needed when you touch the stub; they write a temporary
+`.rmeta` outside the repository.
 
 Notes: the decoy exe is compiled by `src-tauri/build.rs` with plain `rustc` from `src-tauri/stub/stub.rs` and then
 embedded into the app. When the frontend runs in a plain browser (`npm run dev`) a small mock backend
-(`src/mock.ts`) is used, which is handy for working on the UI.
+(`src/mock.ts`) is used, which is handy for working on the UI. It emits the same stop lifecycle as the real backend,
+including for Stop All and the simulated install: `run-stopping` (a unique stop id, repeated as a heartbeat) →
+`run-stopped` only for runs that are actually dead (keyed, or `*` only when all are stopped) → `run-stop-settled`
+with that same id as the terminal barrier completion, even when some processes could not be stopped. The Lab releases
+its stop barrier on `run-stop-settled`, not on `run-stopped`.
 
 ## Translations
 
@@ -180,41 +227,63 @@ system font for (very rare) fall back to Windows' own font substitution.
 
 ```
 src/                    React + TypeScript frontend
-  components/           Library, detail panel, settings, ...
+  components/           library, game details, running, settings, Lab, shared UI
   locales/              translation files (one JSON per language)
-  i18n-core.ts          language loading and lookup
+  api.ts                typed calls into the Rust backend
+  i18n-core.ts          lazy language loading and text lookup
   store.ts              application state (zustand)
+  mock.ts               mock backend for working on the UI in a browser
 src-tauri/              Rust backend (Tauri 2)
-  src/lib.rs            game database, decoy processes, tray
+  src/lib.rs            game catalog, decoy lifecycle, tray, smart timer, CLI
+  src/update.rs         signed updates, portable update helper and recovery
   stub/stub.rs          the stand-in program that gets embedded
-scripts/                helper scripts (locale validation)
-docs/                   translating guide, screenshots
+  build.rs              compiles the stub with plain rustc
+  windows/              NSIS artwork and installer hooks
+scripts/                release, version, locale and README helpers
+docs/                   translating/releasing guides, screenshots, translated READMEs
 ```
 
 ## Privacy
 
-- Decoy only uses the network to download Discord's public detection list (on first start, then at most once a day
-  or when you press refresh), for display game icons and artwork from Discord's public CDN, and to look for updates
-  on this repository's GitHub releases (at startup and every 6 hours; update files are checked against a signature).
+- Decoy only uses the network to download Discord's public detection list (on first start, and later when the app
+  loads the list and the cached copy is more than a day old, or when you press *Update database*), to display game
+  icons and artwork from Discord's public CDN, and to look for updates on this repository's GitHub releases (at
+  startup and every 6 hours when *Automatic updates* is on, or when you press *Check now*; update files are checked
+  against a signature before anything is installed).
 - It never touches your Discord token or account. The smart timer reads one local file, Discord's own log
   (`%APPDATA%\discord\logs\renderer_js.log`, also the PTB/Canary variants), only to see the lines that say which game
   Discord is showing. Nothing from that file is stored or sent anywhere. Turn off *Smart timer* in Settings and Decoy
   never opens it.
-- Settings (favorites, language, durations) are stored locally in the app's WebView storage; the game list cache and
-  temporary decoy files live in `%LOCALAPPDATA%\app.decoy.desktop`.
+- Errors are written to a local `decoy.log` in the app's data folder (`%LOCALAPPDATA%\app.decoy.desktop` for an
+  installed copy, `data` next to `decoy.exe` for a portable one). Once it grows past about 512 KB, the old file is
+  renamed to `decoy.log.old` and a new one starts. The log contains only Decoy's own timestamped error messages — never
+  the contents of Discord's renderer log — and is never uploaded.
+- Settings (favorites, language, durations) are stored locally in the app's WebView storage; the game list cache,
+  temporary decoy files and `decoy.log` live in `%LOCALAPPDATA%\app.decoy.desktop` (or `data` next to the portable
+  exe).
 - No analytics, no crash reporting, no accounts.
 
 ## Known limitations
 
 - Discord can change how detection works at any time. If a decoy stops being recognized, please open an issue.
 - The smart timer depends on what Discord writes to its log, and Discord only logs the game it currently shows. If it
-  cannot confirm a decoy within 90 seconds, Decoy starts the countdown anyway. Batches in the Lab do not use it.
+  cannot confirm a decoy within 90 seconds, Decoy starts the countdown anyway; without a log, the countdown starts
+  immediately. Batches in the Lab do not use it.
 - **Many decoys at once can hurt Discord itself.** Discord tracks and reports every game it detects, so each decoy
   costs Discord work too. Once, 5,000 decoys started together drove Discord's renderer past 10 GB of RAM and into a
   crash loop every 30 seconds, which only went away after its local data was reset. The hidden Lab therefore starts decoys
   gradually, allows at most 1,000 by default, shows Discord's memory use live and stops every decoy if that memory
   jumps. It is a safety net, not a guarantee; unlocking higher numbers is at your own risk. Windows itself may also
   refuse to create more windows after some thousands.
+- **Portable updates need write access** to the folder that holds `decoy.exe`. The helper replaces the executable
+  after Decoy exits and retries a transient lock for up to a minute, but antivirus software can still block the
+  replacement. A failure is shown in a message box; the previous exe is kept as the single `decoy.exe.old` rollback
+  copy, and the helper tries to restart it.
+- Some activities need more than a running process (for example being inside a particular experience of a game
+  platform). Decoy only imitates the process.
+- Entries without executables in Discord's list cannot be detected.
+- Security software occasionally flags small unsigned executables that sit idle in memory. The decoy is open source
+  and built from `src-tauri/stub/stub.rs`; you can compile it yourself.
 
 ### If Discord ever gets stuck (huge memory use, crashing again and again)
 
@@ -225,11 +294,6 @@ This is what repaired it after the 5,000-decoy incident, and it is reversible be
    Storage` and `Cache`) to something like `Local Storage.bak`.
 3. Start Discord again. You may have to log in again. Do not move the `.bak` folders back; you can delete them once
    Discord is stable.
-- Some activities need more than a running process (for example being inside a particular experience of a game
-  platform). Decoy only imitates the process.
-- Entries without executables in Discord's list cannot be detected.
-- Security software occasionally flags small unsigned executables that sit idle in memory. The decoy is open source
-  and built from `src-tauri/stub/stub.rs`; you can compile it yourself.
 
 ## Contributing
 

@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} logħba kisbu fajls exe: {names}",
   "toast.refreshAdded": "Database aġġornata: +{n} logħba ġdida",
   "toast.refreshUpToDate": "Id-database diġà hija aġġornata",
+  "toast.langError": "Ma setgħetx tinbidel il-lingwa għal {lang}.",
   "nav.lab": "Laboratorju",
   "lab.title": "Laboratorju",
   "lab.subtitle": "Tab sigriet: jibda ħafna decoys f'daqqa.",

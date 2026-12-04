@@ -121,6 +121,7 @@
   "toast.refreshGained": "{n} یاری فایلی exeـیان بۆ زیاد کرا: {names}",
   "toast.refreshAdded": "بنکەی دراوە نوێکرایەوە: +{n} یاری نوێ",
   "toast.refreshUpToDate": "بنکەی دراوەکە پێشتر نوێکراوەتەوە",
+  "toast.langError": "نەتوانرا زمان بگۆڕێت بۆ {lang}.",
   "nav.lab": "تاقیگە",
   "lab.title": "تاقیگە",
   "lab.subtitle": "بەشێکی نهێنی: چەندین پڕۆسەی Decoy لە یەک کاتدا دەست پێ دەکات.",

@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} тоглоомд exe файл нэмэгдлээ: {names}",
   "toast.refreshAdded": "Өгөгдлийн сан шинэчлэгдлээ: +{n} шинэ тоглоом",
   "toast.refreshUpToDate": "Өгөгдлийн сан аль хэдийн хамгийн сүүлийн үеийнх байна",
+  "toast.langError": "Хэлийг {lang} хэл рүү сольж чадсангүй.",
   "nav.lab": "Лаборатори",
   "lab.title": "Лаборатори",
   "lab.subtitle": "Нууц цонх: нэг дор олон decoy зэрэг эхлүүлнэ.",

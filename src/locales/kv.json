@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} ворсӧмлӧн петісны exe-яс: {names}",
   "toast.refreshAdded": "База выльмӧдӧма: +{n} выль ворсӧм",
   "toast.refreshUpToDate": "База абу важмӧма",
+  "toast.langError": "Кывсӧ {lang} кыв вылӧ вежны эз артмы.",
   "nav.lab": "Лаборатория",
   "lab.title": "Лаборатория",
   "lab.subtitle": "Секретнӧй вкладка: заводитӧ уна заглушка ӧтчыдӧн.",

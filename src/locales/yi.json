@@ -121,6 +121,7 @@
   "toast.refreshGained": "{n} שפּילן האָבן באַקומען exe־טעקעס: {names}",
   "toast.refreshAdded": "באַזע דערהײַנטיקט: +{n} נײַע שפּילן",
   "toast.refreshUpToDate": "די באַזע איז שוין דערהײַנטיקט",
+  "toast.langError": "נישט געלונגען צו טוישן די שפּראַך צו {lang}.",
   "nav.lab": "לאַבאָראַטאָריע",
   "lab.title": "לאַבאָראַטאָריע",
   "lab.subtitle": "אַ געהיימער פֿענצטערל: הייבט אָן פֿילע decoys אויף איין מאָל.",

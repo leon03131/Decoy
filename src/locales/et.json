@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} mängule lisandusid exe-failid: {names}",
   "toast.refreshAdded": "Andmebaas uuendatud: +{n} uut mängu",
   "toast.refreshUpToDate": "Andmebaas on juba ajakohane",
+  "toast.langError": "Keelt ei õnnestunud {lang} keelele vahetada.",
   "nav.lab": "Labor",
   "lab.title": "Labor",
   "lab.subtitle": "Salajane vahekaart: käivitab korraga palju Decoy protsesse.",

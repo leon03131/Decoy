@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} spill fikk exe-filer: {names}",
   "toast.refreshAdded": "Databasen er oppdatert: +{n} nye spill",
   "toast.refreshUpToDate": "Databasen er allerede oppdatert",
+  "toast.langError": "Kunne ikke bytte språk til {lang}.",
   "nav.lab": "Lab",
   "lab.title": "Lab",
   "lab.subtitle": "En hemmelig fane: starter mange decoys samtidig.",

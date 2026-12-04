@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} ludi fasciculos exe acceperunt: {names}",
   "toast.refreshAdded": "Index renovatus: +{n} novi ludi",
   "toast.refreshUpToDate": "Index iam ad diem renovatus est",
+  "toast.langError": "Lingua in {lang} commutari non potuit.",
   "nav.lab": "Laboratorium",
   "lab.title": "Laboratorium",
   "lab.subtitle": "Tabula secreta: multa decoy uno tempore incipit.",

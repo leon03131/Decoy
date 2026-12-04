@@ -11,188 +11,198 @@
 
 <div align="center">
 
-<img src="../../app-icon.png" width="96" alt="Decoy logotip" />
+<img src="../../app-icon.png" width="96" alt="Decoy logo" />
 
 # Decoy
 
-**Mali zamjenski procesi zbog kojih Discord misli da je igra pokrenuta.**
+**Мали резервни процеси због којих Дисцорд мисли да игра ради.**
 
 ![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-7c6cf6)
 ![Built with](https://img.shields.io/badge/built%20with-Tauri%202%20%2B%20Rust-7c6cf6)
 ![License](https://img.shields.io/badge/license-MIT-7c6cf6)
 
-<img src="../screenshots/library.jpg" width="860" alt="Decoy biblioteka sa nedavnim igrama i slikama" />
-
 </div>
 
-Decoy održava bezopasan zamjenski proces sa prozorom pod nazivom izvršnog fajla igre, tako da
-Discordovo otkrivanje igara prikazuje da igrate tu igru. Nikada ne morate instalirati niti pokrenuti
-pravu igru, tako da vam ništa veliko ne zauzima prostor na disku.
+Decoy одржава безопасни, прозорски процес чувара места који се изводи под извршним именом игре, тако да Дисцорд-ова детекција игре пријављује да играте ту игру. Никада не морате да инсталирате или покренете праву игру, тако да ништа велико не стоји на вашем диску.
 
-Zna za **svaku igru koju Discord može otkriti** (oko 25.000 unosa) jer čita Discordov sopstveni
-javni spisak za otkrivanje i samostalno ga ažurira.
+Он зна за **свака игра коју Дисцорд може да открије** јер чита Дисцорд-ову сопствену јавну листу откривања и сам је одржава ажурном. У време писања, то је око 10.000 игара са познатим Виндовс извршним фајлом; број се мења како се листа Дисцорд-а мења.
 
 > [!WARNING]
-> Lažiranje pokrenute igre može biti protivno Discordovim Uslovima korišćenja i Decoy koristite
-> **na sopstveni rizik**. Ovaj projekat nije povezan sa Discord Inc., niti ga oni podržavaju ili odobravaju.
-> Pogledajte [Odricanje od odgovornosti](#odricanje-od-odgovornosti).
+> Лажирање покренуте игре може бити против Дисцорд-ових Услова коришћења услуге и користите Decoy **на сопствену одговорност**. Овај пројекат није повезан, одобрен или повезан са Дисцорд Инц. Погледајте [Одрицање од одговорности](#одрицање-од-одговорности).
 
-## Funkcionalnosti
+## Карактеристике
 
-- **Sve što Discord može otkriti.** Spisak igara se preuzima sa Discordove javne krajnje tačke za otkrivanje,
-  čuva se lokalno i osvježava svakodnevno. Nove igre i novododati izvršni fajlovi pojavljuju se sami od sebe.
-- **Pretraga koja drži korak.** Trenutna pretraga po nazivu igre ili izvršnom fajlu među hiljadama
-  igara, prikaz u obliku mreže ili kompaktne liste, favoriti i red „Nedavno”.
-- **Jedan klik.** Izaberite igru, izaberite izvršni fajl (ako ih ima više), izaberite koliko dugo želite
-  zadržati proces i pritisnite pokreni. Prsten sa odbrojavanjem i obavještenje javiće vam kada vrijeme istekne.
-- **Ne ostavlja ništa za sobom.** Decoy postoji samo dok radi: mali exe se stvara pri pokretanju i briše pri
-  zaustavljanju. Sve se zaustavlja kada zatvorite program, a ostaci nakon rušenja čiste se pri sljedećem pokretanju.
-- **Tih.** Nalazi se u sistemskoj traci (system tray), bez prozora ili dugmadi na traci zadataka za same zamjenske procese.
-- **Otvoreni prevodi.** Interfejs se pokreće putem običnih JSON fajlova, pa je dodavanje jezika samo jedan fajl.
-  Engleski i ruski su uključeni.
-- **Privatno.** Bez naloga, bez Discord tokena, bez telemetrije. Pogledajte [Privatnost](#privatnost).
+- **Све што Дисцорд може да открије.** Листа игара се преузима са Дисцорд-ове јавне крајње тачке за откривање и кешује локално. Кеш се проверава када га апликација учита: ако је стар више од једног дана, поново се преузима и можете да притиснете *Ажурирајте базу података* у било ком тренутку. Нове игре и извршни програми се појављују након тог освежавања; нема позадинског дневног тајмера док је апликација отворена.
+- **Потрага која се наставља.** Тренутна претрага по имену игре или извршном фајлу у хиљадама игара, приказу мреже или компактне листе, фаворитима и реду „Недавно“.
+- **Проналази вашу игру.** Ако се права копија налази у заједничкој библиотеци (Стеам, Епиц, Ксбок или уобичајена фасцикла Програм Филес), панел са детаљима проналази фасциклу и нуди *Отворите фасциклу игре*. Ово је само погодност: мамац никада не треба датотеке игре.
+- **Један клик.** Изаберите игру, изаберите извршну датотеку (ако их има неколико), изаберите колико дуго да је чувате — било који цео број минута од 1 до 240, подразумевано 16 — и притисните старт. Прстен за одбројавање и обавештење вам говоре када је време истекло.
+- **Паметан тајмер.** Дисцорд обично примети нову игру за око 15 секунди, али може потрајати и до једног минута. Када је Дисцорд-ов локални дневник доступан, одбројавање почиње када тај дневник покаже мамац; ако Дисцорд то није потврдио у року од 90 секунди, одбројавање ипак почиње. Без Дисцорд дневника, одбројавање почиње одмах. Подразумевано трајање је 16 минута: 15 за типичан задатак „играј 15 минута“ плус минут маргине.
+- **Не оставља ништа иза себе, никада се не заглави.** Мамац постоји само док ради: мали еке се креира при покретању и брише при заустављању. Мамци не могу да преживе Decoy: сами одустају када се затвори, сруши или убије из Таск Манагер-а, а све што је преостало се побрише при следећем покретању.
+- **Ажурира се, безбедно.** Нове верзије се налазе на ГитХуб-у, преузимају се у позадини и инсталирају када потврдите. Свако ажурирање се прво проверава у односу на дигитални потпис. Преносне копије постављају и верификују нови `decoy.exe`, задржавају претходни еке као једну `decoy.exe.old` повратну копију и пуштају помоћник да атомски замени извршни фајл након Decoy изласка, понављајући привремено закључавање фајла до минуте. Ако замјена не успије, помоћник приказује грешку и покушава поново покренути претходни еке; инсталиране копије покрећу потписани инсталатер.
+- **Тихо.** Живи у системској палети, нема прозора или дугмади на траци задатака за саме мамце.
+- **Говори 178 језика.** Интерфејс и овај РЕАДМЕ су преведени на 170+ језика, укључујући језике који се пишу здесна налево. Скоро све је машински преведено, тако да су исправке добродошле. Додавање језика је једна ЈСОН датотека, а апликација учитава само језик који одаберете.
+- **Приватно.** Нема налога, нема Дисцорд токена, нема телеметрије. Мали локални дневник грешака никада не напушта ваш рачунар. Види [Приватност](#приватност).
 
-## Snimci ekrana
+## Сцреенсхотс
 
 <table>
   <tr>
-    <td width="50%"><img src="../screenshots/search.jpg" alt="Trenutna pretraga kroz sve igre" /><br /><sub><b>Trenutna pretraga</b> kroz sve igre koje Discord može otkriti</sub></td>
-    <td width="50%"><img src="../screenshots/running.jpg" alt="Pokrenuti decoy sa prstenom za odbrojavanje" /><br /><sub><b>Jedan klik.</b> Odbrojavanje prikazuje koliko je vremena preostalo zamjenskom procesu</sub></td>
+    <td width="50%"><img src="../screenshots/library.jpg" alt="Decoy library with recent games and artwork" /><br /><sub><b>Библиотека</b> са уметничким делима, омиљеним и недавним редом</sub></td>
+    <td width="50%"><img src="../screenshots/search.jpg" alt="Instant search across every game" /><br /><sub><b>Тренутна претрага</b> у свакој игрици коју Дисцорд може да открије</sub></td>
   </tr>
   <tr>
-    <td width="50%"><img src="../screenshots/favorites.jpg" alt="Favoriti" /><br /><sub><b>Favoriti</b> za igre koje najčešće koristite</sub></td>
-    <td width="50%"><img src="../screenshots/settings.jpg" alt="Podešavanja sa biračem jezika" /><br /><sub><b>Podešavanja</b> sa biračem jezika i podrazumijevanim trajanjem</sub></td>
+    <td width="50%"><img src="../screenshots/running.jpg" alt="A running decoy with a countdown ring" /><br /><sub><b>Један клик.</b> Одбројавање показује колико је мамацу остало</sub></td>
+    <td width="50%"><img src="../screenshots/favorites.jpg" alt="Favorites" /><br /><sub><b>Фаворитес</b> за игре које најчешће користите</sub></td>
   </tr>
 </table>
 
-## Kako radi
+## Како то ради
 
-1. Discord utvrđuje igrate li igru pregledanjem procesa pokrenutih na vašem računaru i upoređivanjem njihovih
-   naziva izvršnih fajlova sa javnim spiskom (`/api/v9/applications/detectable`).
-2. Decoy preuzima taj spisak i, za igru koju izaberete, kopira mali zamjenski program (oko 120 KB, napisan u
-   Rust-u i ugrađen u Decoy) u privremeni folder koristeći naziv izvršnog fajla sa spiska, na primjer
-   `.../cod26-cod.exe`.
-3. Zamjenski program ne radi ništa osim što posjeduje jedan prozor najvišeg nivoa, smješten daleko van ekrana
-   tako da ga nikada ne vidite. Discord prepoznaje samo proces koji posjeduje prozor, zbog čega se proces potpuno
-   bez prozora ignoriše.
-4. U roku od otprilike 15 sekundi Discord prikazuje igru kao vašu trenutnu aktivnost.
-5. Kada tajmer istekne ili pritisnete zaustavi, Decoy prekida proces i briše fajl. Windows job object
-   obezbjeđuje da se zamjenski procesi ugase zajedno sa aplikacijom Decoy, čak i ako se ona sruši.
+1. Дисцорд одлучује да играте игру гледајући процесе који се покрећу на вашем рачунару и упоређујући њихова имена извршних датотека са јавном листом (`/api/v9/applications/detectable`).
+2. Decoy преузима ту листу и, за игру коју одаберете, уписује мали помоћни програм (око 120 КБ, написан у Руст-у и уграђен у Decoy) једном у привремену фасциклу. Сваки мамац је чврста веза до те копије под именом извршне датотеке са листе, на пример `.../cod26-cod.exe`. Системи датотека који не могу да креирају чврсте везе — или су достигли ограничење везе — уместо тога добијају нормалну копију, тако да је ово уштеда простора, а не услов.
+3. Замена не ради ништа осим што поседује један прозор највишег нивоа, паркиран далеко од екрана тако да га никада не видите. Decoy намјерно користи мали процес са прозором за откривање.
+4. Дисцорд обично приказује игру као вашу тренутну активност у року од око 15 секунди, иако може потрајати и до једног минута. Са укљученим *паметни тајмер* и доступним Дисцорд дневником, Decoy види тај тренутак у Дисцорд-овом локалном дневнику и тада почиње одбројавање. Враћа се на почетак одбројавања након 90 секунди и почиње одмах када не постоји дневник.
+5. Када се тајмер заврши или притиснете стоп, Decoy завршава процес и брише датотеку. Мамци се покрећу са ИД-ом процеса родитеља и сами излазе када тај процес нестане; они такође седе у Виндовс радном објекту, а Decoy брише остатке на почетку. Дакле, ниједан мамац не може бити остављен да ради након што је Decoy затворен, без обзира на разлог.
 
-## Instalacija
+## Инсталирај
 
-Izaberite jednu sa stranice [Releases](../../../../releases):
+Изаберите једну са странице [Издања](../../../../releases):
 
-| Preuzimanje | Za |
+| Преузми | За |
 |---|---|
-| `Decoy_x.y.z_x64-setup.exe` | **Instalacioni program.** Po korisniku, nijesu potrebna administratorska prava, dodaje unos u Start meni i program za deinstalaciju. |
-| `Decoy_x.y.z_x64-portable.zip` | **Prenosiva verzija (Portable).** Raspakujte bilo gdje i pokrenite `decoy.exe`. Svi podaci ostaju u folderu `data` pored njega, ništa se ne upisuje u vaš korisnički profil. Izbrišite folder da biste ga uklonili. |
+| `Decoy_x.y.z_x64-setup.exe` | **Инсталлер.** По кориснику, нису потребна администраторска права, додаје ставку Старт менија и програм за деинсталацију. |
+| `Decoy_x.y.z_x64-portable.zip` | **Портабле.** Распакујте било где и покрените `decoy.exe`. Сви подаци остају у фолдеру `data` поред њега, ништа се не уписује у ваш кориснички профил. Избришите фасциклу да бисте је уклонили. |
 
-Provjerite preuzimanje pomoću `SHA256SUMS.txt` (`Get-FileHash <fajl>` u PowerShell-u).
+Потврдите преузимање помоћу `SHA256SUMS.txt` (`Get-FileHash <file>` у ПоверСхелл-у).
 
-Windows SmartScreen može upozoriti na neprepoznatog izdavača jer verzije nijesu digitalno potpisane; izaberite
-*More info → Run anyway* ako vjerujete verziji.
+Виндовс СмартСцреен може упозорити на непрепознатог издавача јер верзије нису потписане кодом; изаберите *Више информација → Покрени свеједно* ако верујете у изградњу.
 
-Zahtjevi: Windows 10 ili 11 (64-bitni) sa WebView2 runtime-om (već uključen u Windows 11 i novijim ažuriranjima za
-Windows 10).
+Захтеви: Виндовс 10 или 11 (64-битни) са ВебВиев2 рунтиме-ом (већ укључен у Виндовс 11 и недавна ажурирања за Виндовс 10).
 
-## Korišćenje
+## Употреба
 
-1. Otvorite **Biblioteka** i potražite igru, ili pritisnite `Ctrl` + `K` sa bilo kog mjesta.
-2. Kliknite na igru. Na panelu sa desne strane izaberite proces i koliko minuta ga želite zadržati (Discord aktivnosti
-   obično traže 15).
-3. Pritisnite **Pokreni decoy**. Discord će prikazati igru nakon nekoliko sekundi.
-4. Pratite je pod **Pokrenuto**, zaustavite jedan ili sve u bilo kom trenutku, ili jednostavno ostavite Decoy u sistemskoj traci.
+1. Отворите **Библиотека** и потражите игру или притисните `Ctrl` + `K` са било ког места.
+2. Кликните на игру. На панелу са десне стране изаберите процес и колико минута да га држите. Било који цео број од **1 до 240** ради; подразумевано је **16**, а не 15: задаци захтевају 15 минута игре, али Дисцорд-у треба до минут да примети нову игру, тако да тачно 15 није довољно.
+3. Притисните **Почни мамац**. Дисцорд обично приказује игру у року од око 15 секунди. Када је Дисцорд дневник присутан, прстен се окреће док Decoy чека да Дисцорд потврди мамац, а затим одбројава; без дневника, одбројавање почиње одмах. Ако потврда не стигне у року од 90 секунди, одбројавање ипак почиње.
+4. Гледајте испод **Трчање**, зауставите једно или све у било ком тренутку или само оставите Decoy у траци.
 
-Igre čiji unos na Discordu još nema izvršne fajlove sakrivene su po podrazumijevanim podešavanjima (ne mogu se otkriti). Uključite
-*Prikaži igre bez exe* da biste ih vidjeli; spisak se osvježava svakodnevno, pa postaju dostupne čim Discord doda
-proces.
+Ако Decoy пронађе инсталирану копију игре у заједничкој библиотеци, панел такође нуди **Отворите фасциклу игре**. То је само погодност; назив процеса је оно што Дисцорд открива, а не датотеке игре.
 
-### Komandna linija
+Игре чији Дисцорд унос још нема извршне датотеке су подразумевано скривене (не могу се открити). Укључите *Прикажи игре без еке* да бисте их видели. Листа се освежава када је апликација учита и кеш је стар више од једног дана или када притиснете *Ажурирајте базу података*; након освежавања, игре којима је Дисцорд од тада дао извршну датотеку постају доступне.
+
+### Лабораторија: много игара одједном
+
+Постоји скривена картица **Лаб** (тапните *Подешавања* десет пута брзо). Ви бирате само колико игара да започнете; саме игре иду у **азбучним редом**, серија за серијом: почетак 100, касније још 100, а следећа серија се наставља одмах након последње игре претходне. Decoy памти позицију између покретања, показује колико сте далеко стигли (*До сада урађено: Н од М*) и има дугме *Почни испочетка*. Игре које су већ покренуте се прескачу, а на крају листе се окреће.
+
+Игра која не успије да се покрене понавља се ограничен број пута, а затим се паркира за сесију, тако да не може задржати нормалне азбучне серије; понављања користе само ограничен дио серије. *Почни испочетка* брише позицију, ред понављања и паркиране игре. *Zaustavi sve* — у Лабу, на страници покретања или из траја — отказује серију која још почиње, а нова серија чека да то заустављање заврши. Погледајте *Позната ограничења* испод за ограничења која штите Дисцорд.
+
+### Командна линија
 
 ```
 decoy.exe --launch "<executable path from the Discord list>" [minutes]
 ```
 
-Pokreće decoy odmah, na primjer `decoy.exe --launch "robloxplayerbeta.exe" 15`.
+Одмах покреће мамац, на пример `decoy.exe --launch "robloxplayerbeta.exe"` (16 минута) или `decoy.exe --launch "robloxplayerbeta.exe" 30`. `minutes` је опционо: подразумевано је **16**, а прихваћени опсег је **1–240**. Ако је Decoy већ покренута, команда се предаје тој инстанци, тако да не почиње друга копија или икона у траци; покренута инстанца покреће мамац.
 
-## Izgradnja iz izvornog koda
+## Изградите из извора
 
-Preduslovi: [Node.js](https://nodejs.org) 20+, stabilan [Rust](https://rustup.rs) skup alata (MSVC cilj) sa
-Visual Studio C++ alatima za izgradnju i WebView2 runtime.
+Предуслови: [Node.js](https://nodejs.org) `^20.19.0 || >=22.12.0` (опсег у `package.json`), стабилан [Rust](https://rustup.rs) алатни ланац (МСВЦ циљ) са алатима за прављење Висуал Студио Ц++ и ВебВиев2 рунтиме.
 
 ```bash
 git clone https://github.com/leon03131/Decoy.git
 cd Decoy
 npm install
 
-npm run tauri dev      # pokretanje u razvojnom režimu sa automatskim ponovnim učitavanjem
-npm run tauri build    # pravljenje instalacionog programa u src-tauri/target/release/bundle/nsis
+npm run tauri dev      # run in development mode with hot reload
+npm run build:local    # build a local NSIS installer without updater artifacts -> src-tauri/target/release/bundle/nsis
 ```
 
-Korisne provjere:
+`npm run build:local` искључује само креирање артефаката ажурирања (`.sig` потписа ажурирања). Ажурер уграђен у апликацију остаје активан и верује званичном јавном кључу, тако да званично издање може да замени локално направљену копију. Да бисте задржали сопствену верзију, искључите *Аутоматска ажурирања* и не користите *Проверите сада*, *Преузми* или *Поново покрените и ажурирајте* за званично издање.
+
+`npm run tauri build` додатно креира потписане датотеке ажурирања које се користе за издања и стога му је потребан кључ за потписивање одржаваоца (погледајте [docs/RELEASING.md](../RELEASING.md)).
+
+Корисне провере (главне које ЦИ покреће):
 
 ```bash
-npm run check-locales  # provjera svakog fajla prevoda u odnosu na ru.json
-npx tsc --noEmit       # provjera tipova interfejsa
+npm run check-locales              # validate locale files against ru.json; missing keys are warnings
+npm run check-locales -- --strict  # also fail on missing translations (CI runs this)
+npm run check-readmes              # validate README language bars, links and images
+npm run build                      # type-check and bundle the frontend
+cargo fmt --manifest-path src-tauri/Cargo.toml -- --check
+cargo clippy --manifest-path src-tauri/Cargo.toml -- -D warnings
 cargo check --manifest-path src-tauri/Cargo.toml
+
+# the decoy stub is not a Cargo target, so fmt/clippy/check above do not cover it
+rustfmt --edition 2021 --check src-tauri/stub/stub.rs
+rustc --edition 2021 -D warnings --emit=metadata -o "$TEMP/decoy-stub-check.rmeta" src-tauri/stub/stub.rs
 ```
 
-Napomene: izvršni fajl zamjenskog programa (decoy exe) kompajlira se pomoću `src-tauri/build.rs` običnim `rustc` alatom iz `src-tauri/stub/stub.rs` i zatim
-se ugrađuje u aplikaciju. Kada interfejs radi u običnom pregledaču (`npm run dev`), koristi se mali imitirani backend
-(`src/mock.ts`), što je pogodno za rad na korisničkom interfejsu.
+Не постоји посебна јединица или УИ тест пакет; ове провере плус ручно покретање апликације су оно чиме се проверава промена. Директне команде `rustfmt` и `rustc` потребне су само када дирате stub; оне пишу привремени `.rmeta` изван репозиторијума.
 
-## Prevodi
+Напомене: еке децои компајлира `src-tauri/build.rs` са обичним `rustc` од `src-tauri/stub/stub.rs` и затим се уграђује у апликацију. Када фронтенд ради у обичном претраживачу (`npm run dev`) користи се мали лажни бацкенд (`src/mock.ts`), што је згодно за рад на корисничком интерфејсу. Емитује исти циклус заустављања као прави бацкенд, укључујући *Zaustavi sve* и симулирану инсталацију: `run-stopping` (јединствени id заустављања, поновљени heartbeat) → `run-stopped` само за стварно завршена покретања (по кључу или `*` само када је све заустављено) → `run-stop-settled` са истим id-ом као терминал баријере, чак и када неки процеси нису могли бити заустављени. Lab ослобађа своју баријеру заустављања на `run-stop-settled`, не на `run-stopped`.
 
-Tekstovi korisničkog interfejsa nalaze se u [`src/locales`](../../src/locales), jedan JSON fajl po jeziku (`en.json`, `ru.json`, ...).
-Dodavanje jezika znači dodavanje jednog fajla; bez izmjena koda. Pogledajte [docs/TRANSLATING.md](../TRANSLATING.md) za format
-fajla, spreman upit za mašinsko prevođenje i skriptu za provjeru validnosti. Prevodi ovog README fajla čuvaju se u
-`docs/i18n/README.<code>.md`.
+## Преводи
 
-## Struktura projekta
+УИ стрингови живе у [`src/locales`](../../src/locales), једна ЈСОН датотека по језику (`en.json`, `ru.json`, ...). Додавање језика значи додавање датотеке; нема промене кода. Преводи овог РЕАДМЕ-а живе у `docs/i18n`, а језичку траку на самом врху сваког РЕАДМЕ-а генерише `npm run readme-langs`.
+
+Приметили сте грешку у свом језику? Захтев за повлачењем који поправља неколико редова је најкориснији допринос који постоји. Погледајте [docs/TRANSLATING.md](../TRANSLATING.md) за формат датотеке, упите спремне за коришћење за машинско превођење и скрипте за валидацију.
+
+Сам инсталатер је доступан на енглеском и руском језику; апликација је на свим језицима. Скрипте за које Виндовс нема системски фонт (веома ретко) враћају се на замену фонтова самог Виндовс-а.
+
+## Изглед пројекта
 
 ```
-src/                    React + TypeScript interfejs
-  components/           Biblioteka, panel sa detaljima, podešavanja, ...
-  locales/              fajlovi prevoda (jedan JSON po jeziku)
-  i18n-core.ts          učitavanje i pretraga jezika
-  store.ts              stanje aplikacije (zustand)
+src/                    React + TypeScript frontend
+  components/           library, game details, running, settings, Lab, shared UI
+  locales/              translation files (one JSON per language)
+  api.ts                typed calls into the Rust backend
+  i18n-core.ts          lazy language loading and text lookup
+  store.ts              application state (zustand)
+  mock.ts               mock backend for working on the UI in a browser
 src-tauri/              Rust backend (Tauri 2)
-  src/lib.rs            baza igara, decoy procesi, sistemska traka
-  stub/stub.rs          zamjenski program koji se ugrađuje
-scripts/                pomoćne skripte (provjera validnosti prevoda)
-docs/                   vodič za prevođenje, snimci ekrana
+  src/lib.rs            game catalog, decoy lifecycle, tray, smart timer, CLI
+  src/update.rs         signed updates, portable update helper and recovery
+  stub/stub.rs          the stand-in program that gets embedded
+  build.rs              compiles the stub with plain rustc
+  windows/              NSIS artwork and installer hooks
+scripts/                release, version, locale and README helpers
+docs/                   translating/releasing guides, screenshots, translated READMEs
 ```
 
-## Privatnost
+## Приватност
 
-- Decoy koristi mrežu samo za preuzimanje Discordovog javnog spiska za otkrivanje (pri prvom pokretanju, a zatim najviše
-  jednom dnevno ili kada pritisnete ažuriraj) i, radi prikaza, ikonica igara i slika sa Discordovog javnog CDN-a.
-- Ne čita, ne čuva niti šalje vaš Discord token ili bilo kakve podatke o nalogu, i ne komunicira sa Discord klijentom.
-- Podešavanja (favoriti, jezik, trajanja) čuvaju se lokalno u WebView skladištu aplikacije; keš spiska igara i
-  privremeni fajlovi zamjenskih procesa nalaze se u `%LOCALAPPDATA%\app.decoy.desktop`.
-- Bez analitike, bez izvještavanja o rušenju, bez naloga.
+- Децои користи мрежу само за три ствари: преузимање Дисцорд-ове јавне листе за откривање, приказивање икона игара и уметничких дела са Дисцорд-овог јавног ЦДН-а и провера ажурирања ГитХуб издања овог спремишта. Листа се преузима при првом покретању, а касније кад год је апликација учита и кеширана копија је старија од једног дана или када притиснете Ажурирај базу података. Ажурирања се проверавају при покретању и сваких 6 сати када је аутоматско ажурирање укључено или када притиснете Провери сада; датотеке ажурирања се верифицирају према потпису пре него што се било шта инсталира.
+- Никада не додирује ваш Дисцорд токен или налог. Паметни тајмер чита једну локалну датотеку, Дисцорд-ов сопствени дневник (`%APPDATA%\discord\logs\renderer_js.log`, такође ПТБ/Цанари варијанте), само да би видео линије које говоре коју игру Дисцорд приказује. Ништа из те датотеке се нигде не чува нити шаље. Искључите *Паметан тајмер* у подешавањима и Decoy га никада не отвара.
+- Грешке се уписују на локални `decoy.log` у фолдер података апликације (`%LOCALAPPDATA%\app.decoy.desktop` за инсталирану копију, `data` поред `decoy.exe` за преносиву копију). Када пређе око 512 КБ, стара датотека се преименује у `decoy.log.old` и почиње нова. Дневник садржи само Decoy сопствене поруке о грешци са временским ознакама — никада садржај Дисцорд-овог дневника приказивања — и никада се не отпрема.
+- Подешавања (омиљени, језик, трајање) се чувају локално у ВебВиев складишту апликације; кеш листе игара, привремене лажне датотеке и `decoy.log` живе у `%LOCALAPPDATA%\app.decoy.desktop` (или `data` поред преносивог еке-а).
+- Без аналитике, без извештавања о паду, без налога.
 
-## Poznata ograničenja
+## Позната ограничења
 
-- Discord može u bilo kom trenutku promijeniti način otkrivanja. Ako decoy prestane da se prepoznaje, otvorite prijavu problema (issue).
-- Neke aktivnosti zahtijevaju više od samog pokrenutog procesa (na primjer, boravak unutar određenog iskustva na
-  platformi za igre). Decoy oponaša samo proces.
-- Unosi bez izvršnih fajlova na Discordovom spisku ne mogu se otkriti.
-- Bezbjednosni softver povremeno može označiti male nepotpisane izvršne fajlove koji neaktivno stoje u memoriji. Decoy je otvorenog
-  koda i izgrađen je iz `src-tauri/stub/stub.rs`; možete ga sami kompajlirati.
+- Дисцорд може да промени начин на који детекција функционише у било ком тренутку. Ако мамац престане да се препознаје, отворите проблем.
+- Паметни тајмер зависи од тога шта Дисцорд уписује у свој дневник, а Дисцорд бележи само игру коју тренутно приказује. Ако не може да потврди мамац у року од 90 секунди, Decoy ипак почиње одбројавање; без дневника, одбројавање почиње одмах. Групе у лабораторији га не користе.
+- **Многи мамци одједном могу повредити сам Дисцорд.** Дисцорд прати и пријављује сваку игру коју открије, тако да свака мамац кошта и рад Дисцорд-а. Једном, 5.000 варалица које су започеле заједно, довело је Дисцорд-ов рендерер преко 10 ГБ РАМ-а и у петљу пада сваких 30 секунди, која је нестала тек након што су локални подаци ресетовани. Скривена лабораторија стога постепено покреће мамце, подразумевано дозвољава највише 1.000, приказује коришћење меморије Дисцорд-а уживо и зауставља сваку мамку ако та меморија скочи. То је сигурносна мрежа, а не гаранција; откључавање већих бројева је на сопствену одговорност. Сам Виндовс такође може одбити да креира више прозора након неколико хиљада.
+- **Преносивим ажурирањима је потребан приступ за писање** у фасциклу у којој се налази `decoy.exe`. Помоћник замењује извршни фајл након што изађе Decoy и понавља привремено закључавање до минуте, али антивирусни софтвер ипак може блокирати замјену. Неуспјех се приказује у поруци; претходни еке се чува као појединачна `decoy.exe.old` копија враћања назад, а помоћник га покушава поново покренути.
+- За неке активности је потребно више од покретања процеса (на пример, унутар одређеног искуства платформе за игре). Decoy само имитира процес.
+- Уноси без извршних датотека на Дисцордовој листи се не могу открити.
+- Безбедносни софтвер повремено означава мале непотписане извршне датотеке које мирују у меморији. Мамац је отвореног кода и направљен је од `src-tauri/stub/stub.rs`; можете сами саставити.
 
-## Doprinos projektu
+### Ако се Дисцорд икада заглави (огромна употреба меморије, пада изнова и изнова)
 
-Prijave grešaka, ideje i prevodi su dobrodošli. Najprije pročitajte [CONTRIBUTING.md](../../CONTRIBUTING.md).
+Ово је оно што га је поправило након инцидента са 5.000 мамаца, и реверзибилно је јер ништа није избрисано:
 
-## Odricanje od odgovornosti
+1. Зауставите све мамце у Decoy (или га затворите) и потпуно затворите Дисцорд, укључујући и системску палету.
+2. У `%APPDATA%\discord` преименујте фасцикле `Local Storage` (и, ако то није довољно, `module_data`, `Session Storage` и `Cache`) у нешто попут `Local Storage.bak`.
+3. Поново покрените Дисцорд. Можда ћете морати поново да се пријавите. Не померајте фасцикле `.bak` назад; можете их избрисати када Дисцорд буде стабилан.
 
-Decoy se pruža „kakav jeste” u lične, obrazovne i svrhe testiranja. Oponašanje pokrenute igre može kršiti
-Uslove korišćenja za Discord ili izdavača igre, i može dovesti do mjera protiv vašeg naloga. Vi sami snosite
-isključivu odgovornost za način na koji ga koristite. „Discord” i svi nazivi i logotipi igara zaštitni su znakovi
-svojih odgovarajućih vlasnika i ovdje se koriste samo za identifikaciju softvera na koji se odnose.
+## Допринос
 
-## Licenca
+Извештаји о грешкама, идеје и преводи су добродошли. Молимо прво прочитајте [CONTRIBUTING.md](../../CONTRIBUTING.md).
+
+## Одрицање од одговорности
+
+Decoy се пружа „као што јесте“ за личне, образовне сврхе и сврхе тестирања. Имитирање игре која ради може да прекрши Услове коришћења услуге Дисцорд или издавача игре и може довести до акције против вашег налога. Само ви сте одговорни за то како га користите. „Дисцорд“ и сви називи игара и логотипи су заштитни знаци њихових власника и овде се користе само за идентификацију софтвера на који се односе.
+
+## Лиценца
 
 [MIT](../../LICENSE)

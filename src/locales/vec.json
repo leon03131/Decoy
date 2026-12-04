@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} zoghi i ga vuo file exe: {names}",
   "toast.refreshAdded": "Database azornà: +{n} novi zoghi",
   "toast.refreshUpToDate": "El database el ze za azornà",
+  "toast.langError": "Inpusìbiłe canbiar ła łéngua in {lang}.",
   "nav.lab": "Laboratorio",
   "lab.title": "Laboratorio",
   "lab.subtitle": "Un scheło segreto: el fa partir tanti decoy inte na volta.",

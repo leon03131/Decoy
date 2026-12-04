@@ -15,78 +15,87 @@
 
 # Decoy
 
-**Chlyni Platzhalter-Prozäss, wo Discord vorgaukled, dass es Spil lauft.**
+**Chliini Platzhalter-Prozäss, wo Discord glaubt, es laufi e Spiel.**
 
 ![Plattform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-7c6cf6)
-![Erstellt mit](https://img.shields.io/badge/built%20with-Tauri%202%20%2B%20Rust-7c6cf6)
+![Baut mit](https://img.shields.io/badge/built%20with-Tauri%202%20%2B%20Rust-7c6cf6)
 ![Lizänz](https://img.shields.io/badge/license-MIT-7c6cf6)
-
-<img src="../screenshots/library.jpg" width="860" alt="Decoy-Bibliothek mit zletscht gnutzte Spili und Artworks" />
 
 </div>
 
-Decoy haltet en harmlose Platzhalter-Prozäss mit emne eigene Fenschter under em Name vo de usfüehrbare Datei vomene Spil am Laufe, sodass d Spilerkännig vo Discord aazeigt, dass du das Spil grad spilsch. Du muesch s Spil weder installiere no starte – drum beleged keini grosse Dateie din Spycherplatz.
+Decoy halted en harmlose Platzhalter-Prozäss mit eme Fenster under em Name vo de Uusfüerigsdatei vom ene Spiel am Laufe, so dass d Spilerkännig vo Discord aagibt, du spilsch das Spiel. Du muesch s echte Spiel nie installiere oder starte, drum liit nüüt Grosses uf dim Dateträger.
 
-Es kännt **jedes Spil, wo Discord cha erkänne** (öppe 25'000 Iiträg), will s di öffentlich Erkännigslischte vo Discord liist und sich sälber aktuell haltet.
+Es kennt **jedes Spiel, wo Discord cha erkenne**, wills di öffentlich Erkännigsliste vo Discord sälber liest und se vo sälber aktuell halted. Zitpunkt vom Schriibe sind das öppe 10.000 Spiel mit ere bekannte Windows-Uusfüerigsdatei; d Zahl änderet sich mit de Liste vo Discord.
 
 > [!WARNING]
-> S Vortüsche vomene laufende Spil cha gäge d Nutzigsbedingige vo Discord verstosse; d Benutzig vo Decoy erfolgt **uf eigni Gfohr**.
-> Das Projekt isch nöd mit Discord Inc. verbunde, wird nöd vo Discord understützt oder empfohle. Lueg au de [Haftigsuusschluss](#haftigsuusschluss).
+> Es laufends Spiel vorztüsche cha gege d Nutzigsbestimmige vo Discord verstosse, und du bruuchsch Decoy **uf eigeni Gfohr**.
+> Das Projekt isch nid mit Discord Inc. verbunde, vo ihr güetgheisse oder a se aagschlosse. Lueg [Haftigsuusschluss](#haftigsuusschluss).
 
 ## Funktione
 
-- **Alles, wo Discord cha erkänne.** D Spili-Lischte wird vom öffentliche Erkännigs-Endpunkt vo Discord abeglade, lokal zwüschegspycheret und täglich aktualisiert. Neui Spili und neui usfüehrbari Dateie erschyned automatisch.
-- **Schnälli Suechi, wo Schritt haltet.** Sofortigi Suechi nach Spilname oder usfüehrbarer Datei über Tuusigi vo Spili, Raster- oder Kompaktlischteaasicht, Favorite und en Zyle mit de zletscht gnutzte Spili („Zletscht“).
-- **Mit eim Klick.** Wähl es Spil uus, wähl di usfüehrbari Datei (falls es mehreri git), bestimm d Laufziit und druck uf Start. En Countdown-Ring und e Benachrichtigung säged der, wenn d Ziit umme isch.
-- **Hinterlaht kei Spure.** En Decoy existiert nur, solang er lauft: Di chlyni exe wird bim Start erstellt und bim Stoppe glöscht. Bim Beende vom Programm wird alles gschtoppt, und Reste vomene Absturz wärded bim nächste Start abgrumt.
-- **Unuffällig.** Sitzt im Infoberych vo de Taskleischte (System-Tray), ohni Fenschter oder Taskleischte-Buttons für d Decoys sälber.
-- **Offeni Übersetzige.** D Benutzeroberflächi basiert uf eifache JSON-Dateie – zum e neui Sprach hinzuefüege brucht s nume e einzelni Datei. Englisch und Russisch sind scho debii.
-- **Privatsphäre garantiert.** Kei Chonto, kei Discord-Token, keini Telemetriedate. Lueg au [Dateschutz](#dateschutz).
+- **Alles, wo Discord cha erkenne.** D Spilliste wird vom öffentliche Erkännigs-Endpunkt vo Discord abeglade und lokal zwüschegspicheret. De Zwüchespeicher wird prüeft, wenn d App se list: isch er älter als e Tag, wird er neu abeglade, und du chasch jederzyt *Datebank aktualisiere* drücke. Neui Spiel und Uusfüerigsdateie erschined nach dere Aktualisierig; es git kei tägliche Hintergrund-Timer, solang d App offe isch.
+- **Sueche, wo mitchunt.** Sofortigi Suechi nach Spielname oder Uusfüerigsdatei über tusigi Spiel, Raster- oder kompakti Listeansicht, Favoriten und e "Zletscht"-Zyle.
+- **Findet dis Spiel.** Luegt e echti Kopie i re gängige Bibliothek (Steam, Epic, Xbox oder en normale Program-Files-Ordner), findet s Detailpanel de Ordner und bietet *Spielordner ufmache* aa. Das isch nume e Erliechterig: de Platzhalter bruucht nie d Spiel-Dateie.
+- **Ei Chlick.** Wähl es Spiel, wähl d Uusfüerigsdatei (wenn's mehreri git), wähl wie lang er söll laufe — irged e ganz Zahle Minute vo 1 bis 240, standardmässig 16 — und drück Start. En Countdown-Ring und e Benachrichtigung säged dir, wenn d Zyt um isch.
+- **Smarte Timer.** Discord merkt es neus Spiel normalerwys i öppe 15 Sekunde, cha aber bis zu ere Minute bruuche. Wenn s lokale Log vo Discord verfüegbar isch, startet de Countdown, sobald das Log de Platzhalter zeigt; hät Discord ihn nid innerhalb vo 90 Sekunde bestätigt, startet de Countdown trotzdem. Ohni Discord-Log startet er sofort. D Standardduur isch 16 Minute: 15 für e typischi "15 Minute spile"-Ufgab plus e Minute Resärve.
+- **Losed nüüt zrugg und hanged nie.** En Platzhalter git's nur, solang er lauft: di chlii exe wird bim Start erstellt und bim Stopp glöscht. Platzhalter chönd Decoy nid überläbe: si gönd vo sälber, wenn es schliesst, abstürzt oder us em Task-Manager beendet wird, und was übrig bliibt, wird bim nächste Start ufgruumt.
+- **Aktualisiert sich sicher.** Neui Versione werded uf GitHub gfunde, im Hintergrund abeglade und installiert, wenn du bestätigsch. Jedes Update wird zerscht gege ne digitali Signatur prüeft. Tragbari Kopie bereited und prüefed e neus `decoy.exe` vor, bhalted di vorig exe als einzigi Rollback-Kopie `decoy.exe.old` und lönd en Helfer d Uusfüerigsdatei atomar ersetze, nachdem Decoy beendet isch, wobii er bi re temporäre Datesperre bis zu eire Minute lang nomal versuecht. Wenn s Ersetze fehlschlat, zeigt de Helfer de Fehler und versuecht, di vorig exe neu z starte; installierti Kopie füehred de signierte Installer uus.
+- **Ruehig.** Läbt im System-Tray, kei Fenster oder Taskleiste-Chnöpf für d Platzhalter sälber.
+- **Redet 178 Sproche.** D Oberfläch und die README sind i über 170 Sproche übersetzt, au vo rächts uf links. Fascht alles isch maschinell übersetzt, drum sind Korrekture sehr willkomme. E Sproch zuezfüege isch ei JSON-Datei, und d App ladet nur die Sproch, wo du uswählsch.
+- **Privat.** Kei Konto, kei Discord-Token, kei Telemetrie. Es chliises lokals Fähler-Log verlaht nie dis PC. Lueg [Dateschutz](#dateschutz).
 
 ## Screenshots
 
 <table>
   <tr>
-    <td width="50%"><img src="../screenshots/search.jpg" alt="Sofortigi Suechi über alli Spili" /><br /><sub><b>Sofortigi Suechi</b> über alli Spili, wo Discord cha erkänne</sub></td>
-    <td width="50%"><img src="../screenshots/running.jpg" alt="En laufende Decoy mit emne Countdown-Ring" /><br /><sub><b>Ein Klick.</b> En Countdown zeigt aa, wie lang de Decoy no lauft</sub></td>
+    <td width="50%"><img src="../screenshots/library.jpg" alt="Decoy-Bibliothek mit neue Spiel und Artwork" /><br /><sub><b>Bibliothek</b> mit Artwork, Favoriten und ere Zletscht-Zyle</sub></td>
+    <td width="50%"><img src="../screenshots/search.jpg" alt="Sofortigi Suechi über alli Spiel" /><br /><sub><b>Sofortigi Suechi</b> über jedes Spiel, wo Discord cha erkenne</sub></td>
   </tr>
   <tr>
-    <td width="50%"><img src="../screenshots/favorites.jpg" alt="Favorite" /><br /><sub><b>Favorite</b> für d Spili, wo du am hüüfigschte bruchsch</sub></td>
-    <td width="50%"><img src="../screenshots/settings.jpg" alt="Istellige mit Sprachuswahl" /><br /><sub><b>Istellige</b> mit Sprachuswahl und Standardduur</sub></td>
+    <td width="50%"><img src="../screenshots/running.jpg" alt="En laufende Platzhalter mit eme Countdown-Ring" /><br /><sub><b>Ei Chlick.</b> En Countdown zeigt, wie lang de Platzhalter na het</sub></td>
+    <td width="50%"><img src="../screenshots/favorites.jpg" alt="Favoriten" /><br /><sub><b>Favoriten</b> für d Spiel, wo du am meischte bruuchsch</sub></td>
   </tr>
 </table>
 
 ## Funktionswiis
 
-1. Discord merkt, dass du es Spil spilsch, indem s di uf dim PC laufende Prozäss aaluegt und de Dateiname vo de usfüehrbare Datei mit ere öffentliche Lischte abglicht (`/api/v9/applications/detectable`).
-2. Decoy ladt die Lischte abe und kopiert für s usgwählte Spil es winzigs Platzhalter-Programm (öppe 120 KB, gschribe in Rust und i Decoy iibettet) under em usfüehrbare Dateiname us de Lischte in en temporäre Ordner, zum Bispil `.../cod26-cod.exe`.
-3. De Platzhalter macht nüt usser es einzigs Hauptfenschter z ha, wo wiit usserhalb vom Bildschirm platziert isch, damit du s nie gsehsch. Discord erkännt nume Prozäss mit emne Fenschter – drum wird en komplett fenschterlose Prozäss ignoriert.
-4. Nach öppe 15 Sekunde zeigt Discord s Spil als dini aktuelli Aktivität aa.
-5. Wenn de Timer ablauft oder du uf Stopp drucksch, beendet Decoy de Prozäss und löscht d Datei. En Windows-Job-Objekt stellt sicher, dass Decoys zäme mit Decoy beendet wärded, sälbscht bimene Absturz.
+1. Discord entscheidet, dass du es Spiel spilsch, indem es d Prozäss uf dim PC aluegt und ihri Uusfüerigsdatei-Näme mit ere öffentliche Liste vergliicht (`/api/v9/applications/detectable`).
+2. Decoy ladet die Liste abe und schriibt für s Spiel, wo du uswählsch, eimal es chliises Platzhalter-Programm (öppe 120 KB, i Rust gschribe und i Decoy iibettet) i ne temporäre Ordner. Jede Platzhalter isch en harte Link uf die Kopie under em Uusfüerigsdatei-Name us de Liste, zum Byschpil `.../cod26-cod.exe`. Dateisystem, wo kei harti Link chönd mache — oder s Link-Limit erreicht händ — überchömed e normali Kopie, das isch drum Platersparnis, kei Bedingig.
+3. De Platzhalter macht nüüt anders, als ei Fenster uf de oberste Ebeni z ha, wiit usserhalb vom Bildschirm parkiert, so dass du's nie gsesch. Decoy bruucht bewusst en chliine Prozäss mit Fenster für d Erkennig.
+4. Discord zeigt s Spiel normalerwys i öppe 15 Sekunde als dini aktuelli Aktivität, cha aber bis zu ere Minute bruuche. Mit em *smarte Timer* aa und eme Discord-Log verfüegbar gseht Decoy dä Momänt im lokale Log vo Discord und startet de Countdown denn. Er fallt uf en Start nach 90 Sekunde zrugg und startet sofort, wenn kei Log git.
+5. Wenn de Timer ablaufed oder du Stopp drücksch, beendet Decoy de Prozäss und löscht d Datei. Platzhalter werded mit de Prozäss-ID vom Elternteil gstartet und gönd vo sälber, wenn dä Prozäss weg isch; si sitzet au i eme Windows-Job-Objekt, und Decoy ruumt Reste bim Start uf. Drum cha kei Platzhalter nach em Schliesse vo Decoy am Laufe bliibe, us wellere Ursach au immer.
 
 ## Installation
 
-Wähl es Paket vo de [Releases](../../../../releases)-Syte:
+Wähl eis vo de [Releases](../../../../releases)-Syte:
 
 | Download | Für |
 |---|---|
-| `Decoy_x.y.z_x64-setup.exe` | **Installer.** Pro Benutzer, kei Administratorrächt nötig, füegt en Startmenü-Iitrag und es Deinstallationsprogramm dezue. |
-| `Decoy_x.y.z_x64-portable.zip` | **Portabel.** Eifach irgendwo entpacke und `decoy.exe` starte. Alli Date bliibed im Ordner `data` näbedra, es wird nüt in dis Benutzerprofil gschribe. Zum Lösche eifach de Ordner lösche. |
+| `Decoy_x.y.z_x64-setup.exe` | **Installer.** Pro Benutzer, kei Adminrächt nötig, füegt en Startmenü-Ytrag und en Deinstaller zue. |
+| `Decoy_x.y.z_x64-portable.zip` | **Tragbar.** Entpacke's öppe und starte `decoy.exe`. Alli Date bliibed im `data`-Ordner dernäbe, nüüt wird i dis Benutzerprofil gschribe. Lösch de Ordner zum Entfärne. |
 
-Prüef en Download mit `SHA256SUMS.txt` (`Get-FileHash <datei>` in PowerShell).
+Prüef en Download mit `SHA256SUMS.txt` (`Get-FileHash <file>` i PowerShell).
 
-Windows SmartScreen warnt villicht vor emne unbekannte Herusgeber, will d Builds nöd digital signiert sind; wähl *Wyteri Informatione → Trotzdem uusfüehre*, wenn du em Build vertrausch.
+Windows SmartScreen chönt vor eme unbekannte Herusgeber warne, will d Builds nid signiert sind; wähl *Meh Informatione → Trotzdem uusfüehre*, wenn du em Build vertrouisch.
 
-Vorussetzige: Windows 10 oder 11 (64-Bit) mit de WebView2-Runtime (isch in Windows 11 und neuere Updates für Windows 10 scho debii).
+Vorussetzige: Windows 10 oder 11 (64-Bit) mit de WebView2-Runtime (isch scho i Windows 11 und i de neuere Windows 10-Updates).
 
 ## Verwändig
 
-1. Mach d **Bibliothek** uf und suech nach emne Spil, oder druck vo überall us `Strg` + `K`.
-2. Klick uf es Spil. Wähl im rächte Berych de Prozäss und d Duur in Minute uus (Discord-Aktivitäte bruched meistens 15 Minute).
-3. Druck uf **Decoy starte**. Discord zeigt s Spil nach wenige Sekunde aa.
-4. Bhalt de Status under **Laufend** im Aug, stopp einzelni oder alli Prozäss zu jedere Ziit, oder minimier Decoy eifach is Tray.
+1. Mach **Bibliothek** uf und sueche's Spiel, oder drück `Ctrl` + `K` vo überall.
+2. Chlick uf es Spiel. Im Panel rächts wählsch de Prozäss und wie viel Minute er söll laufe. Irged e ganzi Zahl vo **1 bis 240** gaht; Standard isch **16**, nid 15: Ufgabe verlanged 15 Minute spile, aber Discord bruucht bis zu ere Minute, zum es neus Spiel z bemerke, drum isch gnau 15 nid gnueg.
+3. Drück **Platzhalter starte**. Discord zeigt s Spiel normalerwys i öppe 15 Sekunde. Wenn e Discord-Log ume isch, drillt de Ring, während Decoy wartet, dass Discord de Platzhalter bestätigt, und zellt denn abe; ohni Log startet de Countdown sofort. Wenn innerhalb vo 90 Sekunde kei Bestätigung chunt, startet de Countdown trotzdem.
+4. Lueg's under **Lauft** aa, stopp eis oder alli jederzyt, oder lah Decoy eifach im Tray.
 
-Spili, wo im Discord-Iitrag no kei usfüehrbari Dateie hend, sind standardmässig usblendet (si chönd nöd erkännt werde). Schalt *Spili ohni exe aazeige* ii, zum si zgseh; d Lischte wird täglich aktualisiert, si wärded aso verfügbar, sobald Discord en Prozäss hinzuefüegt.
+Wenn Decoy e installierti Kopie vom Spiel i re gängige Bibliothek findet, bietet s Panel au **Spielordner ufmache** aa. Das isch nume e Erliechterig; Discord erkennt de Name vom Prozäss, nid d Spiel-Dateie.
+
+Spiel, wo ire Discord-Ytrag na kei Uusfüerigsdateie händ, sind standardmässig versteckt (si chönd nid erkennt wärde). Schalt *Spiel ohni exe zeige* ii, zum se gseh. D Liste wird aktualisiert, wenn d App se ladet und de Zwüchespeicher älter als e Tag isch, oder wenn du *Datebank aktualisiere* drücksch; nach ere Aktualisierig sind Spiel verfüegbar, wo Discord sitdere e Uusfüerigsdatei geh hät.
+
+### Lab: viel Spiel uf eimahl
+
+Es git en versteckte **Lab**-Tab (tipp zähmal schnell uf *Ystellige*). Du wählsch nur, wie viel Spiel starte sölled; d Spiel sälber gönd i **alphabetischer Reihenfolg**, Batch für Batch: start 100, spöter no 100, und de nächst Batch lauft diräkt nach em letschte Spiel vom vorige. Decoy merkt sich d Position zwüsche de Starts, zeigt wie wiit du bisch (*Bis jetz gmacht: N vo M*) und hät en *Neu afa*-Chnopf. Spiel, wo scho laufed, werded übersprunge, und am Ändi vo de Liste goht's wieder vo vorne los.
+
+Es Spiel, wo nöd startet, wird e begrenzti Aazahl Mal nomal versuecht und denn für d Sitzung parkiert, damit es di normale alphabetische Batch nöd ufhaltet; Nomalversüech bruuched nur en begrenzte Aadeil von eme Batch. *Neu afa* leert d Position, d Warteschlange für Nomalversüech und di parkierte Spiel. Stop All — im Lab, uf de Site *Lauft* oder us em Infobereich — bricht en Batch ab, wo no am Starte isch, und en neue Batch wartet, bis dass der Stop fertig isch. Lueg *Bekannti Iischränkige* une für d Grenze, wo Discord schützed.
 
 ### Befehlszyle
 
@@ -94,74 +103,105 @@ Spili, wo im Discord-Iitrag no kei usfüehrbari Dateie hend, sind standardmässi
 decoy.exe --launch "<executable path from the Discord list>" [minutes]
 ```
 
-Startet direkt en Decoy, zum Bispil `decoy.exe --launch "robloxplayerbeta.exe" 15`.
+Startet sofort en Platzhalter, zum Byschpil `decoy.exe --launch "robloxplayerbeta.exe"` (16 Minute) oder `decoy.exe --launch "robloxplayerbeta.exe" 30`. `minutes` isch optional: Standard isch **16**, und de erlaubt Bereich isch **1–240**. Wenn Decoy scho lauft, wird de Befehl dere Instanz übergeh, drum startet kei zweiti Kopie und keis Tray-Symbol; die laufendi Instanz startet de Platzhalter.
 
 ## Us em Quellcode baue
 
-Vorussetzige: [Node.js](https://nodejs.org) 20+, di stabildi [Rust](https://rustup.rs)-Toolchain (MSVC-Zielplattform) mit de Visual Studio C++-Buildtools und d WebView2-Runtime.
+Vorussetzige: [Node.js](https://nodejs.org) `^20.19.0 || >=22.12.0` (de Bereich i `package.json`), di stabil [Rust](https://rustup.rs)-Toolchain (MSVC-Ziel) mit de Visual Studio C++-Build-Tools und d WebView2-Runtime.
 
 ```bash
 git clone https://github.com/leon03131/Decoy.git
 cd Decoy
 npm install
 
-npm run tauri dev      # im Entwickligsmodus mit Hot Reload usfüehre
-npm run tauri build    # Installer under src-tauri/target/release/bundle/nsis erstelle
+npm run tauri dev      # im Entwickligsmodus mit Hot Reload laufe lah
+npm run build:local    # lokale NSIS-Installer ohni Updater-Artefakt baue -> src-tauri/target/release/bundle/nsis
 ```
 
-Nützlichi Prüefige:
+`npm run build:local` schaltet nur d Erschtellig vo Updater-Artefakt (de `.sig`-Update-Signature) uus. De iibaut Updater bliibt aktiv und vertrouet em offizielle öffentliche Schlüssel, drum cha e offizielli Version e lokal bauti Kopie ersetze. Zum dis eigene Build bhalte, schalt *Automatischi Updates* uus und bruuch *Jetz prüefe*, *Abelade* oder *Neustarte und aktualisiere* nid für e offizielli Version.
+
+`npm run tauri build` erstellt zusätzlich di signierte Update-Dateie für Releases und bruucht drum de Signaturschlüssel vom Maintainer (lueg [docs/RELEASING.md](../RELEASING.md)).
+
+Nützlichi Prüefige (die wichtigste, wo d CI lauft):
 
 ```bash
-npm run check-locales  # alli Übersetzigsdateie gäge ru.json validiere
-npx tsc --noEmit       # Frontend Typ-Check
+npm run check-locales              # Sprochdateie gege ru.json prüefe; fählendi Schlüssel sind Warnige
+npm run check-locales -- --strict  # au bi fählende Übersetzige fähle
+npm run check-readmes              # README-Sprochleiste, Link und Bilder prüefe
+npm run build                      # Typprüefig und Frontend bündle
+cargo fmt --manifest-path src-tauri/Cargo.toml -- --check
+cargo clippy --manifest-path src-tauri/Cargo.toml -- -D warnings
 cargo check --manifest-path src-tauri/Cargo.toml
+# de decoy-stub isch kei Cargo-Ziel, drum decked fmt/clippy/check obe ihn nöd ab
+rustfmt --edition 2021 --check src-tauri/stub/stub.rs
+rustc --edition 2021 -D warnings --emit=metadata -o "$TEMP/decoy-stub-check.rmeta" src-tauri/stub/stub.rs
 ```
 
-Hiiwiis: D Decoy-exe wird dur `src-tauri/build.rs` mit regulärem `rustc` us `src-tauri/stub/stub.rs` kompiliert und dänn i d App iibettet. Wenn s Frontend im normale Browser lauft (`npm run dev`), chunnt es chlyses Mock-Backend (`src/mock.ts`) zum Iisatz, was für d Arbet a de Benutzeroberflächi praktisch isch.
+Es git kei separat Unit- oder UI-Testsuite; die Prüefige plus en manuelle Lauf vo de App sind das, wo e Änderig prüeft. Di diräkte `rustfmt`- und `rustc`-Befähl sind nur nötig, wenn du de Stub änderisch; si schriibed e temporäri `.rmeta` usserhalb vom Repository.
+
+Hinwiis: d Platzhalter-exe wird vo `src-tauri/build.rs` mit plainem `rustc` us `src-tauri/stub/stub.rs` kompiliert und denn i d App iibettet. Wenn s Frontend i eme normale Browser lauft (`npm run dev`), wird e chliises Mock-Backend (`src/mock.ts`) bruucht, was für d Abeit an de Oberfläch praktisch isch. Er schickt de gliiche Stopp-Lebenszyklus wie s echt Backend, au für Stop All und di simuliert Installation: `run-stopping` (eidütigi Stopp-ID, wiederholte Heartbeat) → `run-stopped` nur für würkli beendeti Läuf (pro Schlüssel, oder `*` nur wenn alles gstoppt isch) → `run-stop-settled` mit de gliiche ID als Abschluss vo de Stopp-Sperre, au wenn e paar Prozäss nöd hend chöne gstoppt wärde. S Lab git syni Stopp-Sperre bi `run-stop-settled` frei, nöd bi `run-stopped`.
 
 ## Übersetzige
 
-D UI-Texte liged in [`src/locales`](../../src/locales), jewiils ei JSON-Datei pro Sprach (`en.json`, `ru.json`, ...).
-Zum e Sprach dezuezfüege brucht s nume e neui Datei – gar kei Änderige am Code. Lueg [docs/TRANSLATING.md](../TRANSLATING.md) für s
-Dateiformat, en fertige Prompt für maschinelli Übersetzige und s Validierigsskript. Übersetzige vo däre README ghöred nach
-`docs/i18n/README.<code>.md`.
+D UI-Text stönd i [`src/locales`](../../src/locales), ei JSON-Datei pro Sproch (`en.json`, `ru.json`, ...). E Sproch zuezfüege heisst e Datei zuezfüege; kei Codeänderige. Übersetzige vo dere README stönd i `docs/i18n`, und d Sprochleiste ganz obe i jeder README wird mit `npm run readme-langs` erstellt.
+
+Häsch en Fähler i dinere Sproch gfunde? En Pull Request, wo es paar Zyle korrigiert, isch de nützlichscht Bytrag. Lueg [docs/TRANSLATING.md](../TRANSLATING.md) für s Dateiformat, fertigi Prompts für maschinelli Übersetzig und d Validierigsskript.
+
+De Installer sälber isch uf Änglisch und Russisch verfüegbar; d App isch i allne Sproche. Schrifte, wo Windows kei Systemfont drfür hät (sehr selte), falled uf Windows eigeti Font-Ersetzig zrugg.
 
 ## Projektstruktur
 
 ```
-src/                    React + TypeScript Frontend
-  components/           Bibliothek, Detailbereich, Istellige, ...
-  locales/              Übersetzigsdateie (ei JSON pro Sprach)
-  i18n-core.ts          Lade und Suechi vo de Sprache
-  store.ts              Aawändigs-Zuestand (zustand)
-src-tauri/              Rust Backend (Tauri 2)
-  src/lib.rs            Spili-Datebank, Decoy-Prozäss, Tray
+src/                    React + TypeScript-Frontend
+  components/           Bibliothek, Spieldetail, lauft, Ystellige, Lab, gmeinsami UI
+  locales/              Übersetzigsdateie (ei JSON pro Sproch)
+  api.ts                typisierti Ufrüef ans Rust-Backend
+  i18n-core.ts          langsams Sprochlade und Textsuche
+  store.ts              App-Zuestand (zustand)
+  mock.ts               Mock-Backend für d Abeit an de UI im Browser
+src-tauri/              Rust-Backend (Tauri 2)
+  src/lib.rs            Spielkatalog, Läbenszyklus vo de Platzhalter, Tray, smarte Timer, CLI
+  src/update.rs         signierti Updates, tragbar Update-Helfer und Wiederherstellug
   stub/stub.rs          s Platzhalter-Programm, wo iibettet wird
-scripts/                Hilfsskripts (Locale-Validierig)
-docs/                   Aaleitig zum Übersetze, Screenshots
+  build.rs              kompiliert de Stub mit plainem rustc
+  windows/              NSIS-Artwork und Installer-Hooks
+scripts/                Helfer für Release, Version, Sproche und README
+docs/                   Übersetzigs-/Release-Leitfäde, Screenshots, übersetzti README
 ```
 
 ## Dateschutz
 
-- Decoy brucht s Netzwärch nume, zum di öffentlich Erkännigslischte vo Discord abezlade (bim erste Start, danach höchschtens eimol am Tag oder wenn mer manuell aktualisiert) und zum Aazeige vo Spil-Icons und Artworks über s öffentlich CDN vo Discord.
-- Es liist, spycheret oder sendet din Discord-Token oder Chontodate nöd und redt nöd mit em Discord-Client.
-- Istellige (Favorite, Sprach, Laufziite) wärded lokal im WebView-Spycher vo de App gspycheret; de Cache vo de Spili-Lischte und temporäri Decoy-Dateie liged in `%LOCALAPPDATA%\app.decoy.desktop`.
-- Keini Analyse, keini Absturzbricht, keini Benutzerchontene.
+- Decoy bruucht s Netz nur zum d öffentlich Erkännigsliste vo Discord abelade (bim erschte Start und spöter, wenn d App d Liste ladet und d Kopie im Zwüchespeicher älter als e Tag isch, oder wenn du *Datebank aktualisiere* drücksch), zum Spiel-Symbole und Artwork vom öffentliche CDN vo Discord zeige, und zum nach Updates i de GitHub-Releases vo däm Repository z sueche (bim Start und alli 6 Stunde, wenn *Automatischi Updates* aa isch, oder wenn du *Jetz prüefe* drücksch; Update-Dateie werded vor de Installation gege d Signatur prüeft).
+- Es rüehrt dis Discord-Token oder Konto nie aa. De smarte Timer liest ei lokali Datei, s eigen Log vo Discord (`%APPDATA%\discord\logs\renderer_js.log`, au d PTB/Canary-Variante), nur zum d Zyle gseh, wo säged, welles Spiel Discord zeigt. Nüüt us dere Datei wird gspeicheret oder verschickt. Schalt *Smarte Timer* i de Ystellige uus, und Decoy macht se nie uf.
+- Fähler werded i nes lokals `decoy.log` im Date-Ordner vo de App gschribe (`%LOCALAPPDATA%\app.decoy.desktop` für e installierti Kopie, `data` näbem `decoy.exe` für e tragbar). Wenn's über öppe 512 KB wachst, wird di alti Datei zu `decoy.log.old` umbenannt und e neui fangt aa. S Log enthaaltet nur Decoy sini eigene zytgstempelte Fählermäldige — nie de Inhalt vom Discord-Renderer-Log — und wird nie ufeglade.
+- Ystellige (Favoriten, Sproch, Dure) werded lokal im WebView-Spycher vo de App gspeicheret; de Spilliste-Zwüchespeicher, temporäri Platzhalter-Dateie und `decoy.log` ligged i `%LOCALAPPDATA%\app.decoy.desktop` (oder `data` näbem tragbare exe).
+- Kei Analytik, kei Crash-Bricht, kei Konto.
 
 ## Bekannti Iischränkige
 
-- Discord cha jedereziit ändere, wie d Erkännig funktioniert. Falls en Decoy nümme erkännt wird, mach bitte es Issue uf.
-- E paar Aktivitäte bruched meh als nume en laufende Prozäss (zum Bispil de Ufenthalt inere bestimmte Spilerfahrig uf ere Spilplattform). Decoy imitiert nume de Prozäss.
-- Iiträg ohni usfüehrbari Dateie i de Discord-Lischte chönd nöd erkännt werde.
-- Sicherheitssoftware stueft glägentlich chlyni, unsignierti Programm, wo unbeschäftigt im Spycher liged, als verdächtig ii. De Decoy isch Open Source und wird us `src-tauri/stub/stub.rs` baut; du chasch en sälber kompiliere.
+- Discord cha jederzyt ändere, wie d Erkännig funktioniert. Wenn en Platzhalter nüm erkennt wird, mach en Issue uf.
+- De smarte Timer hangt devo ab, was Discord i sis Log schriibt, und Discord loggt nur s Spiel, wo's grad zeigt. Wenn's en Platzhalter nid innerhalb vo 90 Sekunde cha bestätige, startet Decoy de Countdown trotzdem; ohni Log startet er sofort. D Batch im Lab bruuched ihn nid.
+- **Viel Platzhalter uf eimahl chönd Discord sälber schade.** Discord verfolgt und mäldet jedes Spiel, wo's erkennt, drum choschtet jede Platzhalter au Discord Abeit. Eimahl händ 5.000 zäme gstarteti Platzhalter de Renderer vo Discord über 10 GB RAM tribe und i ne Crash-Loop alli 30 Sekunde, wo erst nach em Zruggsetze vo sine lokale Date wäggangen isch. Drum startet s versteckt Lab d Platzhalter langsam, erlaubt standardmässig höchstens 1.000, zeigt de Spicherbruuch vo Discord live und stoppt alli Platzhalter, wenn dä Spicher springt. Es isch es Sicherheitsnetz, kei Garantie; höcheri Zahle freizschalte isch uf eigeni Gfohr. Windows sälber chönt nach es paar tusig verweigere, na meh Fenster z erstelle.
+- **Tragbari Updates bruuched Schriibzuegriff** uf de Ordner, wo `decoy.exe` drin isch. De Helfer ersetzt d Uusfüerigsdatei, nachdem Decoy beendet isch, und versuecht bi re temporäre Sperre bis zu eire Minute lang nomal, aber Antivirus-Software cha s Ersetze trotzdem blockiere. En Fehler wird in eme Meldigs-Chaschte aazeigt; di vorig exe wird als einzigi `decoy.exe.old` Rollback-Kopie bhalted, und de Helfer versuecht, si neu z starte.
+- Es paar Aktivitäte bruuched meh als en laufende Prozäss (zum Byschpil i re bestimmte Erfahrig von ere Spielplattform z sii). Decoy immitiert nur de Prozäss.
+- Yträg ohni Uusfüerigsdateie i de Liste vo Discord chönd nid erkennt wärde.
+- Sicherheitssoftware markiert mängisch chliini unsignierti Uusfüerigsdateie, wo untätig im Spicher sitzet. De Platzhalter isch Open Source und us `src-tauri/stub/stub.rs` baut; du chasch ihn sälber kompiliere.
+
+### Wenn Discord eimahl hanged (riesige Spicherbruuch, ständigi Absturz)
+
+Das hät's nach em 5.000-Platzhalter-Vorfall repariert, und es isch rückgängig z mache, will nüüt glöscht wird:
+
+1. Stopp alli Platzhalter i Decoy (oder schlüss es) und beend Discord ganz, au us em System-Tray.
+2. I `%APPDATA%\discord` benenn d Ordner `Local Storage` (und, wenn das nid langet, `module_data`, `Session Storage` und `Cache`) in öppis wie `Local Storage.bak` um.
+3. Start Discord neu. Vilicht muesch dich neu aamälde. Verschieb d `.bak`-Ordner nid zrugg; du chasch se lösche, wenn Discord stabil isch.
 
 ## Mitmache
 
-Fählerbricht, Ideee und Übersetzige sind härzlich willcho. Bitte lis zersch [CONTRIBUTING.md](../../CONTRIBUTING.md).
+Fählermäldige, Idee und Übersetzige sind willkomme. Lies zerscht [CONTRIBUTING.md](../../CONTRIBUTING.md).
 
 ## Haftigsuusschluss
 
-Decoy wird „wie besehen“ für persönlichi, Bildigs- und Testzweck zur Verfüegig gstellt. S Vortüsche vomene laufende Spil cha gäge d Nutzigsbedingige vo Discord oder em jewiilige Spiliherusgäber verstosse und Massnahme gäge dis Chonto zur Folg ha. Du bisch ganz ällei defür verantwortlich, wie du s bruchsch. „Discord“ und alli Spilinäme und -logos sind Markezeiche vo ihrne jewiilige Eigentümer und wärded da nume brucht, zum di beträffendi Software z bezeichne.
+Decoy wird "wie's isch" für persönlichi, Bildigs- und Testzwäck bereitgstellt. S Imitiere von eme laufende Spiel cha gege d Nutzigsbestimmige vo Discord oder vom Herusgeber vom Spiel verstosse und cha zu Massnahme gege dis Konto füehre. Du allei bisch verantwortlich drfür, wie du's bruuchsch. "Discord" und alli Spielnäme und -logos sind Marke vo ihre jeweilige Eigetümer und werded hier nur bruucht, zum d Software z identifiziere, uf wo se sich bezüged.
 
 ## Lizänz
 

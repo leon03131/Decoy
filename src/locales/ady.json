@@ -120,6 +120,7 @@
   "toast.refreshGained": "Джэгу {n}-м exe къафэхъугъ: {names}",
   "toast.refreshAdded": "Базэр кӏэкегъэцӏыкӏыгъ: +джэгу кӏэ {n}",
   "toast.refreshUpToDate": "Базэр джыри актуалнэ",
+  "toast.langError": "Бзэр {lang} къэгъэзэгъэн хъущтэп.",
   "nav.lab": "Лабораторие",
   "lab.title": "Лабораторие",
   "lab.subtitle": "Шъэф вкладк: зэгорэм заглушкэ бэ зэдигъэӏорышӏэ.",

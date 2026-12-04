@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} spellekes en een exe gekreegn: {names}",
   "toast.refreshAdded": "Database bygewerkt: +{n} nieuwe spellekes",
   "toast.refreshUpToDate": "De database is ol helegans bygewerkt",
+  "toast.langError": "Kost de toale nie verandern noa {lang}.",
   "nav.lab": "Lab",
   "lab.title": "Lab",
   "lab.subtitle": "E geheim tabblad: start vele decoys inêens.",

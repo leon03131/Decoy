@@ -11,82 +11,91 @@
 
 <div align="center">
 
-<img src="../../app-icon.png" width="96" alt="Akara ngosi Decoy" />
+<img src="../../app-icon.png" width="96" alt="Akara Decoy" />
 
 # Decoy
 
-**Usoro nọchiri anya dị obere nke na-eme ka Discord chee na egwuregwu na-agba ọsọ.**
+**Obere usoro nnọchi anya na-eme ka Discord chee na egwuregwu na-agba.**
 
 ![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-7c6cf6)
-![Built with](https://img.shields.io/badge/built%20with-Tauri%202%20%2B%20Rust-7c6cf6)
-![License](https://img.shields.io/badge/license-MIT-7c6cf6)
-
-<img src="../screenshots/library.jpg" width="860" alt="Ọ́bá akwụkwọ Decoy nwere egwuregwu na nka na-adịbeghị anya" />
+![E ji](https://img.shields.io/badge/built%20with-Tauri%202%20%2B%20Rust-7c6cf6)
+![Ikikere](https://img.shields.io/badge/license-MIT-7c6cf6)
 
 </div>
 
-Decoy na-edobe usoro nọchiri anya nwere windo ma ghara imerụ ahụ na-agba ọsọ n'okpuru aha executable nke egwuregwu, nke mere na nchọpụta egwuregwu nke Discord ga-akọ na ị na-egwu egwuregwu ahụ. Ị gaghị arụnye ma ọ bụ malite egwuregwu n'ezie ma ọlị, yabụ na ọ dịghị ihe buru ibu na-anọdụ na diski gị.
+Decoy na-edebe otu usoro nnọchi anya na-enweghị mmerụ, nke nwere windo, n'okpuru aha faịlụ mmezu nke egwuregwu, ka nchọpụta egwuregwu Discord wee kọọ na ị na-egwu egwuregwu ahụ. Ị dịghị mkpa ịwụnye ma ọ bụ malite ezigbo egwuregwu ahụ, yabụ ọ dịghị nnukwu ihe na-anọ na diski gị.
 
-Ọ maara maka **egwuregwu ọ bụla Discord nwere ike ịchọpụta** (ihe dị ka ntinye 25,000) n'ihi na ọ na-agụ ndepụta nchọpụta ọha nke Discord n'onwe ya ma na-eme ka ọ dị ọhụrụ n'onwe ya.
+Ọ maara **egwuregwu ọ bụla Discord nwere ike ịchọpụta** n'ihi na ọ na-agụ ndepụta nchọpụta ọha nke Discord n'onwe ya ma na-edebe ya ọhụrụ n'onwe ya. N'oge edere nke a, ọ bụ ihe dịka egwuregwu 10,000 nwere faịlụ mmezu Windows ama ama; ọnụọgụ ahụ na-agbanwe na ndepụta Discord.
 
 > [!WARNING]
-> Ime ka à ga-asị na egwuregwu na-agba ọsọ nwere ike megidere Usoro Ọrụ nke Discord ma ị na-eji Decoy **n'ihe ize ndụ nke gị**.
-> Ọrụ a enweghị njikọ, nkwado ma ọ bụ mmekọrịta ọ bụla na Discord Inc. Hụ [Nkwupụta Mwepụ Ọrụ](#nkwupụta-mwepụ-ọrụ).
+> Ime ka e chee na egwuregwu na-agba nwere ike imegide Usoro Ọrụ Discord na ị na-eji Decoy **n'ihe ize ndụ gị**.
+> Ọrụ a ejikọghị na Discord Inc., akwadoghị ya ma ọ bụ jikọọ ya. Lee [Nkwupụta Mwepụ Ọrụ](#nkwupụta-mwepụ-ọrụ).
 
 ## Atụmatụ
 
-- **Ihe niile Discord nwere ike ịchọpụta.** A na-ebudata ndepụta egwuregwu site na endpoint nchọpụta ọha nke Discord, echekwara ya na kọmputa gị ma na-eme ya ka ọ dị ọhụrụ kwa ụbọchị. Egwuregwu ọhụrụ na executables agbakwunyere ọhụrụ na-apụta n'onwe ha.
-- **Ọchụchọ na-anọgide na-arụ ọrụ.** Ọchụchọ ozugbo site na aha egwuregwu ma ọ bụ executable gafee puku kwuru puku egwuregwu, nlele grid ma ọ bụ ndepụta kọmpat, ndị kacha amasị na ahịrị "Nke na-adịbeghị anya".
-- **Otu pịa.** Họrọ egwuregwu, họrọ executable (ọ bụrụ na ha dị ọtụtụ), họrọ ogologo oge a ga-edobe ya wee pịa bido. Mgbanaka ngụkọta oge na ọkwa ga-agwa gị mgbe oge ruru.
-- **Ọ dịghị ihe ọ na-ahapụ n'azụ.** Decoy na-adị naanị mgbe ọ na-agba ọsọ: a na-emepụta obere exe ahụ na mmalite ma na-ehichapụ ya mgbe a kwụsịrị ya. A na-akwụsị ihe niile mgbe ị kwụsịrị, a na-ekpochapụkwa ihe fọdụrụ na mberede na mmalite na-esote.
-- **Dị jụụ.** Na-ebi na tray usoro, ọ dịghị windo ma ọ bụ bọtịnụ taskbar maka decoy n'onwe ha.
-- **Ntụgharị asụsụ mepere emepe.** Interface ahụ na-adabere na faịlụ JSON dị mfe, yabụ ịgbakwunye asụsụ bụ naanị otu faịlụ. Bekee na Russian so na ya.
-- **Nkeonwe.** Enweghị akaụntụ, enweghị token Discord, enweghị telemetry. Hụ [Nzuzo](#nzuzo).
+- **Ihe niile Discord nwere ike ịchọpụta.** A na-ebudata ndepụta egwuregwu site na njedebe nchọpụta ọha Discord ma chekwaa ya na kọmputa. A na-enyocha nchekwa ahụ mgbe ngwa ahụ na-ebudata ya: ọ bụrụ na ọ karịrị otu ụbọchị, a na-ebudata ya ọzọ, ma ị nwere ike pịa *Melite nchekwa data* oge ọ bụla. Egwuregwu na faịlụ mmezu ọhụrụ na-apụta mgbe mmegharị ahụ gasịrị; ọ dịghị elekere kwa ụbọchị na ndabere mgbe ngwa ahụ mepere.
+- **Nchọpụta na-eso ya.** Nchọpụta ozugbo site n'aha egwuregwu ma ọ bụ faịlụ mmezu n'etiti puku kwuru puku egwuregwu, nhụta grid ma ọ bụ ndepụta dị mkpirikpi, ọkacha mmasị na ahịrị "Nso nso a".
+- **Ọ na-achọta egwuregwu gị.** Ọ bụrụ na ezigbo nnomi dị na ọba akwụkwọ a na-ahụkarị (Steam, Epic, Xbox ma ọ bụ folda Program Files), panel nkọwa na-achọta folda ahụ ma nye *Mepee folda egwuregwu*. Nke a bụ naanị mma: onye nnọchi anya adịghị mkpa faịlụ egwuregwu ahụ.
+- **Otu ọpịpị.** Họrọ egwuregwu, họrọ faịlụ mmezu (ọ bụrụ na e nwere ọtụtụ), họrọ oge — ọnụọgụ nkeji zuru ezu site na 1 ruo 240, 16 bụ ndabere — ma pịa mmalite. Mgbanaka agụta azụ na ọkwa na-agwa gị mgbe oge gwụrụ.
+- **Elekere nwere uche.** Discord na-achọpụta egwuregwu ọhụrụ n'ihe dịka sekọnd 15, mana ọ nwere ike were ruo otu nkeji. Mgbe ndekọ mpaghara Discord dị, agụta azụ na-amalite mgbe ndekọ ahụ gosiri onye nnọchi anya; ọ bụrụ na Discord akwadoghị ya n'ime sekọnd 90, agụta azụ na-amalite n'agbanyeghị. Na-enweghị ndekọ Discord, ọ na-amalite ozugbo. Oge ndabere bụ nkeji 16: 15 maka ọrụ "gwu egwuregwu nkeji 15" gbakwunyere otu nkeji ohere.
+- **Ọ naghị ahapụ ihe ọ bụla ma ọ dịghị echekwa.** Onye nnọchi anya dị naanị mgbe ọ na-agba: a na-emepụta obere exe na mmalite ma hichapụ ya na nkwụsị. Ndị nnọchi anya enweghị ike ịdị ndụ karịa Decoy: ha na-apụ n'onwe ha mgbe ọ mechiri, daa ma ọ bụ gbuo ya site na Task Manager, na a na-ehicha ihe fọdụrụ na mmalite ọzọ.
+- **Ọ na-emelite onwe ya n'enweghị nsogbu.** A na-achọta ụdị ọhụrụ na GitHub, budata na ndabere ma wụnye mgbe ị kwadoro. A na-enyocha mmelite ọ bụla megide mbinye aka dijital tupu. Ndị nnomi nwere ike ibugharị na-akwadebe ma nyochaa `decoy.exe` ọhụrụ, na-edebe exe gara aga dị ka otu nnomi nlọghachi `decoy.exe.old`, ma na-ahapụ onye enyemaka dochie faịlụ mmezu ozugbo Decoy pụrụ, na-agbalịgharị mkpọchi faịlụ nwa oge ruo otu nkeji. Ọ bụrụ na nnọchi ahụ daa, onye enyemaka na-egosi njehie ahụ ma na-agbalị ịmaliteghachi exe gara aga; ndị nnomi awụnyere na-agba onye nrụnye binyere aka.
+- **Dị jụụ.** Ọ na-ebi na tray sistemụ, enweghị windo ma ọ bụ bọtịnụ taskbar maka ndị nnọchi anya n'onwe ha.
+- **Ọ na-asụ asụsụ 178.** A sụgharịrị interface na README a n'asụsụ 170+, gụnyere asụsụ aka nri gaa n'aka ekpe. Ihe fọrọ nke nta ka ọ bụrụ ihe niile bụ ntụgharị igwe, yabụ a na-anabata mmezigharị nke ọma. Ịtinye asụsụ bụ otu faịlụ JSON, ngwa ahụ na-ebudata naanị asụsụ ị họrọ.
+- **Nkeonwe.** Enweghị akaụntụ, enweghị token Discord, enweghị telemetry. Obere ndekọ njehie mpaghara anaghị apụ na PC gị. Lee [Nzuzo](#nzuzo).
 
 ## Nseta Ihuenyo
 
 <table>
   <tr>
-    <td width="50%"><img src="../screenshots/search.jpg" alt="Ọchụchọ ozugbo gafee egwuregwu ọ bụla" /><br /><sub><b>Ọchụchọ ozugbo</b> gafee egwuregwu ọ bụla Discord nwere ike ịchọpụta</sub></td>
-    <td width="50%"><img src="../screenshots/running.jpg" alt="Decoy na-agba ọsọ nwere mgbanaka ngụkọta oge" /><br /><sub><b>Otu pịa.</b> Ngụkọta oge na-egosi ogologo oge fọdụrụ maka decoy</sub></td>
+    <td width="50%"><img src="../screenshots/library.jpg" alt="Ọba akwụkwọ Decoy nwere egwuregwu ọhụrụ na eserese" /><br /><sub><b>Ọba akwụkwọ</b> nwere eserese, ọkacha mmasị na ahịrị Nso nso a</sub></td>
+    <td width="50%"><img src="../screenshots/search.jpg" alt="Nchọpụta ozugbo n'egwuregwu niile" /><br /><sub><b>Nchọpụta ozugbo</b> n'egwuregwu ọ bụla Discord nwere ike ịchọpụta</sub></td>
   </tr>
   <tr>
-    <td width="50%"><img src="../screenshots/favorites.jpg" alt="Ndị kacha amasị" /><br /><sub><b>Ndị kacha amasị</b> maka egwuregwu ị na-ejikarị</sub></td>
-    <td width="50%"><img src="../screenshots/settings.jpg" alt="Ntọala nwere onye na-ahọrọ asụsụ" /><br /><sub><b>Ntọala</b> nwere onye na-ahọrọ asụsụ na oge ndabara</sub></td>
+    <td width="50%"><img src="../screenshots/running.jpg" alt="Onye nnọchi anya na-agba na mgbanaka agụta azụ" /><br /><sub><b>Otu ọpịpị.</b> Agụta azụ na-egosi oge fọdụrụ onye nnọchi anya</sub></td>
+    <td width="50%"><img src="../screenshots/favorites.jpg" alt="Ọkacha mmasị" /><br /><sub><b>Ọkacha mmasị</b> maka egwuregwu ị na-ejikarị</sub></td>
   </tr>
 </table>
 
 ## Otu o si arụ ọrụ
 
-1. Discord na-ekpebi na ị na-egwu egwuregwu site n'ileba anya na usoro na-agba na PC gị ma jiri aha executable ha tụnyere ndepụta ọha (`/api/v9/applications/detectable`).
-2. Decoy na-ebudata ndepụta ahụ, ma maka egwuregwu ị họọrọ, na-edegharị obere mmemme nọchiri anya (ihe dị ka 120 KB, nke edere na Rust ma tinye n'ime Decoy) na folda nwa oge site na iji aha executable sitere na ndepụta ahụ, dịka ọmụmaatụ `.../cod26-cod.exe`.
-3. Ihe nọchiri anya anaghị eme ihe ọ bụla ma e wezụga inwe otu windo ọkwa dị elu, nke a dọbara n'ebe dị anya na mpụga ihuenyo ka ị ghara ịhụ ya ma ọlị. Discord na-amata naanị usoro nwere windo, nke mere na a na-eleghara usoro na-enweghị windo ma ọlị anya.
-4. N'ime ihe dị ka sekọnd 15 Discord na-egosi egwuregwu ahụ dị ka ọrụ gị ugbu a.
-5. Mgbe ngụkọta oge gafere ma ọ bụ mgbe ị pịrị kwụsị, Decoy na-akwụsị usoro ahụ ma hichapụ faịlụ ahụ. Ihe Windows job object na-ahụ na decoy na-akwụsịkọta ọnụ na Decoy, ọbụlagodi ma ọ daa na mberede.
+1. Discord na-ekpebi na ị na-egwu egwuregwu site n'ile usoro ndị na-agba na PC gị na ịtụle aha faịlụ mmezu ha na ndepụta ọha (`/api/v9/applications/detectable`).
+2. Decoy na-ebudata ndepụta ahụ ma, maka egwuregwu ị họrọ, na-ede otu ugboro obere mmemme nnọchi anya (ihe dịka 120 KB, edere na Rust ma tinye ya na Decoy) n'ime folda nwa oge. Onye nnọchi anya ọ bụla bụ njikọ siri ike na nnomi ahụ n'okpuru aha faịlụ mmezu sitere na ndepụta, dịka `.../cod26-cod.exe`. Sistemụ faịlụ na-enweghị ike ịmepụta njikọ siri ike — ma ọ bụ ruru oke — na-enweta nnomi nkịtị, yabụ nke a bụ ichekwa ohere, ọ bụghị ihe achọrọ.
+3. Mmemme nnọchi anya ahụ anaghị eme ihe ọ bụla karịa inwe otu windo nke elu, nke a dọbara n'ebe dị anya n'èzí ihuenyo ka ị ghara ịhụ ya. Decoy kpachara anya na-eji obere usoro nwere windo maka nchọpụta.
+4. Discord na-egosi egwuregwu ahụ dị ka ọrụ gị ugbu a n'ihe dịka sekọnd 15, n'agbanyeghị na ọ nwere ike were otu nkeji. Na *elekere nwere uche* gbanyere na ndekọ Discord dị, Decoy na-ahụ oge ahụ na ndekọ mpaghara Discord ma malite agụta azụ mgbe ahụ. Ọ na-alaghachi na mmalite mgbe sekọnd 90 gachara, ma na-amalite ozugbo mgbe enweghị ndekọ.
+5. Mgbe elekere gwụrụ ma ọ bụ ị pịa nkwụsị, Decoy na-akwụsị usoro ahụ ma hichapụ faịlụ ahụ. A na-amalite ndị nnọchi anya na ID nke usoro nne ma ha na-apụ n'onwe ha mgbe usoro ahụ apụọ; ha na-anọkwa na ihe ọrụ Windows, Decoy na-ehicha ihe fọdụrụ na mmalite. Yabụ ọ dịghị onye nnọchi anya nwere ike ịnọ na-agba mgbe Decoy mechiri, n'ihi ọ bụla.
 
 ## Nwụnye
 
-Họrọ otu site na ibe [Mwepụta](../../../../releases):
+Họrọ otu na ibe [Releases](../../../../releases):
 
 | Nbudata | Maka |
 |---|---|
-| `Decoy_x.y.z_x64-setup.exe` | **Onye nrụnye.** Maka onye ọrụ ọ bụla, enweghị ikike onye nchịkwa achọrọ, na-agbakwunye ntinye nchịkọta nhọrọ Mmalite na onye na-ewepụ ngwa. |
-| `Decoy_x.y.z_x64-portable.zip` | **Portable.** Wepụ na zip ebe ọ bụla ma mee `decoy.exe`. Data niile na-anọ na folda `data` dị n'akụkụ ya, ọ dịghị ihe a na-ede na profaịlụ onye ọrụ gị. Hichapụ folda ahụ iji wepụ ya. |
+| `Decoy_x.y.z_x64-setup.exe` | **Onye nrụnye.** Maka onye ọrụ ọ bụla, achọghị ikike admin, na-agbakwunye ntinye menu Mbido na onye mwepu. |
+| `Decoy_x.y.z_x64-portable.zip` | **Ebuwe.** Wepụ ya ebe ọ bụla ma gbaa `decoy.exe`. Data niile na-anọ na folda `data` n'akụkụ ya, ọ dịghị ihe edere na profaịlụ onye ọrụ gị. Hichapụ folda ahụ iwepu ya. |
 
-Nyochaa nbudata site na iji `SHA256SUMS.txt` (`Get-FileHash <file>` na PowerShell).
+Nyochaa nbudata na `SHA256SUMS.txt` (`Get-FileHash <file>` na PowerShell).
 
-Windows SmartScreen nwere ike ịdọ aka ná ntị banyere onye bipụtara nke a na-amaghị n'ihi na emebeghị nbinye aka na koodu owuwu ndị a; họrọ *More info → Run anyway* ma ọ bụrụ na ị tụkwasịrị owuwu ahụ obi.
+Windows SmartScreen nwere ike ịdọ aka ná ntị banyere onye mbipụta amaghị ama n'ihi na abịanyereghị aka na builds; họrọ *Ozi ndị ọzọ → Gbaa n'agbanyeghị* ma ọ bụrụ na ị tụkwasịrị build ahụ obi.
 
-Ihe achọrọ: Windows 10 ma ọ bụ 11 (64-bit) nwere oge ọgba ọsọ WebView2 (etinyeelarị na Windows 11 na mmelite Windows 10 na-adịbeghị anya).
+Ihe achọrọ: Windows 10 ma ọ bụ 11 (64-bit) na WebView2 runtime (dịlarị na Windows 11 na mmelite Windows 10 ndị ọhụrụ).
 
 ## Ojiji
 
-1. Mepee **Ọ́bá akwụkwọ** ma chọọ egwuregwu, ma ọ bụ pịa `Ctrl` + `K` site n'ebe ọ bụla.
-2. Pịa egwuregwu. Na panel dị n'aka nri họrọ usoro na nkeji ole a ga-edobe ya (ọrụ Discord na-achọkarị 15).
-3. Pịa **Malite decoy**. Discord ga-egosi egwuregwu ahụ mgbe sekọnd ole na ole gachara.
-4. Lelee ya n'okpuru **Na-agba ọsọ**, kwụsị otu ma ọ bụ ha niile n'oge ọ bụla, ma ọ bụ hapụ naanị Decoy na tray.
+1. Mepee **Ọba akwụkwọ** ma chọọ egwuregwu, ma ọ bụ pịa `Ctrl` + `K` ebe ọ bụla.
+2. Pịa egwuregwu. Na panel aka nri họrọ usoro na nkeji ole ị ga-ejide ya. Ọnụọgụ zuru ezu ọ bụla site na **1 ruo 240** na-arụ ọrụ; ndabere bụ **16**, ọ bụghị 15: ọrụ na-achọ nkeji 15 egwuregwu, mana Discord chọrọ ruo otu nkeji ịchọpụta egwuregwu ọhụrụ, yabụ kpọmkwem 15 ezughị.
+3. Pịa **Malite onye nnọchi anya**. Discord na-egosi egwuregwu ahụ n'ihe dịka sekọnd 15. Mgbe ndekọ Discord dị, mgbanaka na-atụgharị ka Decoy na-eche Discord kwado onye nnọchi anya, wee gụta azụ; na-enweghị ndekọ, agụta azụ na-amalite ozugbo. Ọ bụrụ na enweghị nkwenye n'ime sekọnd 90, agụta azụ na-amalite n'agbanyeghị.
+4. Lelee ya n'okpuru **Na-agba**, kwụsị otu ma ọ bụ ha niile oge ọ bụla, ma ọ bụ hapụ Decoy na tray.
 
-Egwuregwu ndị ntinye Discord ha na-enweghị executables ka ezoro na ndabara (enweghị ike ịchọpụta ha). Gbanye *Gosi egwuregwu na-enweghị exe* iji hụ ha; a na-eme ka ndepụta ahụ dị ọhụrụ kwa ụbọchị, yabụ ha na-adị ozugbo Discord gbakwunyere usoro.
+Ọ bụrụ na Decoy achọta nnomi egwuregwu awụnyere na ọba akwụkwọ a na-ahụkarị, panel na-enyekwa **Mepee folda egwuregwu**. Nke ahụ bụ naanị mma; aha usoro ka Discord na-achọpụta, ọ bụghị faịlụ egwuregwu.
+
+Egwuregwu ndị ntinye Discord ha na-enwebeghị faịlụ mmezu zoro ezo na ndabere (enweghị ike ịchọpụta ha). Gbanye *Gosi egwuregwu na-enweghị exe* iji hụ ha. A na-emegharị ndepụta ahụ mgbe ngwa ahụ budatara ya na nchekwa karịrị otu ụbọchị, ma ọ bụ mgbe ị pịara *Melite nchekwa data*; mgbe mmegharị gasịrị, egwuregwu Discord nyere faịlụ mmezu kemgbe ahụ na-adị.
+
+### Lab: ọtụtụ egwuregwu n'otu oge
+
+Enwere taabụ **Lab** zoro ezo (kpatụ *Ntọala* ugboro iri ngwa ngwa). Ị na-ahọrọ naanị egwuregwu ole ị ga-amalite; egwuregwu ndị ahụ na-aga n'**usoro mkpụrụ akwụkwọ**, otu otu: malite 100, mgbe e mesịrị ọzọ 100, otu na-esote na-aga n'ihu ozugbo egwuregwu ikpeazụ nke otu gara aga. Decoy na-echeta ọnọdụ n'etiti mmalite, na-egosi ebe ị ruru (*Emela ruo ugbu a: N n'ime M*) ma nwee bọtịnụ *Malite ọzọ*. A na-ahapụ egwuregwu na-agba, na n'ikpeazụ ndepụta ọ na-amalite ọzọ.
+
+Egwuregwu na-adaghị amalite ka a na-agbalịghachi ya ugboro ole na ole nwere oke, wee debe ya maka nnọkọ a, yabụ na ọ gaghị egbochi ìgwè mkpụrụ akwụkwọ nkịtị; mgbalịgharị na-eji naanị obere akụkụ nke otu ìgwè. *Malite ọzọ* na-ehichapụ ọnọdụ, ahịrị mgbalịgharị na egwuregwu ndị e debepụtara. Kwụsị ha niile — na Lab, na ibe Na-agba ọsọ ma ọ bụ site na tray — na-akagbu otu ìgwè ka na-amalite, otu ọhụrụ na-echekwa ruo mgbe nkwụsị ahụ gwụchara. Lee *Mmachibido a maara* n'okpuru maka oke na-echebe Discord.
 
 ### Ahịrị iwu
 
@@ -94,71 +103,108 @@ Egwuregwu ndị ntinye Discord ha na-enweghị executables ka ezoro na ndabara (
 decoy.exe --launch "<executable path from the Discord list>" [minutes]
 ```
 
-Na-amalite decoy ozugbo, dịka ọmụmaatụ `decoy.exe --launch "robloxplayerbeta.exe" 15`.
+Na-amalite onye nnọchi anya ozugbo, dịka `decoy.exe --launch "robloxplayerbeta.exe"` (nkeji 16) ma ọ bụ `decoy.exe --launch "robloxplayerbeta.exe" 30`. `minutes` bụ nhọrọ: ndabere bụ **16** na oke anabatara bụ **1–240**. Ọ bụrụ na Decoy na-agba, a na-enyefe iwu ahụ na ngwa ahụ, yabụ enweghị nnomi nke abụọ ma ọ bụ akara tray na-amalite; ngwa na-agba na-amalite onye nnọchi anya.
 
 ## Wuo site na koodu mmalite
 
-Ihe ndị dị mkpa: [Node.js](https://nodejs.org) 20+, ngwa ọrụ [Rust](https://rustup.rs) kwụsiri ike (ebumnuche MSVC) nwere ngwaọrụ owuwu Visual Studio C++, yana oge ọgba ọsọ WebView2.
+Ihe achọrọ: [Node.js](https://nodejs.org) `^20.19.0 || >=22.12.0` (oke dị na `package.json`), [Rust](https://rustup.rs) toolchain kwụsiri ike (MSVC target) na ngwaọrụ build Visual Studio C++, na WebView2 runtime.
 
 ```bash
 git clone https://github.com/leon03131/Decoy.git
 cd Decoy
 npm install
 
-npm run tauri dev      # gbaa n'ụdị mmepe nwere nbudata ọkụ
-npm run tauri build    # mepụta onye nrụnye na src-tauri/target/release/bundle/nsis
+npm run tauri dev      # gbaa na ọnọdụ mmepe na nbudata ọhụrụ
+npm run build:local    # wuo onye nrụnye NSIS mpaghara na-enweghị artefact mmelite -> src-tauri/target/release/bundle/nsis
 ```
 
-Nlele bara uru:
+`npm run build:local` na-akwụsị naanị imepụta artefact mmelite (mbinye aka `.sig`). Onye mmelite dị n'ime ngwa ahụ na-anọgide na-arụ ọrụ ma na-atụkwasị igodo ọha gọọmentị obi, yabụ mwepụta gọọmentị nwere ike dochie nnomi e wuru na mpaghara. Iji debe build gị, gbanyụọ *Mmelite akpaka* ma ejikwala *Lelee ugbu a*, *Budata* ma ọ bụ *Malite ọzọ ma melite* maka mwepụta gọọmentị.
+
+`npm run tauri build` na-emepụtakwa faịlụ mmelite binyere aka eji eme mwepụta, yabụ ọ chọrọ igodo mbinye aka onye nlekọta (lee [docs/RELEASING.md](../RELEASING.md)).
+
+Nyocha bara uru (ndị bụ isi CI na-agba):
 
 ```bash
-npm run check-locales  # nyochaa faịlụ ntụgharị asụsụ ọ bụla megide ru.json
-npx tsc --noEmit       # nyochaa ụdị nke frontend
+npm run check-locales              # nyochaa faịlụ asụsụ megide ru.json; igodo na-efu bụ ịdọ aka ná ntị
+npm run check-locales -- --strict  # daa kwa na ntụgharị na-efu
+npm run check-readmes              # nyochaa ahịrị asụsụ, njikọ na onyonyo README
+npm run build                      # nyocha ụdị na bundle frontend
+cargo fmt --manifest-path src-tauri/Cargo.toml -- --check
+cargo clippy --manifest-path src-tauri/Cargo.toml -- -D warnings
 cargo check --manifest-path src-tauri/Cargo.toml
+
+# the decoy stub is not a Cargo target, so fmt/clippy/check above do not cover it
+rustfmt --edition 2021 --check src-tauri/stub/stub.rs
+rustc --edition 2021 -D warnings --emit=metadata -o "$TEMP/decoy-stub-check.rmeta" src-tauri/stub/stub.rs
 ```
 
-Ihe ndetu: decoy exe bụ nke ejiri `rustc` dị mfe sitere na `src-tauri/stub/stub.rs` chịkọta site na `src-tauri/build.rs` wee tinye ya n'ime ngwa ahụ. Mgbe frontend na-agba na ihe nchọgharị dị mfe (`npm run dev`), a na-eji obere backend mock (`src/mock.ts`), nke bara uru maka ịrụ ọrụ na UI.
+Enweghị ọkwa ule unit ma ọ bụ UI dị iche; nyocha ndị a na ịgba ngwa ahụ n'aka bụ ihe na-enyocha mgbanwe.
+
+Iwu `rustfmt` na `rustc` kpọmkwem dị mkpa naanị mgbe ị na-emetụ stub; ha na-ede `.rmeta` nwa oge n'èzí ebe nchekwa.
+
+Ndetu: a na-akpọkọta exe onye nnọchi anya site na `src-tauri/build.rs` na `rustc` nkịtị site na `src-tauri/stub/stub.rs` wee tinye ya na ngwa ahụ. Mgbe frontend na-agba na browser nkịtị (`npm run dev`), a na-eji obere mock backend (`src/mock.ts`), nke dị mma maka ịrụ ọrụ na UI. Ọ na-ewepụta otu usoro ndụ nkwụsị dị ka ezigbo backend, gụnyere maka *Kwụsị ha niile* na ntinye a na-eṅomi: `run-stopping` (id nkwụsị pụrụ iche, heartbeat na-emegharị) → `run-stopped` naanị maka ọsọ ndị nwụrụ n'ezie (site na igodo, ma ọ bụ `*` naanị mgbe niile akwụsịla) → `run-stop-settled` na otu id ahụ dị ka njedebe nke mgbochi nkwụsị, ọbụna ma ọ bụrụ na ụfọdụ usoro enweghị ike ịkwụsị. Lab na-ahapụ mgbochi nkwụsị ya na `run-stop-settled`, ọ bụghị na `run-stopped`.
 
 ## Ntụgharị Asụsụ
 
-Ahịrịokwu UI dị na [`src/locales`](../../src/locales), otu faịlụ JSON maka asụsụ ọ bụla (`en.json`, `ru.json`, ...). Ịgbakwunye asụsụ pụtara ịgbakwunye faịlụ; ọ dịghị mgbanwe koodu. Hụ [docs/TRANSLATING.md](../TRANSLATING.md) maka usoro faịlụ, ntụziaka dị njikere iji maka ntụgharị asụsụ igwe na edemede nkwenye. Ntụgharị asụsụ nke README a na-aga na `docs/i18n/README.<code>.md`.
+Eriri UI dị na [`src/locales`](../../src/locales), otu faịlụ JSON maka asụsụ ọ bụla (`en.json`, `ru.json`, ...). Ịtinye asụsụ pụtara itinye faịlụ; enweghị mgbanwe koodu. Ntụgharị nke README a dị na `docs/i18n`, a na-emepụta ahịrị asụsụ n'elu README ọ bụla site na `npm run readme-langs`.
+
+Ị hụrụ mperi n'asụsụ gị? Pull request na-edozi ahịrị ole na ole bụ onyinye kacha baa uru. Lee [docs/TRANSLATING.md](../TRANSLATING.md) maka usoro faịlụ, ntuziaka dị njikere maka ntụgharị igwe na script nyocha.
+
+Onye nrụnye n'onwe ya dị n'asụsụ Bekee na Rọshịa; ngwa ahụ dị n'asụsụ niile. Edemede Windows na-enweghị font sistemụ maka ha (ọ dị ụkọ) na-alaghachi na nnọchi font Windows n'onwe ya.
 
 ## Nhazi ọrụ
 
 ```
-src/                    Frontend React + TypeScript
-  components/           Ọ́bá akwụkwọ, panel nkọwa, ntọala, ...
-  locales/              faịlụ ntụgharị asụsụ (otu JSON maka asụsụ ọ bụla)
-  i18n-core.ts          nnabata asụsụ na nchọpụta
+src/                    frontend React + TypeScript
+  components/           ọba akwụkwọ, nkọwa egwuregwu, na-agba, ntọala, Lab, UI nkekọrịta
+  locales/              faịlụ ntụgharị (otu JSON kwa asụsụ)
+  api.ts                oku nwere ụdị na backend Rust
+  i18n-core.ts          ibu asụsụ nwayọọ na nchọpụta ederede
   store.ts              ọnọdụ ngwa (zustand)
-src-tauri/              Backend Rust (Tauri 2)
-  src/lib.rs            nchekwa data egwuregwu, usoro decoy, tray
-  stub/stub.rs          mmemme nọchiri anya nke etinyere n'ime ya
-scripts/                edemede enyemaka (nkwenye locale)
-docs/                   ntuziaka ntụgharị asụsụ, nseta ihuenyo
+  mock.ts               mock backend maka ịrụ ọrụ na UI na browser
+src-tauri/              backend Rust (Tauri 2)
+  src/lib.rs            katalọgụ egwuregwu, ndụ onye nnọchi anya, tray, elekere nwere uche, CLI
+  src/update.rs         mmelite binyere aka, enyemaka mmelite ebuwe na mgbake
+  stub/stub.rs          mmemme nnọchi anya a na-etinye
+  build.rs              na-akpọkọta stub na rustc nkịtị
+  windows/              eserese NSIS na nko onye nrụnye
+scripts/                enyemaka mwepụta, ụdị, asụsụ na README
+docs/                   ntuziaka ntụgharị/mwepụta, nseta ihuenyo, README atụgharịrị
 ```
 
 ## Nzuzo
 
-- Decoy na-eji naanị netwọk ebudata ndepụta nchọpụta ọha nke Discord (na mmalite mbụ, mgbe ahụ ma ọ dịkarịa ala otu ugbo n'ụbọchị ma ọ bụ mgbe ị pịrị melite) ma, maka ngosi, akara ngosi egwuregwu na nka sitere na CDN ọha nke Discord.
-- Ọ naghị agụ, na-echekwa ma ọ bụ na-eziga token Discord gị ma ọ bụ data akaụntụ ọ bụla, ọ naghị agwakwa onye ahịa Discord okwu.
-- Ntọala (ndị kacha amasị, asụsụ, oge) na-echekwa na mpaghara na nchekwa WebView nke ngwa ahụ; cache ndepụta egwuregwu na faịlụ decoy nwa oge na-ebi na `%LOCALAPPDATA%\app.decoy.desktop`.
-- Enweghị nyocha, enweghị mkpesa ndakpọ, enweghị akaụntụ.
+- Decoy na-eji netwọk naanị ibudata ndepụta nchọpụta ọha Discord (na mmalite mbụ, na mgbe e mesịrị mgbe ngwa ahụ budatara ndepụta ahụ na nnomi nchekwa karịrị otu ụbọchị, ma ọ bụ mgbe ị pịara *Melite nchekwa data*), igosi akara na eserese egwuregwu site na CDN ọha Discord, na ịchọ mmelite na mwepụta GitHub nke ọba a (na mmalite na kwa elekere 6 mgbe *Mmelite akpaka* gbanyere, ma ọ bụ mgbe ị pịara *Lelee ugbu a*; a na-enyocha faịlụ mmelite megide mbinye aka tupu awụnye ihe ọ bụla).
+- Ọ na-emetụghị token ma ọ bụ akaụntụ Discord gị aka. Elekere nwere uche na-agụ otu faịlụ mpaghara, ndekọ Discord n'onwe ya (`%APPDATA%\discord\logs\renderer_js.log`, yana ụdị PTB/Canary), naanị iji hụ ahịrị ndị na-ekwu egwuregwu Discord na-egosi. Ọ dịghị ihe na faịlụ ahụ echekwara ma ọ bụ zitere. Gbanyụọ *Elekere nwere uche* na Ntọala, Decoy agaghị emepe ya.
+- A na-ede njehie na `decoy.log` mpaghara na folda data ngwa ahụ (`%LOCALAPPDATA%\app.decoy.desktop` maka nnomi awụnyere, `data` n'akụkụ `decoy.exe` maka nke ebuwe). Ọ bụrụ na ọ karịrị ihe dịka 512 KB, a na-agbanwe aha faịlụ ochie ka `decoy.log.old` ma malite nke ọhụrụ. Ndekọ ahụ nwere naanị ozi njehie Decoy n'onwe ya nwere akara oge — ọ dịghị mgbe ọdịnaya ndekọ renderer Discord — a naghị ebugo ya.
+- A na-echekwa ntọala (ọkacha mmasị, asụsụ, oge) na nchekwa WebView ngwa ahụ; nchekwa ndepụta egwuregwu, faịlụ nnọchi anya nwa oge na `decoy.log` dị na `%LOCALAPPDATA%\app.decoy.desktop` (ma ọ bụ `data` n'akụkụ exe ebuwe).
+- Enweghị nyocha, enweghị akụkọ ndakpọ, enweghị akaụntụ.
 
 ## Mmachibido a maara
 
-- Discord nwere ike ịgbanwe ka nchọpụta si arụ ọrụ n'oge ọ bụla. Ọ bụrụ na decoy akwụsị ịbụ nke a maara, biko mepee nsogbu (issue).
-- Ụfọdụ ọrụ na-achọ ihe karịrị usoro na-agba ọsọ (dịka ọmụmaatụ ịnọ n'ime ahụmịhe pụrụ iche nke usoro egwuregwu). Decoy na-eṅomi naanị usoro ahụ.
-- Ntinye na-enweghị executables na ndepụta Discord enweghị ike ịchọpụta.
-- Ngwanrọ nchekwa na-enyo enyo mgbe ụfọdụ na obere executables na-enweghị nbinye aka nke na-anọ nkịtị na ebe nchekwa. Decoy bụ koodu mepere emepe ma wuo ya site na `src-tauri/stub/stub.rs`; ị nwere ike chịkọta ya n'onwe gị.
+- Discord nwere ike ịgbanwe otu nchọpụta si arụ ọrụ oge ọ bụla. Ọ bụrụ na a naghị amata onye nnọchi anya ọzọ, mepee issue.
+- Elekere nwere uche dabere na ihe Discord na-ede na ndekọ ya, Discord na-edekọ naanị egwuregwu ọ na-egosi ugbu a. Ọ bụrụ na ọ nweghị ike ịkwado onye nnọchi anya n'ime sekọnd 90, Decoy na-amalite agụta azụ n'agbanyeghị; na-enweghị ndekọ, agụta azụ na-amalite ozugbo. Otu dị na Lab anaghị eji ya.
+- **Ọtụtụ ndị nnọchi anya n'otu oge nwere ike imerụ Discord n'onwe ya.** Discord na-eso ma na-akọ egwuregwu ọ bụla ọ chọpụtara, yabụ onye nnọchi anya ọ bụla na-enyekwa Discord ọrụ. Otu oge, ndị nnọchi anya 5,000 malitere ọnụ kpaliri renderer Discord karịa 10 GB RAM na n'ime loop ndakpọ kwa sekọnd 30, nke gara naanị mgbe e degharịrị data mpaghara ya. Ya mere Lab zoro ezo na-amalite ndị nnọchi anya nwayọọ, na-ahapụkarị 1,000, na-egosi ojiji ebe nchekwa Discord na ndụ ma na-akwụsị ndị nnọchi anya niile ma ebe nchekwa ahụ wụlie. Ọ bụ ụgbụ nchekwa, ọ bụghị nkwa; ịmeghe ọnụọgụ dị elu bụ n'ihe ize ndụ gị. Windows n'onwe ya nwere ike jụ ịmepụta windo ndị ọzọ mgbe puku ole na ole gachara.
+- **Mmelite ebuwe chọrọ ikike ide** na folda nwere `decoy.exe`. Onye enyemaka na-edochi faịlụ mmezu mgbe Decoy pụrụ ma na-agbalịgharị mkpọchi nwa oge ruo otu nkeji, mana antivirus ka nwere ike igbochi nnọchi ahụ. A na-egosi ọdịda na igbe ozi; a na-edebe exe gara aga dị ka naanị nnomi nlọghachi `decoy.exe.old`, onye enyemaka na-agbalị ịmaliteghachi ya.
+- Ụfọdụ ọrụ chọrọ karịa usoro na-agba (dịka ịnọ n'ime ahụmịhe ụfọdụ nke platform egwuregwu). Decoy na-eṅomi naanị usoro ahụ.
+- Ntinye na-enweghị faịlụ mmezu na ndepụta Discord enweghị ike ịchọpụta.
+- Ngwaọrụ nchekwa na-akara obere exe na-enweghị mbinye aka na-anọdụ ala na ebe nchekwa. Onye nnọchi anya bụ open source ma wuo ya site na `src-tauri/stub/stub.rs`; ị nwere ike ịkpọkọta ya n'onwe gị.
+
+### Ọ bụrụ na Discord echekwaa oge ọ bụla (nnukwu ojiji ebe nchekwa, ndakpọ ugboro ugboro)
+
+Nke a bụ ihe mere ka ọ dị mma mgbe ihe omume ndị nnọchi anya 5,000 gasịrị, ọ nwere ike ịlaghachi azụ n'ihi na ọ dịghị ihe ehichapụrụ:
+
+1. Kwụsị ndị nnọchi anya niile na Decoy (ma ọ bụ mechie ya) ma pụọ na Discord kpamkpam, gụnyere site na tray sistemụ.
+2. Na `%APPDATA%\discord`, gbanwee aha folda `Local Storage` (na, ọ bụrụ na nke ahụ ezughị, `module_data`, `Session Storage` na `Cache`) ka ọ bụrụ ihe dịka `Local Storage.bak`.
+3. Malite Discord ọzọ. Ị nwere ike ịbanye ọzọ. Eweghachila folda `.bak`; ị nwere ike ihichapụ ha mgbe Discord kwụsiri ike.
 
 ## Ntinye aka
 
-A na-anabata akụkọ ahụhụ, echiche na ntụgharị asụsụ. Biko buru ụzọ gụọ [CONTRIBUTING.md](../../CONTRIBUTING.md).
+A na-anabata akụkọ ntụpọ, echiche na ntụgharị asụsụ. Biko gụọ [CONTRIBUTING.md](../../CONTRIBUTING.md) mbụ.
 
 ## Nkwupụta Mwepụ Ọrụ
 
-A na-enye Decoy "dị ka ọ dị" maka ebumnuche nke onwe, agụmakwụkwọ na ule. Iṅomi egwuregwu na-agba ọsọ nwere ike imebi Usoro Ọrụ nke Discord ma ọ bụ nke onye na-ebipụta egwuregwu ahụ, ma nwee ike iduga na mmeghachi omume megide akaụntụ gị. Naanị gị na-ahụ maka otu ị si eji ya. "Discord" na aha egwuregwu niile na logos bụ ụghalaahịa nke ndị nwe ha ma jiri ha mee ihe ebe a naanị iji chọpụta ngwanrọ ha na-ezo aka na ya.
+A na-enye Decoy "dị ka ọ dị" maka ebumnuche nkeonwe, mmụta na ule. Ime ka e chee na egwuregwu na-agba nwere ike imebi Usoro Ọrụ Discord ma ọ bụ nke onye mbipụta egwuregwu, ma nwee ike bute omume megide akaụntụ gị. Ị bụ naanị onye ọrụ maka otu i si eji ya. "Discord" na aha na akara egwuregwu niile bụ akara azụmahịa nke ndị nwe ha, a na-eji ha ebe a naanị iji mata ngwanrọ ha na-ezo aka.
 
 ## Ikikere
 

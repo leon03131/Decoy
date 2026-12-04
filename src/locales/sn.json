@@ -120,6 +120,7 @@
   "toast.refreshGained": "Mitambo {n} yawana mafaira e-exe: {names}",
   "toast.refreshAdded": "Database yagadziridzwa: +{n} mitambo mitsva",
   "toast.refreshUpToDate": "Database yakatogadziridzwa kare",
+  "toast.langError": "Haikwanisa kuchinja mutauro kuenda ku{lang}.",
   "nav.lab": "Lab",
   "lab.title": "Lab",
   "lab.subtitle": "Tebhu yakavanzika: inotanga ma-decoy akawanda kamwe chete.",

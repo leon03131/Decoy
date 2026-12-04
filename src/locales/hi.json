@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} गेम में exe फ़ाइलें जोड़ी गईं: {names}",
   "toast.refreshAdded": "डेटाबेस अपडेट हुआ: +{n} नए गेम",
   "toast.refreshUpToDate": "डेटाबेस पहले से ही अप-टू-डेट है",
+  "toast.langError": "भाषा को {lang} में बदला नहीं जा सका।",
   "nav.lab": "लैब",
   "lab.title": "लैब",
   "lab.subtitle": "एक गुप्त टैब: एक साथ कई Decoy शुरू करता है।",

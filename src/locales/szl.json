@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} szpilůw dostało pliki exe: {names}",
   "toast.refreshAdded": "Baza zaktualizowano: +{n} nowych szpilůw",
   "toast.refreshUpToDate": "Baza je już aktualno",
+  "toast.langError": "Ńy szło zmjyńić godki na {lang}.",
   "nav.lab": "Laboraturyjům",
   "lab.title": "Laboraturyjům",
   "lab.subtitle": "Skrity załodek: sztartuje mocka atrap na roz.",

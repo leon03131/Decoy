@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} oýna exe faýllary goşuldy: {names}",
   "toast.refreshAdded": "Maglumat binýady täzelendi: +{n} täze oýun",
   "toast.refreshUpToDate": "Maglumat binýady eýýäm iň soňky ýagdaýda",
+  "toast.langError": "Dili {lang} diline üýtgedip bolmady.",
   "nav.lab": "Laboratoriýa",
   "lab.title": "Laboratoriýa",
   "lab.subtitle": "Gizlin bölme: birbada köp sanly decoy başladýar.",

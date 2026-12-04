@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} jòcs an recebut de fichièrs exe: {names}",
   "toast.refreshAdded": "Basa de donadas mesa a jorn: +{n} jòcs novèls",
   "toast.refreshUpToDate": "La basa de donadas es ja a jorn",
+  "toast.langError": "Impossible de cambiar la lenga en {lang}.",
   "nav.lab": "Laboratòri",
   "lab.title": "Laboratòri",
   "lab.subtitle": "Un onglet secrèt: avia mantun decoy a l'encòp.",

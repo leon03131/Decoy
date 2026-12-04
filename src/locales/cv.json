@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} вӑйӑн exe тупӑнчӗ: {names}",
   "toast.refreshAdded": "База ҫӗнелчӗ: +{n} ҫӗнӗ вӑйӑ",
   "toast.refreshUpToDate": "База хальхи вӑхӑтра чи ҫӗнни",
+  "toast.langError": "Чӗлхене {lang} ҫине куҫарма май килмерӗ.",
   "nav.lab": "Лаборатори",
   "lab.title": "Лаборатори",
   "lab.subtitle": "Вӑрттӑн вкладка: пӗр харӑс нумай decoy пуҫлать.",

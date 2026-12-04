@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} παιχνίδια απέκτησαν αρχεία exe: {names}",
   "toast.refreshAdded": "Η βάση ενημερώθηκε: +{n} νέα παιχνίδια",
   "toast.refreshUpToDate": "Η βάση δεδομένων είναι ήδη ενημερωμένη",
+  "toast.langError": "Δεν ήταν δυνατή η αλλαγή γλώσσας σε {lang}.",
   "nav.lab": "Εργαστήριο",
   "lab.title": "Εργαστήριο",
   "lab.subtitle": "Μυστική καρτέλα: εκκινεί πολλά decoy ταυτόχρονα.",

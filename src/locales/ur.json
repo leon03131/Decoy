@@ -121,6 +121,7 @@
   "toast.refreshGained": "{n} گیمز کو exe فائلیں ملیں: {names}",
   "toast.refreshAdded": "ڈیٹا بیس اپ ڈیٹ ہو گیا: +{n} نئی گیمز",
   "toast.refreshUpToDate": "ڈیٹا بیس پہلے ہی اپ ٹو ڈیٹ ہے",
+  "toast.langError": "زبان کو {lang} میں تبدیل نہیں کیا جا سکا۔",
   "nav.lab": "لیب",
   "lab.title": "لیب",
   "lab.subtitle": "ایک خفیہ ٹیب: ایک ساتھ کئی decoys شروع کرتا ہے۔",

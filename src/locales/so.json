@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} ciyaarood ayaa helay faylasha exe: {names}",
   "toast.refreshAdded": "Keydka xogta waa la cusbooneysiiyay: +{n} ciyaarood oo cusub",
   "toast.refreshUpToDate": "Keydka xogta mar horeba waa mid cusub",
+  "toast.langError": "Lama beddeli karin luuqadda oo loo beddelo {lang}.",
   "nav.lab": "Shaybaarka",
   "lab.title": "Shaybaarka",
   "lab.subtitle": "Qayb qarsoon: waxay hal mar bilaabaysaa decoy-yo badan.",

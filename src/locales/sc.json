@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} giogos ant otentu archìvios exe: {names}",
   "toast.refreshAdded": "Base de datos agiornada: +{n} giogos noos",
   "toast.refreshUpToDate": "Sa base de datos est giai agiornada",
+  "toast.langError": "Non s'est pòdidu cambiare sa lìngua in {lang}.",
   "nav.lab": "Lab",
   "lab.title": "Lab",
   "lab.subtitle": "Un'ischeda segreta: aviat medas decoy a sa borta.",

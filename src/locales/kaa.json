@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} oyında exe faylları payda boldı: {names}",
   "toast.refreshAdded": "Baza jańalandı: +{n} jańa oyın",
   "toast.refreshUpToDate": "Baza qázirdiń ózinde eń sońǵı jaǵdayda",
+  "toast.langError": "Tildi {lang} tiline almastırıw múmkin bolmadı.",
   "nav.lab": "Laboratoriya",
   "lab.title": "Laboratoriya",
   "lab.subtitle": "Jasırın bólim: bir waqıtta kóp decoydı iske túsiredi.",

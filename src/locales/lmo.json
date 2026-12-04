@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} gioeugh hann ricevuu file exe: {names}",
   "toast.refreshAdded": "Bas de dacc agiornada: +{n} gioeugh noeuv",
   "toast.refreshUpToDate": "La bas de dacc l'è giamò agiornada",
+  "toast.langError": "Minga possibil cambià la lengua in {lang}.",
   "nav.lab": "Laboratori",
   "lab.title": "Laboratori",
   "lab.subtitle": "Una scheda secreta: la fa partì tant decoy a la voeulta.",

@@ -1,7 +1,7 @@
 {
   "name": "decoy",
   "private": true,
-  "version": "0.2.2",
+  "version": "0.3.0",
   "description": "Tiny stand-in processes that make Discord think a game is running.",
   "license": "MIT",
   "repository": {
@@ -9,6 +9,9 @@
     "url": "git+https://github.com/leon03131/Decoy.git"
   },
   "type": "module",
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",

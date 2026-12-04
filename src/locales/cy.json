@@ -120,6 +120,7 @@
   "toast.refreshGained": "Cafodd {n} gêm ffeiliau exe: {names}",
   "toast.refreshAdded": "Diweddarwyd y gronfa ddata: +{n} gêm newydd",
   "toast.refreshUpToDate": "Mae'r gronfa ddata eisoes yn gyfredol",
+  "toast.langError": "Methwyd newid yr iaith i {lang}.",
   "nav.lab": "Labordy",
   "lab.title": "Labordy",
   "lab.subtitle": "Tab cyfrinachol: yn cychwyn llawer o ddecoys ar unwaith.",

@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} ñembosarái ohupyty exe marandurenda: {names}",
   "toast.refreshAdded": "Ñembosarái ryru oñembopyahu: +{n} ñembosarái pyahu",
   "toast.refreshUpToDate": "Ñembosarái ryru oĩmbáma ára reheve",
+  "toast.langError": "Ndoikatúi oñemoambue ñe'ẽ {lang}pe.",
   "nav.lab": "Lab",
   "lab.title": "Lab",
   "lab.subtitle": "Tendayke kañymby: omoñepyrũ heta decoys peteĩ jey.",

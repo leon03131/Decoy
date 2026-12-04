@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} ഗെയിമുകൾക്ക് exe ഫയലുകൾ ലഭിച്ചു: {names}",
   "toast.refreshAdded": "ഡാറ്റാബേസ് പുതുക്കി: +{n} പുതിയ ഗെയിമുകൾ",
   "toast.refreshUpToDate": "ഡാറ്റാബേസ് ഇതിനകം ഏറ്റവും പുതിയതാണ്",
+  "toast.langError": "ഭാഷ {lang} ഭാഷയിലേക്ക് മാറ്റാൻ കഴിഞ്ഞില്ല.",
   "nav.lab": "ലാബ്",
   "lab.title": "ലാബ്",
   "lab.subtitle": "ഒരു രഹസ്യ ടാബ്: ഒരേ സമയം നിരവധി decoy-കൾ ആരംഭിക്കുന്നു.",

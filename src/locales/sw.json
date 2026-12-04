@@ -120,6 +120,7 @@
   "toast.refreshGained": "Michezo {n} imepata faili za exe: {names}",
   "toast.refreshAdded": "Hifadhidata imesasishwa: michezo mipya +{n}",
   "toast.refreshUpToDate": "Hifadhidata tayari imesasishwa",
+  "toast.langError": "Haikuweza kubadilisha lugha kuwa {lang}.",
   "nav.lab": "Maabara",
   "lab.title": "Maabara",
   "lab.subtitle": "Kichupo cha siri: huanzisha decoy nyingi kwa mara moja.",

@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} game mendapatkan file exe: {names}",
   "toast.refreshAdded": "Database diperbarui: +{n} game baru",
   "toast.refreshUpToDate": "Database sudah yang terbaru",
+  "toast.langError": "Tidak dapat mengganti bahasa ke {lang}.",
   "nav.lab": "Lab",
   "lab.title": "Lab",
   "lab.subtitle": "Tab rahasia: menjalankan banyak decoy sekaligus.",

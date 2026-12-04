@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} jocos recipeva files exe: {names}",
   "toast.refreshAdded": "Base de datos actualisate: +{n} nove jocos",
   "toast.refreshUpToDate": "Le base de datos es jam a die",
+  "toast.langError": "Non poteva cambiar le lingua a {lang}.",
   "nav.lab": "Laboratorio",
   "lab.title": "Laboratorio",
   "lab.subtitle": "Un scheda secrete: initia multe decoys insimul.",

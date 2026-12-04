@@ -120,6 +120,7 @@
   "toast.refreshGained": "Pri {n} hrách pribudli exe súbory: {names}",
   "toast.refreshAdded": "Databáza aktualizovaná: +{n} nových hier",
   "toast.refreshUpToDate": "Databáza je už aktuálna",
+  "toast.langError": "Jazyk sa nepodarilo prepnúť na {lang}.",
   "nav.lab": "Laboratórium",
   "lab.title": "Laboratórium",
   "lab.subtitle": "Tajná záložka: spustí veľa návnad naraz.",

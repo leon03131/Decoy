@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} თამაშს დაემატა exe ფაილები: {names}",
   "toast.refreshAdded": "ბაზა განახლდა: +{n} ახალი თამაში",
   "toast.refreshUpToDate": "ბაზა უკვე განახლებულია",
+  "toast.langError": "ენის {lang} ენაზე გადართვა ვერ მოხერხდა.",
   "nav.lab": "ლაბორატორია",
   "lab.title": "ლაბორატორია",
   "lab.subtitle": "საიდუმლო ჩანართი: ერთდროულად ბევრ decoy-ს უშვებს.",

@@ -120,6 +120,7 @@
   "toast.refreshGained": "Masewera {n} apeza mafayilo a exe: {names}",
   "toast.refreshAdded": "Nkhokwe yasinthidwa: +masewera {n} atsopano",
   "toast.refreshUpToDate": "Nkhokwe ya deta ndi yatsopano kale",
+  "toast.langError": "Zalephera kusintha chilankhulo kukhala {lang}.",
   "nav.lab": "Labu",
   "lab.title": "Labu",
   "lab.subtitle": "Tabu yachinsinsi: imayambitsa ma decoy ambiri nthawi imodzi.",

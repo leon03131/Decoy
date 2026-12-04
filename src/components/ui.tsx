@@ -11,7 +11,7 @@ export function useNow(interval = 1000): number {
 }
 
 /** Where a decoy's countdown stands. A "smart" decoy first waits until Discord has noticed it. */
-export interface Clock {
+interface Clock {
   phase: "waiting" | "counting" | "done";
   /** seconds left of the countdown (the full duration while waiting) */
   left: number;
@@ -21,11 +21,16 @@ export interface Clock {
 }
 
 export function runClock(r: RunInfo, now: number): Clock {
+  const duration = Number.isFinite(r.durationS) && r.durationS > 0 ? r.durationS : 0;
   if (r.countingFromMs == null) {
-    return { phase: "waiting", left: r.durationS, progress: 0, waited: Math.max(0, (now - r.startedMs) / 1000) };
+    return { phase: "waiting", left: duration, progress: 0, waited: Math.max(0, (now - r.startedMs) / 1000) };
   }
-  const left = r.durationS - (now - r.countingFromMs) / 1000;
-  return { phase: left <= 0 ? "done" : "counting", left, progress: 1 - left / r.durationS, waited: 0 };
+  if (duration <= 0) {
+    return { phase: "done", left: 0, progress: 1, waited: 0 };
+  }
+  const left = duration - (now - r.countingFromMs) / 1000;
+  const progress = Number.isFinite(left) ? 1 - left / duration : 1;
+  return { phase: left <= 0 ? "done" : "counting", left: Number.isFinite(left) ? left : 0, progress, waited: 0 };
 }
 
 export const fmtTime = (secs: number) => {
@@ -44,16 +49,19 @@ type G = Pick<Game, "id" | "icon" | "cover" | "name">;
 export function GameIcon({ game, size = 64, radius }: { game: G; size?: number; radius?: number }) {
   const [failed, setFailed] = useState(false);
   const url = iconUrl(game, size >= 96 ? 256 : 128);
+  useEffect(() => {
+    setFailed(false);
+  }, [url]);
   const r = radius ?? Math.round(size * 0.24);
   if (!url || failed) {
     const h = hue(game.id);
     return (
-      <div
+      <span
         className="game-icon fallback"
         style={{ width: size, height: size, borderRadius: r, fontSize: size * 0.4, background: `linear-gradient(145deg, hsl(${h} 22% 26%), hsl(${(h + 30) % 360} 24% 16%))` }}
       >
         {game.name.trim().charAt(0).toUpperCase()}
-      </div>
+      </span>
     );
   }
   return <img className="game-icon" src={url} width={size} height={size} style={{ borderRadius: r }} alt="" loading="lazy" decoding="async" onError={() => setFailed(true)} />;
@@ -64,21 +72,24 @@ export function Cover({ game, className = "" }: { game: G; className?: string })
   const [failed, setFailed] = useState(false);
   const url = coverUrl(game, 512);
   const icon = iconUrl(game, 128);
+  useEffect(() => {
+    setFailed(false);
+  }, [url]);
   if (url && !failed) {
     return <img className={"cover " + className} src={url} alt="" loading="lazy" decoding="async" onError={() => setFailed(true)} />;
   }
   const h = hue(game.id);
   return (
-    <div className={"cover fallback " + className} style={{ background: `linear-gradient(145deg, hsl(${h} 26% 20%), hsl(${(h + 40) % 360} 28% 11%))` }}>
-      {icon && <div className="cover-blur" style={{ backgroundImage: `url(${icon})` }} />}
-    </div>
+    <span className={"cover fallback " + className} style={{ background: `linear-gradient(145deg, hsl(${h} 26% 20%), hsl(${(h + 40) % 360} 28% 11%))` }}>
+      {icon && <span className="cover-blur" style={{ backgroundImage: `url(${icon})` }} />}
+    </span>
   );
 }
 
 export function Ring({ progress, size = 132, stroke = 8, waiting = false, children }: { progress: number; size?: number; stroke?: number; waiting?: boolean; children?: React.ReactNode }) {
   const r = (size - stroke) / 2;
   const c = 2 * Math.PI * r;
-  const p = Math.min(1, Math.max(0, progress));
+  const p = Number.isFinite(progress) ? Math.min(1, Math.max(0, progress)) : 0;
   return (
     <div className="ring" style={{ width: size, height: size }}>
       <svg width={size} height={size}>
@@ -132,6 +143,4 @@ export const I = {
   gamepad: (p: P) => (<svg {...base(p.size)}><path d="M6 8h12a4 4 0 0 1 3.9 4.9l-.7 3.4a2.4 2.4 0 0 1-4.1 1.2L15 15H9l-2.1 2.5a2.4 2.4 0 0 1-4.1-1.2l-.7-3.4A4 4 0 0 1 6 8z" /><path d="M8 10.5v3M6.5 12h3M15.5 11.2h.01M17.5 12.8h.01" /></svg>),
   check: (p: P) => (<svg {...base(p.size)}><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>),
   warn: (p: P) => (<svg {...base(p.size)}><path d="M12 3 2 20h20z" /><path d="M12 10v4M12 17.5v.01" /></svg>),
-  trash: (p: P) => (<svg {...base(p.size)}><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" /></svg>),
-  clock: (p: P) => (<svg {...base(p.size)}><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>),
 };

@@ -11,156 +11,198 @@
 
 <div align="center">
 
-<img src="../../app-icon.png" width="96" alt="Arlun Decoy" />
+<img src="../../app-icon.png" width="96" alt="Decoy logo" />
 
 # Decoy
 
-**Argerzhoù bihan decoy a laka Discord da grediñ ez eus ur c'hoari o vont en-dro.**
+**Argerzhioù bihan a laka Discord da soñjal emañ ur c'hoari o vont en-dro.**
 
-![Savenn](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-7c6cf6)
-![Savet gant](https://img.shields.io/badge/built%20with-Tauri%202%20%2B%20Rust-7c6cf6)
-![Aotre-implijout](https://img.shields.io/badge/license-MIT-7c6cf6)
-
-<img src="../screenshots/library.jpg" width="860" alt="Levraoueg Decoy gant c'hoarioù nevez hag o skeudennoù" />
+![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-7c6cf6)
+![Built with](https://img.shields.io/badge/built%20with-Tauri%202%20%2B%20Rust-7c6cf6)
+![License](https://img.shields.io/badge/license-MIT-7c6cf6)
 
 </div>
 
-Decoy a zalc'h un argerzh decoy dizañjer gant ur prenestr dindan anv erounezadus ur c'hoari, kement ha ma tiskouez dinoadur c'hoarioù Discord emaoc'h o c'hoari ar c'hoari-se. N'hoc'h eus biken ezhomm da staliañ pe da lañsañ ar gwir c'hoari, setu n'eus netra pounner o kemer plas war ho pladenn.
+Decoy a zalc'h un argerzh dalc'her prenestroù dic'hortoz o vont en-dro dindan anv seveniñ ur c'hoari, setu ma vez embannet gant detekter c'hoarioù Discord emaoc'h o c'hoari ar c'hoari-se. N'eus ket ezhomm da staliañ pe da lañsañ ar c'hoari gwirion, setu ne chom netra bras war ho pladenn.
 
-Anavezout a ra **pep c'hoari a c'hall Discord dinoiñ** (war-dro 25 000 enmont) dre ma lenn roll dinoiñ foran Discord hag e zalc'h hizivaet e-unan.
+Gouzout a ra diwar-benn **pep c'hoari a c'hell Discord detektiñ** peogwir e lenn roll detektañ foran Discord e-unan hag e vir anezhañ hizivaet e-unan. D'ar mare ma vez skrivet ar pennad-mañ e oa war-dro 10 000 c'hoari gant un arload Windows anavezet ; cheñch a ra an niver pa cheñch roll Discord.
 
 > [!WARNING]
-> Gallout a ra c'hoari gant un argerzh faos bezañ a-enep Termenoù Implijout Discord hag implijout a rit Decoy **war ho kontelc'h**.
-> N'eo ket ar raktres-mañ stag ouzh Discord Inc., asantet gantañ pe liammet outañ. Gwelout [Disentez](#disentez).
+> Faziañ ur c'hoari o vont en-dro a c'hell mont a-enep Termenoù Servij Discord hag implijout a rit Decoy **war ho riskloù hoc'h-unan**. N'eo ket stag ar raktres-mañ ouzh Discord Inc. Gwelet [Disklêriadur](#disklêriadur).
 
 ## Perzhioù
 
-- **Pep tra a c'hall Discord dinoiñ.** Pellgarget e vez roll ar c'hoarioù diwar dibenn foran dinoiñ Discord, krubuilhet ent lec'hel hag hizivaet bemdez. Ar c'hoarioù nevez hag an erounezadusoù ouzhpennet nevez zo a zeu war wel o-unan.
-- **Ur c'hlask a ya buan.** Klask prim dre anv ar c'hoari pe dre erounezadus e-touez miliadoù a c'hoarioù, gwel dre deoligoù pe dre roll stank, re wellañ hag ur renkennad « Nevez zo ».
-- **Ur c'hlik hepken.** Dibabit ur c'hoari, dibabit an erounezadus (ma 'z eus meur a hini), dibabit keit ma vo dalc'het ha pouezit war kregiñ. Ur walenn gontañ ha kemennoù a gelaou ac'hanoc'h pa vez aet an amzer hebiou.
-- **Ne lez roud ebet war e lerc'h.** N'eus eus un decoy nemet e-pad ma 'z a en-dro: krouet e vez an exe bihan pa greger ha diverket pa baouez. Pep tra a vez paouezet pa guitaoc'h, hag ar restroù a chom goude ur sachadenn a vez naetaet en distro war-lerc'h.
-- **Sioul.** Chom a ra er varrenn bannoù, prenestr ebet na bouton ebet er varrenn dleadoù evit an decoyoù o-unan.
-- **Troidigezhioù digor.** Dre restroù JSON eeun e vez renet an etrefas, setu e talvez ouzhpennañ ur yezh ouzhpennañ ur restr hepken. E-barzh emañ ar saozneg hag ar rusianeg dija.
-- **Prevezded.** Kont ebet, token Discord ebet, telemetriezh ebet. Gwelout [Prevezded](#prevezded).
+- **Pep tra a c'hell Discord detektiñ.** Pellgarget eo bet roll ar c'hoarioù diwar poent dibenn detektañ foran Discord ha kuzhet eo bet en endro lec'hel. Gwiriet e vez ar c'hrubuilh pa vez karget gant an arload : ma'z eo muioc'h eget un devezh kozh e vez pellgarget en-dro, ha gallout a rit pouezañ war *Hizivaat an diaz roadennoù* da bep mare. C'hoarioù ha dafar nevez a zeu war wel goude an nevesaat-se ; n'eus ket a amzer pemdeziek e-keit ma chom digor an arload.
+- **Klask a chom war-sav.** Klask diouzhtu dre anv ar c'hoari pe ar c'hoari da gas da benn e-touez miliadoù a c'hoarioù, gwel war ar gael pe ur roll bihan, ar re wellañ hag ur renk "Nevez".
+- **Kavout a ra ho c'hoari.** Ma vez kavet un eiladenn wirion en ul levraoueg boutin (Steam, Epic, Xbox pe ur renkell restroù programmoù boas), e kav ar banell munudoù an teuliad hag e kinnig *Digeriñ teuliad ar c'hoarioù*. Un aesaat hepken eo : n'eus ket ezhomm eus restroù ar c'hoari gant an touell.
+- **Ur c'hlik hepken.** Dibabit ur c'hoari, dibabit an hini da gas da benn (ma'z eus meur a hini), dibabit pegen pell e vo dalc'het — un niver klok a vunutennoù eus 1 da 240, 16 dre ziouer — ha pouezit war start. Ur son kontañ en-dro hag ur gemennadenn a lavar deoc'h pegoulz e vo echu an eur.
+- **Amzer splann.** Peurliesañ e vez merzet gant Discord ur c'hoari nevez e-barzh war-dro 15 eilenn, met gallout a ra padout betek ur vunutenn. Pa vez hegerz marilh lec'hel Discord e krog ar c'hontadennoù en-dro ur wech ma vo diskouezet an touell gant ar marilh-se ; ma n'eo ket bet kadarnaet gant Discord dindan 90 eilenn e krogo ar c'hontadennoù en-dro koulskoude. Hep marilh Discord e krog ar c'hontadennoù en-dro diouzhtu. Ar padelezh dre ziouer a zo 16 munutenn : 15 evit ur c'hoari "c'hoari e-pad 15 munutenn" boas mui ur vunutenn marzh.
+- **Ne lez netra war e lerc'h, ne chom ket stanket.** N'eus un decoy nemet e-pad ma vez o vont en-dro : krouet e vez an exe bihan pa vez kroget ha dilamet pa vez paouezet. Ne c'hell ket an touell bevañ Decoy : kuitaat a reont o-unan pa vez serret, pa vez kouezhet pe pa vez lazhet gant Task Manager, ha kement tra a chom a vez skarzhet d'al lañs da heul.
+- **Hizivaat a ra e-unan, en un doare sur.** Kavet e vez stummoù nevez war GitHub, pellgarget en drekleur ha staliet pa vez kadarnaet. Gwiriet e vez pep hizivadenn ouzh ur sinadur niverel da gentañ. An eiladennoù hezoug a stag hag a wirieka un `decoy.exe` nevez, a vir an exe a-raok evel un eiladenn rollback `decoy.exe.old`, hag a lez ur skoazellerez da erlec'hiañ an oberiadur atomek goude ma vo aet kuit Decoy, en ur adklask ur stankadur teuliad berrbad betek ur vunutenn. Ma c'hwit war an erlec'hiañ, ar skoazellerez a ziskouez ar fazi hag a glask adloc'hañ an exe a-raok ; eiladennoù staliet a ra war-dro ar staliadur sinet.
+- **Sioul.** Bevañ a ra er bladenn reizhiad, n'eus prenestr ebet pe boutonoù war ar varrenn oberoù evit an touellennoù o-unan.
+- **Komz a ra 178 yezh.** Troet eo an etrefas hag ar README-mañ e 170+ yezh, en o zouez ar re a-zehou da gleiz. Troet eo bet an holl draoù dre ardivink, setu e vez degemeret mat ar reizhadennoù. Ur restr JSON hepken eo ouzhpennañ ur yezh, ha kargañ a ra an arload nemet ar yezh dibabet ganeoc'h.
+- **Prevez.** Kont ebet, token Discord ebet, telemetriezh ebet. Ur marilh fazioù lec'hel bihan ne guita ket ho urzhiataer. Gwelet [Prevezded](#prevezded).
 
-## Skrammadennoù
+## Skeudennoù skramm
 
 <table>
   <tr>
-    <td width="50%"><img src="../screenshots/search.jpg" alt="Klask prim e-touez an holl c'hoarioù" /><br /><sub><b>Klask prim</b> e-touez an holl c'hoarioù a c'hall Discord dinoiñ</sub></td>
-    <td width="50%"><img src="../screenshots/running.jpg" alt="Un decoy o vont en-dro gant ur walenn gontañ" /><br /><sub><b>Ur c'hlik hepken.</b> Ur walenn gontañ a ziskouez an amzer a chom evit an decoy</sub></td>
+    <td width="50%"><img src="../screenshots/library.jpg" alt="Decoy library with recent games and artwork" /><br /><sub><b>Levraoueg</b> gant oberennoù arzel, ar re wellañ hag ur renk nevez</sub></td>
+    <td width="50%"><img src="../screenshots/search.jpg" alt="Instant search across every game" /><br /><sub><b>Klask diouzhtu</b> dre bep c'hoari e c'hall Discord detektiñ</sub></td>
   </tr>
   <tr>
-    <td width="50%"><img src="../screenshots/favorites.jpg" alt="Re wellañ" /><br /><sub><b>Re wellañ</b> evit ar c'hoarioù a implijit ar muiañ</sub></td>
-    <td width="50%"><img src="../screenshots/settings.jpg" alt="Arventennoù gant an dibaber yezh" /><br /><sub><b>Arventennoù</b> gant un dibaber yezh hag ar badelezh dre ziouer</sub></td>
+    <td width="50%"><img src="../screenshots/running.jpg" alt="A running decoy with a countdown ring" /><br /><sub><b>Ur c'hlik hepken.</b> Ur c'hontadennoù a ziskouez pegen pell e chom an touell</sub></td>
+    <td width="50%"><img src="../screenshots/favorites.jpg" alt="Favorites" /><br /><sub><b>Ar re wellañ</b> evit ar c'hoarioù a implijit ar muiañ</sub></td>
   </tr>
 </table>
 
-## Penaos ez a en-dro
+## Penaos e ya en-dro
 
-1. Discord a zino emaoc'h o c'hoari ur c'hoari dre sellet ouzh an argerzhoù o vont en-dro war hoc'h urzhiataer ha dre geñveriañ anvioù o erounezadusoù gant ur roll foran (`/api/v9/applications/detectable`).
-2. Pellgargañ a ra Decoy ar roll-se hag, evit ar c'hoari dibabet, eilañ a ra ur programm bihan decoy (war-dro 120 KB, skrivet e Rust hag enframmet e Decoy) en un teuliad padennek gant anv an erounezadus a zo er roll, da skouer `.../cod26-cod.exe`.
-3. Ne ra ar programm decoy netra nemet derc'hel ur prenestr a live uhel, lakaet pell e-maez ar skramm evit na welot ket anezhañ biken. Ne zino Discord nemet un argerzh a zalc'h ur prenestr, setu perak e vez lezet a-gostez un argerzh hep prenestr ebet.
-4. E-korf war-dro 15 eilenn e tiskouezo Discord ar c'hoari evel ho labour oberiant.
-5. Pa vez echu an amzerer pe pa bouezit war paouez, Decoy a baouez an argerzh hag a ziverk ar restr. Un objed labour (job object) Windows a ziogel e paouezo an decoyoù war un dro gant Decoy, memes ma c'hoarvezfe ur sachadenn dic'hortoz.
+1. Discord a ziviz emaoc'h o c'hoari ur c'hoari dre sellout ouzh an argerzhioù o vont en-dro war ho urzhiataer ha dre geñveriañ o anvioù seveniñ gant ur roll foran (`/api/v9/applications/detectable`).
+2. Decoy a bellgarg ar roll-se ha, evit ar c'hoari a zibabit, a skriv ur programm stand-in bihan (war-dro 120 KB, skrivet e Rust hag enkorfet e Decoy) ur wech en ur renkell amzerel. Pep decoy zo ul liamm kalet d'an eiladenn-se dindan an anv oberiant eus ar roll, da skouer `.../cod26-cod.exe`. Ar reizhiadoù restroù na c'hellont ket krouiñ liammoù kalet — pe o deus tizhet ur vevenn liammoù — a resev un eiladenn reizh e-lec'h, setu ez eo un espern plas, n'eo ket ur goulenn.
+3. Ne ra ar stand-in netra nemet kaout ur prenestr uhelañ, parket pell diouzh ar skramm evit ma ne vefe ket gwelet biskoazh. Decoy a implij a-ratozh un argerzh bihan gant ur prenestr evit an dizoleiñ.
+4. Peurliesañ e vez diskouezet ar c'hoari gant Discord evel hoc'h obererezh bremañ dindan 15 eilenn bennak, daoust ma c'hell padout betek ur vunutenn. Gant ar *amzerour splann* war-sav hag ur marilh Discord hegerz, Decoy a wel ar mare-se e marilh lec'hel Discord e-unan hag a grog gant ar c'hontadennoù en-dro neuze. Distreiñ a ra da grogiñ gant ar c'hontadennoù goude 90 eilenn, ha kregiñ a ra diouzhtu pa n'eus marilh ebet.
+5. Pa vez echu an amzer pe pa vez pouezet war arsav, e vez echuet an argerzh gant Decoy hag e vez diverket ar restr. Kroget e vez an touell gant anv argerzh o zud ha mont a reont kuit o-unan pa vez aet an argerzh-se kuit ; azezet int ivez en un ergorenn labour Windows, ha Decoy a skuilh ar pezh a chom er penn-kentañ. Neuze ne c'haller lezel touell ebet da vont en-dro goude ma vo serret Decoy, petra bennak ma vefe an abeg.
 
 ## Staliañ
 
-Dibabit unan war bajenn ar [Releases](../../../../releases) :
+Dibabit unan diwar ar bajenn [Embannadurioù](../../../../releases) :
 
 | Pellgargañ | Evit |
 |---|---|
-| `Decoy_x.y.z_x64-setup.exe` | **Stalier.** Dre arveriad, n'eus ket ezhomm gwirioù merour, ouzhpennañ a ra un enmont el lañser Digeriñ hag un dizstaler. |
-| `Decoy_x.y.z_x64-portable.zip` | **Hezoug.** Dispaktit an diell e lec'h ma fell deoc'h ha lañsit `decoy.exe`. An holl roadennoù a chom en teuliad `data` e-kichen an erounezadus, netra ne vez skrivet en ho profil arveriad. Diverkit an teuliad hepken evit e zistaliañ. |
+| `Decoy_x.y.z_x64-setup.exe` | **Staliadur.** Dre implijer, n'eus ket ezhomm eus gwirioù merour, ouzhpennañ a ra un enankad lañser Start hag un distaliañ. |
+| `Decoy_x.y.z_x64-portable.zip` | **Hezoug.** Dizigeriñ e pep lec'h ha lazhañ `decoy.exe`. Chom a ra an holl roadennoù er renkell `data` e-kichen, ne vez skrivet netra war ho profil implijer. Dilemel ar renkell evit he lemel. |
 
-Gwiriit kenderdelezh ar pellgargadenn gant `SHA256SUMS.txt` (`Get-FileHash <restr>` e PowerShell).
+Gwiriañ ur pellgargadenn gant `SHA256SUMS.txt` (`Get-FileHash <file>` e PowerShell).
 
-Ur c'hemenn-diwall a c'hall bezañ diskouezet gant Windows SmartScreen o tiskouez un embanner dianav dre ma n'eo ket sinet an erounezadusoù ent niverel; klikit war *Titouroù ouzhpenn → Erounit memes tra* ma fizit er restr.
+Windows SmartScreen a c'hallfe kelaouiñ diwar-benn un embanner dianavezet peogwir n'eo ket sinet gant ar c'hod ar sevel ; dibabit *Muioc'h a ditouroù → Redek koulskoude* ma fiziit er sevel.
 
-Rekizoù reizhiad: Windows 10 pe 11 (64-bit) gant an endro erounit WebView2 (enkarget e Windows 11 dija hag en hizivadurioù nevez eus Windows 10).
+Reolennoù : Windows 10 pe 11 (64 bit) gant an amzer-redek WebView2 (enlakaet dija e Windows 11 hag e hizivadennoù nevez Windows 10).
 
-## Implijout
+## Implij
 
-1. Digorit al **Levraoueg** ha klaskit ur c'hoari, pe pouezit war `Ctrl` + `K` eus forzh pelec'h.
-2. Klikit war ur c'hoari. Er banell a-zehoù, dibabit an argerzh ha pet munutenn da zerc'hel anezhañ (15 munutenn a vez goulennet gant kefridioù Discord peurvuiañ).
-3. Klikit war **Kregiñ gant an decoy**. Discord a ziskouezo ar c'hoari a-benn un nebeud eilennoù.
-4. Evezhiit anezhañ en **O vont en-dro**, paouezit un decoy pe an holl d'an ampoent a fell deoc'h, pe lezit Decoy er varrenn bannoù hepken.
+1. Digeriñ **Levraoueg** ha klask ur c'hoari, pe pouezañ war `Ctrl` + `K` eus ne vern pelec'h.
+2. Klik war ur c'hoari. Er banell a-zehou dibabit an argerzh ha pet munut e vo dalc'het. Ne vern peseurt niver a-bezh adalek **1 da 240** a ya en-dro ; ar c'heflusker dre ziouer eo **16**, n'eo ket 15 : ar c'hefridioù a c'houlenn 15 munutenn c'hoari, met ezhomm en deus Discord betek ur vunutenn evit merzout ur c'hoari nevez, setu n'eo ket a-walc'h 15 rik.
+3. Pouezit war **Kregiñ gant an touell**. Peurliesañ e vez diskouezet ar c'hoari gant Discord dindan 15 eilenn bennak. Pa vez ur marilh Discord e tro ar walenn e-keit ma c'hortoz Decoy ma vo kadarnaet an touell gant Discord, ha goude-se e kont en-dro ; hep marilh e krog ar c'hontadennoù en-dro diouzhtu. Ma ne zeu kadarnaat ebet dindan 90 eilenn e krogo ar c'hontadennoù en-dro koulskoude.
+4. Sellit outañ dindan **O redek**, paouezit unan pe an holl da bep mare, pe lezit Decoy er bladenn.
 
-Kuzhet e vez dre ziouer ar c'hoarioù n'o deus erounezadus ebet c'hoazh e roll Discord (n'hallont ket bezañ dinoet). Enaouit *Diskouez ar c'hoarioù hep exe* evit o gwelet; hizivaet e vez ar roll bemdez, setu e teuont da vezañ hegerz kerkent ha ma vo ouzhpennet un argerzh gant Discord.
+Ma kav Decoy un eiladenn staliet eus ar c'hoari en ul levraoueg boutin e kinnig ar banell **Digeriñ teuliad ar c'hoarioù** ivez. N'eo nemet ur c'hoant ; anv an argerzh eo ar pezh a vez detektet gant Discord, ha n'eo ket ar restroù c'hoari.
+
+Kuzhet eo dre ziouer ar c'hoarioù n'o deus ket c'hoazh un enrolladenn Discord (ne c'hellont ket bezañ detektet). Lakaat *Diskouez c'hoarioù hep exe* war-sav evit o gwelet. Nevesaet e vez ar roll pa vez karget gant an arload ha pa vez ouzhpenn un devezh kozh ar c'hrubuilh, pe pa vez pouezet war *Hizivaat an diaz roadennoù*; goude un nevesaat e teu ar c'hoarioù a zo bet roet da benn gant Discord abaoe.
+
+### Lab: meur a c'hoari war un dro
+
+Un ivinell **Labouradeg** kuzhet zo (pouezañ war *Arventennoù* dek gwech buan). Dibab a rez nemet pet c'hoari da grogiñ ; ar c'hoarioù o-unan a ya e **urzh al lizherenneg |**, lodenn war-lerc'h lodenn : kregiñ 100, diwezhatoc'h 100 all, hag ar lodenn da heul a gendalc'h diouzhtu goude c'hoari diwezhañ an hini a-raok. Decoy a zalc'h soñj eus al lec'h etre al lañsoù, a ziskouez pegen pell oc'h aet (*Graet betek-henn : N eus M*) hag ur bouton *Kregiñ adarre* en deus. Dilezet e vez ar c'hoarioù a zo o vont en-dro dija, hag e fin ar roll e vez echuet.
+
+Ur c'hoari a c'hwit da gregiñ a vez adklasket ur wech bennak hepken hag a vez lakaet a-gostez evit an dalc'h, evit na harzfe ket al lodennoù lizherennek boaz ; ne implij an adklaskoù nemet ul lodenn vihan eus ul lodenn. *Kregiñ adarre* a walc'h al lec'h, ar roll adklaskoù hag ar c'hoarioù lakaet a-gostez. *Paouez an holl* — el Labouradeg, war bajenn an obererezh pe eus an treuzvrec'h — a zistaol ul lodenn a zo o kregiñ c'hoazh, hag ul lodenn nevez a c'hortoz ma vo echuet ar paouez-se. Sellit ouzh *Bevennoù anavezet* amañ dindan evit ar bevennoù a warez Discord.
 
 ### Linenn urzhiañ
 
 ```
-decoy.exe --launch "<hent an erounezadus diwar roll Discord>" [munutennoù]
+decoy.exe --launch "<executable path from the Discord list>" [minutes]
 ```
 
-Lañsañ a ra un decoy diouzhtu, da skouer `decoy.exe --launch "robloxplayerbeta.exe" 15`.
+Kregiñ a ra un touell diouzhtu, da skouer `decoy.exe --launch "robloxplayerbeta.exe"` (16 munutenn) pe `decoy.exe --launch "robloxplayerbeta.exe" 30`. `minutes` a zo dibar : **16** eo an dibarzh dre ziouer, hag **1–240** eo an dibarzh degemeret. Ma vez Decoy o vont en-dro dija e vo roet ar gemennadenn d'an ensavadur-se, neuze ne grogo ket un eil eiladenn pe un arouezenn pladenn ; an ensavadur o vont en-dro a laka an touell da vont en-dro.
 
-## Kevaosañ diwar an tarzh
+## Sevel diwar ar vammenn
 
-Rekizoù : [Node.js](https://nodejs.org) 20+, chadenn binvioù stabil [Rust](https://rustup.rs) (pal MSVC) gant binvioù sevel C++ Visual Studio, hag an endro erounit WebView2.
+Rakgoulennoù : [Node.js](https://nodejs.org) `^20.19.0 || >=22.12.0` (ar c'hementad e `package.json`), ar chadenn ostilhoù [Rust](https://rustup.rs) stabil (tarzh MSVC) gant ostilhoù sevel Visual Studio C++, hag an amzer-redek WebView2.
 
 ```bash
 git clone https://github.com/leon03131/Decoy.git
 cd Decoy
 npm install
 
-npm run tauri dev      # erounit er mod diorren gant adkargañ tomm
-npm run tauri build    # sevel ar stalier e src-tauri/target/release/bundle/nsis
+npm run tauri dev      # run in development mode with hot reload
+npm run build:local    # build a local NSIS installer without updater artifacts -> src-tauri/target/release/bundle/nsis
 ```
 
-Gwiriekadurioù talvoudus :
+`npm run build:local` a ziweredeka ar c'hrouiñ arc'hwelioù hizivaer hepken (ar sinadurioù hizivaat `.sig`). Chom a ra oberiant an hizivaer enkorfet en arload ha fiziañs en deus en alc'hwez foran ofisiel, setu e c'hall un embannadur ofisiel kemer plas un eiladenn savet lec'hel. Evit mirout ho sevel hoc'h-unan, diweredekait *Hizivadennoù emgefre* ha n'implijit ket *Gwiriit bremañ*, *Pellgargañ* pe *Adloc'hañ ha hizivaat* evit un embannadur ofisiel.
+
+`npm run tauri build` a grou ouzhpenn ar restroù hizivaat sinet implijet evit an embannadurioù ha dre-se en deus ezhomm eus alc'hwez sinañ ar merour (gwelet [docs/RELEASING.md](../RELEASING.md)).
+
+Gwirioù talvoudus (ar re bennañ a vez kaset da benn gant CI) :
 
 ```bash
-npm run check-locales  # gwiriañ pep restr droidigezh e-keñver ru.json
-npx tsc --noEmit       # gwiriañ tipoù an etrefas
+npm run check-locales              # validate locale files against ru.json; missing keys are warnings
+npm run check-locales -- --strict  # also fail on missing translations (CI runs this)
+npm run check-readmes              # validate README language bars, links and images
+npm run build                      # type-check and bundle the frontend
+cargo fmt --manifest-path src-tauri/Cargo.toml -- --check
+cargo clippy --manifest-path src-tauri/Cargo.toml -- -D warnings
 cargo check --manifest-path src-tauri/Cargo.toml
+
+# the decoy stub is not a Cargo target, so fmt/clippy/check above do not cover it
+rustfmt --edition 2021 --check src-tauri/stub/stub.rs
+rustc --edition 2021 -D warnings --emit=metadata -o "$TEMP/decoy-stub-check.rmeta" src-tauri/stub/stub.rs
 ```
 
-Evezhiadennoù : kempunet e vez erounezadus an decoy gant `src-tauri/build.rs` oc'h implijout ur `rustc` eeun diwar `src-tauri/stub/stub.rs`, hag enkarget en arload da c'houde. Pa 'z a an etrefas en-dro en ur merdeer ordinal (`npm run dev`), e vez implijet ur c'heflusker gin faos skañv (`src/mock.ts`), ar pezh a zo aes-tre evit labourat war an etrefas grafek.
+N'eus ket un unanenn distag pe ur rummad amprouiñ UI ; ar gwirioù-se hag un obererezh dre zorn eus an arload eo ar pezh a vez gwiriekaet gant ur c'hemm. An urzhioù `rustfmt` ha `rustc` eeun n'int ret nemet pa vez touchet ouzh ar stub ; skrivañ a reont ur `.rmeta` berrbad e-maez ar c'hevlec'h.
+
+Notennoù : kempennet eo an exe decoy gant `src-tauri/build.rs` gant `rustc` eeun eus `src-tauri/stub/stub.rs` ha goude-se enkorfet en arload. Pa vez arveret ar frontend en ur merdeer eeun (`npm run dev`) e vez implijet un backend mock bihan (`src/mock.ts`), ar pezh a zo talvoudus evit labourat war an etrefas implijer. Emite ar memes kelc'hiad paouez hag ar c'hendalc'her gwir, evit *Paouez an holl* hag ar staliadur simulet ivez: `run-stopping` (id paouez dibar, heartbeat adlavaret) → `run-stopped` nemet evit an erinoù a zo marv da vat (dre alc'hwez, pe `*` nemet pa vez pep tra paouezet) → `run-stop-settled` gant an hevelep id evel termen ar vevenn, zoken pa n'eo ket bet gallet paouez un nebeud argerzhioù. An Lab a ziskoulm e vevenn paouez war `run-stop-settled`, ket war `run-stopped`.
 
 ## Troidigezhioù
 
-Testennoù an etrefas a zo e-barzh [`src/locales`](../../src/locales), ur restr JSON evit pep yezh (`en.json`, `ru.json`, ...).
-Ouzhpennañ ur yezh a zo ouzhpennañ ur restr hepken, hep kemmañ linenn ebet er c'hod tarzh. Sellit ouzh [docs/TRANSLATING.md](../TRANSLATING.md) evit framm ar restr, ur galv prest da implijout evit an troidigezhioù emgefreek hag ar skript gwiriañ. Troidigezhioù ar README-mañ a ya e `docs/i18n/README.<code>.md`.
+Bevañ a ra an teulioù UI e [`src/locales`](../../src/locales), ur restr JSON dre yezh (`en.json`, `ru.json`, ...). Ouzhpennañ ur yezh a dalvez ouzhpennañ ur restr ; kemm kod ebet. Troidigezhioù ar README-mañ a vev e `docs/i18n`, hag ar varrenn yezh e penn uhelañ pep README a vez krouet gant `npm run readme-langs`.
 
-## Framm ar raktres
+Gwelet hoc'h eus ur fazi en ho yezh ? Ur goulenn tennañ a reizh un nebeud linennoù eo ar c'hontribusion talvoudusañ a c'haller kaout. Sellit ouzh [docs/TRANSLATING.md](../TRANSLATING.md) evit furmad ar restr, ar goulennoù prest da implijout evit an droidigezh dre ardivink hag ar skriptoù gwiriekaat.
+
+Ar staliadur e-unan a c'haller kaout e saozneg hag e rusianeg ; en holl yezhoù emañ an arload. Ar skriptoù n'eus font reizhiad ebet gant Windows evito (ral-tre) a ya en-dro da erlec'hiañ nodrezh Windows e-unan.
+
+## Tresadenn ar raktres
 
 ```
-src/                    Etrefas React + TypeScript
-  components/           Levraoueg, panell munudoù, arventennoù, ...
-  locales/              restroù treiñ (ur JSON dre yezh)
-  i18n-core.ts          kargañ hag implijout ar yezhoù
-  store.ts              stad an arload (zustand)
-src-tauri/              Keflusker gin Rust (Tauri 2)
-  src/lib.rs            diaz roadennoù c'hoarioù, argerzhoù decoy, barrenn bannoù
-  stub/stub.rs          ar programm decoy a vez enframmet
-scripts/                skriptoù skoazell (gwiriañ al lec'hiezhoù)
-docs/                   sturlevr treiñ, skrammadennoù
+src/                    React + TypeScript frontend
+  components/           library, game details, running, settings, Lab, shared UI
+  locales/              translation files (one JSON per language)
+  api.ts                typed calls into the Rust backend
+  i18n-core.ts          lazy language loading and text lookup
+  store.ts              application state (zustand)
+  mock.ts               mock backend for working on the UI in a browser
+src-tauri/              Rust backend (Tauri 2)
+  src/lib.rs            game catalog, decoy lifecycle, tray, smart timer, CLI
+  src/update.rs         signed updates, portable update helper and recovery
+  stub/stub.rs          the stand-in program that gets embedded
+  build.rs              compiles the stub with plain rustc
+  windows/              NSIS artwork and installer hooks
+scripts/                release, version, locale and README helpers
+docs/                   translating/releasing guides, screenshots, translated READMEs
 ```
 
 ## Prevezded
 
-- Ne implij Decoy ar rouedad nemet evit pellgargañ roll dinoiñ foran Discord (er c'hentañ lañsadur, ha d'ar muiañ ur wech an deiz da c'houde pe pa bouezit war hizivaat) ha, war ar skramm, arlunioù ha skeudennoù ar c'hoarioù diwar CDN foran Discord.
-- Ne lenn ket, n'enroll ket ha ne gas ket ho token Discord pe roadenn gont ebet, ha ne gomz ket tamm ebet ouzh arval Discord.
-- Enrollet e vez an arventennoù (re wellañ, yezh, padelezhioù) ent lec'hel e mirlec'h WebView an arload; krubuilh roll ar c'hoarioù ha restroù padennek an decoyoù a chom e `%LOCALAPPDATA%\app.decoy.desktop`.
-- Binvioù dielfennañ ebet, danevelloù sachañ ebet, kont arveriad ebet.
+- Decoy a implij ar rouedad evit teir dra hepken : pellgargañ roll detektañ foran Discord, diskouez arlunioù ar c'hoarioù hag oberennoù arzel eus CDN foran Discord, ha gwiriañ embannadurioù GitHub an diaz-mañ evit kaout hizivadennoù. Pellgarget e vez ar roll d'ar c'hentañ loc'hadenn, ha diwezhatoc'h pa vez karget gant an arload ha pa vez koshoc'h an eiladenn enrollet eget un devezh, pe pa vez pouezet war Hizivaat an diaz roadennoù. Gwiriet e vez an hizivadurioù pa vez loc'het ha bep 6 eurvezh pa vez gweredekaet an hizivadennoù emgefre, pe pa vez pouezet war Gwiriañ bremañ ; gwiriekaet e vez ar restroù hizivaat ouzh ur sinadur a-raok ma vo staliet tra pe dra.
+- Ne stok ket ouzh ho jedouer pe ho kont Discord. Lenn a ra an horolaj splann ur restr lec'hel, marilh Discord e-unan (`%APPDATA%\discord\logs\renderer_js.log`, ivez ar stummoù PTB/Canary), hep gwelet al linennoù a lavar peseurt c'hoari a vez diskouezet gant Discord. Ne vez enrollet pe kaset netra eus ar restr-se e lec'h ebet. Lazhañ *Amzer splann* en arventennoù ha Decoy ne zigor ket anezhañ biskoazh.
+- Skrivet e vez ar fazioù en ur `decoy.log` lec'hel e teuliad roadennoù an arload (`%LOCALAPPDATA%\app.decoy.desktop` evit un eiladenn staliet, `data` e-kichen `decoy.exe` evit unan hezoug). Ur wech kresket war-dro 512 KB e vo adanvet ar restr kozh da `decoy.log.old` hag unan nevez a grogo. N'eus er marilh nemet kemennadennoù fazi Decoy e-unan — biskoazh endalc'had marilh renderer Discord — ha ne vez ket pellgarget biskoazh.
+- Enrollet e vez an arventennoù (ar re wellañ, ar yezh, ar padelezh) en un doare lec'hel e stokañ WebView an arload ; ar c'hrubuilh roll c'hoarioù, restroù decoy amzerel ha `decoy.log` a vev e `%LOCALAPPDATA%\app.decoy.desktop` (pe `data` e-kichen an exe hezoug).
+- Dielfennadur ebet, danevellañ gwalldaolioù ebet, kont ebet.
 
 ## Bevennoù anavezet
 
-- Gallout a ra Discord kemmañ mod mont en-dro e zinoadur d'an ampoent a garo. Ma ne vez ket anavezet un decoy ken, digorit un dregas (issue).
-- Lod eus ar gweredoù o devez ezhomm muioc'h eget un argerzh o vont en-dro (da skouer bezañ e-barzh un arnodiadenn resis eus ur savenn c'hoari). Decoy a zrevez an argerzh hepken.
-- N'hall ket an enmontoù hep erounezadusoù e roll Discord bezañ dinoet.
-- Meziantoù surentez a c'hall a-wechoù kelaouiñ diwar-benn erounezadusoù bihan dizin a chom dioberiant er vemor. Open source eo an decoy ha savet diwar `src-tauri/stub/stub.rs`; gallout a rit e gempunañ hoc'h-unan.
+- Discord a c'hell cheñch an doare ma ya en-dro an detektañ e kement mare. Ma ne vez ket anavezet un touell, digeriñ un niverenn mar plij.
+- Diouzh ar pezh a skriv Discord en e roll emañ an amzer splann, ha ne enroll Discord nemet ar c'hoari a ziskouez bremañ. Ma ne c'hell ket kadarnaat un touell dindan 90 eilenn, Decoy a grog gant ar c'hontadennoù en-dro koulskoude ; hep marilh e krog ar c'hontadennoù en-dro diouzhtu. N'eo ket implijet gant ar strolladoù er Lab.
+- **Kalz touell war un dro a c'hell gwallañ Discord e-unan.** Discord a heuli hag a embann pep c'hoari a zizolo, setu ma koust labour Discord ivez evit pep touell. Ur wech, 5 000 touell kroget asambles a lakae renderer Discord da dremen 10 GB a RAM ha da vont en ur boukl c'hwitadenn bep 30 eilenn, ar pezh a yae kuit nemet goude ma oa bet adloc'het e roadennoù lec'hel. Ar laboratoer kuzh a grog neuze gant ar c'hoarioù tamm-ha-tamm, aotren a ra 1 000 d'ar muiañ dre ziouer, diskouez a ra implij memor Discord en-dro ha paouez a ra pep c'hoari ma lamm ar memor-se. Ur rouedad surentez eo, n'eo ket ur gwarant ; dibrennañ niveroù uheloc'h a zo war ho riskloù hoc'h-unan. Windows e-unan a c'hellfe ivez nac'h krouiñ muioc'h a brenestroù goude un nebeud miliadoù.
+- **Ret eo d'an hizivadennoù hezoug bezañ aotreet da skrivañ** d'an teuliad a zalc'h `decoy.exe`. Erlec'hiañ a ra ar skoazellerez an arc'hwel goude ma vo aet kuit Decoy hag adklask a ra ur stankadur berrbad betek ur vunutenn, met gallout a ra ar meziantoù enepvirus stankañ an erlec'hiañ c'hoazh. Diskouezet e vez ur c'hwitadenn en ur prenestr kemenn ; an exe a-raok a vez miret evel an eiladenn rollback `decoy.exe.old` nemeti, hag ar skoazellerez a glask e adloc'hañ.
+- Obererezhioù zo a c'houlenn muioc'h eget un argerzh o vont en-dro (da skouer bezañ e-barzh un argerzh resis eus ur bladenn c'hoari). Decoy ne ra nemet heuliañ an argerzh.
+- N'haller ket detektiñ an enankadoù hep arloadoù da gas da benn e roll Discord.
+- A-wechoù e vez merket gant ar meziantoù surentez arc'hwelioù bihan hep sinadur hag a chom hep ober netra er vemor. Digor eo an touell ha savet diwar `src-tauri/stub/stub.rs` ; gallout a rit kempenn anezhañ hoc'h-unan.
 
-## Kemer perzh
+### Ma vez stanket Discord (implij memor bras, o c'hwitañ a-wechoù)
 
-Degemeret mat e vez an danevelloù beugoù, ar mennozhioù hag an troidigezhioù. Lennit [CONTRIBUTING.md](../../CONTRIBUTING.md) da gentañ mar plij.
+Setu ar pezh en deus dreset anezhañ goude an darvoud 5 000 decoy, ha distreiñ a c'haller dezhañ rak ne vez ket dilamet netra :
 
-## Disentez
+1. Paouez gant an holl skouerioù e Decoy (pe serriñ anezhañ) ha kuitaat Discord penn-da-benn, en o zouez eus ar bladenn reizhiad.
+2. E `%APPDATA%\discord`, adanvit an teuliadoù `Local Storage` (ha, ma n'eo ket a-walc'h, `module_data`, `Session Storage` ha `Cache`) da un dra bennak evel `Local Storage.bak`.
+3. Lakaat Discord en-dro. Marteze e vo ret deoc'h kevreañ en-dro. Arabat dilec'hiañ an teuliadoù `.bak` en-dro ; gallout a rit o dilemel ur wech stabil Discord.
 
-Decoy a vez roet « evel m'emañ » evit implijoù hiniennel, kelennel ha prouadiñ hepken. Drevezañ ur c'hoari o vont en-dro a c'hall mont a-enep Termenoù Implijout Discord pe re embanner ar c'hoari, ha gallout a ra degas kastizoù a-enep d'ho kont. C'hwi hoc'h-unan a zo atebek war ar mod ma implijit anezhañ. « Discord » hag holl anvioù ar c'hoarioù hag ar sielloù a zo merkoù marilhet gant o ferc'hennerien resis ha ne vezont implijet amañ nemet evit anavezout ar meziantoù a ra dave dezho.
+## O kemer perzh
 
-## Aotre-implijout
+Degemeret eo ar c'hemennadennoù fazioù, ar mennozhioù hag an troidigezhioù. Lennit [CONTRIBUTING.md](../../CONTRIBUTING.md) da gentañ mar plij.
+
+## Disklêriadur
+
+Decoy a vez kinniget "evel m'emañ" evit abegoù personel, deskadurezh ha testiñ. Heuliañ ur c'hoari o vont en-dro a c'hellfe torriñ Termenoù Servij Discord pe embanner ar c'hoari, ha gallout a rafe lakaat ho kont da vont en-dro. C'hwi hepken a zo karget eus an doare ma implijit anezhañ. "Discord" hag an holl anvioù ha logoioù c'hoarioù a zo merkoù kenwerzhel o perc'henned ha ne vezont implijet amañ nemet evit anavezout ar meziantoù a denn dezho.
+
+## Aotre
 
 [MIT](../../LICENSE)

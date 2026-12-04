@@ -11,82 +11,91 @@
 
 <div align="center">
 
-<img src="../../app-icon.png" width="96" alt="Logo Decoy" />
+<img src="../../app-icon.png" width="96" alt="Biểu trưng Decoy" />
 
 # Decoy
 
-**Tiến trình thay thế siêu nhỏ khiến Discord nghĩ rằng một trò chơi đang chạy.**
+**Những tiến trình thay thế tí hon khiến Discord tưởng rằng một trò chơi đang chạy.**
 
 ![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-7c6cf6)
 ![Built with](https://img.shields.io/badge/built%20with-Tauri%202%20%2B%20Rust-7c6cf6)
 ![License](https://img.shields.io/badge/license-MIT-7c6cf6)
 
-<img src="../screenshots/library.jpg" width="860" alt="Thư viện Decoy với các trò chơi gần đây và hình ảnh minh họa" />
-
 </div>
 
-Decoy duy trì một tiến trình giữ chỗ có cửa sổ vô hại chạy dưới tên tệp thực thi của trò chơi, giúp tính năng phát hiện trò chơi của Discord ghi nhận bạn đang chơi trò chơi đó. Bạn không bao giờ cần cài đặt hoặc khởi chạy trò chơi thực tế, vì vậy không có dữ liệu nặng nào chiếm dung lượng ổ đĩa của bạn.
+Decoy duy trì một tiến trình thay thế vô hại có cửa sổ dưới tên tệp thực thi của một trò chơi, nên tính năng phát hiện trò chơi của Discord báo rằng bạn đang chơi trò đó. Bạn không bao giờ cần cài đặt hay khởi chạy trò chơi thật, vì vậy không có gì lớn nằm trên ổ đĩa của bạn.
 
-Ứng dụng biết **mọi trò chơi mà Discord có thể phát hiện** (khoảng 25.000 mục) vì nó đọc danh sách phát hiện công khai của chính Discord và tự động cập nhật liên tục.
+Nó biết **mọi trò chơi mà Discord có thể phát hiện** vì nó đọc danh sách phát hiện công khai của chính Discord và tự giữ danh sách đó luôn mới. Vào thời điểm viết bài, đó là khoảng 10.000 trò chơi có tệp thực thi Windows đã biết; con số này thay đổi khi danh sách của Discord thay đổi.
 
 > [!WARNING]
-> Việc giả lập tiến trình trò chơi đang chạy có thể đi ngược lại Điều khoản dịch vụ của Discord và bạn sử dụng Decoy **với rủi ro của riêng mình**.
-> Dự án này không liên kết, chứng thực hay liên quan đến Discord Inc. Xem [Tuyên bố từ chối trách nhiệm](#tuyên-bố-từ-chối-trách-nhiệm).
+> Giả lập một trò chơi đang chạy có thể trái với Điều khoản Dịch vụ của Discord và bạn sử dụng Decoy **theo rủi ro của riêng bạn**.
+> Dự án này không liên kết, không được chứng thực và không có quan hệ với Discord Inc. Xem [Tuyên bố từ chối trách nhiệm](#tuyên-bố-từ-chối-trách-nhiệm).
 
 ## Tính năng
 
-- **Mọi thứ Discord có thể phát hiện.** Danh sách trò chơi được tải xuống từ điểm cuối (endpoint) phát hiện công khai của Discord, được lưu vào bộ nhớ đệm cục bộ và làm mới hàng ngày. Các trò chơi mới và tệp thực thi mới được thêm vào sẽ tự động xuất hiện.
-- **Tìm kiếm tức thì.** Tìm kiếm tức thì theo tên trò chơi hoặc tệp thực thi trong hàng nghìn trò chơi, chế độ xem dạng lưới hoặc danh sách thu gọn, mục yêu thích và hàng "Gần đây".
-- **Một cú nhấp chuột.** Chọn một trò chơi, chọn tệp thực thi (nếu có nhiều tệp), chọn thời gian duy trì và nhấn bắt đầu. Vòng đếm ngược và thông báo sẽ báo cho bạn biết khi hết giờ.
-- **Không để lại dấu vết.** Decoy chỉ tồn tại khi đang chạy: tệp exe siêu nhỏ được tạo khi bắt đầu và bị xóa khi dừng lại. Mọi thứ sẽ dừng khi bạn thoát ứng dụng, và các tệp còn sót lại sau sự cố sẽ được dọn sạch trong lần khởi chạy tiếp theo.
-- **Yên tĩnh.** Ẩn trong khay hệ thống, không hiển thị cửa sổ hay nút nào trên thanh tác vụ cho bản thân các decoy.
-- **Dịch thuật mở.** Giao diện được điều khiển bởi các tệp JSON thuần túy, do đó việc thêm một ngôn ngữ mới chỉ cần một tệp duy nhất. Tiếng Anh và tiếng Nga đã được tích hợp sẵn.
-- **Riêng tư.** Không cần tài khoản, không cần token Discord, không thu thập dữ liệu từ xa (telemetry). Xem [Quyền riêng tư](#quyền-riêng-tư).
+- **Mọi thứ Discord có thể phát hiện.** Danh sách trò chơi được tải từ điểm cuối phát hiện công khai của Discord và lưu vào bộ nhớ đệm cục bộ. Bộ nhớ đệm được kiểm tra khi ứng dụng tải nó: nếu cũ hơn một ngày, nó được tải lại, và bạn có thể nhấn *Cập nhật cơ sở dữ liệu* bất cứ lúc nào. Trò chơi và tệp thực thi mới xuất hiện sau lần làm mới đó; **không có** bộ hẹn giờ hàng ngày chạy nền khi ứng dụng mở.
+- **Tìm kiếm theo kịp.** Tìm kiếm tức thì theo tên trò chơi hoặc tệp thực thi trong hàng nghìn trò chơi, chế độ xem lưới hoặc danh sách gọn, mục yêu thích và hàng "Gần đây".
+- **Tìm trò chơi của bạn.** Nếu một bản sao thật nằm trong thư viện phổ biến (Steam, Epic, Xbox hoặc thư mục Program Files thông thường), bảng chi tiết sẽ tìm thư mục đó và đề nghị *Mở thư mục trò chơi*. Đây chỉ là tiện ích: tiến trình thay thế không bao giờ cần tệp trò chơi.
+- **Một cú nhấp.** Chọn trò chơi, chọn tệp thực thi (nếu có nhiều), chọn thời gian giữ — bất kỳ số nguyên phút nào từ 1 đến 240, mặc định 16 — rồi nhấn bắt đầu. Vòng đếm ngược và thông báo sẽ cho bạn biết khi hết giờ.
+- **Bộ hẹn giờ thông minh.** Discord thường nhận ra trò chơi mới trong khoảng 15 giây, nhưng có thể mất đến một phút. Khi có nhật ký cục bộ của Discord, việc đếm ngược chỉ bắt đầu sau khi nhật ký đó hiển thị tiến trình thay thế; nếu Discord không xác nhận trong 90 giây, việc đếm ngược vẫn bắt đầu. Không có nhật ký Discord, việc đếm ngược bắt đầu ngay lập tức. Thời lượng mặc định là 16 phút: 15 cho một nhiệm vụ "chơi 15 phút" điển hình cộng thêm một phút dự phòng.
+- **Không để lại gì, không bao giờ kẹt.** Tiến trình thay thế chỉ tồn tại khi chạy: tệp exe tí hon được tạo khi bắt đầu và xóa khi dừng. Tiến trình thay thế không thể sống lâu hơn Decoy: chúng tự thoát khi Decoy đóng, gặp sự cố hoặc bị giết từ Task Manager, và mọi thứ còn lại được dọn dẹp trong lần khởi chạy tiếp theo.
+- **Tự cập nhật, an toàn.** Các phiên bản mới được tìm thấy trên GitHub, tải xuống ở chế độ nền và cài đặt khi bạn xác nhận. Mọi bản cập nhật đều được kiểm tra với chữ ký số trước tiên. Bản sao di động chuẩn bị và xác minh một `decoy.exe` mới, giữ exe trước đó làm bản sao khôi phục duy nhất `decoy.exe.old`, và để một trình trợ giúp thay thế tệp thực thi một cách nguyên tử sau khi Decoy thoát, thử lại tối đa một phút khi tệp bị khóa tạm thời. Nếu việc thay thế thất bại, trình trợ giúp hiển thị lỗi và cố khởi động lại exe trước đó; bản sao đã cài đặt chạy trình cài đặt đã ký.
+- **Yên tĩnh.** Sống trong khay hệ thống, bản thân các tiến trình thay thế không có cửa sổ hay nút trên thanh tác vụ.
+- **Nói 178 ngôn ngữ.** Giao diện và README này được dịch sang hơn 170 ngôn ngữ, bao gồm cả những ngôn ngữ viết từ phải sang trái. Gần như toàn bộ là dịch máy, nên các chỉnh sửa rất được hoan nghênh. Thêm một ngôn ngữ là một tệp JSON, và ứng dụng chỉ tải ngôn ngữ bạn chọn.
+- **Riêng tư.** Không tài khoản, không token Discord, không đo từ xa. Một nhật ký lỗi cục bộ nhỏ không bao giờ rời khỏi PC của bạn. Xem [Quyền riêng tư](#quyền-riêng-tư).
 
 ## Ảnh chụp màn hình
 
 <table>
   <tr>
-    <td width="50%"><img src="../screenshots/search.jpg" alt="Tìm kiếm tức thì trên mọi trò chơi" /><br /><sub><b>Tìm kiếm tức thì</b> trên mọi trò chơi mà Discord có thể phát hiện</sub></td>
-    <td width="50%"><img src="../screenshots/running.jpg" alt="Một decoy đang chạy với vòng đếm ngược" /><br /><sub><b>Một cú nhấp chuột.</b> Vòng đếm ngược hiển thị thời gian còn lại của decoy</sub></td>
+    <td width="50%"><img src="../screenshots/library.jpg" alt="Thư viện Decoy với trò chơi gần đây và hình ảnh" /><br /><sub><b>Thư viện</b> với hình ảnh, mục yêu thích và hàng Gần đây</sub></td>
+    <td width="50%"><img src="../screenshots/search.jpg" alt="Tìm kiếm tức thì trong mọi trò chơi" /><br /><sub><b>Tìm kiếm tức thì</b> trong mọi trò chơi Discord có thể phát hiện</sub></td>
   </tr>
   <tr>
-    <td width="50%"><img src="../screenshots/favorites.jpg" alt="Yêu thích" /><br /><sub><b>Yêu thích</b> dành cho các trò chơi bạn dùng nhiều nhất</sub></td>
-    <td width="50%"><img src="../screenshots/settings.jpg" alt="Cài đặt với bộ chọn ngôn ngữ" /><br /><sub><b>Cài đặt</b> với bộ chọn ngôn ngữ và thời lượng mặc định</sub></td>
+    <td width="50%"><img src="../screenshots/running.jpg" alt="Một tiến trình thay thế đang chạy với vòng đếm ngược" /><br /><sub><b>Một cú nhấp.</b> Đếm ngược cho thấy tiến trình thay thế còn bao lâu</sub></td>
+    <td width="50%"><img src="../screenshots/favorites.jpg" alt="Yêu thích" /><br /><sub><b>Yêu thích</b> cho những trò chơi bạn dùng nhiều nhất</sub></td>
   </tr>
 </table>
 
-## Cách thức hoạt động
+## Cách hoạt động
 
-1. Discord xác định bạn đang chơi trò chơi bằng cách kiểm tra các tiến trình đang chạy trên máy tính và so sánh tên tệp thực thi của chúng với một danh sách công khai (`/api/v9/applications/detectable`).
-2. Decoy tải danh sách đó xuống và đối với trò chơi bạn chọn, nó sẽ sao chép một chương trình thay thế siêu nhỏ (khoảng 120 KB, viết bằng Rust và được nhúng sẵn vào Decoy) vào một thư mục tạm thời bằng tên tệp thực thi từ danh sách, ví dụ `.../cod26-cod.exe`.
-3. Chương trình thay thế này không làm gì ngoài việc sở hữu một cửa sổ cấp cao nhất (top-level window), được đặt ở vị trí khuất xa ngoài màn hình để bạn không bao giờ nhìn thấy. Discord chỉ nhận diện một tiến trình có sở hữu cửa sổ, đó là lý do vì sao một tiến trình hoàn toàn không có cửa sổ sẽ bị bỏ qua.
-4. Trong khoảng 15 giây, Discord sẽ hiển thị trò chơi đó là hoạt động hiện tại của bạn.
-5. Khi hết thời gian hẹn giờ hoặc bạn nhấn dừng, Decoy sẽ kết thúc tiến trình và xóa tệp. Một job object của Windows đảm bảo các decoy sẽ tự động kết thúc cùng với Decoy, ngay cả khi ứng dụng gặp sự cố (crash).
+1. Discord quyết định bạn đang chơi một trò chơi bằng cách xem các tiến trình đang chạy trên PC của bạn và so sánh tên tệp thực thi của chúng với một danh sách công khai (`/api/v9/applications/detectable`).
+2. Decoy tải danh sách đó và, với trò chơi bạn chọn, ghi một lần một chương trình thay thế tí hon (khoảng 120 KB, viết bằng Rust và nhúng vào Decoy) vào một thư mục tạm. Mỗi tiến trình thay thế là một liên kết cứng đến bản sao đó dưới tên tệp thực thi từ danh sách, ví dụ `.../cod26-cod.exe`. Các hệ thống tệp không thể tạo liên kết cứng — hoặc đã đạt giới hạn liên kết — sẽ nhận một bản sao thông thường, vì vậy đây là tiết kiệm không gian, không phải yêu cầu bắt buộc.
+3. Chương trình thay thế không làm gì ngoài việc sở hữu một cửa sổ cấp cao nhất, được đặt rất xa ngoài màn hình để bạn không bao giờ thấy nó. Decoy cố ý dùng một tiến trình nhỏ có cửa sổ để phát hiện.
+4. Discord thường hiển thị trò chơi như hoạt động hiện tại của bạn trong khoảng 15 giây, dù có thể mất đến một phút. Khi *Bộ hẹn giờ thông minh* bật và có nhật ký Discord, Decoy thấy thời điểm đó trong nhật ký cục bộ của chính Discord và bắt đầu đếm ngược khi đó. Nếu không, nó bắt đầu đếm ngược sau 90 giây, và bắt đầu ngay khi không có nhật ký.
+5. Khi bộ hẹn giờ kết thúc hoặc bạn nhấn dừng, Decoy kết thúc tiến trình và xóa tệp. Các tiến trình thay thế được khởi chạy với ID tiến trình cha và tự thoát khi tiến trình đó không còn; chúng cũng nằm trong một đối tượng công việc của Windows, và Decoy dọn dẹp phần còn lại khi khởi động. Vì vậy không tiến trình thay thế nào có thể bị bỏ lại đang chạy sau khi Decoy đóng, bất kể lý do gì.
 
 ## Cài đặt
 
-Chọn một bản tải về từ trang [Releases](../../../../releases):
+Chọn một từ trang [Releases](../../../../releases):
 
-| Tải về | Dành cho |
+| Tải xuống | Dành cho |
 |---|---|
-| `Decoy_x.y.z_x64-setup.exe` | **Trình cài đặt.** Dành cho từng người dùng, không cần quyền quản trị viên, thêm mục vào menu Start và trình gỡ cài đặt. |
-| `Decoy_x.y.z_x64-portable.zip` | **Bản portable.** Giải nén bất kỳ đâu và chạy `decoy.exe`. Toàn bộ dữ liệu nằm trong thư mục `data` bên cạnh, không có gì được ghi vào hồ sơ người dùng của bạn. Xóa thư mục này để gỡ bỏ. |
+| `Decoy_x.y.z_x64-setup.exe` | **Trình cài đặt.** Theo người dùng, không cần quyền quản trị, thêm mục menu Start và trình gỡ cài đặt. |
+| `Decoy_x.y.z_x64-portable.zip` | **Di động.** Giải nén ở bất kỳ đâu và chạy `decoy.exe`. Mọi dữ liệu nằm trong thư mục `data` bên cạnh, không có gì được ghi vào hồ sơ người dùng của bạn. Xóa thư mục để gỡ bỏ. |
 
-Xác minh tệp tải về bằng `SHA256SUMS.txt` (`Get-FileHash <file>` trong PowerShell).
+Xác minh bản tải xuống bằng `SHA256SUMS.txt` (`Get-FileHash <file>` trong PowerShell).
 
-Windows SmartScreen có thể cảnh báo về nhà phát hành không được nhận diện do bản dựng chưa được ký số (code sign); hãy chọn *More info → Run anyway* nếu bạn tin tưởng bản dựng.
+Windows SmartScreen có thể cảnh báo về nhà phát hành không xác định vì các bản dựng không được ký bằng mã; chọn *Thông tin thêm → Vẫn chạy* nếu bạn tin tưởng bản dựng.
 
-Yêu cầu hệ thống: Windows 10 hoặc 11 (64-bit) có WebView2 runtime (đã được tích hợp sẵn trong Windows 11 và các bản cập nhật Windows 10 gần đây).
+Yêu cầu: Windows 10 hoặc 11 (64-bit) với runtime WebView2 (đã có trong Windows 11 và các bản cập nhật Windows 10 gần đây).
 
-## Hướng dẫn sử dụng
+## Sử dụng
 
-1. Mở **Thư viện** và tìm kiếm trò chơi, hoặc nhấn `Ctrl` + `K` từ bất kỳ đâu.
-2. Nhấp vào một trò chơi. Ở bảng điều khiển bên phải, hãy chọn tiến trình và số phút muốn duy trì (các hoạt động của Discord thường yêu cầu 15 phút).
-3. Nhấn **Bắt đầu decoy**. Discord sẽ hiển thị trò chơi sau vài giây.
-4. Theo dõi trong phần **Đang chạy**, dừng một hoặc tất cả bất kỳ lúc nào, hoặc chỉ cần để Decoy chạy trong khay hệ thống.
+1. Mở **Thư viện** và tìm một trò chơi, hoặc nhấn `Ctrl` + `K` từ bất kỳ đâu.
+2. Nhấp vào một trò chơi. Trong bảng bên phải, chọn tiến trình và số phút giữ. Bất kỳ số nguyên nào từ **1 đến 240** đều được; mặc định là **16**, không phải 15: các nhiệm vụ yêu cầu chơi 15 phút, nhưng Discord cần đến một phút để nhận ra trò chơi mới, nên đúng 15 là không đủ.
+3. Nhấn **Bắt đầu tiến trình thay thế**. Discord thường hiển thị trò chơi trong khoảng 15 giây. Khi có nhật ký Discord, vòng tròn sẽ quay trong khi Decoy chờ Discord xác nhận tiến trình thay thế, rồi đếm ngược; không có nhật ký, việc đếm ngược bắt đầu ngay. Nếu không có xác nhận trong 90 giây, việc đếm ngược vẫn bắt đầu.
+4. Theo dõi trong **Đang chạy**, dừng một hoặc tất cả bất cứ lúc nào, hoặc chỉ để Decoy trong khay.
 
-Các trò chơi mà mục Discord chưa có tệp thực thi sẽ bị ẩn theo mặc định (không thể phát hiện được). Bật tùy chọn *Hiện trò chơi không có exe* để xem chúng; danh sách được làm mới hàng ngày, vì vậy chúng sẽ sẵn sàng ngay khi Discord cập nhật tiến trình.
+Nếu Decoy tìm thấy bản cài đặt của trò chơi trong thư viện phổ biến, bảng cũng đề nghị **Mở thư mục trò chơi**. Đó chỉ là tiện ích; Discord phát hiện tên tiến trình, không phải tệp trò chơi.
+
+Những trò chơi có mục Discord chưa có tệp thực thi sẽ bị ẩn theo mặc định (không thể phát hiện). Bật *Hiện trò chơi không có exe* để thấy chúng. Danh sách được làm mới khi ứng dụng tải nó và bộ nhớ đệm cũ hơn một ngày, hoặc khi bạn nhấn *Cập nhật cơ sở dữ liệu*; sau khi làm mới, những trò chơi mà Discord đã cấp tệp thực thi sẽ trở nên khả dụng.
+
+### Lab: nhiều trò chơi cùng lúc
+
+Có một tab **Lab** ẩn (chạm *Cài đặt* mười lần thật nhanh). Bạn chỉ chọn số lượng trò chơi cần khởi chạy; bản thân các trò chơi đi theo **thứ tự bảng chữ cái**, từng đợt: khởi chạy 100, sau đó thêm 100, và đợt tiếp theo tiếp tục ngay sau trò chơi cuối của đợt trước. Decoy ghi nhớ vị trí giữa các lần khởi chạy, hiển thị bạn đã đi được bao xa (*Đã xong đến nay: N trong M*) và có nút *Bắt đầu lại*. Những trò chơi đang chạy được bỏ qua, và ở cuối danh sách nó quay vòng.
+
+Một trò chơi không khởi chạy được sẽ được thử lại số lần giới hạn rồi bị tạm gác cho phiên này, để không cản trở các đợt theo bảng chữ cái bình thường; các lần thử lại chỉ dùng một phần giới hạn của một đợt. *Bắt đầu lại* xóa vị trí, hàng đợi thử lại và các trò chơi bị gác. *Dừng tất cả* — trong Lab, trên trang **Đang chạy** hoặc từ khay — hủy một đợt vẫn đang khởi chạy, và một đợt mới chờ cho đến khi lần dừng đó hoàn tất. Xem *Hạn chế đã biết* bên dưới để biết các giới hạn bảo vệ Discord.
 
 ### Dòng lệnh
 
@@ -94,11 +103,11 @@ Các trò chơi mà mục Discord chưa có tệp thực thi sẽ bị ẩn theo
 decoy.exe --launch "<executable path from the Discord list>" [minutes]
 ```
 
-Khởi chạy ngay một decoy, ví dụ `decoy.exe --launch "robloxplayerbeta.exe" 15`.
+Khởi chạy ngay một tiến trình thay thế, ví dụ `decoy.exe --launch "robloxplayerbeta.exe"` (16 phút) hoặc `decoy.exe --launch "robloxplayerbeta.exe" 30`. `minutes` là tùy chọn: mặc định là **16**, phạm vi chấp nhận là **1–240**. Nếu Decoy đang chạy, lệnh được chuyển cho phiên bản đó, nên không có bản sao thứ hai hay biểu tượng khay nào khởi chạy; phiên bản đang chạy sẽ khởi chạy tiến trình thay thế.
 
-## Biên dịch từ mã nguồn
+## Xây dựng từ mã nguồn
 
-Yêu cầu tiên quyết: [Node.js](https://nodejs.org) 20+, toolchain [Rust](https://rustup.rs) bản ổn định (target MSVC) cùng Visual Studio C++ build tools, và WebView2 runtime.
+Điều kiện tiên quyết: [Node.js](https://nodejs.org) `^20.19.0 || >=22.12.0` (phạm vi trong `package.json`), bộ công cụ [Rust](https://rustup.rs) ổn định (mục tiêu MSVC) với công cụ dựng Visual Studio C++, và runtime WebView2.
 
 ```bash
 git clone https://github.com/leon03131/Decoy.git
@@ -106,60 +115,95 @@ cd Decoy
 npm install
 
 npm run tauri dev      # run in development mode with hot reload
-npm run tauri build    # produce the installer in src-tauri/target/release/bundle/nsis
+npm run build:local    # build a local NSIS installer without updater artifacts -> src-tauri/target/release/bundle/nsis
 ```
 
-Các lệnh kiểm tra hữu ích:
+`npm run build:local` chỉ tắt việc tạo các thành phẩm của trình cập nhật (chữ ký cập nhật `.sig`). Trình cập nhật tích hợp trong ứng dụng vẫn hoạt động và tin cậy khóa công khai chính thức, nên một bản phát hành chính thức có thể thay thế bản dựng cục bộ. Để giữ bản dựng của riêng bạn, hãy tắt *Cập nhật tự động* và không dùng *Kiểm tra ngay*, *Tải xuống* hoặc *Khởi động lại và cập nhật* cho bản phát hành chính thức.
+
+`npm run tauri build` còn tạo các tệp cập nhật đã ký dùng cho phát hành và do đó cần khóa ký của người bảo trì (xem [docs/RELEASING.md](../RELEASING.md)).
+
+Các kiểm tra hữu ích (những kiểm tra chính mà CI chạy):
 
 ```bash
-npm run check-locales  # validate every translation file against ru.json
-npx tsc --noEmit       # type-check the frontend
+npm run check-locales              # validate locale files against ru.json; missing keys are warnings
+npm run check-locales -- --strict  # also fail on missing translations (CI runs this)
+npm run check-readmes              # validate README language bars, links and images
+npm run build                      # type-check and bundle the frontend
+cargo fmt --manifest-path src-tauri/Cargo.toml -- --check
+cargo clippy --manifest-path src-tauri/Cargo.toml -- -D warnings
 cargo check --manifest-path src-tauri/Cargo.toml
+
+# the decoy stub is not a Cargo target, so fmt/clippy/check above do not cover it
+rustfmt --edition 2021 --check src-tauri/stub/stub.rs
+rustc --edition 2021 -D warnings --emit=metadata -o "$TEMP/decoy-stub-check.rmeta" src-tauri/stub/stub.rs
 ```
 
-Lưu ý: tệp exe decoy được biên dịch bởi `src-tauri/build.rs` bằng `rustc` tiêu chuẩn từ `src-tauri/stub/stub.rs` và sau đó được nhúng vào ứng dụng. Khi frontend chạy trên trình duyệt thông thường (`npm run dev`), một backend giả lập (mock) nhỏ (`src/mock.ts`) sẽ được sử dụng, rất tiện lợi khi phát triển giao diện người dùng.
+Không có bộ kiểm thử đơn vị hay UI riêng; các kiểm tra này cùng với việc chạy ứng dụng thủ công là cách xác minh một thay đổi. Các lệnh trực tiếp `rustfmt` và `rustc` chỉ cần khi bạn sửa stub; chúng ghi một `.rmeta` tạm thời bên ngoài kho mã.
 
-## Dịch thuật
+Ghi chú: exe của tiến trình thay thế được biên dịch bởi `src-tauri/build.rs` bằng `rustc` thông thường từ `src-tauri/stub/stub.rs` rồi được nhúng vào ứng dụng. Khi frontend chạy trong trình duyệt thông thường (`npm run dev`), một backend giả lập nhỏ (`src/mock.ts`) được dùng, rất tiện cho việc làm UI. Nó phát ra cùng vòng đời dừng như backend thật, kể cả cho *Dừng tất cả* và bản cài đặt mô phỏng: `run-stopping` (id dừng duy nhất, heartbeat lặp lại) → `run-stopped` chỉ cho các lần chạy thực sự đã chết (theo khóa, hoặc `*` chỉ khi mọi thứ đã dừng) → `run-stop-settled` với cùng id làm điểm kết thúc của rào chắn dừng, ngay cả khi một số tiến trình không thể dừng. Lab giải phóng rào chắn dừng trên `run-stop-settled`, không phải trên `run-stopped`.
 
-Các chuỗi văn bản giao diện người dùng nằm trong [`src/locales`](../../src/locales), mỗi ngôn ngữ là một tệp JSON (`en.json`, `ru.json`, ...).
-Thêm một ngôn ngữ mới đồng nghĩa với việc thêm một tệp; không cần thay đổi mã nguồn. Xem [docs/TRANSLATING.md](../TRANSLATING.md) để biết định dạng tệp, lời nhắc (prompt) sẵn có cho dịch máy và tập lệnh xác thực. Các bản dịch của README này được lưu vào `docs/i18n/README.<code>.md`.
+## Bản dịch
+
+Các chuỗi UI nằm trong [`src/locales`](../../src/locales), mỗi ngôn ngữ một tệp JSON (`en.json`, `ru.json`, ...). Thêm ngôn ngữ nghĩa là thêm tệp; không thay đổi mã. Bản dịch của README này nằm trong `docs/i18n`, và thanh ngôn ngữ ở trên cùng mỗi README được tạo bởi `npm run readme-langs`.
+
+Thấy lỗi trong ngôn ngữ của bạn? Một pull request sửa vài dòng là đóng góp hữu ích nhất.
+Xem [docs/TRANSLATING.md](../TRANSLATING.md) để biết định dạng tệp, lời nhắc sẵn dùng cho dịch máy và các script xác thực.
+
+Bản thân trình cài đặt có sẵn bằng tiếng Anh và tiếng Nga; ứng dụng có đủ mọi ngôn ngữ. Những chữ viết mà Windows không có phông hệ thống (rất hiếm) sẽ chuyển sang cơ chế thay thế phông của chính Windows.
 
 ## Cấu trúc dự án
 
 ```
 src/                    React + TypeScript frontend
-  components/           Library, detail panel, settings, ...
+  components/           library, game details, running, settings, Lab, shared UI
   locales/              translation files (one JSON per language)
-  i18n-core.ts          language loading and lookup
+  api.ts                typed calls into the Rust backend
+  i18n-core.ts          lazy language loading and text lookup
   store.ts              application state (zustand)
+  mock.ts               mock backend for working on the UI in a browser
 src-tauri/              Rust backend (Tauri 2)
-  src/lib.rs            game database, decoy processes, tray
+  src/lib.rs            game catalog, decoy lifecycle, tray, smart timer, CLI
+  src/update.rs         signed updates, portable update helper and recovery
   stub/stub.rs          the stand-in program that gets embedded
-scripts/                helper scripts (locale validation)
-docs/                   translating guide, screenshots
+  build.rs              compiles the stub with plain rustc
+  windows/              NSIS artwork and installer hooks
+scripts/                release, version, locale and README helpers
+docs/                   translating/releasing guides, screenshots, translated READMEs
 ```
 
 ## Quyền riêng tư
 
-- Decoy chỉ sử dụng mạng để tải xuống danh sách phát hiện công khai của Discord (trong lần khởi động đầu tiên, sau đó tối đa một lần mỗi ngày hoặc khi bạn nhấn làm mới) và tải biểu tượng trò chơi cùng hình minh họa từ CDN công khai của Discord để hiển thị.
-- Ứng dụng không đọc, lưu trữ hoặc gửi token Discord hay bất kỳ dữ liệu tài khoản nào của bạn, và không giao tiếp với ứng dụng Discord client.
-- Cài đặt (yêu thích, ngôn ngữ, thời lượng) được lưu trữ cục bộ trong bộ nhớ WebView của ứng dụng; bộ nhớ đệm danh sách trò chơi và các tệp decoy tạm thời nằm trong `%LOCALAPPDATA%\app.decoy.desktop`.
-- Không có phân tích (analytics), không có báo cáo sự cố (crash reporting), không có tài khoản.
+- Decoy chỉ dùng mạng để tải danh sách phát hiện công khai của Discord (ở lần khởi chạy đầu tiên, và sau đó khi ứng dụng tải danh sách và bản sao đã lưu cũ hơn một ngày, hoặc khi bạn nhấn *Cập nhật cơ sở dữ liệu*), để hiển thị biểu tượng và hình ảnh trò chơi từ CDN công khai của Discord, và để tìm bản cập nhật trong các bản phát hành GitHub của kho lưu trữ này (khi khởi động và mỗi 6 giờ khi *Cập nhật tự động* bật, hoặc khi bạn nhấn *Kiểm tra ngay*; các tệp cập nhật được kiểm tra với chữ ký trước khi bất cứ thứ gì được cài đặt).
+- Nó không bao giờ chạm vào token hay tài khoản Discord của bạn. Bộ hẹn giờ thông minh đọc một tệp cục bộ, nhật ký của chính Discord (`%APPDATA%\discord\logs\renderer_js.log`, cả các biến thể PTB/Canary), chỉ để xem những dòng cho biết Discord đang hiển thị trò chơi nào. Không có gì từ tệp đó được lưu trữ hay gửi đi đâu. Tắt *Bộ hẹn giờ thông minh* trong Cài đặt và Decoy sẽ không bao giờ mở nó.
+- Lỗi được ghi vào `decoy.log` cục bộ trong thư mục dữ liệu của ứng dụng (`%LOCALAPPDATA%\app.decoy.desktop` cho bản đã cài, `data` bên cạnh `decoy.exe` cho bản di động). Khi nó vượt khoảng 512 KB, tệp cũ được đổi tên thành `decoy.log.old` và tệp mới bắt đầu. Nhật ký chỉ chứa thông báo lỗi có dấu thời gian của chính Decoy — không bao giờ là nội dung nhật ký renderer của Discord — và không bao giờ được tải lên.
+- Cài đặt (yêu thích, ngôn ngữ, thời lượng) được lưu cục bộ trong bộ nhớ WebView của ứng dụng; bộ nhớ đệm danh sách trò chơi, tệp tiến trình thay thế tạm thời và `decoy.log` nằm trong `%LOCALAPPDATA%\app.decoy.desktop` (hoặc `data` bên cạnh exe di động).
+- Không phân tích, không báo cáo sự cố, không tài khoản.
 
-## Giới hạn đã biết
+## Hạn chế đã biết
 
-- Discord có thể thay đổi cách thức phát hiện bất kỳ lúc nào. Nếu một decoy không còn được nhận diện, vui lòng mở một issue.
-- Một số hoạt động đòi hỏi nhiều hơn một tiến trình đang chạy (ví dụ như đang ở trong một trải nghiệm cụ thể của nền tảng trò chơi). Decoy chỉ mô phỏng tiến trình.
-- Các mục không có tệp thực thi trong danh sách của Discord thì không thể phát hiện được.
-- Phần mềm bảo mật đôi khi gắn cờ các tệp thực thi nhỏ không có chữ ký số đang chạy không tải trong bộ nhớ. Decoy là mã nguồn mở và được xây dựng từ `src-tauri/stub/stub.rs`; bạn có thể tự biên dịch nó.
+- Discord có thể thay đổi cách hoạt động của tính năng phát hiện bất cứ lúc nào. Nếu một tiến trình thay thế không còn được nhận ra, vui lòng mở issue.
+- Bộ hẹn giờ thông minh phụ thuộc vào những gì Discord ghi vào nhật ký của nó, và Discord chỉ ghi lại trò chơi nó đang hiển thị. Nếu nó không thể xác nhận một tiến trình thay thế trong 90 giây, Decoy vẫn bắt đầu đếm ngược; không có nhật ký, việc đếm ngược bắt đầu ngay. Các đợt trong Lab không dùng nó.
+- **Nhiều tiến trình thay thế cùng lúc có thể làm hại chính Discord.** Discord theo dõi và báo cáo mọi trò chơi nó phát hiện, nên mỗi tiến trình thay thế cũng tốn công của Discord. Có lần, 5.000 tiến trình thay thế khởi chạy cùng lúc đã đẩy renderer của Discord vượt 10 GB RAM và vào vòng lặp sự cố mỗi 30 giây, chỉ hết sau khi dữ liệu cục bộ của nó được đặt lại. Vì vậy Lab ẩn khởi chạy tiến trình thay thế dần dần, cho phép tối đa 1.000 theo mặc định, hiển thị mức dùng bộ nhớ của Discord trực tiếp và dừng mọi tiến trình thay thế nếu bộ nhớ đó tăng vọt. Đó là lưới an toàn, không phải bảo đảm; mở khóa số cao hơn là rủi ro của bạn. Bản thân Windows cũng có thể từ chối tạo thêm cửa sổ sau vài nghìn cửa sổ.
+- **Cập nhật di động cần quyền ghi** vào thư mục chứa `decoy.exe`. Trình trợ giúp thay thế tệp thực thi sau khi Decoy thoát và thử lại tối đa một phút khi tệp bị khóa tạm thời, nhưng phần mềm diệt virus vẫn có thể chặn việc thay thế. Lỗi được hiển thị trong hộp thông báo; exe trước đó được giữ làm bản sao khôi phục duy nhất `decoy.exe.old`, và trình trợ giúp cố khởi động lại nó.
+- Một số hoạt động cần nhiều hơn một tiến trình đang chạy (ví dụ ở trong một trải nghiệm cụ thể của nền tảng trò chơi). Decoy chỉ bắt chước tiến trình.
+- Các mục không có tệp thực thi trong danh sách của Discord không thể được phát hiện.
+- Phần mềm bảo mật đôi khi gắn cờ các tệp thực thi nhỏ chưa ký nằm im trong bộ nhớ. Tiến trình thay thế là mã nguồn mở và được xây dựng từ `src-tauri/stub/stub.rs`; bạn có thể tự biên dịch.
+
+### Nếu Discord có lúc bị kẹt (dùng bộ nhớ khổng lồ, sự cố liên tục)
+
+Đây là cách đã sửa nó sau sự cố 5.000 tiến trình thay thế, và có thể đảo ngược vì không có gì bị xóa:
+
+1. Dừng mọi tiến trình thay thế trong Decoy (hoặc đóng nó) và thoát hoàn toàn khỏi Discord, kể cả từ khay hệ thống.
+2. Trong `%APPDATA%\discord`, đổi tên các thư mục `Local Storage` (và nếu chưa đủ, `module_data`, `Session Storage` và `Cache`) thành thứ gì đó như `Local Storage.bak`.
+3. Khởi động lại Discord. Bạn có thể phải đăng nhập lại. Đừng chuyển các thư mục `.bak` trở lại; bạn có thể xóa chúng khi Discord đã ổn định.
 
 ## Đóng góp
 
-Chúng tôi luôn hoan nghênh các báo cáo lỗi, ý tưởng đóng góp và bản dịch. Vui lòng đọc [CONTRIBUTING.md](../../CONTRIBUTING.md) trước.
+Báo cáo lỗi, ý tưởng và bản dịch đều được hoan nghênh. Vui lòng đọc [CONTRIBUTING.md](../../CONTRIBUTING.md) trước.
 
 ## Tuyên bố từ chối trách nhiệm
 
-Decoy được cung cấp theo nguyên trạng "như vốn có" cho các mục đích cá nhân, giáo dục và thử nghiệm. Việc mô phỏng một trò chơi đang chạy có thể vi phạm Điều khoản dịch vụ của Discord hoặc của nhà phát hành trò chơi, và có thể dẫn đến việc tài khoản của bạn bị xử lý. Bạn hoàn toàn tự chịu trách nhiệm về cách sử dụng của mình. "Discord" và tất cả tên trò chơi cũng như logo là thương hiệu của các chủ sở hữu tương ứng và chỉ được sử dụng ở đây để nhận diện phần mềm mà chúng đề cập đến.
+Decoy được cung cấp "nguyên trạng" cho mục đích cá nhân, giáo dục và thử nghiệm. Bắt chước một trò chơi đang chạy có thể vi phạm Điều khoản Dịch vụ của Discord hoặc của nhà phát hành trò chơi, và có thể dẫn đến hành động chống lại tài khoản của bạn. Bạn tự chịu trách nhiệm về cách sử dụng. "Discord" cùng tất cả tên và biểu trưng trò chơi là nhãn hiệu của chủ sở hữu tương ứng và chỉ được dùng ở đây để nhận diện phần mềm mà chúng đề cập.
 
 ## Giấy phép
 

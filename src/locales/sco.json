@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} gemms gat exe files: {names}",
   "toast.refreshAdded": "Database eikit: +{n} new gemms",
   "toast.refreshUpToDate": "The database is awready up tae date",
+  "toast.langError": "Coudna switch the leid tae {lang}.",
   "nav.lab": "Lab",
   "lab.title": "Lab",
   "lab.subtitle": "A derne tab: stairts monie decoys at aince.",

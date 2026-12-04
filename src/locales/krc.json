@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} оюнда exe файлла чыкъдыла: {names}",
   "toast.refreshAdded": "База джангыртылды: +{n} джангы оюн",
   "toast.refreshUpToDate": "База бусагъатда окъуна джангыды",
+  "toast.langError": "Тилни {lang} тилге ауушдурургъа болмады.",
   "nav.lab": "Лаборатория",
   "lab.title": "Лаборатория",
   "lab.subtitle": "Букъдурулгъан бёлюм: бир заманда кёб санда decoy иеди.",

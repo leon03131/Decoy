@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} оонньуу exe-лэннэ: {names}",
   "toast.refreshAdded": "База саҥардылынна: +{n} саҥа оонньуу",
   "toast.refreshUpToDate": "База билиҥҥитэ саҥа турар",
+  "toast.langError": "Тылы {lang} тылга көһөрөн кыаллыбата.",
   "nav.lab": "Лаборатория",
   "lab.title": "Лаборатория",
   "lab.subtitle": "Кистэлэҥ кыбытык: биир бириэмэҕэ элбэх заглушканы бииргэ ыытар.",

@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} game entuk berkas exe: {names}",
   "toast.refreshAdded": "Basis data dianyari: +{n} game anyar",
   "toast.refreshUpToDate": "Basis data wis paling anyar",
+  "toast.langError": "Ora bisa ngganti basa menyang {lang}.",
   "nav.lab": "Lab",
   "lab.title": "Lab",
   "lab.subtitle": "Tab rahasia: miwiti akeh decoy bebarengan.",

@@ -120,6 +120,7 @@
   "toast.refreshGained": "게임 {n}개에 exe 파일이 추가됨: {names}",
   "toast.refreshAdded": "데이터베이스 업데이트 완료: 새 게임 +{n}개",
   "toast.refreshUpToDate": "데이터베이스가 이미 최신 상태입니다",
+  "toast.langError": "언어를 {lang}(으)로 전환하지 못했습니다.",
   "nav.lab": "실험실",
   "lab.title": "실험실",
   "lab.subtitle": "비밀 탭: 여러 데코이를 한 번에 실행합니다.",

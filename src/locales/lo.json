@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} ເກມໄດ້ຮັບໄຟລ໌ exe: {names}",
   "toast.refreshAdded": "ອັບເດດຖານຂໍ້ມູນແລ້ວ: +{n} ເກມໃໝ່",
   "toast.refreshUpToDate": "ຖານຂໍ້ມູນເປັນເວີຊັນຫຼ້າສຸດແລ້ວ",
+  "toast.langError": "ບໍ່ສາມາດປ່ຽນພາສາເປັນ {lang} ໄດ້.",
   "nav.lab": "ຫ້ອງທົດລອງ",
   "lab.title": "ຫ້ອງທົດລອງ",
   "lab.subtitle": "ແຖບລັບ: ເປີດ Decoy ຫຼາຍໆຕົວພ້ອມກັນໃນບາດດຽວ.",

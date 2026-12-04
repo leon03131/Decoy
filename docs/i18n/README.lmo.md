@@ -15,78 +15,87 @@
 
 # Decoy
 
-**Piscitt process de sostituzion che fann cred a Discord che un gioeugh el sia dree a girà.**
+**Piccol process sostitutiv che fann cred a Discord che un sgioeugh el sia dree a girà.**
 
-![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-7c6cf6)
-![Built with](https://img.shields.io/badge/built%20with-Tauri%202%20%2B%20Rust-7c6cf6)
-![License](https://img.shields.io/badge/license-MIT-7c6cf6)
-
-<img src="../screenshots/library.jpg" width="860" alt="Libreria de Decoy cont i gioeugh recent e i figure" />
+![Piattaforma](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-7c6cf6)
+![Costruii con](https://img.shields.io/badge/built%20with-Tauri%202%20%2B%20Rust-7c6cf6)
+![Licenza](https://img.shields.io/badge/license-MIT-7c6cf6)
 
 </div>
 
-Decoy el tegn in esecuzion un process innozent cont una finestra sota el nom de l'eseguibil d'un gioeugh, inscì che el sistema de rilevament di gioeugh de Discord el te mostra 'me dree a sgiugà a quell gioeugh lì. Gh'è mai de besogn de installà o fà partì el gioeugh ver, donca negot de pesant el resta in sul to disch.
+Decoy el ten in esecuzion un process sostitutiv inofensiv con finestra sota el nom de l'eseguibil de un sgioeugh, inscì che el rilevament de sgioeugh de Discord el segnala che te stet a sgioeugà a quell sgioeugh. Te gh'heet mai de installà o avvià el sgioeugh real, donca nagot de grand el resta sul tò disch.
 
-El cognoss **tucc i gioeugh che Discord el poeu rilevà** (circa 25.000 vos) per via che el lensg la lista publica de rilevament de Discord e la tegn agiornada deperlù.
+El cognoss **tucc i sgioeugh che Discord el pò rilevà** perchè el legg la so lista pubblega de rilevament e el la ten agiornada deperlù. Al moment de la scritura a inn circa 10.000 sgioeugh con un eseguibil Windows cognossuu; el numer el cambia con la lista de Discord.
 
 > [!WARNING]
-> Fà finta de fà girà un gioeugh el poeu andà contra i Condizion de Servizzi de Discord e te doperet Decoy **a to ris'c**.
-> 'Sto proget l'è minga afiliad, aprovad o ligad a Discord Inc. Varda la [Declinazion de responsabilitaa](#declinazion-de-responsabilitaa).
+> Fà finta de un sgioeugh in esecuzion el pò andà contra i Termini de Servizzi de Discord e te seet dree a doperà Decoy **a tò ris'c**.
+> Chest progett el n'è affiliad, approvad ni conligad a Discord Inc. Varda [Declinazion de responsabilitaa](#declinazion-de-responsabilitaa).
 
 ## Carateristeghe
 
-- **Tutcòss che Discord el poeu rilevà.** La lista di gioeugh l'è scaregada del pont de rilevament publich de Discord, salvada in local e agiornada ogni dì. I gioeugh noeuv e i eseguibij giontaa de recent vegnen foeura deperlór.
-- **Ricerca svelta e precisa.** Ricerca istantanea per nom del gioeugh o de l'eseguibil intra miara de gioeugh, visualizazion a grilia o a lista compata, preferii e una riga cont i «Recent».
-- **Cont un sol clicch.** Scerniss un gioeugh, scerniss l'eseguibil (se ghe n'è pussee de vun), catta foeura per quant tegnìll e schiscia start. Un anell con cont a la reversa e una notifica te disen quand che el temp l'è finii.
-- **El lassa indree negot.** Un decoy l'esist domà intanta che el gira: el piscitt exe l'è creaa a la partenza e scancellaa a la fermada. Tutcòss el se ferma quand che te veet foeura, e i vanzadure d'un crash vegnen nettaa a la partenza che vegn.
-- **Discret.** El viv in del tray de sistema, senza finestre o botton in de la barra di aplicazion per i decoy medesim.
-- **Traduzion averte.** L'interfacia l'è gestida con sempliz file JSON, donca giontà una lengua l'è domà un singol file. Ingles e Russ hinn denter.
-- **Privad.** Nissun account, nissun token de Discord, nissuna telemetria. Varda [Privacy](#privacy).
+- **Tucc quel che Discord el pò rilevà.** La lista di sgioeugh la vegn descargada de l'endpoint pubblegh de rilevament de Discord e la vegn mituda in cache localment. La cache la vegn controllada quand l'app la la carega: se l'è pussee veggia de un dì la vegn descargada de noeuv, e te pòdet prem *Agiorna el database* in qualunque moment. Sgioeugh e eseguibil noeuv i vegnen foeura dopo quell'agiornament; gh'è nissun timer quotidian in sotafond intant che l'app l'è averta.
+- **Recerca che la ten el pass.** Recerca istantanea per nom de sgioeugh o eseguibil tra milia de sgioeugh, vista a griglia o lista compatta, preferii e una riga "Recent".
+- **El troeuva el tò sgioeugh.** Se gh'è una copia vera in una biblioteca communa (Steam, Epic, Xbox o una cartella Program Files solita), el pannell di dettagli el troeuva la cartella e el ofr *Vera la cartella del sgioeugh*. Chest l'è domà una comoditaa: el sostitutiv el gh'ha mai besogn di file del sgioeugh.
+- **Un clic.** Scerniss un sgioeugh, scerniss l'eseguibil (se gh'è pussee de vun), scerniss la durada — qualunque numer intregh de minut da 1 a 240, 16 per default — e prem avvia. Un cercc de cont a rovers e una notifica i te disen quand el temp l'è finii.
+- **Timer intelligent.** Discord el se accorg de un sgioeugh noeuv de solit in circa 15 segond, ma el pò ciapà fin a un minut. Quand el log local de Discord l'è disponibil, el cont a rovers el part quand quell log el mostra el sostitutiv; se Discord el l'ha minga confermad in 90 segond, el cont el part istess. Sensa log de Discord el part subit. La durada de default l'è de 16 minut: 15 per un incarich tipich "sgioeugh per 15 minut" pussee un minut de margin.
+- **El lassa nagot e el se blocca mai.** Un sostitutiv el esist domà intant che l'è in esecuzion: el piccol exe el vegn creaa al principi e scancellad a la fermada. I sostitutiv i pòden minga soraviv a Decoy: i sorten deperlù quand el se sara, el crasha o el vegn mazzad dal Task Manager, e quel che resta el vegn nettaa a la prossima avertura.
+- **El s'agiorna in sicurezza.** I version noeuve i vegnen trovade su GitHub, descargade in sotafond e installade quand te confermet. Ogni agiornament el vegn prima controllad contra una firma digital. I copi portabil i preparan e i verifeghen un noeuv `decoy.exe`, i tegnen l'exe de prima 'me unica copia de retorn `decoy.exe.old` e i lassan che un agiutant el sostituissa l'eseguibil in manera atomica dopo che Decoy l'è sortii, e l'agiutant el prova anmò una blocadura temporania del file fina a un minut. Se la sostituzzion la falliss, el mostra l'eror e el prova a riavvià l'exe de prima; i copi installad i eseguen l'installer firmad.
+- **Quiet.** El viv in la tray del sistema, senza finestre o botton de la barra di incarich per i sostitutiv medesim.
+- **El parla 178 lengov.** L'interfaccia e chest README i inn tradott in pussee de 170 lengov, compres quelle de drizza a sinistra. Quasi tut l'è tradott de la macchina, donca i correzion i inn ben acettad. Giuntà una lengua l'è un domà file JSON, e l'app la carega domà la lengua che te scerniss.
+- **Privat.** Sensa cunt, sensa token de Discord, sensa telemetria. Un piccol log local di error el lassa mai el tò PC. Varda [Privacy](#privacy).
 
 ## Schirmoeude
 
 <table>
   <tr>
-    <td width="50%"><img src="../screenshots/search.jpg" alt="Ricerca istantanea intra tucc i gioeugh" /><br /><sub><b>Ricerca istantanea</b> intra tucc i gioeugh che Discord el poeu rilevà</sub></td>
-    <td width="50%"><img src="../screenshots/running.jpg" alt="Un decoy in esecuzion cont un anell de cont a la reversa" /><br /><sub><b>Cont un clicch.</b> Un cont a la reversa el mostra quant temp el resta al decoy</sub></td>
+    <td width="50%"><img src="../screenshots/library.jpg" alt="Biblioteca Decoy con sgioeugh recent e art" /><br /><sub><b>Biblioteca</b> con art, preferii e una riga Recent</sub></td>
+    <td width="50%"><img src="../screenshots/search.jpg" alt="Recerca istantanea in tucc i sgioeugh" /><br /><sub><b>Recerca istantanea</b> in ogni sgioeugh che Discord el pò rilevà</sub></td>
   </tr>
   <tr>
-    <td width="50%"><img src="../screenshots/favorites.jpg" alt="Preferii" /><br /><sub><b>Preferii</b> per i gioeugh che te doperet de pussee</sub></td>
-    <td width="50%"><img src="../screenshots/settings.jpg" alt="Impostazion cont el seletor de la lengua" /><br /><sub><b>Impostazion</b> cont un seletor de la lengua e la durada de default</sub></td>
+    <td width="50%"><img src="../screenshots/running.jpg" alt="Un sostitutiv in esecuzion con un cercc de cont a rovers" /><br /><sub><b>Un clic.</b> Un cont a rovers el mostra quant el resta al sostitutiv</sub></td>
+    <td width="50%"><img src="../screenshots/favorites.jpg" alt="Preferii" /><br /><sub><b>Preferii</b> per i sgioeugh che te dopret de pussee</sub></td>
   </tr>
 </table>
 
 ## Come che 'l fonziona
 
-1. Discord el decid che te seet dree a sgiugà a un gioeugh cont el vardà i process vert in sul to PC e cont el confrontà i nom di eseguibij con una lista publica (`/api/v9/applications/detectable`).
-2. Decoy el scarega 'sta lista e, per el gioeugh che te scernisset, el copia un piscitt programa sostitutiv (circa 120 KB, scrivud in Rust e incorporad in Decoy) in d'una cartella temporanea cont el nom de l'eseguibil de la lista, per esempi `.../cod26-cod.exe`.
-3. El sostitut el fa negot foeura che 'vèghe una finestra de primm nivell, mituda lontan de 'l schermo inscì che te la vedet mai. Discord el recognoss domà un process che 'l gh'ha una finestra, e l'è per quest che un process senza finestre el ven ignorad.
-4. Intra circa 15 segond Discord el mostra el gioeugh 'me ativitaa corenta.
-5. Quand che el timer el finiss o te schisciet ferma, Decoy el ferma el process e 'l scancella el file. Un oget de lavorà de Windows (job object) el garantiss che i decoy moeuren insema a Decoy, anca se 'l va in crash.
+1. Discord el decid che te seet dree a sgioeugà vardand i process in esecuzion sul tò PC e confrontand i nom di so eseguibil con una lista pubblega (`/api/v9/applications/detectable`).
+2. Decoy el descarga quella lista e, per el sgioeugh che te scerniss, el scriv una voeulta un piccol programma sostitutiv (circa 120 KB, scrivuu in Rust e incorporad in Decoy) in una cartella temporanea. Ogni sostitutiv l'è un conligament dur a quella copia sota el nom de l'eseguibil de la lista, per esempi `.../cod26-cod.exe`. I sistema de file che i pòden minga creà conligament dur — o che i inn rivaa a un limit — i riceven una copia normal, donca chest l'è un risparmi de spazzi, minga un requisit.
+3. El programma sostitutiv el fa nagot alter che possedè una finestra de primm nivell, parchegiada lontan foeura del scherm inscì che te la vedet mai. Decoy el dopra de propòsit un piscinin process con finestra per la rilevazion.
+4. Discord el mostra de solit el sgioeugh 'me la tò attivitaa currenta in circa 15 segond, ancaben che el pò ciapà fin a un minut. Con el *timer intelligent* impirad e un log de Discord disponibil, Decoy el ved quell moment in del log local de Discord e el part alora el cont a rovers. El torna al principi dopo 90 segond, e el part subit quand gh'è nissun log.
+5. Quand el timer el finiss o te premet ferma, Decoy el termina el process e el scancella el file. I sostitutiv i vegnen avviaa con l'ID del process pader e i sorten deperlù quand quel process el gh'è pu; i stan anca in un ogett job de Windows, e Decoy el netta i rest al principi. Inscì nissun sostitutiv el pò restà in esecuzion dopo che Decoy l'è staa saraa, qualunque la sia la reson.
 
 ## Installazion
 
-Catta foeura vun de la pagina di [Releases](../../../../releases):
+Scerniss vun de la pagina [Releases](../../../../releases):
 
-| Scarega | Per |
+| Descargament | Per |
 |---|---|
-| `Decoy_x.y.z_x64-setup.exe` | **Programa de installazion.** Per utent singol, gh'è minga besogn di diricc de ministrador, el gionta una vos al menu Start e un programa de disinstallazion. |
-| `Decoy_x.y.z_x64-portable.zip` | **Portatil.** Descomprimel indova che te voeuret e faa partì `decoy.exe`. Tucc i dacc resten in de la cartella `data` arent a lù, negot ven scrivud in del to profil utent. Scancella la cartella per tràll via. |
+| `Decoy_x.y.z_x64-setup.exe` | **Installer.** Per utent, senza diritt de amministrador, el giunta una vos in del menu Start e un disinstallador. |
+| `Decoy_x.y.z_x64-portable.zip` | **Portabil.** Descompatt in qualunque sit e esegui `decoy.exe`. Tucc i daa i resten in la cartella `data` arent, nagot el vegn scrivuu in del tò profill utent. Scancella la cartella per toeul via. |
 
-Verifega un download con `SHA256SUMS.txt` (`Get-FileHash <file>` in PowerShell).
+Verifega un descargament con `SHA256SUMS.txt` (`Get-FileHash <file>` in PowerShell).
 
-Windows SmartScreen el poeu mandà foeura un avis in su un autor minga cognossuu per via che i compilazion hinn senza firma digital; cerniss *Pussee informazion → Esegui comunque* se te gh'heet fiducia in de la build.
+Windows SmartScreen el pò avvisà de un editor minga cognossuu perchè i build i inn minga firmad; scerniss *Pussee informazion → Esegui istess* se te te fidet del build.
 
-Requisii: Windows 10 o 11 (64-bit) con el runtime WebView2 (giamò dent in Windows 11 e in di agiornament recent de Windows 10).
+Requisit: Windows 10 o 11 (64-bit) con el runtime WebView2 (za inclaus in Windows 11 e in di agiornament recent de Windows 10).
 
 ## Utilizazion
 
-1. Derva la **Libreria** e cerca un gioeugh, o schiscia `Ctrl` + `K` de ogni sit.
-2. Fà clicch in su un gioeugh. In del pannell a drizza scerniss el process e quanc menut tegnìll (i ativitaa de Discord de solet ciamen 15).
-3. Schiscia **Fà partì el decoy**. Discord el mostrarà el gioeugh despess dopu quai segond.
-4. Tienel d'oeugg sota **In esecuzion**, fermann vun o tucc in ogni moment, o lassa domà Decoy in del tray.
+1. Vera la **Biblioteca** e cerca un sgioeugh, o prem `Ctrl` + `K` de qualunque sit.
+2. Clicca un sgioeugh. In del pannell a drizza scerniss el process e quanti minut tegnìll. El va ben qualunque intregh de **1 a 240**; el default l'è **16**, minga 15: i incarich i domanden 15 minut de sgioeugh, ma Discord el gh'ha besogn fin a un minut per accorges de un sgioeugh noeuv, donca proppi 15 el basta minga.
+3. Prem **Avvia el sostitutiv**. Discord el mostra de solit el sgioeugh in circa 15 segond. Quand gh'è un log de Discord, el cercc el gira intant che Decoy el spetta che Discord el conferma el sostitutiv, e po el conta a rovers; sensa log el cont a rovers el part subit. Se in 90 segond el riva naguna conferma, el cont el part istess.
+4. Tegnill d'eugg in sota **In esecuzion**, ferma vun o tucc in qualunque moment, o lassa Decoy in la tray.
 
-I gioeugh che la soa vos in Discord la gh'ha an'mò nissun eseguibil vegnen scondud de default (pœuden minga vess rilevaad). Ativa *Fa vedé i gioeugh senza exe* per vedéj; la lista la ven refrescada ogni dì, donca vegnen disponibil apena che Discord el gionta un process.
+Se Decoy el troeuva una copia installada del sgioeugh in una biblioteca communa, el pannell el ofr anca **Vera la cartella del sgioeugh**. Chest l'è domà una comoditaa; Discord el rileva el nom del process, minga i file del sgioeugh.
+
+I sgioeugh che in la soa vos de Discord i gh'hann ancamò nissun eseguibil i inn sconduu per default (i pòden minga vess rilevad). Impirada *Mostra sgioeugh senza exe* per vardài. La lista la vegn agiornada quand l'app la la carega e la cache l'è pussee veggia de un dì, o quand te premet *Agiorna el database*; dopo un agiornament, i sgioeugh a cui Discord l'ha dapo daa un eseguibil i deven disponibil.
+
+### Lab: tancc sgioeugh in una voeulta
+
+Gh'è una scheda scondua **Lab** (tocca *Impostazion* des voeult a la svelta). Te scerniss domà quante sgioeugh avvià; i sgioeugh medesim i van in **orden alfabetich**, lott dopo lott: avvia 100, pussee tard alter 100, e el lott seguent el continua subit dopo l'ultim sgioeugh del precedent. Decoy el se regorda la posizion tra i avvii, el mostra quant te seet andad inanz (*Faa fina a adess: N de M*) e el gh'ha un botton *Scomincia de noeuv*. I sgioeugh che i inn za in esecuzion i vegnen saltad, e a la fin de la lista el se torna al principi.
+
+Un sgioeugh che 'l riva no a partì l'è provad un numer limitad de voeult e po l'è metud via per la session, inscì che 'l po no trategnì i lott alfabetich normai; i tentativ i dòvren domà una part limitada de un lott. *Scomincia de noeuv* el netta la posizion, la coda di tentativ e i sgioeugh metud via. Ferma tucc — in del Lab, in de la pagina In esecuzion o de la tray — el anula un lott che 'l sta anmò partind, e un lott noeuv el speta fina che 'l finiss quell ferman. Varda *Limitazion cognossude* sota per i limit che protegen Discord.
 
 ### Riga de comand
 
@@ -94,71 +103,108 @@ I gioeugh che la soa vos in Discord la gh'ha an'mò nissun eseguibil vegnen scon
 decoy.exe --launch "<executable path from the Discord list>" [minutes]
 ```
 
-El fa partì un decoy subet, per esempi `decoy.exe --launch "robloxplayerbeta.exe" 15`.
+El part subit un sostitutiv, per esempi `decoy.exe --launch "robloxplayerbeta.exe"` (16 minut) o `decoy.exe --launch "robloxplayerbeta.exe" 30`. `minutes` l'è opzional: el default l'è **16** e la gamma acetada l'è **1–240**. Se Decoy l'è za in esecuzion, el comand el vegn daa a quella istanza, donca el part minga una segonda copia o un'icona in la tray; l'istanza in esecuzion la part el sostitutiv.
 
 ## Compilazion de la sorgent
 
-Requisii: [Node.js](https://nodejs.org) 20+, la toolchain stabil de [Rust](https://rustup.rs) (target MSVC) cont i Visual Studio C++ build tools, e el runtime WebView2.
+Prerequisit: [Node.js](https://nodejs.org) `^20.19.0 || >=22.12.0` (la gamma in `package.json`), la cadena de strument [Rust](https://rustup.rs) stabil (target MSVC) con i strument de costruzzion Visual Studio C++, e el runtime WebView2.
 
 ```bash
 git clone https://github.com/leon03131/Decoy.git
 cd Decoy
 npm install
 
-npm run tauri dev      # run in development mode with hot reload
-npm run tauri build    # produce the installer in src-tauri/target/release/bundle/nsis
+npm run tauri dev      # esegui in modalitaa de desvilup con recarega a cald
+npm run build:local    # costruiss un installer NSIS local senza artefatt de agiornament -> src-tauri/target/release/bundle/nsis
 ```
 
-Controll util:
+`npm run build:local` el disattiva domà la creazzion di artefatt de agiornament (i firm `.sig`). L'agiornador incorporad in l'app el resta attiv e el se fida de la ciav pubblega official, donca una version official la pò sostituì una copia costruida localment. Per conservà la tò costruzzion, disattiva *Agiornament automatic* e dopra minga *Controlla adess*, *Descarga* o *Reprend e agiorna* per una version official.
+
+`npm run tauri build` el crea de sorapus i file de agiornament firmad doprad per i version e per chest el gh'ha besogn de la ciav de firma del mantenidor ([docs/RELEASING.md](../RELEASING.md) varda).
+
+Control util (i principai che la CI la esegui):
 
 ```bash
-npm run check-locales  # validate every translation file against ru.json
-npx tsc --noEmit       # type-check the frontend
+npm run check-locales              # verifega i file de lengua contra ru.json; i ciav mancant i inn avvis
+npm run check-locales -- --strict  # falliss anca per i traduzzion mancant
+npm run check-readmes              # verifega barr de lengua, conligament e immagin di README
+npm run build                      # controll di tip e bundle del frontend
+cargo fmt --manifest-path src-tauri/Cargo.toml -- --check
+cargo clippy --manifest-path src-tauri/Cargo.toml -- -D warnings
 cargo check --manifest-path src-tauri/Cargo.toml
+
+# the decoy stub is not a Cargo target, so fmt/clippy/check above do not cover it
+rustfmt --edition 2021 --check src-tauri/stub/stub.rs
+rustc --edition 2021 -D warnings --emit=metadata -o "$TEMP/decoy-stub-check.rmeta" src-tauri/stub/stub.rs
 ```
 
-Not: l'exe del decoy l'è compilaa de `src-tauri/build.rs` con sempliz `rustc` a partì de `src-tauri/stub/stub.rs` e poeu integraa in de l'aplicazion. Quand che el frontend el gira in d'un normal browser (`npm run dev`) el ven doperaa un piscitt backend fint (`src/mock.ts`), comud per lavorà in su l'interfacia.
+Gh'è nissuna suite separada de test unitari o de UI; chest control e un avvi a man de l'app i inn quel con che el se verifega un cambiament.
+
+I comand `rustfmt` e `rustc` direcc i servissen domà quand te tocchi el stub; i scriven un `.rmeta` temporani foeura del repository.
+
+Nòt: l'exe del sostitutiv el vegn compilad de `src-tauri/build.rs` con `rustc` semplic de `src-tauri/stub/stub.rs` e po incorporad in l'app. Quand el frontend l'è in esecuzion in un navigador normal (`npm run dev`), el vegn doprad un piccol backend mock (`src/mock.ts`), che l'è comod per lavorà su l'interfaccia. El emett i istess ciclu de fermada del backend ver, anca per *Ferma tucc* e l'installazion simulada: `run-stopping` (id de fermada unich, heartbeat ripetuu) → `run-stopped` domà per i esecuzion verament finii (per ciav, o `*` domà quand tut l'è ferm) → `run-stop-settled` con l'istess id 'me terminal de la barriera, anca quand vergun process l'è minga staa fermaa. El Lab el lassa la soa barriera de fermada su `run-stop-settled`, mia su `run-stopped`.
 
 ## Traduzion
 
-I stringhe de l'interfacia se troeuven in [`src/locales`](../../src/locales), un file JSON per ogne lengua (`en.json`, `ru.json`, ...). Giontà una lengua voeul dì giontà un file; nissuna modifega al codesg. Varda [docs/TRANSLATING.md](../TRANSLATING.md) per el format del file, un prompt pront per la traduzion automatega e 'l script de convalida. I traduzion de 'sto README vann in `docs/i18n/README.<code>.md`.
+I stringh de l'interfaccia i inn in [`src/locales`](../../src/locales), un file JSON per lengua (`en.json`, `ru.json`, ...). Giuntà una lengua el voeur dì giuntà un file; nissun cambiament de codes. I traduzzion de chest README i inn in `docs/i18n`, e la barra di lengov in scima a ogni README la vegn generada de `npm run readme-langs`.
+
+Te seet accorgiuu de un error in la tò lengua? Una pull request che la corregg un quai riga l'è el contribut pussee util. Varda [docs/TRANSLATING.md](../TRANSLATING.md) per el format di file, i prompt pront per la traduzzion a macchina e i script de verifega.
+
+L'installer medesim l'è disponibil in ingles e russ; l'app l'è in tucc i lengov. I scritur per i quai Windows el gh'ha nissun font de sistema (molto rar) i tornen a la sostituzzion de font de Windows medesim.
 
 ## Strutura del proget
 
 ```
-src/                    Frontend React + TypeScript
-  components/           Libreria, pannell de detai, impostazion, ...
-  locales/              file de traduzion (un JSON per lengua)
-  i18n-core.ts          caregament e ricerca de la lengua
-  store.ts              stat de l'aplicazion (zustand)
-src-tauri/              Backend Rust (Tauri 2)
-  src/lib.rs            bas de dacc di gioeugh, process decoy, tray
-  stub/stub.rs          el programa sostitutiv che ven integraa
-scripts/                script de jut (convalida di locale)
-docs/                   guida a la traduzion, schirmoeude
+src/                    frontend React + TypeScript
+  components/           biblioteca, dettagli del sgioeugh, in esecuzion, impostazion, Lab, UI commun
+  locales/              file de traduzzion (un JSON per lengua)
+  api.ts                ciamad tipizzad al backend Rust
+  i18n-core.ts          caregament pigher di lengov e recerca de test
+  store.ts              staa de l'app (zustand)
+  mock.ts               backend mock per lavorà su l'UI in del navigador
+src-tauri/              backend Rust (Tauri 2)
+  src/lib.rs            catalogh di sgioeugh, cicl de vita di sostitutiv, tray, timer intelligent, CLI
+  src/update.rs         agiornament firmad, agiutant per agiornament portabil e recuper
+  stub/stub.rs          el programma sostitutiv incorporad
+  build.rs              compila el stub con rustc semplic
+  windows/              art NSIS e ganc de l'installer
+scripts/                agiutant per version, publicazzion, lengua e README
+docs/                   guid de traduzzion/publicazzion, schirmoeude, README tradott
 ```
 
 ## Privacy
 
-- Decoy el dopera la red domà per scaregà la lista publica de rilevament de Discord (a la prima partenza, poeu al massim una voeulta al dì o quand che te schisciet agiorna) e, per la visualizazion, i icone e i figure di gioeugh del CDN publich de Discord.
-- El lensg minga, el salva minga e 'l manda minga el to token de Discord o i dacc de l'account, e 'l parla minga cont el client de Discord.
-- I impostazion (preferii, lengua, durade) vegnen salvad in local in del spazzi WebView de l'aplicazion; la cache de la lista di gioeugh e i file temporani di decoy viven in `%LOCALAPPDATA%\app.decoy.desktop`.
-- Nissuna analisi, nissuna relazion in sui crash, nissun account.
+- Decoy el dopra la red domà per descargà la lista pubblega de rilevament de Discord (al primm avvi, e po quand l'app la carega la lista e la copia in cache l'è pussee veggia de un dì, o quand te premet *Agiorna el database*), per mostrà icon e art di sgioeugh del CDN pubblegh de Discord, e per cercà agiornament in di version GitHub de chest repository (al principi e ogni 6 or quand *Agiornament automatic* l'è impirad, o quand te premet *Controlla adess*; i file de agiornament i vegnen controlad contra una firma prima de installà nagot).
+- El tocca mai el tò token o cunt de Discord. El timer intelligent el legg un domà file local, el log de Discord medesim (`%APPDATA%\discord\logs\renderer_js.log`, anca i variant PTB/Canary), domà per vedè i righe che i disen che sgioeugh Discord el mostra. Nagot de quel file el vegn conservad o spedii. Disattiva *Timer intelligent* in Impostazion e Decoy el el verdarà mai.
+- I error i vegnen scrivuu in un `decoy.log` local in la cartella di daa de l'app (`%LOCALAPPDATA%\app.decoy.desktop` per una copia installada, `data` arent a `decoy.exe` per una portabil). Quand el passa circa 512 KB, el vegg file el vegn renominad `decoy.log.old` e un noeuv el scomincia. El log el gh'ha domà i messagg de error con data e ora de Decoy medesim — mai el contegnuu del log del renderer de Discord — e el vegn mai caregad in red.
+- I impostazion (preferii, lengua, durpad) i vegnen conservad localment in del deposit WebView de l'app; la cache de la lista di sgioeugh, i file sostitutiv temporanei e `decoy.log` i inn in `%LOCALAPPDATA%\app.decoy.desktop` (o `data` arent a l'exe portabil).
+- Sensa analitica, sensa rapport de crash, sensa cunt.
 
 ## Limitazion cognossude
 
-- Discord el poeu mudà el moeud che 'l dopera per rilevà in ogni moment. Se un decoy el desmet de vess recognossuu, per piasé derva una issue.
-- Certe ativitaa hann de besogn de pussee d'un process dree a girà (per esempi vess denter a una specifica esperienza d'una piataforma de gioeugh). Decoy el fa domà l'imitazion del process.
-- I vos senza eseguibij in de la lista de Discord pœuden minga vess rilevaad.
-- I antivirus e i software de sigurezza di voeulte segnalen piscitt eseguibij senza firma che resten inativ in memoria. El decoy l'è a codesg avert e compilaa de `src-tauri/stub/stub.rs`; te poeudet compilàll deperlì.
+- Discord el pò cambià in qualunque moment come che 'l fonziona el rilevament. Se un sostitutiv el vegn pu recognossuu, ver una issue.
+- El timer intelligent el depend de quel che Discord el scriv in del so log, e Discord el registra domà el sgioeugh che el mostra in quel moment. Se el pò minga confermà un sostitutiv in 90 segond, Decoy el scomincia istess el cont a rovers; sensa log el part subit. I lott in del Lab i el dopren minga.
+- **Tancc sostitutiv in una voeulta i pòden fà del mal a Discord medesim.** Discord el segue e el segnala ogni sgioeugh che el rileva, donca ogni sostitutiv el costa lavorà anca a Discord. Una voeulta, 5.000 sostitutiv avviaa insemma i hann portad el renderer de Discord oltre 10 GB de RAM e in un cicl de crash ogni 30 segond, che l'è passad domà dopo avei resettaa i so daa locai. Per chest el Lab sconduu el part i sostitutiv gradualment, el permett al massim 1.000 per default, el mostra l'us de memoria de Discord in diretta e el ferma tucc i sostitutiv se quella memoria la salta. L'è una red de sicurezza, minga una garanzia; desbloccà numer pussee grand l'è a tò ris'c. Windows medesim el pò refudà de creà pussee finestre dopo un quai milia.
+- **I agiornament portabil i gh'hann besogn de access in scritura** a la cartella che la gh'ha dent `decoy.exe`. L'agiutant el sostituiss l'eseguibil dopo che Decoy l'è sortii e el prova anmò una blocadura temporania fina a un minut, ma l'antivirus el pò anmò blocà quella sostituzzion. Un falliment el vegn mostrad in d'una casella de messagg; l'exe de prima el vegn conservad 'me unica copia de retorn `decoy.exe.old`, e l'agiutant el prova a riavviàl.
+- Qualche attivitaa la domanda pussee de un process in esecuzion (per esempi vess in una esperienza particolara de una piattaforma de sgioeugh). Decoy el imita domà el process.
+- I vos senza eseguibil in la lista de Discord i pòden minga vess rilevad.
+- El software de sicurezza el segnala a volt di piccol eseguibil minga firmad che i stan inattiv in memoria. El sostitutiv l'è open source e l'è costruii de `src-tauri/stub/stub.rs`; te pòdet compilàll de tì.
+
+### Se Discord el se blocca (us enorme de memoria, crash repetuu)
+
+Chest l'ha reparad dopo l'incident di 5.000 sostitutiv, e l'è reversibil perchè nagot el vegn scancellaa:
+
+1. Ferma tucc i sostitutiv in Decoy (o sara el) e sortiss del tut de Discord, anca de la tray del sistema.
+2. In `%APPDATA%\discord`, renòmina i cartell `Local Storage` (e, se el basta minga, `module_data`, `Session Storage` e `Cache`) in un quaicoss 'me `Local Storage.bak`.
+3. Avvia de noeuv Discord. Te podet avè besogn de andà dent de noeuv. Mett minga indree i cartell `.bak`; te podet scancellài quand Discord l'è stabil.
 
 ## Contribuì
 
-Segnalazion de bug, idei e traduzion hinn i benvegnuu. Per piasé lensg prima [CONTRIBUTING.md](../../CONTRIBUTING.md).
+Rapport de bug, idej e traduzzion i inn ben acettad. Legg prima [CONTRIBUTING.md](../../CONTRIBUTING.md).
 
 ## Declinazion de responsabilitaa
 
-Decoy l'è forgnii "inscì com'è" per fin personai, educativ e de proeuva. Fà finta de fà girà un gioeugh el poeu violà i Condizion de Servizzi de Discord o de l'editor del gioeugh, e 'l poeu menà a azion contra el to account. Ti deperti te seet responsabil de come che te 'l doperet. "Discord" e tucc i nom e loghi di gioeugh hinn marchi registrad di rispetiv proprietari e vegnen doperaa chì domà per identificà el software al qual se referissen.
+Decoy el vegn fornid "inscì com l'è" per fin personai, educativ e de prova. Imità un sgioeugh in esecuzion el pò violà i Termini de Servizzi de Discord o de l'editor del sgioeugh e el pò menà a azion contra el tò cunt. Te seet domà tì responsabil de come che te el dopret. "Discord" e tucc i nom e i loghi di sgioeugh i inn march de fabbrica di so rispettiv propietari e i vegnen chì doprad domà per identificà el software a cui i se riferissen.
 
 ## Licenza
 

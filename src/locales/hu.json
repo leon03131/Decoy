@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} játék kapott exe-fájlt: {names}",
   "toast.refreshAdded": "Adatbázis frissítve: +{n} új játék",
   "toast.refreshUpToDate": "Az adatbázis már naprakész",
+  "toast.langError": "Nem sikerült a nyelvet {lang} nyelvre váltani.",
   "nav.lab": "Labor",
   "lab.title": "Labor",
   "lab.subtitle": "Titkos fül: egyszerre több decoyt indít el.",

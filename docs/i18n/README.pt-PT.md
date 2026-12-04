@@ -15,151 +15,301 @@
 
 # Decoy
 
-**Processos substitutos minúsculos que fazem o Discord pensar que um jogo está em execução.**
+**Pequenos processos substitutos que fazem o Discord pensar que um jogo está a correr.**
 
 ![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-7c6cf6)
 ![Built with](https://img.shields.io/badge/built%20with-Tauri%202%20%2B%20Rust-7c6cf6)
 ![License](https://img.shields.io/badge/license-MIT-7c6cf6)
 
-<img src="../screenshots/library.jpg" width="860" alt="Biblioteca do Decoy com jogos recentes e ilustrações" />
-
 </div>
 
-O Decoy mantém em execução um processo fictício inofensivo com janela sob o nome do executável de um jogo, para que a deteção de jogos do Discord indique que está a jogar esse jogo. Nunca precisa de instalar ou iniciar o jogo real, pelo que nada pesado ocupa espaço no seu disco.
+O Decoy mantém um processo substituto inofensivo e com janela a correr sob o nome do executável de um jogo, para que a
+deteção de jogos do Discord mostre que está a jogar esse jogo. Nunca precisa de instalar nem de abrir o jogo verdadeiro,
+por isso nada de grande ocupa espaço no seu disco.
 
-Conhece **todos os jogos que o Discord consegue detetar** (cerca de 25.000 entradas), uma vez que lê a própria lista pública de deteção do Discord e mantém-na atualizada de forma autónoma.
+Conhece **todos os jogos que o Discord consegue detetar**, porque lê a própria lista pública de deteção do Discord e
+mantém-na atualizada sozinho. No momento em que isto foi escrito, são cerca de 10 000 jogos com um executável Windows
+conhecido; o número muda à medida que a lista do Discord muda.
 
 > [!WARNING]
-> Simular um jogo em execução pode violar os Termos de Serviço do Discord e utiliza o Decoy **por sua conta e risco**.
-> Este projeto não é afiliado, recomendado ou associado à Discord Inc. Consulte o [Aviso Legal](#aviso-legal).
+> Simular um jogo em execução pode violar os Termos de Serviço do Discord, e utiliza o Decoy **por sua conta e risco**.
+> Este projeto não é afiliado, apoiado nem ligado à Discord Inc. Consulte a [Isenção de responsabilidade](#isenção-de-responsabilidade).
 
 ## Funcionalidades
 
-- **Tudo o que o Discord consegue detetar.** A lista de jogos é descarregada do endpoint público de deteção do Discord, guardada em cache localmente e atualizada diariamente. Novos jogos e executáveis adicionados recentemente aparecem automaticamente.
-- **Pesquisa que acompanha o ritmo.** Pesquisa instantânea por nome do jogo ou executável entre milhares de jogos, vista em grelha ou lista compacta, favoritos e uma linha de "Recentes".
-- **Um clique.** Escolha um jogo, selecione o executável (se existirem vários), defina durante quanto tempo o quer manter e clique em iniciar. Um anel de contagem decrescente e uma notificação avisam quando o tempo terminar.
-- **Não deixa vestígios.** Um decoy só existe enquanto está em execução: o pequeno exe é criado ao iniciar e eliminado ao parar. Tudo é terminado quando fecha a aplicação, e resíduos de encerramentos inesperados são limpos no arranque seguinte.
-- **Silencioso.** Permanece na área de notificação do sistema, sem janelas ou botões na barra de tarefas para os próprios decoys.
-- **Traduções abertas.** A interface é baseada em ficheiros JSON simples, pelo que adicionar um idioma requer apenas um ficheiro. O inglês e o russo estão incluídos.
-- **Privado.** Sem conta, sem token do Discord, sem telemetria. Consulte [Privacidade](#privacidade).
+- **Tudo o que o Discord consegue detetar.** A lista de jogos é transferida do endpoint público de deteção do Discord e
+  guardada em cache localmente. A cache é verificada quando a aplicação a carrega: se tiver mais de um dia, é
+  transferida de novo, e pode carregar em *Atualizar base de dados* a qualquer momento. Jogos e executáveis novos
+  aparecem após essa atualização; não há um temporizador diário em segundo plano enquanto a aplicação está aberta.
+- **Pesquisa que acompanha.** Pesquisa instantânea por nome de jogo ou executável entre milhares de jogos, vista em
+  grelha ou lista compacta, favoritos e uma linha "Recentes".
+- **Encontra o seu jogo.** Se existir uma cópia real numa biblioteca comum (Steam, Epic, Xbox ou uma pasta normal de
+  Program Files), o painel de detalhes encontra a pasta e oferece *Abrir pasta do jogo*. Isto é apenas uma conveniência:
+  o decoy nunca precisa dos ficheiros do jogo.
+- **Um clique.** Escolha um jogo, escolha o executável (se houver vários), escolha quanto tempo manter — qualquer número
+  inteiro de minutos de 1 a 240, 16 por omissão — e inicie. Um anel de contagem decrescente e uma notificação avisam
+  quando o tempo termina.
+- **Temporizador inteligente.** O Discord costuma notar um jogo novo em cerca de 15 segundos, mas pode demorar até um
+  minuto. Quando o registo local do Discord está disponível, a contagem começa assim que esse registo mostra o decoy; se
+  o Discord não o confirmar em 90 segundos, a contagem começa mesmo assim. Sem registo do Discord, a contagem começa
+  imediatamente. A duração por omissão é de 16 minutos: 15 para uma tarefa típica de "jogar 15 minutos" mais um minuto de
+  margem.
+- **Não deixa nada para trás e nunca fica preso.** Um decoy só existe enquanto corre: o exe minúsculo é criado ao iniciar
+  e apagado ao parar. Os decoys não podem sobreviver ao Decoy: terminam sozinhos quando este fecha, falha ou é
+  encerrado pelo Gestor de Tarefas, e tudo o que sobrar é limpo no arranque seguinte.
+- **Atualiza-se a si próprio, em segurança.** As versões novas são encontradas no GitHub, transferidas em segundo plano
+  e instaladas quando confirma. Todas as atualizações são primeiro verificadas contra uma assinatura digital. As cópias
+  portáteis preparam e verificam um novo `decoy.exe`, mantêm o exe anterior como a única cópia de reversão
+  `decoy.exe.old` e deixam um auxiliar substituir o executável atomicamente depois de o Decoy sair, tentando de novo um
+  bloqueio temporário do ficheiro durante até um minuto. Se a substituição falhar, o auxiliar mostra o erro e tenta
+  reiniciar o exe anterior; as cópias instaladas executam o instalador assinado.
+- **Discreto.** Vive na bandeja do sistema, sem janelas nem botões na barra de tarefas para os próprios decoys.
+- **Fala 178 idiomas.** A interface e este README estão traduzidos para mais de 170 idiomas, incluindo os que se escrevem
+  da direita para a esquerda. Quase tudo é traduzido automaticamente, por isso as correções são muito bem-vindas.
+  Adicionar um idioma é um único ficheiro JSON, e a aplicação só carrega o idioma que escolher.
+- **Privado.** Sem conta, sem token do Discord, sem telemetria. Um pequeno registo local de erros nunca sai do seu PC.
+  Consulte [Privacidade](#privacidade).
 
 ## Capturas de ecrã
 
 <table>
   <tr>
+    <td width="50%"><img src="../screenshots/library.jpg" alt="Biblioteca do Decoy com jogos recentes e arte" /><br /><sub><b>Biblioteca</b> com arte, favoritos e uma linha de Recentes</sub></td>
     <td width="50%"><img src="../screenshots/search.jpg" alt="Pesquisa instantânea em todos os jogos" /><br /><sub><b>Pesquisa instantânea</b> em todos os jogos que o Discord consegue detetar</sub></td>
-    <td width="50%"><img src="../screenshots/running.jpg" alt="Um decoy em execução com um anel de contagem decrescente" /><br /><sub><b>Um clique.</b> Uma contagem decrescente mostra quanto tempo resta ao decoy</sub></td>
   </tr>
   <tr>
+    <td width="50%"><img src="../screenshots/running.jpg" alt="Um decoy a correr com um anel de contagem decrescente" /><br /><sub><b>Um clique.</b> Uma contagem decrescente mostra quanto tempo resta ao decoy</sub></td>
     <td width="50%"><img src="../screenshots/favorites.jpg" alt="Favoritos" /><br /><sub><b>Favoritos</b> para os jogos que mais utiliza</sub></td>
-    <td width="50%"><img src="../screenshots/settings.jpg" alt="Definições com o seletor de idioma" /><br /><sub><b>Definições</b> com seletor de idioma e duração predefinida</sub></td>
   </tr>
 </table>
 
 ## Como funciona
 
-1. O Discord determina que está a jogar através da análise dos processos em execução no seu PC e da comparação dos respetivos nomes de executável com uma lista pública (`/api/v9/applications/detectable`).
-2. O Decoy descarrega essa lista e, para o jogo escolhido, copia um pequeno programa substituto (cerca de 120 KB, escrito em Rust e incorporado no Decoy) para uma pasta temporária utilizando o nome de executável da lista, por exemplo `.../cod26-cod.exe`.
-3. O substituto não faz nada além de manter uma janela de nível superior posicionada bem fora do ecrã para que nunca a veja. O Discord só reconhece processos que possuem uma janela, razão pela qual um processo totalmente sem janela é ignorado.
-4. Em cerca de 15 segundos, o Discord apresentará o jogo como a sua atividade atual.
-5. Quando o temporizador termina ou clica em parar, o Decoy termina o processo e elimina o ficheiro. Um job object do Windows garante que os decoys são terminados juntamente com o Decoy, mesmo em caso de falha.
+1. O Discord decide que está a jogar um jogo ao observar os processos em execução no seu PC e ao comparar os nomes dos
+   seus executáveis com uma lista pública (`/api/v9/applications/detectable`).
+2. O Decoy transfere essa lista e, para o jogo escolhido, escreve uma vez numa pasta temporária um pequeno programa
+   substituto (cerca de 120 KB, escrito em Rust e incorporado no Decoy). Cada decoy é uma ligação física a essa cópia sob
+   o nome do executável da lista, por exemplo `.../cod26-cod.exe`. Os sistemas de ficheiros que não conseguem criar
+   ligações físicas — ou que atingiram um limite de ligações — recebem uma cópia normal, por isso isto é uma poupança de
+   espaço, não um requisito.
+3. O substituto não faz nada além de possuir uma janela de nível superior, estacionada bem fora do ecrã para que nunca a
+   veja. O Decoy usa deliberadamente um pequeno processo com janela para a deteção.
+4. O Discord costuma mostrar o jogo como a sua atividade atual em cerca de 15 segundos, embora possa demorar até um
+   minuto. Com o *temporizador inteligente* ligado e um registo do Discord disponível, o Decoy vê esse momento no próprio
+   registo local do Discord e inicia a contagem nessa altura. Caso contrário, inicia a contagem após 90 segundos, e
+   começa imediatamente quando não existe registo.
+5. Quando o temporizador termina ou carrega em parar, o Decoy encerra o processo e apaga o ficheiro. Os decoys são
+   iniciados com o id do processo pai e terminam sozinhos quando esse processo desaparece; também ficam num job object do
+   Windows, e o Decoy limpa sobras no arranque. Assim, nenhum decoy pode continuar a correr depois de o Decoy fechar,
+   seja qual for o motivo.
 
 ## Instalação
 
-Escolha uma opção na página de [Lançamentos](../../../../releases):
+Escolha uma opção na página de [Releases](../../../../releases):
 
-| Transferência | Para |
+| Transferir | Para |
 |---|---|
-| `Decoy_x.y.z_x64-setup.exe` | **Instalador.** Por utilizador, sem necessidade de privilégios de administrador, adiciona uma entrada no menu Iniciar e um desinstalador. |
-| `Decoy_x.y.z_x64-portable.zip` | **Portátil.** Descompacte em qualquer pasta e execute o `decoy.exe`. Todos os dados permanecem na pasta `data` junto ao executável, nada é gravado no seu perfil de utilizador. Basta eliminar a pasta para o remover. |
+| `Decoy_x.y.z_x64-setup.exe` | **Instalador.** Por utilizador, sem direitos de administrador, adiciona uma entrada no menu Iniciar e um desinstalador. |
+| `Decoy_x.y.z_x64-portable.zip` | **Portátil.** Descompacte em qualquer lugar e execute `decoy.exe`. Todos os dados ficam na pasta `data` ao lado, nada é escrito no seu perfil de utilizador. Apague a pasta para remover. |
 
-Verifique a transferência com o ficheiro `SHA256SUMS.txt` (`Get-FileHash <ficheiro>` no PowerShell).
+Verifique a transferência com `SHA256SUMS.txt` (`Get-FileHash <file>` no PowerShell).
 
-O Windows SmartScreen pode alertar sobre um publicador não reconhecido porque os ficheiros compilados não têm assinatura digital; escolha *Mais informações → Executar de qualquer modo* caso confie na compilação.
+O Windows SmartScreen pode avisar sobre um editor não reconhecido porque as compilações não estão assinadas; escolha
+*Mais informações → Executar mesmo assim* se confiar na compilação.
 
-Requisitos: Windows 10 ou 11 (64 bits) com o WebView2 runtime (já incluído no Windows 11 e em atualizações recentes do Windows 10).
+Requisitos: Windows 10 ou 11 (64 bits) com o runtime WebView2 (já incluído no Windows 11 e nas atualizações recentes do
+Windows 10).
 
-## Como utilizar
+## Utilização
 
-1. Abra a **Biblioteca** e pesquise por um jogo, ou prima `Ctrl` + `K` a partir de qualquer ecrã.
-2. Clique num jogo. No painel à direita, escolha o processo e quantos minutos deseja mantê-lo (as atividades do Discord normalmente pedem 15).
-3. Prima **Iniciar decoy**. O Discord apresentará o jogo após alguns segundos.
-4. Acompanhe em **Em execução**, pare um ou todos a qualquer altura, ou simplesmente deixe o Decoy na área de notificação.
+1. Abra a **Biblioteca** e procure um jogo, ou prima `Ctrl` + `K` em qualquer lugar.
+2. Clique num jogo. No painel à direita, escolha o processo e quantos minutos o manter. Qualquer número inteiro de
+   **1 a 240** serve; o valor por omissão é **16**, não 15: as tarefas pedem 15 minutos de jogo, mas o Discord precisa de
+   até um minuto para notar um jogo novo, por isso exatamente 15 não chega.
+3. Carregue em **Iniciar decoy**. O Discord costuma mostrar o jogo em cerca de 15 segundos. Quando existe um registo do
+   Discord, o anel gira enquanto o Decoy espera que o Discord confirme o decoy e depois faz a contagem; sem registo, a
+   contagem começa imediatamente. Se não chegar confirmação em 90 segundos, a contagem começa mesmo assim.
+4. Acompanhe em **Em execução**, pare um ou todos a qualquer momento, ou deixe simplesmente o Decoy na bandeja.
 
-Os jogos cuja entrada no Discord ainda não tem executáveis associados ficam ocultos por predefinição (não podem ser detetados). Ative *Mostrar jogos sem exe* para os ver; a lista é atualizada diariamente, pelo que ficarão disponíveis assim que o Discord adicionar um processo.
+Se o Decoy encontrar uma cópia instalada do jogo numa biblioteca comum, o painel também oferece **Abrir pasta do jogo**.
+Isso é apenas uma conveniência; o nome do processo é o que o Discord deteta, não os ficheiros do jogo.
+
+Os jogos cuja entrada no Discord ainda não tem executáveis ficam ocultos por omissão (não podem ser detetados). Ative
+*Mostrar jogos sem exe* para os ver. A lista é atualizada quando a aplicação a carrega e a cache tem mais de um dia, ou
+quando carrega em *Atualizar base de dados*; após uma atualização, os jogos a que o Discord passou a atribuir um
+executável ficam disponíveis.
+
+### Lab: muitos jogos de uma vez
+
+Existe um separador **Lab** oculto (toque em *Definições* dez vezes rapidamente). Escolhe apenas quantos jogos iniciar;
+os jogos em si seguem por **ordem alfabética**, lote após lote: inicie 100, mais tarde outros 100, e o lote seguinte
+continua logo após o último jogo do anterior. O Decoy memoriza a posição entre execuções, mostra até onde chegou
+(*Concluído até agora: N de M*) e tem um botão *Recomeçar*. Os jogos que já estão a correr são ignorados e, no fim da
+lista, volta ao início. Consulte *Limitações conhecidas* abaixo para os limites que protegem o Discord.
+
+Um jogo que falha ao iniciar é tentado novamente um número limitado de vezes e depois estacionado para a sessão, para
+não atrasar os lotes alfabéticos normais; as novas tentativas usam apenas uma parte limitada de um lote. *Recomeçar*
+limpa a posição, a fila de novas tentativas e os jogos estacionados. Parar tudo — no Lab, na página Em execução ou na
+bandeja — cancela um lote que ainda está a iniciar, e um novo lote espera até essa paragem terminar.
 
 ### Linha de comandos
 
 ```
-decoy.exe --launch "<caminho do executável da lista do Discord>" [minutos]
+decoy.exe --launch "<executable path from the Discord list>" [minutes]
 ```
 
-Inicia um decoy de imediato, por exemplo `decoy.exe --launch "robloxplayerbeta.exe" 15`.
+Inicia um decoy imediatamente, por exemplo `decoy.exe --launch "robloxplayerbeta.exe"` (16 minutos) ou
+`decoy.exe --launch "robloxplayerbeta.exe" 30`. `minutes` é opcional: o valor por omissão é **16** e o intervalo aceite
+é **1–240**. Se o Decoy já estiver a correr, o comando é entregue a essa instância, por isso não é iniciada uma segunda
+cópia nem um ícone na bandeja; a instância em execução inicia o decoy.
 
 ## Compilar a partir do código-fonte
 
-Pré-requisitos: [Node.js](https://nodejs.org) 20+, toolchain estável de [Rust](https://rustup.rs) (alvo MSVC) com as ferramentas de compilação C++ do Visual Studio e o WebView2 runtime.
+Pré-requisitos: [Node.js](https://nodejs.org) `^20.19.0 || >=22.12.0` (o intervalo em `package.json`), o toolchain
+estável do [Rust](https://rustup.rs) (alvo MSVC) com as ferramentas de compilação C++ do Visual Studio e o runtime
+WebView2.
 
 ```bash
 git clone https://github.com/leon03131/Decoy.git
 cd Decoy
 npm install
 
-npm run tauri dev      # executar em modo de desenvolvimento com hot reload
-npm run tauri build    # gerar o instalador em src-tauri/target/release/bundle/nsis
+npm run tauri dev      # run in development mode with hot reload
+npm run build:local    # build a local NSIS installer without updater artifacts -> src-tauri/target/release/bundle/nsis
 ```
 
-Verificações úteis:
+`npm run build:local` desativa apenas a criação de artefactos do atualizador (as assinaturas `.sig`). O atualizador
+integrado na aplicação continua ativo e confia na chave pública oficial, por isso um lançamento oficial pode substituir
+uma cópia compilada localmente. Para manter a sua própria compilação, desative *Atualizações automáticas* e não use
+*Verificar agora*, *Transferir* ou *Reiniciar e atualizar* para um lançamento oficial.
+
+`npm run tauri build` também cria os ficheiros de atualização assinados usados nos lançamentos e, por isso, precisa da
+chave de assinatura do responsável (veja [docs/RELEASING.md](../RELEASING.md)).
+
+Verificações úteis (as principais que o CI executa):
 
 ```bash
-npm run check-locales  # validar todos os ficheiros de tradução em relação a ru.json
-npx tsc --noEmit       # verificar os tipos do frontend
+npm run check-locales              # validate locale files against ru.json; missing keys are warnings
+npm run check-locales -- --strict  # also fail on missing translations (CI runs this)
+npm run check-readmes              # validate README language bars, links and images
+npm run build                      # type-check and bundle the frontend
+cargo fmt --manifest-path src-tauri/Cargo.toml -- --check
+cargo clippy --manifest-path src-tauri/Cargo.toml -- -D warnings
 cargo check --manifest-path src-tauri/Cargo.toml
+
+# the decoy stub is not a Cargo target, so fmt/clippy/check above do not cover it
+rustfmt --edition 2021 --check src-tauri/stub/stub.rs
+rustc --edition 2021 -D warnings --emit=metadata -o "$TEMP/decoy-stub-check.rmeta" src-tauri/stub/stub.rs
 ```
 
-Notas: o executável do decoy é compilado pelo `src-tauri/build.rs` utilizando `rustc` padrão a partir de `src-tauri/stub/stub.rs` e depois incorporado na aplicação. Quando o frontend corre num navegador convencional (`npm run dev`), é utilizado um pequeno backend de simulação (`src/mock.ts`), muito prático para trabalhar na interface.
+Os comandos diretos `rustfmt` e `rustc` só são necessários quando mexe no stub; escrevem um `.rmeta` temporário fora do
+repositório.
+
+Não existe uma suite separada de testes unitários ou de UI; estas verificações mais uma execução manual da aplicação
+são o que valida uma alteração.
+
+Notas: o exe do decoy é compilado por `src-tauri/build.rs` com `rustc` simples a partir de `src-tauri/stub/stub.rs` e
+depois incorporado na aplicação. Quando o frontend corre num navegador comum (`npm run dev`), é usado um pequeno backend
+simulado (`src/mock.ts`), o que é útil para trabalhar na interface.
+Emite o mesmo ciclo de paragem do backend real, incluindo para Parar tudo e a instalação simulada: `run-stopping` (id de paragem único, heartbeat repetido) → `run-stopped` apenas para execuções realmente terminadas (por chave, ou `*` só quando tudo está parado) → `run-stop-settled` com o mesmo id como terminal da barreira, mesmo que alguns processos não tenham sido parados. O Lab liberta a sua barreira de paragem em `run-stop-settled`, não em `run-stopped`.
 
 ## Traduções
 
-Os textos da interface encontram-se em [`src/locales`](../../src/locales), um ficheiro JSON por idioma (`en.json`, `ru.json`, ...).
-Adicionar um idioma resume-se a adicionar um ficheiro; sem alterações no código. Consulte [docs/TRANSLATING.md](../TRANSLATING.md) para consultar o formato do ficheiro, um prompt pronto para tradução automática e o script de validação. As traduções deste README são guardadas em `docs/i18n/README.<code>.md`.
+Os textos da interface ficam em [`src/locales`](../../src/locales), um ficheiro JSON por idioma (`en.json`, `ru.json`, ...).
+Adicionar um idioma significa adicionar um ficheiro; sem alterações ao código. As traduções deste README ficam em
+`docs/i18n`, e a barra de idiomas no topo de cada README é gerada por `npm run readme-langs`.
+
+Encontrou um erro no seu idioma? Um pull request que corrija algumas linhas é o contributo mais útil que existe. Veja
+[docs/TRANSLATING.md](../TRANSLATING.md) para o formato dos ficheiros, prompts prontos a usar para tradução automática e
+os scripts de validação.
+
+O instalador em si está disponível em inglês e russo; a aplicação está em todos os idiomas. Os scripts para os quais o
+Windows não tem tipo de letra de sistema (muito raro) recorrem à própria substituição de tipos de letra do Windows.
 
 ## Estrutura do projeto
 
 ```
-src/                    Frontend em React + TypeScript
-  components/           Biblioteca, painel de detalhes, definições, ...
-  locales/              ficheiros de tradução (um JSON por idioma)
-  i18n-core.ts          carregamento e consulta de idiomas
-  store.ts              estado da aplicação (zustand)
-src-tauri/              Backend em Rust (Tauri 2)
-  src/lib.rs            base de dados de jogos, processos decoy, área de notificação
-  stub/stub.rs          o programa substituto que é incorporado
-scripts/                scripts auxiliares (validação de idiomas)
-docs/                   guia de tradução, capturas de ecrã
+src/                    React + TypeScript frontend
+  components/           library, game details, running, settings, Lab, shared UI
+  locales/              translation files (one JSON per language)
+  api.ts                typed calls into the Rust backend
+  i18n-core.ts          lazy language loading and text lookup
+  store.ts              application state (zustand)
+  mock.ts               mock backend for working on the UI in a browser
+src-tauri/              Rust backend (Tauri 2)
+  src/lib.rs            game catalog, decoy lifecycle, tray, smart timer, CLI
+  src/update.rs         signed updates, portable update helper and recovery
+  stub/stub.rs          the stand-in program that gets embedded
+  build.rs              compiles the stub with plain rustc
+  windows/              NSIS artwork and installer hooks
+scripts/                release, version, locale and README helpers
+docs/                   translating/releasing guides, screenshots, translated READMEs
 ```
 
 ## Privacidade
 
-- O Decoy apenas utiliza a ligação de rede para descarregar a lista pública de deteção do Discord (no primeiro arranque e, posteriormente, no máximo uma vez por dia ou ao clicar em atualizar) e, para visualização, ícones de jogos e ilustrações da CDN pública do Discord.
-- Não lê, não armazena nem envia o seu token do Discord nem quaisquer dados da sua conta, e não comunica com o cliente do Discord.
-- As definições (favoritos, idioma, durações) são armazenadas localmente no armazenamento WebView da aplicação; a cache da lista de jogos e os ficheiros temporários dos decoys ficam guardados em `%LOCALAPPDATA%\app.decoy.desktop`.
-- Sem telemetria, sem relatórios de falhas, sem contas de utilizador.
+- O Decoy só usa a rede para transferir a lista pública de deteção do Discord (no primeiro arranque e, mais tarde,
+  quando a aplicação carrega a lista e a cópia em cache tem mais de um dia, ou quando carrega em *Atualizar base de
+  dados*), para mostrar ícones e arte dos jogos a partir do CDN público do Discord e para procurar atualizações nos
+  lançamentos GitHub deste repositório (no arranque e a cada 6 horas quando *Atualizações automáticas* está ligado, ou
+  quando carrega em *Verificar agora*; os ficheiros de atualização são verificados contra uma assinatura antes de
+  qualquer instalação).
+- Nunca toca no seu token ou conta do Discord. O temporizador inteligente lê um ficheiro local, o próprio registo do
+  Discord (`%APPDATA%\discord\logs\renderer_js.log`, também as variantes PTB/Canary), apenas para ver as linhas que
+  dizem qual é o jogo que o Discord está a mostrar. Nada desse ficheiro é guardado ou enviado para onde quer que seja.
+  Desative *Temporizador inteligente* nas definições e o Decoy nunca o abre.
+- Os erros são escritos num `decoy.log` local na pasta de dados da aplicação (`%LOCALAPPDATA%\app.decoy.desktop` para
+  uma cópia instalada, `data` ao lado de `decoy.exe` para uma portátil). Quando passa de cerca de 512 KB, o ficheiro
+  antigo é renomeado para `decoy.log.old` e começa um novo. O registo contém apenas mensagens de erro do próprio Decoy
+  com data e hora — nunca o conteúdo do registo do renderer do Discord — e nunca é enviado.
+- As definições (favoritos, idioma, durações) são guardadas localmente no armazenamento WebView da aplicação; a cache da
+  lista de jogos, os ficheiros temporários dos decoys e o `decoy.log` ficam em `%LOCALAPPDATA%\app.decoy.desktop` (ou
+  `data` ao lado do exe portátil).
+- Sem analítica, sem relatórios de falhas, sem contas.
 
 ## Limitações conhecidas
 
-- O Discord pode alterar o método de deteção a qualquer momento. Se um decoy deixar de ser reconhecido, agradecemos a abertura de um issue.
-- Algumas atividades exigem mais do que apenas um processo em execução (por exemplo, estar dentro de uma experiência específica numa plataforma de jogos). O Decoy apenas simula o processo.
-- Entradas sem executáveis na lista do Discord não podem ser detetadas.
-- O software de segurança pode, por vezes, sinalizar pequenos executáveis não assinados que permanecem inativos em memória. O decoy é de código aberto e compilado a partir de `src-tauri/stub/stub.rs`; pode compilá-lo você mesmo.
+- O Discord pode mudar a forma como a deteção funciona a qualquer momento. Se um decoy deixar de ser reconhecido, abra
+  uma issue.
+- O temporizador inteligente depende do que o Discord escreve no seu registo, e o Discord só registe o jogo que está a
+  mostrar no momento. Se não conseguir confirmar um decoy em 90 segundos, o Decoy inicia a contagem mesmo assim; sem
+  registo, a contagem começa imediatamente. Os lotes no Lab não o usam.
+- **Muitos decoys de uma vez podem prejudicar o próprio Discord.** O Discord acompanha e comunica todos os jogos que
+  deteta, por isso cada decoy também custa trabalho ao Discord. Uma vez, 5000 decoys iniciados juntos levaram o renderer
+  do Discord a mais de 10 GB de RAM e a um ciclo de falhas a cada 30 segundos, que só passou depois de os dados locais
+  serem repostos. Por isso o Lab oculto inicia decoys gradualmente, permite no máximo 1000 por omissão, mostra o uso de
+  memória do Discord em direto e para todos os decoys se essa memória disparar. É uma rede de segurança, não uma
+  garantia; desbloquear números maiores é por sua conta e risco. O próprio Windows também pode recusar criar mais janelas
+  após alguns milhares.
+- **As atualizações portáteis precisam de acesso de escrita** à pasta que contém `decoy.exe`. O auxiliar substitui o
+  executável depois de o Decoy sair e tenta de novo um bloqueio temporário durante até um minuto, mas o antivírus ainda
+  pode bloquear a substituição. Uma falha é mostrada numa caixa de mensagem; o exe anterior é mantido como a única cópia
+  de reversão `decoy.exe.old`, e o auxiliar tenta reiniciá-lo.
+- Algumas atividades precisam de mais do que um processo em execução (por exemplo, estar dentro de uma experiência
+  específica de uma plataforma de jogos). O Decoy só imita o processo.
+- As entradas sem executáveis na lista do Discord não podem ser detetadas.
+- O software de segurança assinala ocasionalmente pequenos executáveis não assinados que ficam inativos na memória. O
+  decoy é de código aberto e compilado a partir de `src-tauri/stub/stub.rs`; pode compilá-lo sozinho.
+
+### Se o Discord alguma vez ficar preso (uso enorme de memória, falhas repetidas)
+
+Foi isto que o reparou após o incidente dos 5000 decoys, e é reversível porque nada é apagado:
+
+1. Pare todos os decoys no Decoy (ou feche-o) e encerre o Discord por completo, incluindo a partir da bandeja do sistema.
+2. Em `%APPDATA%\discord`, mude o nome das pastas `Local Storage` (e, se isso não bastar, `module_data`, `Session Storage` e `Cache`) para algo como `Local Storage.bak`.
+3. Inicie o Discord de novo. Pode ter de iniciar sessão outra vez. Não devolva as pastas `.bak`; pode apagá-las quando o
+   Discord estiver estável.
 
 ## Contribuir
 
-Relatórios de erros, sugestões e traduções são bem-vindos. Por favor, leia primeiro o ficheiro [CONTRIBUTING.md](../../CONTRIBUTING.md).
+Relatos de erros, ideias e traduções são bem-vindos. Leia primeiro o [CONTRIBUTING.md](../../CONTRIBUTING.md).
 
-## Aviso Legal
+## Isenção de responsabilidade
 
-O Decoy é disponibilizado "tal como está" para fins pessoais, educativos e de teste. A simulação de um jogo em execução pode violar os Termos de Serviço do Discord ou da editora do jogo, podendo resultar em medidas contra a sua conta. O utilizador é o único responsável pelo uso que faz da aplicação. "Discord" e todos os nomes e logótipos de jogos são marcas comerciais dos seus respetivos proprietários e são utilizados aqui apenas para identificar o software a que se referem.
+O Decoy é fornecido "tal como está" para fins pessoais, educativos e de teste. Imitar um jogo em execução pode violar os
+Termos de Serviço do Discord ou do editor do jogo e pode levar a medidas contra a sua conta. É o único responsável pela
+forma como o utiliza. "Discord" e todos os nomes e logótipos de jogos são marcas registadas dos respetivos proprietários
+e são aqui usados apenas para identificar o software a que se referem.
 
 ## Licença
 

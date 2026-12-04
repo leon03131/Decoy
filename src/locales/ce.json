@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} ловзаран exe файлаш гучуевлира: {names}",
   "toast.refreshAdded": "База керлайаьккхина: +{n} керла ловзар",
   "toast.refreshUpToDate": "База хӀинцале а керла йу",
+  "toast.langError": "Мотт {lang} тӀе хийца ца йелира.",
   "nav.lab": "Лаборатори",
   "lab.title": "Лаборатори",
   "lab.subtitle": "Къайлаха вкладка: цхьаьна минотехь дуккха а Decoy латадо.",

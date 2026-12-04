@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} Spiller hu exe-Dateie kritt: {names}",
   "toast.refreshAdded": "Datebank aktualiséiert: +{n} nei Spiller",
   "toast.refreshUpToDate": "D'Datebank ass schonn aktuell",
+  "toast.langError": "D'Sprooch konnt net op {lang} ëmgestallt ginn.",
   "nav.lab": "Lab",
   "lab.title": "Lab",
   "lab.subtitle": "En heemlechen Tab: start vill Decoeyen op eemol.",

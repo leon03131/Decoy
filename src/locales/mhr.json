@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} модмашыште exe файл лекте: {names}",
   "toast.refreshAdded": "Базе уэмдалтын: +{n} у модмаш",
   "toast.refreshUpToDate": "Базе кызытат у улеш",
+  "toast.langError": "Йылме {lang} йылмыш вашталтыме ыш лий.",
   "nav.lab": "Лабораторий",
   "lab.title": "Лабораторий",
   "lab.subtitle": "Шылтыме вкладке: иканаште шуко заглушкым тӱҥалеш.",

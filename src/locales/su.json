@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} kaulinan kenging koropak exe: {names}",
   "toast.refreshAdded": "Pangkalan data diropéa: +{n} kaulinan anyar",
   "toast.refreshUpToDate": "Pangkalan data parantos panganyarna",
+  "toast.langError": "Henteu tiasa ngarobih basa kana {lang}.",
   "nav.lab": "Lab",
   "lab.title": "Lab",
   "lab.subtitle": "Tab rusiah: ngamimitian seueur decoy sakaligus.",

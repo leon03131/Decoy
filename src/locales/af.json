@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} speletjies het exe-lêers bygekry: {names}",
   "toast.refreshAdded": "Databasis opgedateer: +{n} nuwe speletjies",
   "toast.refreshUpToDate": "Die databasis is reeds op datum",
+  "toast.langError": "Kon nie die taal na {lang} oorskakel nie.",
   "nav.lab": "Laboratorium",
   "lab.title": "Laboratorium",
   "lab.subtitle": "'n Geheime oortjie: begin baie decoys gelyktydig.",

@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} iger je pridobilo exe datoteke: {names}",
   "toast.refreshAdded": "Zbirka posodobljena: +{n} novih iger",
   "toast.refreshUpToDate": "Zbirka je že posodobljena",
+  "toast.langError": "Jezika ni bilo mogoče preklopiti na {lang}.",
   "nav.lab": "Laboratorij",
   "lab.title": "Laboratorij",
   "lab.subtitle": "Skrivni zavihek: zažene več vab hkrati.",

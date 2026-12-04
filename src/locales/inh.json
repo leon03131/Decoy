@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} ловзара exe файлаш хьахиннай: {names}",
   "toast.refreshAdded": "База кердаяьккхай: +{n} керда ловзар",
   "toast.refreshUpToDate": "База хӏанз а керда я",
+  "toast.langError": "Мотт {lang} тӀе хийца ца йелира.",
   "nav.lab": "Лаборатори",
   "lab.title": "Лаборатори",
   "lab.subtitle": "Къайла вкладка: дуккха Decoy цхьана латае йиш йолаш.",

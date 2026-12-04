@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} igara dobilo je exe datoteke: {names}",
   "toast.refreshAdded": "Baza podataka ažurirana: +{n} novih igara",
   "toast.refreshUpToDate": "Baza podataka je već ažurirana",
+  "toast.langError": "Jezik nije bilo moguće prebaciti na {lang}.",
   "nav.lab": "Laboratorij",
   "lab.title": "Laboratorij",
   "lab.subtitle": "Tajni odjeljak: pokreće mnogo decoy procesa odjednom.",

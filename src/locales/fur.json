@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} zûcs a àn vût file exe: {names}",
   "toast.refreshAdded": "Base di dâts inzornade: +{n} gnûfs zûcs",
   "toast.refreshUpToDate": "La base di dâts e je za inzornade",
+  "toast.langError": "Impussibil cambiâ la lenghe in {lang}.",
   "nav.lab": "Laboratori",
   "lab.title": "Laboratori",
   "lab.subtitle": "Une schede segrete: e invie tancj decoy intun colp.",

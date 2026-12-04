@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} jocuri au primit fișiere exe: {names}",
   "toast.refreshAdded": "Baza de date a fost actualizată: +{n} jocuri noi",
   "toast.refreshUpToDate": "Baza de date este deja la zi",
+  "toast.langError": "Limba nu a putut fi schimbată în {lang}.",
   "nav.lab": "Laborator",
   "lab.title": "Laborator",
   "lab.subtitle": "O filă secretă: pornește multe procese decoy deodată.",

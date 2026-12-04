@@ -11,154 +11,199 @@
 
 <div align="center">
 
-<img src="../../app-icon.png" width="96" alt="Logo ya Decoy" />
+<img src="../../app-icon.png" width="96" alt="Letšoao la Decoy" />
 
 # Decoy
 
-**Ditshebetso tse nyane tse emelang tse etsang hore Discord e nahane hore papadi e ntse e bapala.**
+**Dits'ebetso tse nyenyane tse emelang tse etsang hore Discord e nahane hore papali e ntse e bapaloa.**
 
 ![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-7c6cf6)
 ![Built with](https://img.shields.io/badge/built%20with-Tauri%202%20%2B%20Rust-7c6cf6)
 ![License](https://img.shields.io/badge/license-MIT-7c6cf6)
 
-<img src="../screenshots/library.jpg" width="860" alt="Laeborari ya Decoy e nang le dipapadi tsa moraorao le ditshwantsho tsa bonono" />
-
 </div>
 
-Decoy e boloka tshebetso e nang le fensetere e se nang kotsi e sebetsang tlasa lebitso la faele e ka sebediswang ya papadi (executable), e le hore ho lemoha papadi ha Discord ho tlalehe hore o bapala papadi eo. Ha ho mohla o hlokang ho kenya kapa ho qala papadi ya nnete, kahoo ha ho letho le leholo le dulang ho diski ya hao.
+Decoy e boloka ts'ebetso e se nang kotsi e nang le fensetere e ntse e sebetsa tlas'a lebitso la faele ea papali e sebetsang, kahoo ho lemoha ha Discord ho tlaleha hore u bapala papali eo. Ha ho hlokahale hore u kenye kapa u qale papali ea 'nete, kahoo ha ho ntho e kholo e lutseng disk ea hau.
 
-E tseba ka **papadi e nngwe le e nngwe eo Discord e ka e lemohang** (dintlha tse ka bang 25,000) hobane e bala lethathamo la lemoho la setjhaba la Discord ka boyona mme e le boloka le le nakong ka boyona.
+E tseba **papali e 'ngoe le e 'ngoe eo Discord e ka e lemohang** hobane e bala lenane la eona la phatlalatso la ho lemoha 'me e ipoloka e le morao-rao. Nakong ea ho ngola, ke lipapali tse ka bang 10,000 tse nang le faele ea Windows e tsejoang; palo eo e fetoha ha lenane la Discord le fetoha.
 
 > [!WARNING]
-> Ho etsa eka papadi e ea bapala ho ka hanana le Melao ya Tshebeletso ya Discord mme o sebedisa Decoy **ka kotsi ya hao**.
-> Porojeke ena ha e amane, ha e tshehetswe kapa ha e amane le Discord Inc. Bona [Boitatolo](#boitatolo).
+> Ho etsisa papali e sebetsang ho ka khahlanong le Melao ea Tšebeletso ea Discord 'me u sebelisa Decoy **ka kotsi ea hau**.
+> Morero ona ha o amane le, ha oa amoheloa ke, kapa ha oa hokahana le Discord Inc. Bona [Ho hana boikarabelo](#ho-hana-boikarabelo).
 
-## Dikarolo
+## Likarolo
 
-- **Tsohle tseo Discord e ka di lemohang.** Lethathamo la dipapadi le jarollwa ho tswa ho endpoint ya setjhaba ya lemoho ya Discord, la bolokwa sebakeng sa heno mme la ntjhafatswa letsatsi le leng le le leng. Dipapadi tse ntjha le difaele tse sebediswang tse sa tswa eketswa di hlaha ka botsona.
-- **Patlo e tsamaellanang le lebelo.** Patlo e potlakileng ka lebitso la papadi kapa executable dipapading tse dikete, pono ya gridi kapa lethathamo le kopaneng, tse ratwang le mola wa "Tsa moraorao".
-- **Kgetho e le nngwe feela.** Kgetha papadi, kgetha executable (haeba di le mmaloa), kgetha hore na o batla ho e boloka nako e kae mme o tobetse ho qala. Lesale la ho bala ho ya tlase le tsebiso di o tsebisa ha nako e fedile.
-- **Ha e siye letho ka morao.** Decoy e ba teng feela ha e ntse e sebetsa: exe e nyane e boptjwa ha e qala mme e hlakolwe ha e emiswa. Tsohle di a emiswa ha o tswa, mme masalla a ho phatloha a fielwa ha o qala nakong e tlang.
-- **E thutseng.** E dula ho system tray, ha ho difensetere kapa dikonopo tsa taskbar bakeng sa di-decoy ka botsona.
-- **Diphetolelo tse bulehileng.** Sebopeho se tsamaiswa ke difaele tse hlakileng tsa JSON, kahoo ho eketsa puo ke faele e le nngwe feela. Senyesemane le Serussia di kenyelleditswe.
-- **Lekunutu.** Ha ho akhaonto, ha ho token ya Discord, ha ho telemetry. Bona [Lekunutu](#lekunutu).
+- **Ntho e 'ngoe le e 'ngoe eo Discord e ka e lemohang.** Lenane la lipapali le jarolloa ho tsoa sebakeng sa phatlalatso sa ho lemoha sa Discord 'me le bolokoa ka har'a komporo. Polokelo e hlahlojoa ha sesebelisoa se e kenya: haeba e feta letsatsi, e jarolloa hape, 'me u ka tobetsa *Ntlafatsa database* neng kapa neng. Lipapali tse ncha le mafaele a ho sebetsa a hlaha ka mor'a ntlafatso eo; **ha ho** sebali sa letsatsi le letsatsi se sebetsang ka morao ha sesebelisoa se ntse se butsoe.
+- **Patlisiso e tsamaeang le nako.** Patlisiso ea hang-hang ka lebitso la papali kapa faele ea ho sebetsa har'a lipapali tse likete, pontšo ea grid kapa lenane le khuts'oane, tse ratoang le mola oa „Tsa morao-rao“.
+- **E fumana papali ea hau.** Haeba kopi ea 'nete e le ka har'a laeborari e tloaelehileng (Steam, Epic, Xbox kapa foldara e tloaelehileng ea Program Files), phanele ea lintlha e fumana foldara 'me e fana ka *Bula foldara ea papali*. Sena ke thuso feela: moemeli ha a hloke mafaele a papali le ka mohla.
+- **Tobetsa hanngoe.** Khetha papali, khetha faele ea ho sebetsa (haeba e le tse ngata), khetha hore na e tšoaroe metsotso e kae — nomoro efe kapa efe e felletseng ho tloha ho 1 ho isa ho 240, 16 ka ho tloaelehileng — 'me u tobetse qala. Selika-likoe sa ho bala morao le tsebiso li u bolella ha nako e felile.
+- **Sebali se bohlale.** Discord hangata e hlokomela papali e ncha ka metsotsoana e ka bang 15, empa e ka nka ho fihla motsotso. Ha log ea lehae ea Discord e le teng, ho bala morao ho qala hang ha log eo e bontša moemeli; haeba Discord e sa tiise ka metsotsoana e 90, ho bala ho qala leha ho le joalo. Ntle le log ea Discord, ho bala ho qala hang-hang. Nako ea ho tloaelehileng ke metsotso e 16: e 15 bakeng sa mosebetsi o tloaelehileng oa „bapala metsotso e 15“ hammoho le motsotso o le mong oa phallo.
+- **Ha e siee letho 'me ha e kake e ts'oaroe.** Moemeli o teng feela ha o ntse o sebetsa: exe e nyenyane e thehoa ha ho qala 'me e hlakoloa ha ho emisa. Baemeli ba ke ke ba phela ho feta Decoy: ba itokolla ha Decoy e koaloa, e oa kapa e bolaoa ho tsoa ho Task Manager, 'me eng kapa eng e setseng e hloekisoa ha ho qala hape.
+- **E intlafatsa, ka polokeho.** Liphetolelo tse ncha li fumanoa ho GitHub, li jarolloa ka morao 'me li kenngoa ha u tiisa. Ntlafatso e 'ngoe le e 'ngoe e hlahlojoa khahlanong le saeno ea dijithale pele. Likopi tse nkehang li lokisa le ho netefatsa `decoy.exe` e ncha, li boloka exe ea pele e le kopi e le 'ngoe ea ho khutlisa `decoy.exe.old`, 'me li lumella mothusi ho fetola faele e sebetsang ka nako e le 'ngoe ka mor'a hore Decoy e tsoe, a ntse a leka hape ho notleloa ha faele ha nakoana ho fihlela motsotso. Haeba phetoho e hloleha, mothusi o bontša phoso 'me o leka ho qala hape exe ea pele; likopi tse kentsoeng li sebetsa sesebelisoa sa ho kenya se saennoeng.
+- **E khutsitse.** E lula ka har'a tray ea sistimi, baemeli ka bobona ha ba na mafensetere kapa likonopo tsa bara ea mesebetsi.
+- **E bua lipuo tse 178.** Sebopeho le README ena li fetoletsoe lipuong tse fetang 170, ho kenyeletsoa tse ngoloang ho tloha ho le letona ho ea ho le letšehali. Hoo e ka bang tsohle li fetoletsoe ka mochini, kahoo litokiso li amoheloa haholo. Ho eketsa puo ke faele e le 'ngoe ea JSON, 'me sesebelisoa se kenya feela puo eo u e khethileng.
+- **E lekunutu.** Ha ho akhaonto, ha ho token ea Discord, ha ho telemetry. Log e nyenyane ea liphoso ea lehae ha e tlohe komporong ea hau le ka mohla. Bona [Lekunutu](#lekunutu).
 
-## Ditshwantsho tsa skrine
+## Litšoantšo tsa skrine
 
 <table>
   <tr>
-    <td width="50%"><img src="../screenshots/search.jpg" alt="Patlo e potlakileng dipapading tsohle" /><br /><sub><b>Patlo e potlakileng</b> dipapading tsohle tseo Discord e ka di lemohang</sub></td>
-    <td width="50%"><img src="../screenshots/running.jpg" alt="Decoy e sebetsang e nang le lesale la ho bala ho ya tlase" /><br /><sub><b>Tobetsa hanngwe feela.</b> Ho bala ho ya tlase ho bontsha nako e setseng ho decoy</sub></td>
+    <td width="50%"><img src="../screenshots/library.jpg" alt="Laeborari ea Decoy e nang le lipapali tsa morao-rao le litšoantšo" /><br /><sub><b>Laeborari</b> e nang le litšoantšo, tse ratoang le mola oa Tsa morao-rao</sub></td>
+    <td width="50%"><img src="../screenshots/search.jpg" alt="Patlisiso ea hang-hang lipapaling tsohle" /><br /><sub><b>Patlisiso ea hang-hang</b> lipapaling tsohle tseo Discord e ka li lemohang</sub></td>
   </tr>
   <tr>
-    <td width="50%"><img src="../screenshots/favorites.jpg" alt="Tse ratwang" /><br /><sub><b>Tse ratwang</b> bakeng sa dipapadi tseo o di sebedisang haholo</sub></td>
-    <td width="50%"><img src="../screenshots/settings.jpg" alt="Dipehelo tse nang le sekgethi sa puo" /><br /><sub><b>Dipehelo</b> tse nang le sekgethi sa puo le nako e tlwaelehileng</sub></td>
+    <td width="50%"><img src="../screenshots/running.jpg" alt="Moemeli ea sebetsang ea nang le selika-likoe sa ho bala" /><br /><sub><b>Tobetsa hanngoe.</b> Ho bala morao ho bontša hore na moemeli o saletsoe ke nako e kae</sub></td>
+    <td width="50%"><img src="../screenshots/favorites.jpg" alt="Tse ratoang" /><br /><sub><b>Tse ratoang</b> bakeng sa lipapali tseo u li sebelisang haholo</sub></td>
   </tr>
 </table>
 
-## Kamoo e sebetsang kateng
+## Kamoo e sebetsang
 
-1. Discord e nka qeto ya hore o ntse o bapala papadi ka ho sheba ditshebetso tse sebetsang khomphutheng ya hao le ho bapisa mabitso a tsona a difaele tse sebediswang le lethathamo la setjhaba (`/api/v9/applications/detectable`).
-2. Decoy e jarolla lethathamo leo mme, bakeng sa papadi eo o e kgethang, e kopitsa lenaneo le lenyane le emelang (le ka bang 120 KB, le ngotsweng ka Rust mme la kenngwa ka hara Decoy) foldareng ya nakwana e sebedisa lebitso la executable le tswang lethathamong, mohlala `.../cod26-cod.exe`.
-3. Lenaneo le emelang ha le etse letho haese ho ba le fensetere e le nngwe ya boemo bo hodimo, e behilweng hole le skrine e le hore o se ke wa e bona. Discord e lemoha feela tshebetso e nang le fensetere, ke ka lebaka leo tshebetso e se nang fensetere ho hang e hlokomolohuwang.
-4. Nakong e ka etsang metsotsoana e 15 Discord e bontsha papadi e le tshebetso ya hao ya hajwale.
-5. Ha sebali-nako se fela kapa o tobetsa ho emisa, Decoy e fedisa tshebetso mme e hlakola faele. Object ya mosebetsi ya Windows (job object) e netefatsa hore di-decoy di shwa mmoho le Decoy, leha e ka phatloha.
+1. Discord e etsa qeto ea hore u bapala papali ka ho sheba dits'ebetso tse sebetsang komporong ea hau le ho bapisa mabitso a mafaele a tsona a ho sebetsa le lenane la phatlalatso (`/api/v9/applications/detectable`).
+2. Decoy e jarolla lenane leo 'me, bakeng sa papali eo u e khethileng, e ngola hang feela lenaneo le nyenyane le emelang (e ka bang 120 KB, le ngotsoeng ka Rust 'me le kentsoe ka har'a Decoy) foldareng ea nakoana. Moemeli e mong le e mong ke khokahano e thata ho kopi eo tlas'a lebitso la faele ea ho sebetsa le tsoang lenaneng, mohlala `.../cod26-cod.exe`. Litsamaiso tsa mafaele tse sa khoneng ho etsa likhokahano tse thata — kapa tse fihletseng moeli oa likhokahano — li fumana kopi e tloaelehileng ho e-na le hoo, kahoo sena ke ho boloka sebaka, eseng tlhokahalo.
+3. Lenaneo le emelang ha le etse letho ntle le ho ba le fensetere e le 'ngoe ea boemo bo holimo, e behiloeng hole ka ntle ho skrine hoo u ke keng oa e bona. Decoy e sebelisa ka boomo ts'ebetso e nyenyane e nang le fensetere bakeng sa ho lemoha.
+4. Discord hangata e bontša papali e le mosebetsi oa hau oa hajoale ka metsotsoana e ka bang 15, leha ho ka nka ho fihla motsotso. Ha *Sebali se bohlale* se butsoe 'me log ea Discord e le teng, Decoy e bona nako eo log ea lehae ea Discord, 'me ho bala morao ho qala ka nako eo. Ho seng joalo ho bala ho qala ka mor'a metsotsoana e 90, 'me ho qala hang-hang ha log e le sieo.
+5. Ha sebali se fela kapa u tobetsa emisa, Decoy e felisa ts'ebetso 'me e hlakola faele. Baemeli ba qaloa ka ID ea ts'ebetso ea motsoali 'me ba itokolla ha ts'ebetso eo e se e le sieo; ba boetse ba lula nthong ea mosebetsi ea Windows, 'me Decoy e hloekisa masalla ha e qala. Kahoo ha ho moemeli ea ka lulang a sebetsa ka mor'a hore Decoy e koaloe, ho sa tsotellehe lebaka.
 
 ## Ho kenya
 
-Kgetha e le nngwe leqepheng la [Releases](../../../../releases):
+Khetha e le 'ngoe leqepheng la [Releases](../../../../releases):
 
 | Jarolla | Bakeng sa |
 |---|---|
-| `Decoy_x.y.z_x64-setup.exe` | **Sehlomathisi.** Bakeng sa mosebedisi e mong le e mong, ha ho hlokehe ditokelo tsa tsamaiso (administrator), e eketsa keno ho Start menu le sehlomodi. |
-| `Decoy_x.y.z_x64-portable.zip` | **Portable.** E notlolle kae kapa kae mme o tsamaise `decoy.exe`. Data yohle e dula foldareng ya `data` e pela yona, ha ho letho le ngolwang ho profile ya hao ya mosebedisi. Hlakola foldara ho e tlosa. |
+| `Decoy_x.y.z_x64-setup.exe` | **Sesebelisoa sa ho kenya.** Bakeng sa mosebelisi, ha ho hlokahale litokelo tsa mookameli, se eketsa khetho ea menyu ea Start le sesebelisoa sa ho tlosa. |
+| `Decoy_x.y.z_x64-portable.zip` | **E nkehang.** E phuthulle kae kapa kae 'me u bapale `decoy.exe`. Lintlha tsohle li lula foldareng ea `data` haufi le eona, ha ho letho le ngoloang profaong ea hau ea mosebelisi. Hlakola foldara ho e tlosa. |
 
-Netefatsa tjarollo ka `SHA256SUMS.txt` (`Get-FileHash <file>` ho PowerShell).
+Netefatsa jarollo ka `SHA256SUMS.txt` (`Get-FileHash <file>` ho PowerShell).
 
-Windows SmartScreen e ka hlahisa temoso mabapi le mohatisi ea sa tsebahaleng hobane dihlahiswa ha dia saenwa ka khoutu; kgetha *More info → Run anyway* haeba o tshepa kaho ena.
+Windows SmartScreen e ka lemosa ka mohatisi ea sa tsejoeng hobane likopi ha lia saenoa ka khoutu; khetha *Lintlha tse ling → Sebetsa leha ho le joalo* haeba u tšepa kopi eo.
 
-Ditlhoko: Windows 10 kapa 11 (64-bit) e nang le WebView2 runtime (e seng e ntse e kenyelleditswe ho Windows 11 le dintlafatsong tsa morao-rao tsa Windows 10).
+Litlhoko: Windows 10 kapa 11 (64-bit) e nang le WebView2 runtime (e se e kenyelelitsoe Windows 11 le ntlafatso tsa morao-rao tsa Windows 10).
 
-## Tshebediso
+## Tšebeliso
 
-1. Bula **Laeborari** mme o batle papadi, kapa o tobetse `Ctrl` + `K` ho tswa kae kapa kae.
-2. Tobetsa papadi. Phanele e ka ho le letona kgetha tshebetso le hore na ke metsotso e makae eo o batlang ho e boloka (mesebetsi ya Discord hangata e kopa 15).
-3. Tobetsa **Qala decoy**. Discord e tla bontsha papadi kamora metsotsoana e seng mekae.
-4. E behe leihlo tlasa **Tse sebetsang**, emisa e le nngwe kapa tsohle ka nako efe kapa efe, kapa o tlohele Decoy feela ho tray.
+1. Bula **Laeborari** 'me u batle papali, kapa tobetsa `Ctrl` + `K` kae kapa kae.
+2. Tobetsa papali. Ho phanele e ka ho le letona khetha ts'ebetso le hore na u e tšoare metsotso e kae. Nomoro efe kapa efe e felletseng ho tloha ho **1 ho isa ho 240** e sebetsa; ea ho tloaelehileng ke **16**, eseng 15: mesebetsi e kopa metsotso e 15 ea ho bapala, empa Discord e hloka ho fihla motsotso ho hlokomela papali e ncha, kahoo 15 hantle ha e lekane.
+3. Tobetsa **Qala moemeli**. Discord hangata e bontša papali ka metsotsoana e ka bang 15. Ha log ea Discord e le teng, selika-likoe sea potoloha ha Decoy e emetse hore Discord e tiise moemeli, ebe se bala morao; ntle le log, ho bala ho qala hang-hang. Haeba tiiso e sa fihle ka metsotsoana e 90, ho bala ho qala leha ho le joalo.
+4. E shebe tlas'a **E sebetsa**, emisa e le 'ngoe kapa kaofela neng kapa neng, kapa u tlohele Decoy feela ka tray.
 
-Dipapadi tseo keno ya tsona ya Discord e se nang executables hajwale di patilwe ka ho sa feleng (di ke ke tsa lemohuwa). Bula *Bontsha dipapadi tse se nang exe* ho di bona; lethathamo le ntjhafatswa letsatsi le leng le le leng, kahoo di fumaneha hang ha Discord e eketsa tshebetso.
+Haeba Decoy e fumana kopi e kentsoeng ea papali laeboraring e tloaelehileng, phanele e boetse e fana ka **Bula foldara ea papali**. Seo ke thuso feela; lebitso la ts'ebetso ke lona Discord e lemoang, eseng mafaele a papali.
 
-### Mola wa taelo
+Lipapali tseo khetho ea tsona ea Discord e seng e na mafaele a ho sebetsa li patiloe ka ho tloaelehileng (ha li khone ho lemohoa). Bulela *Bontša lipapali tse se nang exe* ho li bona. Lenane le ntlafatsoa ha sesebelisoa se le kenya 'me polokelo e feta letsatsi, kapa ha u tobetsa *Ntlafatsa database*; ka mor'a ntlafatso, lipapali tseo Discord e li fileng faele ea ho sebetsa ho tloha ka nako eo lia fumaneha.
+
+### Lab: lipapali tse ngata ka nako e le 'ngoe
+
+Ho na le tabo e patiloeng ea **Lab** (tobetsa *Litlhophiso* makhetlo a leshome ka potlako). U khetha feela hore na ho qaloe lipapali tse kae; lipapali ka botsona li tsamaea ka **tatellano ea alfabeta**, sehlopha ka sehlopha: qala tse 100, hamorao tse ling tse 100, 'me sehlopha se latelang se tsoela pele hang ka mor'a papali ea ho qetela ea sehlopha se fetileng. Decoy e hopola boemo pakeng tsa ho qala, e bontša hore na u fihlile kae (*E felile ho fihla joale: N ho M*) 'me e na le konopo ea *Qala botjha*. Lipapali tse seng li sebetsa lia tloloa, 'me qetellong ea lenane ho khutleloa qalong.
+
+Papali e hlolehang ho qala e lekoa hape ka makhetlo a lekanyelitsoeng ebe e behelloa ka thoko bakeng sa lenaneo lena, hore e se ke ea sitisa lihlopha tse tloaelehileng tsa alfabeta; liteko tse ncha li sebelisa feela karolo e lekanyelitsoeng ea sehlopha. *Qala botjha* e hlakola boemo, mola oa liteko le lipapali tse behiloeng ka thoko. *Emisa tsohle* — ka Lab, leqepheng la **E sebetsa** kapa ho tray — e hlakola sehlopha se ntseng se qala, 'me sehlopha se secha se emela ho fihlela ho emisa hoo ho felile. Bona *Meeli e tsejoang* ka tlase bakeng sa meeli e sireletsang Discord.
+
+### Mola oa taelo
 
 ```
 decoy.exe --launch "<executable path from the Discord list>" [minutes]
 ```
 
-E qala decoy hang-hang, mohlala `decoy.exe --launch "robloxplayerbeta.exe" 15`.
+E qala moemeli hang-hang, mohlala `decoy.exe --launch "robloxplayerbeta.exe"` (metsotso e 16) kapa `decoy.exe --launch "robloxplayerbeta.exe" 30`. `minutes` ha e tlhokehe: ea ho tloaelehileng ke **16**, 'me mefuta e amoheloang ke **1–240**. Haeba Decoy e se e sebetsa, taelo e fetisetsoa kopi eo e sebetsang, kahoo ha ho kopi ea bobeli kapa aekhone ea tray e qalang; kopi e sebetsang e qala moemeli.
 
-## Haha ho tswa mohloding
+## Ho haha ho tsoa mohloling
 
-Ditlhoko tsa pele: [Node.js](https://nodejs.org) 20+, sesebelisoa se tsitsitseng sa [Rust](https://rustup.rs) (MSVC target) se nang le disebediswa tsa ho haha tsa Visual Studio C++, le WebView2 runtime.
+Lintho tse hlokahalang: [Node.js](https://nodejs.org) `^20.19.0 || >=22.12.0` (mefuta e ho `package.json`), toolchain e tsitsitseng ea [Rust](https://rustup.rs) (sepheo sa MSVC) le lisebelisoa tsa ho haha tsa Visual Studio C++, le WebView2 runtime.
 
 ```bash
 git clone https://github.com/leon03131/Decoy.git
 cd Decoy
 npm install
 
-npm run tauri dev      # tsamaisa ka mokgwa wa ntshetsopele ka hot reload
-npm run tauri build    # hlahisa sehlomathisi ho src-tauri/target/release/bundle/nsis
+npm run tauri dev      # run in development mode with hot reload
+npm run build:local    # build a local NSIS installer without updater artifacts -> src-tauri/target/release/bundle/nsis
 ```
 
-Diteko tse molemo:
+`npm run build:local` e tima feela tlhahiso ea lisebelisoa tsa ntlafatso (saeno tsa ntlafatso `.sig`). Sesebelisoa sa ntlafatso se hahiloeng ka har'a sesebelisoa se lula se sebetsa 'me se tšepa senotlolo sa phatlalatso sa semmuso, kahoo tokollo ea semmuso e ka nka sebaka sa kopi e hahiloeng sebakeng sa heno. Ho boloka kopi ea hau, tima *Ntlafatso ea othomathike* 'me u se ke ua sebelisa *Sheba joale*, *Jarolla* kapa *Qala hape 'me u ntlafatse* bakeng sa tokollo ea semmuso.
+
+`npm run tauri build` e boetse e theha mafaele a ntlafatso a saennoeng a sebelisoang bakeng sa litokollo 'me ka hona e hloka senotlolo sa ho saena sa mohlokomeli (bona [docs/RELEASING.md](../RELEASING.md)).
+
+Lihlahlobo tse molemo (tse kholo tseo CI e li tsamaisang):
 
 ```bash
-npm run check-locales  # netefatsa faele e nngwe le e nngwe ya phetolelo ho ru.json
-npx tsc --noEmit       # hlahloba mofuta wa frontend
+npm run check-locales              # validate locale files against ru.json; missing keys are warnings
+npm run check-locales -- --strict  # also fail on missing translations (CI runs this)
+npm run check-readmes              # validate README language bars, links and images
+npm run build                      # type-check and bundle the frontend
+cargo fmt --manifest-path src-tauri/Cargo.toml -- --check
+cargo clippy --manifest-path src-tauri/Cargo.toml -- -D warnings
 cargo check --manifest-path src-tauri/Cargo.toml
+
+# the decoy stub is not a Cargo target, so fmt/clippy/check above do not cover it
+rustfmt --edition 2021 --check src-tauri/stub/stub.rs
+rustc --edition 2021 -D warnings --emit=metadata -o "$TEMP/decoy-stub-check.rmeta" src-tauri/stub/stub.rs
 ```
 
-Dintlha: exe ya decoy e hlophiswa ke `src-tauri/build.rs` ka `rustc` e tletseng ho tswa ho `src-tauri/stub/stub.rs` ebe e kenngwa ka hara lenaneo. Ha frontend e sebetsa ho sebatli se tlwaelehileng (`npm run dev`) backend e nyane ya ketsiso (`src/mock.ts`) e a sebediswa, e leng se thusang ha o sebetsa ho UI.
+Ha ho na sete e arohaneng ea liteko tsa yuniti kapa tsa UI; lihlahlobo tsena hammoho le ho sebetsa sesebelisoa ka letsoho ke tsela eo phetoho e netefatsoang ka eona. Litaelo tse tobileng tsa `rustfmt` le `rustc` lia hlokahala feela ha u fetola stub; li ngola `.rmeta` ea nakoana kantle ho polokelo.
 
-## Diphetolelo
+Lintlha: exe ea moemeli e hlophisoa ke `src-tauri/build.rs` ka `rustc` e tloaelehileng ho tsoa `src-tauri/stub/stub.rs` ebe e kenyeletsoa ka har'a sesebelisoa. Ha frontend e sebetsa ho sebatli se tloaelehileng (`npm run dev`), ho sebelisoa backend e nyenyane ea ho etsisa (`src/mock.ts`), e leng molemo bakeng sa ho sebetsa ho UI. E hlahisa potoloho e tšoanang ea bophelo ba ho emisa joaloka backend ea 'nete, ho kenyeletsoa *Emisa tsohle* le ho kenya ho etsisoang: `run-stopping` (id e ikhethileng ea ho emisa, heartbeat e phetoang) → `run-stopped` feela bakeng sa matha a shoeleng e le kannete (ka senotlolo, kapa `*` feela ha tsohle li emisitsoe) → `run-stop-settled` ka id e tšoanang e le terminal ea mokoallo oa ho emisa, leha lits'ebetso tse ling li sa khona ho emisoa. Lab e lokolla mokoallo oa eona oa ho emisa ho `run-stop-settled`, eseng ho `run-stopped`.
 
-Dithapo tsa UI di dula ho [`src/locales`](../../src/locales), faele e le nngwe ya JSON puo ka nngwe (`en.json`, `ru.json`, ...). Ho eketsa puo ho bolela ho eketsa faele; ha ho diphetoho tsa khoutu. Bona [docs/TRANSLATING.md](../TRANSLATING.md) bakeng sa sebopeho sa faele, molaetsa o loketseng ho sebediswa bakeng sa phetolelo ya motjhini le mongolo wa netefatso. Diphetolelo tsa README ena di ya ho `docs/i18n/README.<code>.md`.
+## Liphetolelo
 
-## Sebopeho sa porojeke
+Melaetsa ea UI e ho [`src/locales`](../../src/locales), faele e le 'ngoe ea JSON ka puo (`en.json`, `ru.json`, ...). Ho eketsa puo ho bolela ho eketsa faele; ha ho liphetoho tsa khoutu. Liphetolelo tsa README ena li ho `docs/i18n`, 'me mola oa lipuo o kaholimo ho README e 'ngoe le e 'ngoe o hlahisoa ke `npm run readme-langs`.
+
+U bone phoso puong ea hau? Kopo ea ho hula e lokisang mela e 'maloa ke monehelo o molemo ka ho fetisisa.
+Bona [docs/TRANSLATING.md](../TRANSLATING.md) bakeng sa sebopeho sa faele, litaelo tse lokiselitsoeng tsa phetolelo ea mochini le lisebelisoa tsa ho netefatsa.
+
+Sesebelisoa sa ho kenya ka bosona se fumaneha ka Senyesemane le Serussia; sesebelisoa se lipuong tsohle. Mengolo eo Windows e se nang fonte ea sistimi bakeng sa eona (e sa tloaelehang haholo) e khutlela ho phetolo ea fonte ea Windows ka bosona.
+
+## Sebopeho sa projeke
 
 ```
 src/                    React + TypeScript frontend
-  components/           Laeborari, phanele ya dintlha, dipehelo, ...
-  locales/              difaele tsa phetolelo (JSON e le nngwe ka puo ka nngwe)
-  i18n-core.ts          ho kenya puo le ho batla
-  store.ts              boemo ba tshebediso (zustand)
+  components/           library, game details, running, settings, Lab, shared UI
+  locales/              translation files (one JSON per language)
+  api.ts                typed calls into the Rust backend
+  i18n-core.ts          lazy language loading and text lookup
+  store.ts              application state (zustand)
+  mock.ts               mock backend for working on the UI in a browser
 src-tauri/              Rust backend (Tauri 2)
-  src/lib.rs            database ya dipapadi, ditshebetso tsa decoy, tray
-  stub/stub.rs          lenaneo le emelang le kenngwang
-scripts/                mengolo ya mothusi (netefatso ya locale)
-docs/                   tataiso ya ho fetolela, ditshwantsho tsa skrine
+  src/lib.rs            game catalog, decoy lifecycle, tray, smart timer, CLI
+  src/update.rs         signed updates, portable update helper and recovery
+  stub/stub.rs          the stand-in program that gets embedded
+  build.rs              compiles the stub with plain rustc
+  windows/              NSIS artwork and installer hooks
+scripts/                release, version, locale and README helpers
+docs/                   translating/releasing guides, screenshots, translated READMEs
 ```
 
 ## Lekunutu
 
-- Decoy e sebedisa feela netweke ho jarolla lethathamo la lemoho la setjhaba la Discord (ha e qala ka lekgetlo la pele, ebe bonyane hanngwe ka letsatsi kapa ha o tobetsa ho ntlafatsa) mme, bakeng sa pontsho, matshwao a papadi le ditshwantsho tsa bonono ho tswa ho CDN ya setjhaba ya Discord.
-- Ha e bale, ha e boloke kapa ho romela token ya hao ya Discord kapa data efe kapa efe ya akhaonto, mme ha e bue le klayente ya Discord.
-- Dipehelo (tse ratwang, puo, dinako) di bolokwa sebakeng sa polokelo ya WebView ya lenaneo; cache ya lethathamo la dipapadi le difaele tsa nakwana tsa decoy di dula ho `%LOCALAPPDATA%\app.decoy.desktop`.
-- Ha ho di-analytics, ha ho tlaleho ya ho phatloha, ha ho diakhaonto.
+- Decoy e sebelisa marang-rang feela ho jarolla lenane la phatlalatso la ho lemoha la Discord (ha e qala lekhetlo la pele, le hamorao ha sesebelisoa se kenya lenane 'me kopi e bolokiloeng e feta letsatsi, kapa ha u tobetsa *Ntlafatsa database*), ho bontša litšoantšo tsa lipapali ho tsoa CDN ea phatlalatso ea Discord, le ho batla ntlafatso litokollong tsa GitHub tsa polokelo ena (ha e qala le ka mor'a lihora tse ling le tse ling tse 6 ha *Ntlafatso ea othomathike* e butsoe, kapa ha u tobetsa *Sheba joale*; mafaele a ntlafatso a hlahlojoa khahlanong le saeno pele ho kenngoa ntho efe kapa efe).
+- Ha e ame token kapa akhaonto ea hau ea Discord le ka mohla. Sebali se bohlale se bala faele e le 'ngoe ea lehae, log ea Discord ka bosona (`%APPDATA%\discord\logs\renderer_js.log`, hammoho le mefuta ea PTB/Canary), feela ho bona mela e bolelang hore na Discord e bontša papali efe. Ha ho letho le tsoang faeleng eo le bolokiloeng kapa le rometsoeng kae kapa kae. Tima *Sebali se bohlale* ho Litlhophiso 'me Decoy e ke ke ea e bula le ka mohla.
+- Liphoso li ngoloa ho `decoy.log` ea lehae foldareng ea data ea sesebelisoa (`%LOCALAPPDATA%\app.decoy.desktop` bakeng sa kopi e kentsoeng, `data` haufi le `decoy.exe` bakeng sa e nkehang). Ha e feta 512 KB e ka bang, faele ea khale e rehoa lebitso la `decoy.log.old` 'me e ncha e qala. Log e na le melaetsa ea liphoso ea Decoy feela e nang le nako — ha e na litaba tsa log ea renderer ea Discord le ka mohla — 'me ha e romeloe kae kapa kae.
+- Litlhophiso (tse ratoang, puo, nako) li bolokoa sebakeng sa WebView sa sesebelisoa; polokelo ea lenane la lipapali, mafaele a nakoana a baemeli le `decoy.log` li lula ho `%LOCALAPPDATA%\app.decoy.desktop` (kapa `data` haufi le exe e nkehang).
+- Ha ho tlhahlobo, ha ho tlaleho ea ho oa, ha ho liakhaonto.
 
-## Meedi e tsebahalang
+## Meeli e tsejoang
 
-- Discord e ka fetola tsela eo lemoho e sebetsang ka yona ka nako efe kapa efe. Haeba decoy e emisa ho lemohuwa, ka kopo bula issue.
-- Mesebetsi e meng e hloka ho fetang tshebetso e sebetsang (mohlala, ho ba ka hara boiphihlelo bo itseng ba sethala sa papadi). Decoy e etsisa feela tshebetso.
-- Dintlha tse se nang difaele tse sebediswang lethathamong la Discord di ke ke tsa lemohuwa.
-- Software ya tshireletso ka dinako tse ding e tshwaya difaele tse nyane tse sa saenwang tse dulang di sa etse letho mohopolong. Decoy ke mohlodi o bulehileng mme e hahilwe ho tswa ho `src-tauri/stub/stub.rs`; o ka iketsetsa yona ka bowena.
+- Discord e ka fetola tsela eo ho lemoha ho sebetsang ka eona neng kapa neng. Haeba moemeli a khaotsa ho lemohoa, ka kopo bula issue.
+- Sebali se bohlale se itšetlehile ka seo Discord e se ngolang log ea eona, 'me Discord e ngola feela papali eo e e bontšang hajoale. Haeba e sa khone ho tiisa moemeli ka metsotsoana e 90, Decoy e qala ho bala morao leha ho le joalo; ntle le log, ho bala ho qala hang-hang. Lihlopha ho Lab ha li e sebelise.
+- **Baemeli ba bangata ka nako e le 'ngoe ba ka lematsa Discord ka bosona.** Discord e latela le ho tlaleha papali e 'ngoe le e 'ngoe eo e e lemohang, kahoo moemeli e mong le e mong o jella Discord mosebetsi hape. Ka lekhetlo le leng, baemeli ba 5,000 ba qalileng hammoho ba khannela renderer ea Discord ho feta 10 GB ea RAM le ho kena mokolotong oa ho oa ka mor'a metsotsoana e meng le e meng e 30, o ileng oa fela feela ka mor'a hore data ea eona ea lehae e hlakoloe. Kahoo Lab e patiloeng e qala baemeli butle, e lumella bonyane 1,000 ka ho tloaelehileng, e bontša tšebeliso ea memori ea Discord hang-hang 'me e emisa baemeli bohle haeba memori eo e tlola. Ke letlooa la polokeho, eseng tiiso; ho bula linomoro tse phahameng ke ka kotsi ea hau. Windows ka bosona e ka hana ho etsa mafensetere a mang ka mor'a likete tse 'maloa.
+- **Ntlafatso ea lintho tse nkehang e hloka tokelo ea ho ngola** foldareng e nang le `decoy.exe`. Mothusi o fetola faele e sebetsang ka mor'a hore Decoy e tsoe 'me o leka hape ho notleloa ha nakoana ho fihlela motsotso, empa software ea antivirus e ntse e ka thibela phetoho eo. Ho hloleha ho bontšoa ka fensetere ea molaetsa; exe ea pele e bolokoa e le kopi e le 'ngoe ea ho khutlisa `decoy.exe.old`, 'me mothusi o leka ho e qala hape.
+- Mesebetsi e meng e hloka ho feta ts'ebetso e sebetsang (mohlala ho ba ka har'a boiphihlelo bo itseng ba sethala sa lipapali). Decoy e etsisa ts'ebetso feela.
+- Likhetho tse se nang mafaele a ho sebetsa lenaneng la Discord li ke ke tsa lemohoa.
+- Software ea polokeho ka linako tse ling e tšoaea mafaele a manyenyane a ho sebetsa a saennoeng a lutseng a sa sebetse memoring. Moemeli ke mohloli o bulehileng 'me o hahiloe ho tsoa `src-tauri/stub/stub.rs`; u ka e hlophisa u le mong.
 
-## Ho kenya letsoho
+### Haeba Discord e ka ts'oaroa (tšebeliso e kholo ea memori, ho oa khafetsa)
 
-Ditlaleho tsa dikokonyana, mehopolo le diphetolelo di a amohelwa. Ka kopo bala [CONTRIBUTING.md](../../CONTRIBUTING.md) pele.
+Sena ke se ileng sa e lokisa ka mor'a ketsahalo ea baemeli ba 5,000, 'me sea khutlisoa hobane ha ho letho le hlakoloang:
 
-## Boitatolo
+1. Emisa baemeli bohle ho Decoy (kapa e koale) 'me u koale Discord ka ho feletseng, ho kenyeletsoa ho tsoa tray ea sistimi.
+2. Ho `%APPDATA%\discord`, fetola mabitso a foldara `Local Storage` (le, haeba ho sa lekane, `module_data`, `Session Storage` le `Cache`) ho ba ntho e kang `Local Storage.bak`.
+3. Qala Discord hape. E ka 'na ea hlokahala hore u kene hape. U se ke ua khutlisetsa foldara tsa `.bak`; u ka li hlakola ha Discord e tsitsitse.
 
-Decoy e fanoa "jwaloka ha e le jwalo" bakeng sa merero ya motho ka mong, ya thuto le ya teko. Ho etsisa papadi e sebetsang ho ka tlola Melao ya Tshebeletso ya Discord kapa ya mohatisi wa papadi, mme ho ka lebisa ketsong e kgahlano le akhaonto ya hao. Oena feela o ikarabellang bakeng sa kamoo o e sebedisang kateng. "Discord" le mabitso ohle a dipapadi le matshwao ke matshwao a kgwebo a beng ba ona mme a sebediswa mona feela ho supa software eo a e supang.
+## Ho kena letsoho
+
+Litlaleho tsa liphoso, maikutlo le liphetolelo lia amoheloa. Ka kopo bala [CONTRIBUTING.md](../../CONTRIBUTING.md) pele.
+
+## Ho hana boikarabelo
+
+Decoy e fanoa „jwaloka e leng“ bakeng sa merero ea botho, thuto le liteko. Ho etsisa papali e sebetsang ho ka tlola Melao ea Tšebeletso ea Discord kapa ea mohatisi oa papali, 'me ho ka lebisa ho ho nkoa mehato khahlanong le akhaonto ea hau. Ke uena feela ea ikarabellang bakeng sa tsela eo u e sebelisang ka eona. „Discord“ le mabitso 'ohle le matšoao a lipapali ke matšoao a khoebo a beng ba tsona 'me a sebelisoa mona feela ho khetholla software eo a e supang.
 
 ## Laesense
 

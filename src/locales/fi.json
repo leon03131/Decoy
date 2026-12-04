@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} peliä sai exe-tiedoston: {names}",
   "toast.refreshAdded": "Tietokanta päivitetty: +{n} uutta peliä",
   "toast.refreshUpToDate": "Tietokanta on jo ajan tasalla",
+  "toast.langError": "Kieltä ei voitu vaihtaa kieleen {lang}.",
   "nav.lab": "Laboratorio",
   "lab.title": "Laboratorio",
   "lab.subtitle": "Salainen välilehti: käynnistää useita valeprosesseja kerralla.",

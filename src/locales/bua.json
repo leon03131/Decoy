@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} нааданда exe файлууд бии болобо: {names}",
   "toast.refreshAdded": "Мэдээлэлэй сан шэнэдхэгдэбэ: +{n} шэнэ наадан",
   "toast.refreshUpToDate": "Мэдээлэлэй сан мүнөө үеын эгээл шэнэ байна",
+  "toast.langError": "Хэлэн {lang} руу шэлжүүлж болобогүй.",
   "nav.lab": "Лаборатори",
   "lab.title": "Лаборатори",
   "lab.subtitle": "Нюуса хуудаһан: олон decoy-е нэгэ доро зэргэ эхилүүлнэ.",

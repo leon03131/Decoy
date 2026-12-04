@@ -120,6 +120,7 @@
   "toast.refreshGained": "Àwọn eré {n} gba fáìlì exe: {names}",
   "toast.refreshAdded": "Àkójọ dátà ti túnṣe: +{n} àwọn eré tuntun",
   "toast.refreshUpToDate": "Àkójọ dátà ti wà ní àkókò",
+  "toast.langError": "Kò le yí èdè padà sí {lang}.",
   "nav.lab": "Yàrá-àdánwò",
   "lab.title": "Yàrá-àdánwò",
   "lab.subtitle": "Àbùdá àkànṣe: ó ń bẹ̀rẹ̀ ọ̀pọ̀lọpọ̀ decoy ní ẹ̀ẹ̀kan náà.",

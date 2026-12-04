@@ -11,82 +11,91 @@
 
 <div align="center">
 
-<img src="../../app-icon.png" width="96" alt="Logo di Decoy" />
+<img src="../../app-icon.png" width="96" alt="Logu di Decoy" />
 
 # Decoy
 
-**Prucessi sustitutivi nicareddi chi fannu crìdiri a Discord chi nu jocu è 'n esecuzzioni.**
+**Prucessi surrogati nichi ca fannu crìdiri a Discord ca na jucata è 'n cursu.**
 
 ![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-7c6cf6)
 ![Built with](https://img.shields.io/badge/built%20with-Tauri%202%20%2B%20Rust-7c6cf6)
 ![License](https://img.shields.io/badge/license-MIT-7c6cf6)
 
-<img src="../screenshots/library.jpg" width="860" alt="Bibbiuteca di Decoy cu jòcura ricenti e mmàggini" />
-
 </div>
 
-Decoy manteni 'n esecuzzioni nu prucessu sustitutu nòcciu furnutu di na finestra sutta lu nomu esicutìbbili d'un jocu, di manera ca la rilivazzioni dî jòcura di Discord t'ammustra comu si stassi jucannu a ddu jocu. Nun c'è mai bisognu di nstallari né d'avviari lu jocu veru e propiu, pirciò nenti di pisanti resta supra lu tò discu.
+Decoy teni 'n cursu nu prucessu surrogatu nun dannusu cu na finestra sutta lu nomu di l'eseguìbbili di na jucata, accussì la rilevazzioni dî jucati di Discord signala ca stai jucannu a chidda jucata. Nun hai mai bisognu d'installari o avviari la jucata vera, accussì nun c'è nenti di granni ntô to discu.
 
-Canusci **ogni jocu chi Discord pò rilivari** (circa 25.000 voci) pirchì leggi la lista pùbblica di rilivazzioni di Discord e la manteni agghiurnata d'iddu stissu.
+Sapi **ogni jucata ca Discord pò rilevari** picchì leggi la sò lista pùbblica di rilevazzioni e la teni aggiurnata di sula. ô mumentu di scrìviri sunnu circa 10.000 jucati cu n'eseguìbbili Windows canusciutu; lu nùmmaru cancia quannu cancia la lista di Discord.
 
 > [!WARNING]
-> Fàciri finta di girari nu jocu pò jiri contra li Cundizzioni di Serviziu di Discord e usi Decoy **a tò rìsicu**.
-> Stu pruggettu nun è affiliatu, appruvatu o cullijatu cu Discord Inc. Talìa [Avisu ligali](#avisu-ligali).
+> Fingiri na jucata 'n cursu pò cuntrastari cu li Termini di Sirbizzu di Discord e usi Decoy **a to rischiu**.
+> Stu pruggettu nun è affiliatu, appruvatu o cullegatu cu Discord Inc. Vidi [Esclusioni di rispunzabbilità](#esclusioni-di-rispunzabbilità).
 
-## Funziunalità
+## Carattirìstichi
 
-- **Tuttu chiddu chi Discord pò rilivari.** La lista dî jòcura veni scaricata dû puntu d'accessu pùbblicu di rilivazzioni di Discord, sarvata nnâ cache lucali e aggiurnata ogni jornu. Li jòcura novi e l'esicutìbbili agghiunciuti di ricenti spùntanu d'iddi stessi.
-- **Circata chi camina ô passu.** Circata istantània pi nomu dû jocu o di l'esicutìbbili tra migghiara di jòcura, visualizzazzioni a màsciddi o a lista cumpatta, prifiriti e na riga pi chiddi «Ricenti».
-- **Cu nu sulu cliccu.** Scegli nu jocu, scegli l'esicutìbbili (si nni sunnu assai), mposta quantu tempu mantèniri e ammacca avvia. N'aneddu cû cuntu a riversu e na nutìfica ti dìcinu quannu lu tempu finìu.
-- **Nun si lassa nenti darreri.** Nu decoy esisti sulu mentri gira: lu file exe nicareddu veni criatu quannu parti e cancillatu quannu si ferma. Tuttu veni firmatu quannu nesci, e li tracci di nu pussìbbili crash vennu puliziati ô pròssimu avviu.
-- **Silenziusu.** Vivi nnâ trey di sistema, senza finestri né buttoni nnâ barra dî compiti pi li decoy stissi.
-- **Traduzzioni graputi.** L'interfaccia veni gistita di file JSON sìmprici, pirciò agghiùnciri na lingua addumanna sulu nu file. Lu ngrisi e lu russu sunnu già nclùditi.
-- **Risirvatezza.** Nissunu contu, nissunu token di Discord, nissuna telemetrìa. Talìa [Risirvatezza](#risirvatezza).
+- **Tuttu chiddu ca Discord pò rilevari.** La lista dî jucati vèni scarricata di l'endpoint pùbblicu di rilevazzioni di Discord e misa 'n cache localmenti. La cache vèni cuntrullata quannu l'app la carrica: si è cchiù vecchia di nu jornu, vèni scarricata arrè, e poi prèmiri *Aggiorna database* a ogni mumentu. Jucati ed eseguìbbili novi cumpàrunu doppu chiddu aggiurnamentu; **nun c'è** nuddu timer giurnaleri 'n backgruunn mentri l'app resta aperta.
+- **Na circata ca teni lu passu.** Circata ìstanti pû nomu dâ jucata o pû eseguìbbili ntra migghiara di jucati, vista a griglia o lista cumpatta, prifiruti e na riga "Ricenti".
+- **Trova la to jucata.** Si na copia vera s'attrova 'n na librarìa cumuni (Steam, Epic, Xbox o na cartedda sòlita di Program Files), lu pannellu dî dittagghi trova la cartedda e offri *Apri cartedda dâ jucata*. Chistu è sulu na cummiditati: lu surrogatu nun havi mai bisognu dî file dâ jucata.
+- **Nu click.** Scegghi na jucata, scegghi l'eseguìbbili (si nn'è cchiù di unu), scegghi quantu tempu tinirla — qualsiasi nùmmaru nteru di minuti di 1 a 240, 16 di default — e prèmi start. Nu cerchiu di countdown e na nutificazzioni ti dìcinu quannu lu tempu scadi.
+- **Timer ntilliggenti.** Discord di sòlitu si n'arricorda di na jucata nova 'n circa 15 secunni, ma pò pigghiari finu a nu minutu. Quannu lu log locali di Discord è dispunìbbili, lu countdown accumincia sulu quannu chiddu log mustra lu surrogatu; si Discord nun l'havi cunfirmatu ntô 90 secunni, lu countdown accumincia lu stissu. Senza log di Discord, lu countdown accumincia sùbbitu. La durata di default è 16 minuti: 15 pû compitu tipicu "juca pi 15 minuti" cchiù nu minutu di margini.
+- **Nun lassa nenti, nun si blocca mai.** Nu surrogatu esisti sulu mentri curri: l'exe nicu vèni criatu a l'avviu e cancillatu a la firmata. Li surrogati nun pònnunu campari cchiù di Decoy: si nèscinu di suli quannu Decoy si chiudi, s'arruina o vèni ammazzatu di Task Manager, e tuttu chiddu ca resta vèni pulitu a lu prossimu avviu.
+- **S'aggiorna di sulu, 'n modu sicuru.** Li versioni novi vèninu truvati supra GitHub, scarricati 'n backgruunn e installati quannu cunfirmi. Ogni aggiurnamentu vèni cuntrullatu prima contra na firma diggitali. Li copii purtàbbili pripàranu e virìficanu nu `decoy.exe` novu, tèninu l'exe prizzidenti comu sula copia di rollback `decoy.exe.old`, e làssanu a n'aiutanti di rimpiazzari l'eseguìbbili 'n modu atomicu doppu ca Decoy nèsci, pruvannu arrè pi nu minutu nni nu bloccu tempuràniu dû file. Si lu rimpiazzamentu fallisci, l'aiutanti mustra l'erruri e prova a riavviari l'exe prizzidenti; li copii installati esèquinu l'installer firmatu.
+- **Quietu.** Abita ntô tray dû sistema, li surrogati stissi nun hannu finestri o buttuna ntâ taskbar.
+- **Parla 178 lingui.** L'interfaccia e stu README sunnu tradutti 'n cchiù di 170 lingui, nclusi chiddi ca si scrìvinu di manu dritta a manu manca. Quasi tuttu è traduciutu a màchina, accussì li currizzioni sunnu assai benvinuti. Aggiùnciri na lingua è nu sulu file JSON, e l'app carrica sulu la lingua ca scegghi.
+- **Privatu.** Nuddu cuntu, nuddu token Discord, nudda telemetrìa. Nu log nicu d'erruri lucali nun nèsci mai dû to PC. Vidi [Privacy](#privacy).
 
-## Ritratti
+## Mmàggini dû schermu
 
 <table>
   <tr>
-    <td width="50%"><img src="../screenshots/search.jpg" alt="Circata istantània tra tutti li jòcura" /><br /><sub><b>Circata istantània</b> tra tutti li jòcura chi Discord pò rilivari</sub></td>
-    <td width="50%"><img src="../screenshots/running.jpg" alt="Nu decoy 'n esecuzzioni cu n'aneddu di cuntu a riversu" /><br /><sub><b>Cu nu sulu cliccu.</b> Nu cuntu a riversu ammustra quantu tempu ci resta ô decoy</sub></td>
+    <td width="50%"><img src="../screenshots/library.jpg" alt="Librarìa Decoy cu jucati ricenti e arti" /><br /><sub><b>Librarìa</b> cu arti, prifiruti e na riga Ricenti</sub></td>
+    <td width="50%"><img src="../screenshots/search.jpg" alt="Circata ìstanti ntra ogni jucata" /><br /><sub><b>Circata ìstanti</b> ntra ogni jucata ca Discord pò rilevari</sub></td>
   </tr>
   <tr>
-    <td width="50%"><img src="../screenshots/favorites.jpg" alt="Prifiriti" /><br /><sub><b>Prifiriti</b> pi li jòcura chi usi cchiù spissu</sub></td>
-    <td width="50%"><img src="../screenshots/settings.jpg" alt="Mpustazzioni cû silitturi dâ lingua" /><br /><sub><b>Mpustazzioni</b> cu nu silitturi dâ lingua e durata pridifinita</sub></td>
+    <td width="50%"><img src="../screenshots/running.jpg" alt="Nu surrogatu 'n cursu cu nu cerchiu di countdown" /><br /><sub><b>Nu click.</b> Nu countdown mustra quantu tempu arrista ô surrogatu</sub></td>
+    <td width="50%"><img src="../screenshots/favorites.jpg" alt="Prifiruti" /><br /><sub><b>Prifiruti</b> pî jucati ca usi cchiù spissu</sub></td>
   </tr>
 </table>
 
-## Comu funziuna
+## Comu funziona
 
-1. Discord dicidi chi stai jucannu a nu jocu taliànnu li prucessi 'n esecuzzioni supra lu tò PC e cunfruntannu li noma di l'esicutìbbili cu na lista pùbblica (`/api/v9/applications/detectable`).
-2. Decoy scarica sta lista e, pû jocu chi scegli, copia nu prugramma sustitutu nicareddu (circa 120 KB, scrittu 'n Rust e ncurpuratu 'n Decoy) nta na cartella timpurània usannu lu nomu di l'esicutìbbili dâ lista, pi asempiu `.../cod26-cod.exe`.
-3. Lu sustitutu nun fa àutru chi aviri na finestra di primu liveddu, misa luntanu fora dû schermu accussì nun la vidi mai. Discord arricanusci sulu nu prucessu chi pussedi na finestra, ed è pi chissu chi nu prucessu sanu sanu senza finestri veni ignuratu.
-4. Nta circa 15 secunni Discord ammustra lu jocu comu la tò attivitati currenti.
-5. Quannu finisci lu timer o ammacchi firma, Decoy ferma lu prucessu e cancella lu file. N'oggettu job di Windows s'assicura chi li decoy mòrinu nzèmmula cu Decoy, macari si chistu va 'n crash.
+1. Discord addicìdi ca stai jucannu a na jucata taliannu li prucessi ca cùrrinu ntô to PC e cumparannu li sò nomi d'eseguìbbili cu na lista pùbblica (`/api/v9/applications/detectable`).
+2. Decoy scarrica chidda lista e, pâ jucata ca scegghi, scrivi na vota nu prugramma surrogatu nicu (circa 120 KB, scrittu 'n Rust e nziritu ntô Decoy) 'n na cartedda timpurània. Ogni surrogatu è nu hard link a chidda copia sutta lu nomu d'eseguìbbili dâ lista, p'esempiu `.../cod26-cod.exe`. Li file system ca nun pònnunu criari hard link — o ca hannu arrivatu a nu limiti di link — ricìvinu na copia nurmali, accussì chistu è un risparmiu di spazziu, nun na nicissitati.
+3. Lu prugramma surrogatu nun fa nenti fora ca pussèdiri na sula finestra di liveddu cchiù àutu, misa luntanu fora dû schermu accussì nun la vidi mai. Decoy usa di prupòsitu nu prucessu nicu cu finestra pâ rilevazzioni.
+4. Discord di sòlitu mustra la jucata comu attivitati attuali ntô 15 secunni circa, macari pò pigghiari finu a nu minutu. Cu lu *Timer ntilliggenti* attivatu e nu log di Discord dispunìbbili, Decoy vidi chiddu mumentu ntô log lucali di Discord stissu e accussì accumincia lu countdown. S'arvorgi a accuminciari lu countdown doppu 90 secunni, e accumincia sùbbitu quannu nun esisti nuddu log.
+5. Quannu lu timer finisci o prèmi stop, Decoy finisci lu prucessu e cancella lu file. Li surrogati vèninu avviati cu l'id dû prucessu ginitori e nèscinu di suli quannu chiddu prucessu nun c'è cchiù; s'assèttanu macari 'n n'ughjettu di travagghiu Windows, e Decoy pulisci li ristazzi a l'avviu. Accussì nuddu surrogatu pò ristari 'n cursu doppu ca Decoy si chiudi, pi qualsiasi mutivu.
 
 ## Nstallazzioni
 
-Sceglini unu dâ pàggina dî [Releases](../../../../releases):
+Scegghi una dâ pàggina [Releases](../../../../releases):
 
-| Scaricamentu | Pi |
+| Scàrrica | Pi |
 |---|---|
-| `Decoy_x.y.z_x64-setup.exe` | **Nstallaturi.** Pi sìngulu utenti, nun servi nuddu priviliggiu d'amministraturi, agghiunci na vuci nnû menu Start e nu prugramma di disinstallazzioni. |
-| `Decoy_x.y.z_x64-portable.zip` | **Purtàbbili.** Spacchetta unni voi e lancia `decoy.exe`. Tutti li dati rèstanu nnâ cartella `data` allatu, nenti veni scrittu nnû tò prufilu utenti. Cancella la cartella pi livàrilu. |
+| `Decoy_x.y.z_x64-setup.exe` | **Installer.** Pi utenti, nun sèrbinu diritti d'amministraturi, agghiunci na vuci ntô menù Start e n'uninstaller. |
+| `Decoy_x.y.z_x64-portable.zip` | **Purtàbbili.** Scompattala unni voi e esèqui `decoy.exe`. Tutti li dati rèstanu ntâ cartedda `data` accantu, nenti vèni scrittu ntô to prufilu utenti. Cancella la cartedda pi livàrila. |
 
-Cunferma lu scaricamentu cu `SHA256SUMS.txt` (`Get-FileHash <file>` 'n PowerShell).
+Virìfica nu scarricamentu cu `SHA256SUMS.txt` (`Get-FileHash <file>` ntô PowerShell).
 
-Windows SmartScreen putissi ammustrari n'avvisu pi via d'un prudutturi nun arricanusciutu pirchì li build nun hannu la firma diggitali; scegli *Cchiù nfurmazzioni → Esegui comu è gghiè* si ti fidi dâ build.
+Windows SmartScreen pò avvisari di n'edituri nun arricanusciutu picchì li builds nun sunnu firmati cu lu codici; scegghi *Cchiù nfurmazzioni → Esèqui lu stissu* si ti fidi dû build.
 
-Requisiti: Windows 10 o 11 (a 64 bit) cû runtime WebView2 (già nclùditu 'n Windows 11 e nnî ricenti aggiurnamenti di Windows 10).
+Prilivati: Windows 10 o 11 (64-bit) cû runtime WebView2 (già nclusu ntô Windows 11 e ntî l'aggiurnamenti ricenti di Windows 10).
 
 ## Usu
 
-1. Grapi la **Bibbiuteca** e cerca nu jocu, o ammacca `Ctrl` + `K` d'unni è gghiè.
-2. Fai clic supra nu jocu. Nnû pannellu a dritta scegli lu prucessu e quanti minuti mantèniri (li quest di Discord di sòlitu n'addumannanu 15).
-3. Ammacca **Fai partiri lu decoy**. Discord ammustrirà lu jocu doppu quarchi secunnu.
-4. Cuntrollalu sutta **In esecuzzioni**, fèrmani unu o tutti quannu voi, o lassa simpricimenti Decoy nnâ trey.
+1. Apri **Librarìa** e cerca na jucata, o prèmi `Ctrl` + `K` di unni voi.
+2. Clicca na jucata. Ntô pannellu a dritta scegghi lu prucessu e quanti minuti tinirilu. Funziona qualsiasi nùmmaru nteru di **1 a 240**; lu default è **16**, nun 15: li compiti dumannanu 15 minuti di jucata, ma Discord havi bisognu finu a nu minutu pi nutari na jucata nova, accussì esattamenti 15 nun basta.
+3. Prèmi **Avvia surrogatu**. Discord di sòlitu mustra la jucata ntô 15 secunni circa. Quannu c'è nu log di Discord, lu cerchiu gira mentri Decoy aspetta ca Discord cunfirmi lu surrogatu, poi conta a scalari; senza log, lu countdown accumincia sùbbitu. Si nun arriva nudda cunfirma ntô 90 secunni, lu countdown accumincia lu stissu.
+4. Talìalu sutta **'N cursu**, firma unu o tutti a ogni mumentu, o lassa sulu Decoy ntô tray.
 
-Li jòcura chi nnâ lista di Discord nun hannu ancora esicutìbbili sunnu ammucciati comu mpustazzioni pridifinita (nun ponnu èssiri rilivati). Attiva *Ammustra jòcura senza exe* pi vìdili; la lista si rinfrisca ogni jornu, pirciò addivèntanu dispunìbbili appena Discord agghiunci nu prucessu.
+Si Decoy trova na copia installata dâ jucata 'n na librarìa cumuni, lu pannellu offri macari **Apri cartedda dâ jucata**. Chistu è sulu na cummiditati; lu nomu dû prucessu è chiddu ca Discord rileva, nun li file dâ jucata.
+
+Li jucati ca ntâ sò vuci di Discord nun hannu ancora eseguìbbili sunnu ammucciati di default (nun pònnunu èssiri rilevati). Attiva *Mustra jucati senza exe* pi vidìrili. La lista vèni aggiurnata quannu l'app la carrica e la cache è cchiù vecchia di nu jornu, o quannu prèmi *Aggiorna database*; doppu n'aggiurnamentu, li jucati a cui Discord havi d'appoi assignatu n'eseguìbbili addivèntanu dispunìbbili.
+
+### Lab: assai jucati 'n na vota
+
+C'è na tab ammucciata **Lab** (tocca *Ntificazzioni* deci voti a curri). Scegghi sulu quanti jucati avviari; li jucati stissi vannu 'n **òrdini alfabèticu**, batch doppu batch: avvia 100, appoi àutri 100, e lu batch succissivu cuntìnua sùbbitu doppu l'ùrtima jucata dû prizzidenti. Decoy s'arricorda la pusizzioni ntra n'avviu e l'àutru, mustra quantu hai arrivatu (*Fattu finu a ora: N di M*) e havi nu buttuni *Accumincia daccapu*. Li jucati ca sunnu già 'n cursu vèninu saltati, e a la fini dâ lista si ripigghia dû principiu.
+
+Na jucata ca nun parti vèni pruvata arrè nu nùmmuru limitatu di voti e poi misa a latu pâ sissioni, accussì nun blucca li batch alfabbètici nurmali; li provi ùsanu sulu na parti limitata di nu batch. *Accumincia daccapu* scancella la pusizzioni, la cuda di provi e li jucati misi a latu. *Firma tutti* — ntô Lab, ntâ pàggina **'N cursu** o dû tray — annulla nu batch ca sta ancora partennu, e nu batch novu aspetta finu a quannu stu stop finisci. Vidi *Limitazzioni canusciuti* ccà sutta pî limiti ca prutègginu Discord.
 
 ### Riga di cumannu
 
@@ -94,71 +103,107 @@ Li jòcura chi nnâ lista di Discord nun hannu ancora esicutìbbili sunnu ammucc
 decoy.exe --launch "<executable path from the Discord list>" [minutes]
 ```
 
-Fa partiri subbutu nu decoy, pi asempiu `decoy.exe --launch "robloxplayerbeta.exe" 15`.
+Avvia sùbbitu nu surrogatu, p'esempiu `decoy.exe --launch "robloxplayerbeta.exe"` (16 minuti) o `decoy.exe --launch "robloxplayerbeta.exe" 30`. `minutes` è opzionali: lu default è **16**, e lu ntervallu accittatu è **1–240**. Si Decoy è già 'n cursu, lu cumannu vèni passatu a chidda istanza, accussì nun partinu na secunna copia o n'icona ntô tray; l'istanza 'n cursu avvia lu surrogatu.
 
-## Cumpilazzioni dâ surgenti
+## Cumpilazzioni di lu surgenti
 
-Pririchisiti: [Node.js](https://nodejs.org) 20+, la toolchain stàbbili di [Rust](https://rustup.rs) (target MSVC) cu li Visual Studio C++ build tools, e lu runtime WebView2.
+Prilivati: [Node.js](https://nodejs.org) `^20.19.0 || >=22.12.0` (lu ntervallu ntô `package.json`), lu toolchain stàbbili [Rust](https://rustup.rs) (target MSVC) cu li strumenti di build Visual Studio C++, e lu runtime WebView2.
 
 ```bash
 git clone https://github.com/leon03131/Decoy.git
 cd Decoy
 npm install
 
-npm run tauri dev      # esegui 'n modalità sviluppu cu ricaricamentu a càudu
-npm run tauri build    # ginera lu nstallaturi 'n src-tauri/target/release/bundle/nsis
+npm run tauri dev      # run in development mode with hot reload
+npm run build:local    # build a local NSIS installer without updater artifacts -> src-tauri/target/release/bundle/nsis
 ```
 
-Cuntrolli ùtili:
+`npm run build:local` disattiva sulu la criazzioni di l'artifatti di l'updater (li firmi d'aggiurnamentu `.sig`). L'updater nclusu ntâ l'app resta attivu e si fida dâ chiavi pùbblica ufficiali, accussì na versioni ufficiali pò rimpiazzari na copia cumpilata localmenti. Pi tiniri lu to build, disattiva *Aggiurnamenti autumàtici* e nun usari *Cuntrolla ora*, *Scàrrica* o *Riavvia e aggiurna* pi na versioni ufficiali.
+
+`npm run tauri build` crià macari li file d'aggiurnamentu firmati usati pî releases e dunca havi bisognu dâ chiavi di firma dû mantinuturi (vidi [docs/RELEASING.md](../RELEASING.md)).
+
+Cuntrolli ùtili (li principali ca esèqui CI):
 
 ```bash
-npm run check-locales  # cunvalidi ogni file di traduzzioni rispettu a ru.json
-npx tsc --noEmit       # cuntrollu dî tipi dû frontend
+npm run check-locales              # validate locale files against ru.json; missing keys are warnings
+npm run check-locales -- --strict  # also fail on missing translations (CI runs this)
+npm run check-readmes              # validate README language bars, links and images
+npm run build                      # type-check and bundle the frontend
+cargo fmt --manifest-path src-tauri/Cargo.toml -- --check
+cargo clippy --manifest-path src-tauri/Cargo.toml -- -D warnings
 cargo check --manifest-path src-tauri/Cargo.toml
+
+# the decoy stub is not a Cargo target, so fmt/clippy/check above do not cover it
+rustfmt --edition 2021 --check src-tauri/stub/stub.rs
+rustc --edition 2021 -D warnings --emit=metadata -o "$TEMP/decoy-stub-check.rmeta" src-tauri/stub/stub.rs
 ```
 
-Noti: l'esicutìbbili dû decoy veni cumpilatu di `src-tauri/build.rs` cu `rustc` nurmali a pàrtiri di `src-tauri/stub/stub.rs` e appoi ncurpuratu nta l'app. Quannu lu frontend gira nta nu navigaturi nurmali (`npm run dev`), veni usatu nu nicu backend simulatu (`src/mock.ts`), comudu pi travagghiari supra l'interfaccia.
+Nun c'è na suite siparata di test unitari o UI; sti cuntrolli cchiù n'esecuzzioni manuali di l'app sunnu chiddu ca virìfica nu canciamentu. Li cumanni diretti `rustfmt` e `rustc` sèrvunu sulu quannu tucci lu stub; scrìvinu nu `.rmeta` tempuràniu fora dû repository.
+
+Noti: l'exe dû surrogatu vèni cumpilatu di `src-tauri/build.rs` cu `rustc` nurmali di `src-tauri/stub/stub.rs` e poi nziritu ntâ l'app. Quannu lu frontend curri 'n nu browser nurmali (`npm run dev`) vèni usatu nu mock backend nicu (`src/mock.ts`), ca è cummodu pi travagghiari supra la UI. Emitti lu stissu ciclu di firmata dû backend veru, nclusu *Firma tutti* e l'installazzioni simulata: `run-stopping` (id di firmata ùnicu, heartbeat ripitutu) → `run-stopped` sulu pî esecuzioni veramenti morti (pi chiavi, o `*` sulu quannu tuttu è firmu) → `run-stop-settled` cu lu stissu id comu terminali dâ barriera, macari quannu certi prucessi nun potteru èssiri firmati. Lu Lab lassa la sò barriera di firmata supra `run-stop-settled`, no supra `run-stopped`.
 
 ## Traduzzioni
 
-Li stringhi di l'interfaccia s'attròvanu 'n [`src/locales`](../../src/locales), nu file JSON pi ogni lingua (`en.json`, `ru.json`, ...). Agghiùnciri na lingua signìfica agghiùnciri nu file, senza canciamenti ô còdici. Talìa [docs/TRANSLATING.md](../TRANSLATING.md) pû furmatu dû file, nu prompt prontu a l'usu pâ traduzzioni automàtica e lu script di cunvàlida. Li traduzzioni di stu README vannu sarvati 'n `docs/i18n/README.<code>.md`.
+Li stringhi di la UI stannu ntô [`src/locales`](../../src/locales), nu file JSON pi lingua (`en.json`, `ru.json`, ...). Aggiùnciri na lingua significa aggiùnciri nu file; nuddu canciamentu di codici. Li traduzzioni di stu README stannu ntô `docs/i18n`, e la barra dî lingui 'n capu a ogni README vèni ginirata di `npm run readme-langs`.
+
+Hai vistu n'erruri ntâ to lingua? Na pull request ca curreggià quarchi riga è lu cuntribbutu cchiù ùtili ca c'è.
+Vidi [docs/TRANSLATING.md](../TRANSLATING.md) pû furmatu dû file, li prompt pronti pâ traduzzioni a màchina e li script di validazzioni.
+
+L'installer stissu è dispunìbbili 'n ngrisi e russu; l'app è 'n tutti li lingui. Li scritturi pî quali Windows nun havi nu font di sistema (assai raru) càdinu supra la sustituzzioni di font di Windows stissu.
 
 ## Struttura dû pruggettu
 
 ```
-src/                    Frontend React + TypeScript
-  components/           Bibbiuteca, pannellu dî dittagghi, mpustazzioni, ...
-  locales/              file di traduzzioni (nu JSON pi ogni lingua)
-  i18n-core.ts          caricamentu e circata dî lingui
-  store.ts              statu di l'applicazzioni (zustand)
-src-tauri/              Backend Rust (Tauri 2)
-  src/lib.rs            basa di dati dî jòcura, prucessi decoy, trey
-  stub/stub.rs          lu prugramma sustitutu chi veni ncurpuratu
-scripts/                script d'aiutu (cunvàlida dî locales)
-docs/                   guida pâ traduzzioni, screenshot
+src/                    React + TypeScript frontend
+  components/           library, game details, running, settings, Lab, shared UI
+  locales/              translation files (one JSON per language)
+  api.ts                typed calls into the Rust backend
+  i18n-core.ts          lazy language loading and text lookup
+  store.ts              application state (zustand)
+  mock.ts               mock backend for working on the UI in a browser
+src-tauri/              Rust backend (Tauri 2)
+  src/lib.rs            game catalog, decoy lifecycle, tray, smart timer, CLI
+  src/update.rs         signed updates, portable update helper and recovery
+  stub/stub.rs          the stand-in program that gets embedded
+  build.rs              compiles the stub with plain rustc
+  windows/              NSIS artwork and installer hooks
+scripts/                release, version, locale and README helpers
+docs/                   translating/releasing guides, screenshots, translated READMEs
 ```
 
-## Risirvatezza
+## Privacy
 
-- Decoy usa la riti sulu pi scaricari la lista pùbblica di rilivazzioni di Discord (ô primu avviu, appoi ô màssimu na vota ô jornu o quannu ammacchi aggiurna) e, pi scopi visivi, li marchi e l'illustrazzioni dî jòcura dâ CDN pùbblica di Discord.
-- Nun leggi, nun sarva e nun manna lu tò token di Discord o dati dû contu, e nun parra cû client di Discord.
-- Li mpustazzioni (prifiriti, lingua, durati) vennu sarvati lucalmenti nnû spazziu di mimoria WebView di l'app; la cache dâ lista dî jòcura e li file timpurànii dî decoy stannu 'n `%LOCALAPPDATA%\app.decoy.desktop`.
-- Nissuna anàlisi, nissuna signalazzioni d'arristati anòmali, nissunu contu.
+- Decoy usa la riti sulu pi scarricari la lista pùbblica di rilevazzioni di Discord (ô primu avviu, e appoi quannu l'app carrica la lista e la copia 'n cache è cchiù vecchia di nu jornu, o quannu prèmi *Aggiorna database*), pi mustrari l'ìcuni e l'arti dî jucati dû CDN pùbblicu di Discord, e pi circari aggiurnamenti ntî releases GitHub di stu repository (a l'avviu e ogni 6 uri quannu *Aggiurnamenti autumàtici* è attivu, o quannu prèmi *Cuntrolla ora*; li file d'aggiurnamentu vèninu cuntrullati contra na firma prima ca nenti vèni installatu).
+- Nun tucca mai lu to token o cuntu Discord. Lu timer ntilliggenti leggi nu file lucali, lu log di Discord stissu (`%APPDATA%\discord\logs\renderer_js.log`, macari li varianti PTB/Canary), sulu pi vidiri li righe ca dìcinu quali jucata Discord sta mustrannu. Nenti di chiddu file vèni sarvatu o mannatu a nudda banna. Disattiva *Timer ntilliggenti* ntî Ntificazzioni e Decoy nun l'apri mai.
+- L'erruri vèninu scritti 'n nu `decoy.log` lucali ntâ cartedda di dati di l'app (`%LOCALAPPDATA%\app.decoy.desktop` pi na copia installata, `data` accantu a `decoy.exe` pi na purtàbbili). Quannu crisci supra circa 512 KB, lu file vecchiu vèni rinuminatu `decoy.log.old` e nn'accumincia unu novu. Lu log cunteni sulu missaggi d'erruri di Decoy cu timestamp — mai lu cuntinutu dû log renderer di Discord — e nun vèni mai carricatu.
+- Li ntificazzioni (prifiruti, lingua, durati) sunnu sarvati localmenti ntô storage WebView di l'app; la cache dâ lista dî jucati, li file timpurànii dî surrogati e `decoy.log` stannu ntô `%LOCALAPPDATA%\app.decoy.desktop` (o `data` accantu a l'exe purtàbbili).
+- Nudda analìtica, nudda signalazzioni di crash, nuddu cuntu.
 
 ## Limitazzioni canusciuti
 
-- Discord pò canciari comu funziuna la rilivazzioni 'n ogni mumentu. Si nu decoy nun veni cchiù arricanusciutu, grapi na signalazzioni (issue).
-- Certi attivitati addumannanu cchiù di nu sìmprici prucessu 'n esecuzzioni (pi asempiu èssiri dintra a na spirienza particulari d'una piattaforma di jocu). Decoy s'ammita sulu a cupiari lu prucessu.
-- Li voci senza esicutìbbili nnâ lista di Discord nun ponnu èssiri rilivati.
-- Li prugrammi di sicurizza ogni tantu sinnalanu picculi esicutìbbili senza firma chi arrèstanu inattivi nnâ mimoria. Lu decoy è open source e fabbricatu di `src-tauri/stub/stub.rs`; u poi cumpilari tu stissu.
+- Discord pò canciari comu funziona la rilevazzioni a ogni mumentu. Si nu surrogatu nun vèni cchiù arricanusciutu, pi favuri apri n'issue.
+- Lu timer ntilliggenti dipenni di chiddu ca Discord scrivi ntô sò log, e Discord logga sulu la jucata ca sta mustrannu attualmenti. Si nun pò cunfirmari nu surrogatu ntô 90 secunni, Decoy accumincia lu countdown lu stissu; senza log, lu countdown accumincia sùbbitu. Li batch ntô Lab nun l'ùsanu.
+- **Assai surrogati 'n na vota pònnunu fari mali a Discord stissu.** Discord tenni traccia e signala ogni jucata ca rileva, accussì ogni surrogatu costa travagghiu macari a Discord. Na vota, 5.000 surrogati avviati 'nsiemmi purtaru lu renderer di Discord supra 10 GB di RAM e 'n nu ciclu di crash ogni 30 secunni, ca passau sulu doppu ca li sò dati lucali foru risittati. Pi chistu lu Lab ammucciatu avvia li surrogati a pocu a pocu, permiti ô màssimu 1.000 di default, mustra l'usu di mimoria di Discord 'n tempu reali e firma ogni surrogatu si chidda mimoria sàuta. È na reti di sicurizza, nun na garantìa; sbrugghiari nùmmari cchiù àuti è a to rischiu. Macari Windows stissu pò rifutari di criari cchiù finestri doppu quarchi migghiara.
+- **L'aggiurnamenti purtàbbili hannu bisognu di dirittu di scrittura** ntâ cartedda ca teni `decoy.exe`. L'aiutanti rimpiazza l'eseguìbbili doppu ca Decoy nèsci e prova arrè pi nu minutu nni nu bloccu tempuràniu, ma l'antivirus pò ancora blocari chiddu rimpiazzamentu. N'erruri vèni mustratu ntâ na finestra di missaggiu; l'exe prizzidenti vèni tinutu comu sula copia di rollback `decoy.exe.old`, e l'aiutanti prova a riavviarlu.
+- Certi attivitati hannu bisognu di cchiù di nu prucessu 'n cursu (p'esempiu èssiri dintra na spirienza particulari di na piattaforma di jucati). Decoy imita sulu lu prucessu.
+- Li voci senza eseguìbbili ntâ lista di Discord nun pònnunu èssiri rilevati.
+- Lu software di sicurizza ogni tantu signala eseguìbbili nichi nun firmati ca stannu 'n ozio ntâ mimoria. Lu surrogatu è open source e cumpilatu di `src-tauri/stub/stub.rs`; lu poi cumpilari tu stissu.
 
-## Cuntribbuiri
+### Si Discord s'arresta (usu enormi di mimoria, crash sempri)
 
-Li signalazzioni d'erruro, l'idei e li traduzzioni sunnu sempri binvinuti. Pi favuri leggi prima [CONTRIBUTING.md](../../CONTRIBUTING.md).
+Chistu è chiddu ca lu riparau doppu l'incidenti dî 5.000 surrogati, ed è rivirsìbbili picchì nenti vèni cancillatu:
 
-## Avisu ligali
+1. Firma tutti li surrogati ntô Decoy (o chiudilu) e nèsci cumpletamenti di Discord, macari dû tray dû sistema.
+2. Ntô `%APPDATA%\discord`, rinumina li carteddi `Local Storage` (e, si nun basta, `module_data`, `Session Storage` e `Cache`) a quarchi cosa comu `Local Storage.bak`.
+3. Avvia arrè Discord. Pò èssiri ca ha' a trasiri arrè. Nun rimettiri li carteddi `.bak`; li poi cancillari quannu Discord è stàbbili.
 
-Decoy veni furnutu «comu si trova» pi scopi pirsunali, educativi e di prova. Fari finta d'aviri nu jocu 'n esecuzzioni pò viulari li Cundizzioni di Serviziu di Discord o di l'edituri dû jocu, e pò purtari a azzioni contra lu tò contu. Tu sulu sì rispunzàbbili di comu l'usi. «Discord» e tutti li noma e loghi dî jòcura sunnu marchi riggistrati dî rispittivi prupitari e sunnu usati ccà sulu pi idintificari lu software a cui si rifirìscinu.
+## Cuntribbuti
+
+Signalazzioni di bug, idei e traduzzioni sunnu benvinuti. Pi favuri leggi prima [CONTRIBUTING.md](../../CONTRIBUTING.md).
+
+## Esclusioni di rispunzabbilità
+
+Decoy vèni furnutu "comu è" pi scopi pirsunali, edicativi e di prova. Imitari na jucata 'n cursu pò viulari li Termini di Sirbizzu di Discord o dû edituri dâ jucata, e pò purtari a azzioni contra lu to cuntu. Sulu tu si rispunzàbbili di comu l'usi. "Discord" e tutti li nomi e lòghi dî jucati sunnu marchi di l'òmini rispittivi e sunnu usati ccà sulu pi identificari lu software a cui si rifirìscinu.
 
 ## Licenza
 

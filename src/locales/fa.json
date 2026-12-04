@@ -121,6 +121,7 @@
   "toast.refreshGained": "{n} بازی دارای فایل exe شدند: {names}",
   "toast.refreshAdded": "پایگاه داده به‌روز شد: +{n} بازی جدید",
   "toast.refreshUpToDate": "پایگاه داده در حال حاضر به‌روز است",
+  "toast.langError": "تغییر زبان به {lang} ممکن نشد.",
   "nav.lab": "آزمایشگاه",
   "lab.title": "آزمایشگاه",
   "lab.subtitle": "یک برگه مخفی: چندین decoy را هم‌زمان اجرا می‌کند.",

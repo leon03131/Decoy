@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} permainan mendapat fail exe: {names}",
   "toast.refreshAdded": "Pangkalan data dikemas kini: +{n} permainan baharu",
   "toast.refreshUpToDate": "Pangkalan data sudah terkini",
+  "toast.langError": "Tidak dapat menukar bahasa kepada {lang}.",
   "nav.lab": "Makmal",
   "lab.title": "Makmal",
   "lab.subtitle": "Tab rahsia: memulakan banyak decoy sekaligus.",

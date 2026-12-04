@@ -120,6 +120,7 @@
   "toast.refreshGained": "Imidlalo engu-{n} ifumene iifayile ze-exe: {names}",
   "toast.refreshAdded": "Uvimba weenkcukacha uhlaziyiwe: imidlalo emitsha engu-+{n}",
   "toast.refreshUpToDate": "Uvimba weenkcukacha sele uhlaziyekile ngokupheleleyo",
+  "toast.langError": "Ayikwazanga ukutshintsha ulwimi ukuya ku-{lang}.",
   "nav.lab": "Ilebhu",
   "lab.title": "Ilebhu",
   "lab.subtitle": "Ithebhu eyimfihlo: iqala ama-decoy amaninzi ngaxeshanye.",

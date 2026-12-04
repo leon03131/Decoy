@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} เกมมีไฟล์ exe แล้ว: {names}",
   "toast.refreshAdded": "อัปเดตฐานข้อมูลแล้ว: +{n} เกมใหม่",
   "toast.refreshUpToDate": "ฐานข้อมูลเป็นเวอร์ชันล่าสุดแล้ว",
+  "toast.langError": "ไม่สามารถเปลี่ยนภาษาเป็น {lang} ได้",
   "nav.lab": "ห้องแล็บ",
   "lab.title": "ห้องแล็บ",
   "lab.subtitle": "แท็บลับ: เปิด Decoy หลายรายการพร้อมกันในคราวเดียว",

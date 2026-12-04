@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} xogos obtiveron ficheiros exe: {names}",
   "toast.refreshAdded": "Base de datos actualizada: +{n} novos xogos",
   "toast.refreshUpToDate": "A base de datos xa está actualizada",
+  "toast.langError": "Non se puido cambiar a lingua a {lang}.",
   "nav.lab": "Laboratorio",
   "lab.title": "Laboratorio",
   "lab.subtitle": "Unha pestana secreta: inicia moitos decoys á vez.",

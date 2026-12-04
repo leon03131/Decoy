@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} oyunğa exe faylları qoşuldı: {names}",
   "toast.refreshAdded": "Baza yañartıldı: +{n} yañı oyun",
   "toast.refreshUpToDate": "Baza endi yañartılğan",
+  "toast.langError": "Tilni {lang} tiline deñiştirmek mümkün olmadı.",
   "nav.lab": "Laboratoriya",
   "lab.title": "Laboratoriya",
   "lab.subtitle": "Gizli vkladka: bir kerede bir qaç decoy başlatır.",

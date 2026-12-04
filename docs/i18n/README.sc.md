@@ -11,82 +11,91 @@
 
 <div align="center">
 
-<img src="../../app-icon.png" width="96" alt="Logo de Decoy" />
+<img src="../../app-icon.png" width="96" alt="Logotipu Decoy" />
 
 # Decoy
 
-**Protzessos substitutivos minoredos chi faghent crèdere a Discord chi unu giogu est in esecutzione.**
+**Protzedimentos surrogados minores chi faghent a Discord pensare chi unu giogu est in cursu.**
 
 ![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-7c6cf6)
 ![Built with](https://img.shields.io/badge/built%20with-Tauri%202%20%2B%20Rust-7c6cf6)
 ![License](https://img.shields.io/badge/license-MIT-7c6cf6)
 
-<img src="../screenshots/library.jpg" width="860" alt="Bibrioteka de Decoy cun giogos reghentes e gràfica" />
-
 </div>
 
-Decoy mantenet in esecutzione unu protzessu fintu e innocheru dotadu de bentana suta su nùmene esecutìbile de unu giogu, de manera chi su rilevamentu de sos giogos de Discord ti mustret comente chi sias gioghende a cussu giogu. No as mai bisòngiu de installare o de aviare su giogu beru, duncas peruna cosa grae abarrat in su discu tuo.
+Decoy mantenet in cursu unu protzedimentu surrogadu inossivu cun ventana, sut s'ispetziale de s'esecutàbile de unu giogu, duncas sa detzidura de is giogos de Discord signalat chi ses gioghende cussu giogu. Non tenes mai bisòngiu de installare o aviare su giogu beru, duncas non b'at nudda de mannu in su discu tuo.
 
-Connoschet **onzi giogu chi Discord podet rilevare** (unas 25.000 bRepresentative / boghes) proite leget sa lista pùblica de rilevamentu de Discord etotu e la mantenet agiornada a sa sola.
+Coneoschet **ogni giogu chi Discord potet decurrire** ca leget sa lista pùblica de decurrida de Discord et la mantenet agiornada dae sé. In su momentu de iscriere sunt unos 10.000 giogos cun un'esecutàbile Windows connotu; su nùmeru cambiat cando cambiat sa lista de Discord.
 
 > [!WARNING]
-> Fintzire unu giogu in esecutzione podet andare contra sas Cunditziones de Servìtziu de Discord e impreas Decoy **a riscu tuo etotu**.
-> Custu progetu no est affiliadu, aprobire o collegadu a Discord Inc. Càstia [Avisu legale](#avisu-legale).
+> Fàghere finta de unu giogu in cursu potet èssere contra is Tèrmines de Servìtziu de Discord et impreas Decoy **a riscu tuo**.
+> Custu progetu non est afiliadu, aprobadu o collegadu a Discord Inc. Bide [Declaradura de responsabilidade](#declaradura-de-responsabilidade).
 
 ## Caraterìsticas
 
-- **Totu su chi Discord podet rilevare.** Sa lista de sos giogos benit iscarrigada dae s'endpoint pùblicu de rilevamentu de Discord, sarbada in sa memòria local (cache) e agiornada onzi die. Sos giogos noos e sos esecutìbiles agiuntos dae pagu si mustrant a sa sola.
-- **Chirca chi sighit su ritmu.** Chirca istantànea pro nùmene de giogu o esecutìbile peri mìgias de giogos, visualizatzione a mosaicu o a lista cumpata, preferidos e una riga pro sos "Reghentes".
-- **Cun unu clic solu.** Sèbera unu giogu, sèbera s'esecutìbile (si nde tenet prus de unu), defines cantu tempus a lu mantènnere e incarca avia. Un'anellu de contu a s'inversu e una notìfica ti faghent ischire cando su tempus est acabosu.
-- **Non lassat peruna rastra.** Unu decoy esistet petzi cando est in esecutzione: su minoredu archìviu exe est creadu a s'incomintzu e cantzelladu a sa fine. Totu benit firmadu cando essis, e sos avanzos de unu crollu benint limpiados a s'aviu chi sighit.
-- **Trancuillu.** S'aposentat in s'àrea de notìfica de su sistema (tray), sena bentanas o pulsantes in sa barra de sos fainas pro sos decoy matessi.
-- **Tradutziones abertas.** S'interfàtzia est aministrada peri sèmplitzes archìvios JSON, duncas agiùnghere una lìngua bolet petzi un'archìviu. S'inglesu e su russu sunt giai inclùdidos.
-- **Privatzidade.** Perunu contu, perunu token de Discord, peruna telemetria. Càstia [Privatzidade](#privatzidade).
+- **Totu chi Discord potet decurrire.** Sa lista de is giogos est descarrigada dae s'endpoint pùblicu de decurrida de Discord et posta in cache locales. Sa cache est controllada cando s'aplicatzione la carrigat: si est prus betza de unu die, est descarrigada torra, et podes incarcare *Agiorna database* in calesi siat momentu. Giogos et esecutàbiles noos cumparint a pustis de cussu agiornamentu; **non b'at** nuddu timer diàriu in segundu mentras s'aplicatzione abarrat aberta.
+- **Chirca chi tenet su passu.** Chirca istantànea pro nùmene de giogu o esecutàbile in mizas de giogos, vista a griglia o lista cumpata, preferidos et una riga "Reghente".
+- **Agatat su giogu tuo.** Si una còpia beridica s'agatat in una libreria comuna (Steam, Epic, Xbox o una cartella sòlita de Program Files), su pannellu de is detàllios agatat sa cartella et oferit *Aberi cartella de su giogu*. Custu est petzi una commodidade: su surrogadu non tenet mai bisòngiu de is documentos de su giogu.
+- **Unu clic.** Scegli unu giogu, scegli s'esecutàbile (si nde b'at prus de unu), scegli cantu tempus lu mantènghere — calesi siat nùmeru intreu de minutos dae 1 a 240, 16 pro pretu — et incarca start. Unu tzìrculu de contu a torra et una notìtzia ti nàrant cando su tempus est acabbadu.
+- **Timer intelligente.** Discord de sòlitu nd'at amentat unu giogu nou in unos 15 segundos, ma potet pigare finas a unu minutu. Cando su log locale de Discord est disponìbile, su contu a torra cumintzat petzi cando cussu log mustrat su surrogadu; si Discord non l'at cunfirmadu in 90 segundos, su contu a torra cumintzat su matessi. Chenza log de Discord, su contu a torra cumintzat totu a subitu. Sa durada pro pretu est de 16 minutos: 15 pro su fatu tìpicu "gioga pro 15 minutos" prus unu minutu de màrgine.
+- **Non lassat nudda, non s'istrigat mai.** Unu surrogadu esistit petzi mentras curret: s'exe minore est creadu a s'aviamentu et cantzelladu a sa firmada. Is surrogados non podent bìvere prus de Decoy: si nche essint dae sé cando Decoy si serrat, s'isbàsciat o est bocadu dae Task Manager, et totu chi abarrat est pulidu a s'aviamentu imbeniente.
+- **S'agiornat dae sé, in manera segura.** Is versiones noas sunt agatadas in GitHub, descarrigadas in segundu et installadas cando cunfirmas. Ogni agiornamentu est controlladu prima contra una firma digituale. Is còpias portàbiles preparant et verìficant unu `decoy.exe` nou, mantènt s'exe pretzidenti comente s'ùnica còpia de rollback `decoy.exe.old`, et lassant a un'aiutante de remplasare s'esecutàbile in manera atòmica a pustis chi Decoy essit, torrende a proare unu blocu temporàneu de su documentu finas a unu minutu. Si su remplasamentu fallit, s'aiutante mustrat s'errore et proat a torrare a aviare s'exe pretzidenti; is còpias installadas esecutant s'installadore firmadu.
+- **Silentziosu.** Bivet in su tray de su sistema, is surrogados etotu non tenent ventanas o butones in sa taskbar.
+- **Faeddat 178 limbas.** S'interfache et custu README sunt tradùsidos in prus de 170 limbas, incluende is chi si iscrient dae dereta a manca. Casi totu est tradùsidus a màchina, duncas is curretziones sunt meda benvenidas. Agiùnghere una limba est unu solu documentu JSON, et s'aplicatzione carrigat petzi sa limba chi sceglies.
+- **Privadu.** Nuddu contu, nuddu token Discord, nudda telemetria. Unu log minore de errores locales non essit mai de su PC tuo. Bide [Privatesa](#privatesa).
 
-## Schirfadas
+## Ischernos
 
 <table>
   <tr>
-    <td width="50%"><img src="../screenshots/search.jpg" alt="Chirca istantànea peri onzi giogu" /><br /><sub><b>Chirca istantànea</b> peri onzi giogu chi Discord podet rilevare</sub></td>
-    <td width="50%"><img src="../screenshots/running.jpg" alt="Unu decoy in esecutzione cun un'anellu de contu a s'inversu" /><br /><sub><b>Cun unu clic.</b> Unu contu a s'inversu ammustrat cantu tempus abarrat a su decoy</sub></td>
+    <td width="50%"><img src="../screenshots/library.jpg" alt="Libreria Decoy cun giogos reghentes et arte" /><br /><sub><b>Libreria</b> cun arte, preferidos et una riga Reghente</sub></td>
+    <td width="50%"><img src="../screenshots/search.jpg" alt="Chirca istantànea in ogni giogu" /><br /><sub><b>Chirca istantànea</b> in ogni giogu chi Discord potet decurrire</sub></td>
   </tr>
   <tr>
-    <td width="50%"><img src="../screenshots/favorites.jpg" alt="Preferidos" /><br /><sub><b>Preferidos</b> pro sos giogos chi impreas de prus</sub></td>
-    <td width="50%"><img src="../screenshots/settings.jpg" alt="Impostatziones cun su seletore de lìngua" /><br /><sub><b>Impostatziones</b> cun seletore de lìngua e durada predefinida</sub></td>
+    <td width="50%"><img src="../screenshots/running.jpg" alt="Unu surrogadu in cursu cun unu tzìrculu de contu" /><br /><sub><b>Unu clic.</b> Unu contu a torra mustrat cantu tempus abarrat a su surrogadu</sub></td>
+    <td width="50%"><img src="../screenshots/favorites.jpg" alt="Preferidos" /><br /><sub><b>Preferidos</b> pro is giogos chi impreas prus a s'ispissu</sub></td>
   </tr>
 </table>
 
 ## Comente funtzionat
 
-1. Discord detzidet chi ses gioghende a unu giogu faghende s'anàlisi de sos protzessos in esecutzione in su PC tuo e cumparande sos nùmenes esecutìbiles issoro cun una lista pùblica (`/api/v9/applications/detectable`).
-2. Decoy iscàrrigat custa lista e, pro su giogu seberadu, còpiat unu programma fintu meda minoredu (unos 120 KB, iscritu in Rust e integradu in Decoy) a una cartella temporànea impreende su nùmene de s'esecutìbile de sa lista, pro esèmpiu `.../cod26-cod.exe`.
-3. Su programma fintu non faghet àteru chi mantènnere una bentana de livellu primàriu, collocada a tesu meda dae su pantalla pro non la bìdere mai. Discord reconnoschet petzi unu protzessu chi possedit una bentana, e pro custu motivu unu protzessu de su totu sena bentana benit ignoradu.
-4. Intro de unos 15 segundos Discord ammustrat su giogu comente atividade atuale tua.
-5. Cando su timer finit o incarches firma, Decoy acabat su protzessu e cantzellat s'archìviu. Un'ogetu job de Windows assegurat chi sos decoy moriant paris cun Decoy, finas s'est chi custu crollet.
+1. Discord detzidit chi ses gioghende unu giogu castiande is protzedimentos chi currint in su PC tuo et cumparande is nùmenes de is esecutàbiles issoro cun una lista pùblica (`/api/v9/applications/detectable`).
+2. Decoy descarrigat cussa lista et, pro su giogu chi sceglies, iscriet una borta unu programeddu surrogadu (unos 120 KB, iscritu in Rust et incrusu in Decoy) in una cartella temporànea. Ogni surrogadu est unu ligòngiu forte a cussa còpia sut su nùmene de s'esecutàbile de sa lista, pro esempru `.../cod26-cod.exe`. Is file systems chi non podent creare ligòngios fortes — o chi ant arribadu a unu lìmite de ligòngios — resevent una còpia normale, duncas custu est unu sparàngiu de ispàtziu, non una rechedida.
+3. Su programeddu surrogadu non faghet nudda foras chi possedere una sola ventana de livellu prus artu, posta meda a foras de s'ischermu duncas non la bides mai. Decoy impreat a propòsitu unu protzedimentu minore cun ventana pro su reconoschimentu.
+4. Discord de sòlitu mustrat su giogu comente atividade atual in unos 15 segundos, mancari potet pigare finas a unu minutu. Cun su *Timer intelligente* allutu et unu log de Discord disponìbile, Decoy bidet cussu momentu in su log locale de Discord et tandho cumintzat su contu a torra. Sena chi non b'est, cumintzat su contu a torra a pustis de 90 segundos, et cumintzat totu a subitu cando non b'est nuddu log.
+5. Cando su timer acabbat o incarcas stop, Decoy acabbat su protzedimentu et cantzellat su documentu. Is surrogados sunt aviados cun s'ID de su protzedimentu babbu et essint dae sé cando cussu protzedimentu non b'est prus; si sezint fintzas in un'ogetu de traballu Windows, et Decoy pulit is abarros a s'aviamentu. Duncas nuddu surrogadu potet abarrare in cursu a pustis chi Decoy est serradu, pro calesi siat resone.
 
 ## Installatzione
 
-Sèbera·nde unu dae sa pàgina de sos [Releases](../../../../releases):
+Scegli una de sa pàgina [Releases](../../../../releases):
 
-| Iscarrigamentu | Pro |
+| Descarriga | Pro |
 |---|---|
-| `Decoy_x.y.z_x64-setup.exe` | **Programma de installatzione.** Pro usu de s'impitadore, perunu deretu de amministratore netzessàriu, agiunget una boghe a su menù Start e unu disinstalladore. |
-| `Decoy_x.y.z_x64-portable.zip` | **Portàtile.** Istraca·lu in ue si siat e avia `decoy.exe`. Totu sos datos abarrant in sa cartella `data` a costadu, peruna cosa benit iscrita in su profilu tuo. Cantzella sa cartella pro lu bogare. |
+| `Decoy_x.y.z_x64-setup.exe` | **Installadore.** Pro impitadore, non servint deretos de amministradore, agiunghet una boche in su menù Start et un'isinstalladore. |
+| `Decoy_x.y.z_x64-portable.zip` | **Portàbile.** Iscumpatat in calesi siat logu et esecuta `decoy.exe`. Totu is datos abarrant in sa cartella `data` a costau, nudda est iscritu in su profilu tuo de impitadore. Cantzella sa cartella pro la bogare. |
 
-Vèrifica un'iscarrigamentu cun `SHA256SUMS.txt` (`Get-FileHash <file>` in PowerShell).
+Verìfica unu descarrigamentu cun `SHA256SUMS.txt` (`Get-FileHash <file>` in PowerShell).
 
-Windows SmartScreen podet dare un'avisu a pitzu de un'editore no reconnòschidu proite sas versiones no sunt firmadas cun tzirtificadu de còditze; sèbera *Mancant informatziones → Esegui comuncas* si cunfias in sa versione.
+Windows SmartScreen potet avisare de un'editore non reconnotu ca is builds non sunt firmados cun còdighe; scegli *Prus informatziones → Esecuta su matessi* si ti fidas de su build.
 
-Rechìsitos: Windows 10 o 11 (a 64-bit) cun su runtime WebView2 (giai inclùdidu in Windows 11 e in sos agiornamentos reghentes de Windows 10).
+Rechedidas: Windows 10 o 11 (64-bit) cun su runtime WebView2 (già incluende in Windows 11 et in is agiornamentos reghentes de Windows 10).
 
 ## Impreu
 
-1. Aberi **Bibrioteka** e chirca unu giogu, opuru incarca `Ctrl` + `K` dae cale si siat positzione.
-2. Faghe clic in unu giogu. In su pannellu a dereta sèbera su protzessu e cantos minutos a lu mantènnere (sas atividades de Discord de sòlitu rechèdint 15).
-3. Incarca **Incomintza decoy**. Discord at a ammustrare su giogu a pustis de pagos segundos.
-4. Càstia·lu suta **In esecutzione**, firma·nde unu o totu in onzi momentu, o lassa sceti Decoy in s'àrea de notìfica.
+1. Aberi **Libreria** et chirca unu giogu, o incarca `Ctrl` + `K` dae calesi siat logu.
+2. Clicca unu giogu. In su pannellu a dereta scegli su protzedimentu et cantos minutos lu mantènghere. Funtzionat calesi siat nùmeru intreu dae **1 a 240**; su pretu est **16**, non 15: is fainas pedint 15 minutos de giogu, ma Discord tenet bisòngiu de finas a unu minutu pro nd'amentare unu giogu nou, duncas 15 esatos non bastant.
+3. Incarca **Avia surrogadu**. Discord de sòlitu mustrat su giogu in unos 15 segundos. Cando b'est unu log de Discord, su tzìrculu gira mentras Decoy aspetat chi Discord cunfirmet su surrogadu, et poi contat a torra; chene log, su contu a torra cumintzat totu a subitu. Si non arribat nudda cunfirma in 90 segundos, su contu a torra cumintzat su matessi.
+4. Castia·lu sut **In cursu**, firma unu o totu in calesi siat momentu, o lassa petzi Decoy in su tray.
 
-Sos giogos chi in sa lista de Discord no tenent ancora esecutìbiles sunt cuados de modu predefinidu (non podent èssere rilevados). Ativa *Ammustra sos giogos sena exe* pro los bìdere; sa lista benit agiornada onzi die, duncas sunt a disponimentu luego chi Discord agiunget unu protzessu.
+Si Decoy agatat una còpia installada de su giogu in una libreria comuna, su pannellu oferit fintzas **Aberi cartella de su giogu**. Custu est petzi una commodidade; su nùmene de su protzedimentu est chi Discord decurrit, non is documentos de su giogu.
+
+Is giogos chi in sa boche issoro de Discord non tenent ancora esecutàbiles sunt cuados pro pretu (non podent èssere decurridos). Allughe *Mustra giogos chene exe* pro los bìdere. Sa lista est agiornada cando s'aplicatzione la carrigat et sa cache est prus betza de unu die, o cando incarcas *Agiorna database*; a pustis de unu agiornamentu, is giogos a is chi Discord at dadu a pustis un'esecutàbile addiventant disponìbiles.
+
+### Lab: meda giogos a sa borta
+
+B'est una tab cuada **Lab** (tocca *Cunfiguratziones* deghe bortas a presse). Sceglies petzi cantos giogos aviare; is giogos etotu andant in **òrdine alfabèticu**, lotu a pustis de lotu: avia 100, a pustis àteros 100, et su lotu imbeniente sighit totu a subitu a pustis de s'ùrtimu giogu de su lotu pretzidenti. Decoy s'ammentat sa positzione intre is aviamentos, mustrat cantu ses andadu in antis (*Fatu finas a como: N de M*) et tenet unu butone *Torra a comintzare*. Is giogos chi sunt già in cursu sunt sartados, et a sa fine de sa lista si torrat a cumintzare.
+
+Unu giogu chi non resessit a partire est torradu a proare unu nùmeru limitadu de bortas et poi postu a tesu pro sa sessione, pro chi non blochet is lotos alfabèticos normales; is proas impreant petzi una parte limitada de unu lotu. *Torra a comintzare* bogat sa positzione, sa cua de proas et is giogos postos a tesu. *Firma totu* — in su Lab, in sa pàgina **In cursu** o dae su tray — annullat unu lotu chi est ancora partende, et unu lotu nou isetat finas chi cussu stop est acabadu. Bide *Lìmites connotos* in basciu pro is lìmites chi proteghent Discord.
 
 ### Lìnia de cumandu
 
@@ -94,72 +103,108 @@ Sos giogos chi in sa lista de Discord no tenent ancora esecutìbiles sunt cuados
 decoy.exe --launch "<executable path from the Discord list>" [minutes]
 ```
 
-Aviat unu decoy luego, pro esèmpiu `decoy.exe --launch "robloxplayerbeta.exe" 15`.
+Aviat totu a subitu unu surrogadu, pro esempru `decoy.exe --launch "robloxplayerbeta.exe"` (16 minutos) o `decoy.exe --launch "robloxplayerbeta.exe" 30`. `minutes` est optzionale: su pretu est **16**, et s'intervallu atzetadu est **1–240**. Si Decoy est già in cursu, su cumandu est passadu a cussa istàntzia, duncas non partint una segunda còpia o un'icona in su tray; s'istàntzia in cursu aviat su surrogadu.
 
-## Cumpilatzione dae sos sorgentes
+## Cumporre dae su còdighe
 
-Prerechìsitos: [Node.js](https://nodejs.org) 20+, sa cadena de trastos istàbile [Rust](https://rustup.rs) (destinatzione MSVC) cun sos trastos de compilatzione Visual Studio C++, e su runtime WebView2.
+Rechedidas: [Node.js](https://nodejs.org) `^20.19.0 || >=22.12.0` (s'intervallu in `package.json`), su toolchain istàbile [Rust](https://rustup.rs) (target MSVC) cun is strumentos de cumpositzione Visual Studio C++, et su runtime WebView2.
 
 ```bash
 git clone https://github.com/leon03131/Decoy.git
 cd Decoy
 npm install
 
-npm run tauri dev      # esècuta in modalidade isvilupu cun agiornamentu a calente
-npm run tauri build    # gènerat su programma de installatzione in src-tauri/target/release/bundle/nsis
+npm run tauri dev      # run in development mode with hot reload
+npm run build:local    # build a local NSIS installer without updater artifacts -> src-tauri/target/release/bundle/nsis
 ```
 
-Cuntrollos ùtiles:
+`npm run build:local` disativat petzi sa creatzione de is artefatos de s'agiornador (is firmas de agiornamentu `.sig`). S'agiornador incrusu in s'aplicatzione abarrat ativu et si fidat de sa crae pùblica ufitziale, duncas una versione ufitziale potet remplasare una còpia cumposta locales. Pro mantènghere su build tuo, disativa *Agiornamentos automàticos* et non impreare *Controlla como*, *Descarriga* o *Torra a aviare et agiorna* pro una versione ufitziale.
+
+`npm run tauri build` cread fintzas is documentos de agiornamentu firmados impreados pro is releases et duncas tenet bisòngiu de sa crae de firma de su mantenedore (bide [docs/RELEASING.md](../RELEASING.md)).
+
+Controllos ùtiles (is printzipales chi CI esecutat):
 
 ```bash
-npm run check-locales  # vèrifigat onzi archìviu de tradutzione cunfronta a ru.json
-npx tsc --noEmit       # cuntrollat sos tipos de su frontend
+npm run check-locales              # validate locale files against ru.json; missing keys are warnings
+npm run check-locales -- --strict  # also fail on missing translations (CI runs this)
+npm run check-readmes              # validate README language bars, links and images
+npm run build                      # type-check and bundle the frontend
+cargo fmt --manifest-path src-tauri/Cargo.toml -- --check
+cargo clippy --manifest-path src-tauri/Cargo.toml -- -D warnings
 cargo check --manifest-path src-tauri/Cargo.toml
+
+# the decoy stub is not a Cargo target, so fmt/clippy/check above do not cover it
+rustfmt --edition 2021 --check src-tauri/stub/stub.rs
+rustc --edition 2021 -D warnings --emit=metadata -o "$TEMP/decoy-stub-check.rmeta" src-tauri/stub/stub.rs
 ```
 
-Notas: s'esecutìbile decoy benit cumpiladu dae `src-tauri/build.rs` cun `rustc` ordinàriu partende dae `src-tauri/stub/stub.rs` e a pustis inclùdidu in s'aplicatzione. Cando su frontend funtzionat in unu navigadore ordinàriu (`npm run dev`), benit impreadu unu backend fintu minoredu (`src/mock.ts`), chi est còmodu pro traballare in s'interfàtzia gràfica.
+Non b'est una suite separada de test unitàrios o UI; custos controllos prus un'esecutzione manuale de s'aplicatzione sunt chi verìficat unu cambiamentu. Is cumandos diretos `rustfmt` et `rustc` serbint petzi cando tocas su stub; iscrient unu `.rmeta` temporàneu foras de su repository.
+
+Notas: s'exe de su surrogadu est cumpostu dae `src-tauri/build.rs` cun `rustc` normale dae `src-tauri/stub/stub.rs` et poi incrusu in s'aplicatzione. Cando su frontend curret in unu browser normale (`npm run dev`) s'impreare unu mock backend minore (`src/mock.ts`), chi est còmodu pro traballare in sa UI. Emitit su matessi ciclu de fermada de su backend reale, includende *Firma totu* et s'installatzione simulada: `run-stopping` (id de fermada ùnicu, heartbeat ripetutu) → `run-stopped` isceti pro esecutziones realmente mortas (pro crae, o `*` isceti cando totu est fermu) → `run-stop-settled` cun su matessi id comente terminale de sa barrera, fintzas cando unos cantos processos no sunt potutos èssere firmados. Su Lab liberat sa barrera de fermada sua in `run-stop-settled`, no in `run-stopped`.
 
 ## Tradutziones
 
-Sas cadenas de testu de s'interfàtzia istant in [`src/locales`](../../src/locales), un'archìviu JSON pro lìngua (`en.json`, `ru.json`, ...). Agiùnghere una lìngua cheret nàrrere agiùnghere un'archìviu; peruna modìfica de còditze. Càstia [docs/TRANSLATING.md](../TRANSLATING.md) pro su formadu de s'archìviu, una dimanda pronta pro sa tradutzione automàtica e s'iscrit de verìfica. Sas tradutziones de custu README andant in `docs/i18n/README.<code>.md`.
+Is stringas de sa UI sunt in [`src/locales`](../../src/locales), unu documentu JSON pro limba (`en.json`, `ru.json`, ...). Agiùnghere una limba cheret nàrrere agiùnghere unu documentu; nuddu cambiamentu de còdighe. Is tradutziones de custu README sunt in `docs/i18n`, et sa barra de is limbas in pitzu de ogni README est generada dae `npm run readme-langs`.
 
-## Strutura de su progetu
+As bìdu un'errore in sa limba tua? Una pull request chi currigit calicunu riga est su contributu prus ùtile chi b'est.
+Bide [docs/TRANSLATING.md](../TRANSLATING.md) pro su formadu de su documentu, is prompts prontos pro sa tradutzione a màchina et is scripts de validatzione.
+
+S'installadore etotu est disponìbile in inglesu et russu; s'aplicatzione est in totu is limbas. Is iscritturas pro is cales Windows non tenet unu font de sistema (meda raru) ruant in sa sostitutzione de font de Windows etotu.
+
+## Istrutura de su progetu
 
 ```
 src/                    React + TypeScript frontend
-  components/           Library, detail panel, settings, ...
+  components/           library, game details, running, settings, Lab, shared UI
   locales/              translation files (one JSON per language)
-  i18n-core.ts          language loading and lookup
+  api.ts                typed calls into the Rust backend
+  i18n-core.ts          lazy language loading and text lookup
   store.ts              application state (zustand)
+  mock.ts               mock backend for working on the UI in a browser
 src-tauri/              Rust backend (Tauri 2)
-  src/lib.rs            game database, decoy processes, tray
+  src/lib.rs            game catalog, decoy lifecycle, tray, smart timer, CLI
+  src/update.rs         signed updates, portable update helper and recovery
   stub/stub.rs          the stand-in program that gets embedded
-scripts/                helper scripts (locale validation)
-docs/                   translating guide, screenshots
+  build.rs              compiles the stub with plain rustc
+  windows/              NSIS artwork and installer hooks
+scripts/                release, version, locale and README helpers
+docs/                   translating/releasing guides, screenshots, translated READMEs
 ```
 
-## Privatzidade
+## Privatesa
 
-- Decoy faghet usu de sa retza petzi pro iscarrigare sa lista pùblica de rilevamentu de Discord (a su primu aviu, a pustis a su màssimu una borta a sa die o cando incarcas agiorna) e, pro ammustrare, sas iconas e sos disinnos de sos giogos dae su CDN pùblicu de Discord.
-- Non leget, no allogat e non imbiat su token tuo de Discord o datos de contu perunu, e non comunicat cun su cliente de Discord.
-- Sas impostatziones (preferidos, lìngua, duradas) sunt sarbadas in locale in sa memòria WebView de s'aplicatzione; sa cache de sa lista de sos giogos e sos archìvios temporàneos de sos decoy istant in `%LOCALAPPDATA%\app.decoy.desktop`.
-- Peruna anàlisi, perunu raportu de crollos, perunu contu.
+- Decoy impreat sa rete petzi pro descarrigare sa lista pùblica de decurrida de Discord (a su primu aviamentu, et a pustis cando s'aplicatzione carrigat sa lista et sa còpia in cache est prus betza de unu die, o cando incarcas *Agiorna database*), pro mustrare is iconas et s'arte de is giogos dae su CDN pùblicu de Discord, et pro chircare agiornamentos in is releases GitHub de custu repository (a s'aviamentu et ogni 6 oras cando *Agiornamentos automàticos* est allutu, o cando incarcas *Controlla como*; is documentos de agiornamentu sunt controllados contra una firma prima chi calesi siat cosa est installada).
+- Non toccat mai su token o contu tuo de Discord. Su timer intelligente leget unu documentu locale, su log de Discord etotu (`%APPDATA%\discord\logs\renderer_js.log`, fintzas is variantes PTB/Canary), petzi pro bìdere is rigas chi nàrant calesi giogu Discord est mustrande. Nudda de cussu documentu est sarvadu o mandadu a nudda parte. Disativa *Timer intelligente* in is Cunfiguratziones et Decoy non l'aberit mai.
+- Is errores sunt iscritos in unu `decoy.log` locale in sa cartella de datos de s'aplicatzione (`%LOCALAPPDATA%\app.decoy.desktop` pro una còpia installada, `data` a costau de `decoy.exe` pro una portàbile). Cando creschet prus de unos 512 KB, su documentu betzu est rinumenadu `decoy.log.old` et nde cumintzat unu nou. Su log cuntenet petzi messàgios de errore de Decoy cun timestamp — mai su cuntènnidu de su log renderer de Discord — et non est mai carrigadu.
+- Is cunfiguratziones (preferidos, limba, duratas) sunt sarvadas locales in s'ispàtziu WebView de s'aplicatzione; sa cache de sa lista de is giogos, is documentos temporàneos de is surrogados et `decoy.log` bivent in `%LOCALAPPDATA%\app.decoy.desktop` (o `data` a costau de s'exe portàbile).
+- Nudda anàlisi, nudda segnalatzione de crash, nuddu contu.
 
-## Lìmites connòschidos
+## Lìmites connotos
 
-- Discord podet cambiare comente funtzionat su rilevamentu in onzi momentu. Si unu decoy finit de èssere reconnòschidu, pro piaghere aberit una sinnalatzione.
-- Carchina faina rechèdet de prus de unu protzessu in esecutzione (pro esèmpiu èssere a intro de un'esperièntzia particulare de una prataforma de giogu). Decoy ìmitat petzi su protzessu.
-- Sas boghes sena esecutìbiles in sa lista de Discord non podent èssere rilevadas.
-- Sos programmas de seguresa a bias signalant esecutìbiles minores sena firma chi abarrant inatibos in sa memòria. Su decoy est a còditze abertu e compiladu partende dae `src-tauri/stub/stub.rs`; lu podes cumpilare tue etotu.
+- Discord potet cambiare comente funtzionat sa decurrida in calesi siat momentu. Si unu surrogadu non est prus reconnotu, pro praghere aberi un'issue.
+- Su timer intelligente dipendet de chi Discord iscriet in su log suo, et Discord iscriet petzi su giogu chi est mustrande como. Si non podet cunfirmare unu surrogadu in 90 segundos, Decoy cumintzat su contu a torra su matessi; chene log, su contu a torra cumintzat totu a subitu. Is lotos in su Lab non lu impreant.
+- **Meda surrogados a sa borta podent fàghere male a Discord etotu.** Discord sighit et signalat ogni giogu chi decurrit, duncas ogni surrogadu costat traballu fintzas a Discord. Una borta, 5.000 surrogados aviados a sa borta ant giutu su renderer de Discord prus de 10 GB de RAM et in unu tzìrculu de crash ogni 30 segundos, chi est ispassiadu petzi a pustis chi is datos locales suos sunt istados torrados a postu. Pro custu su Lab cuadu aviat is surrogados a pagu a pagu, permitit a su prus 1.000 pro pretu, mustrat s'impreu de memòria de Discord in tempus reale et firmat totu is surrogados si cussa memòria saltat. Est una rete de seguresa, non una garantia; isblocare nùmeros prus artos est a riscu tuo. Fintzas Windows etotu potet refudare de creare prus ventanas a pustis de calicunu miza.
+- **Is agiornamentos portàbiles tenent bisòngiu de deretu de iscriere** in sa cartella chi tenet `decoy.exe`. S'aiutante remplasat s'esecutàbile a pustis chi Decoy essit et torrat a proare unu blocu temporàneu finas a unu minutu, ma s'antivirus potet ancora blocare cussu remplasamentu. Un'errore est mustradu in una ventana de messàgiu; s'exe pretzidenti est mantènnidu comente s'ùnica còpia de rollback `decoy.exe.old`, et s'aiutante proat a lu torrare a aviare.
+- Calicunu atividades tenent bisòngiu de prus de unu protzedimentu in cursu (pro esempru èssere intro de un'esperièntzia partitzulare de una prataforma de giogos). Decoy imitat petzi su protzedimentu.
+- Is boches chene esecutàbiles in sa lista de Discord non podent èssere decurridas.
+- Su software de seguresa calicuna borta signalat esecutàbiles minores non firmados chi sezint in otziosu in memòria. Su surrogadu est open source et cumpostu dae `src-tauri/stub/stub.rs`; lu podes cumporre tue etotu.
 
-## Cuntribuiduras
+### Si Discord s'istrigat (impreu enorme de memòria, crash semper)
 
-Raportos de faddinas, ideas e tradutziones sunt benbènnidos. Pro piaghere leghe [CONTRIBUTING.md](../../CONTRIBUTING.md) in antis.
+Custu est chi lu at currigidu a pustis de s'incidente de is 5.000 surrogados, et est revocàbile ca nudda est cantzelladu:
 
-## Avisu legale
+1. Firma totu is surrogados in Decoy (o serra·lu) et essit de Decoy cumpletamente, fintzas dae su tray de su sistema.
+2. In `%APPDATA%\discord`, rinumina is cartellas `Local Storage` (et, si non bastat, `module_data`, `Session Storage` et `Cache`) a calicosa comente `Local Storage.bak`.
+3. Torra a aviare Discord. Podes tenner bisòngiu de torrare a intrare. Non torrare a pònnere is cartellas `.bak`; las podes cantzellare cando Discord est istàbile.
 
-Decoy benit frunidu "comente est" pro fines personales, educatives e de proa. Fintzire unu giogu in esecutzione podet violare sas Cunditziones de Servìtziu de Discord o de s'editore de su giogu, e podet batire a medidas contra su contu tuo. Tue solu ses responsàbile de comente lu impreas. "Discord" e totu sos nùmenes e logos de sos giogos sunt màrchios registrados de sos respetivos propietàrios e benint impreados inoghe petzi pro identificare su software a su cale si referint.
+## Contributos
 
-## Litzèntzia
+Segnalatziones de bug, ideas et tradutziones sunt benvenidas. Pro praghere lege prima [CONTRIBUTING.md](../../CONTRIBUTING.md).
+
+## Declaradura de responsabilidade
+
+Decoy est frunidu "comente est" pro iscòpios personales, educativos et de proa. Imitare unu giogu in cursu potet violare is Tèrmines de Servìtziu de Discord o de s'editore de su giogu, et potet giùghere a atziones contra su contu tuo. Tue ebbia ses responsàbile de comente lu impreas. "Discord" et totu is nùmenes et logotipos de is giogos sunt marchios de is propietàrios issoro et sunt impreados inoghe petzi pro identificare su software a chi si referint.
+
+## Lissèntzia
 
 [MIT](../../LICENSE)

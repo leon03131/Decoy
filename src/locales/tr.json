@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} oyuna exe dosyası eklendi: {names}",
   "toast.refreshAdded": "Veritabanı güncellendi: +{n} yeni oyun",
   "toast.refreshUpToDate": "Veritabanı zaten güncel",
+  "toast.langError": "Dil {lang} diline değiştirilemedi.",
   "nav.lab": "Laboratuvar",
   "lab.title": "Laboratuvar",
   "lab.subtitle": "Gizli bir sekme: aynı anda birçok decoy başlatır.",

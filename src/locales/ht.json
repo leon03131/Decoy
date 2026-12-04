@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} jwèt jwenn fichye exe: {names}",
   "toast.refreshAdded": "Baz done a mete ajou: +{n} nouvo jwèt",
   "toast.refreshUpToDate": "Baz done a deja ajou",
+  "toast.langError": "Pa t kapab chanje lang nan {lang}.",
   "nav.lab": "Laboratwa",
   "lab.title": "Laboratwa",
   "lab.subtitle": "Yon onglet sekrè: kòmanse anpil Decoy an menm tan.",

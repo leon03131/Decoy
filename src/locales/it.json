@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} giochi hanno ottenuto file exe: {names}",
   "toast.refreshAdded": "Database aggiornato: +{n} nuovi giochi",
   "toast.refreshUpToDate": "Il database è già aggiornato",
+  "toast.langError": "Impossibile cambiare la lingua in {lang}.",
   "nav.lab": "Laboratorio",
   "lab.title": "Laboratorio",
   "lab.subtitle": "Una scheda segreta: avvia molte esche contemporaneamente.",

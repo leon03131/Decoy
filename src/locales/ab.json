@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} хәмаррак exe рмоуп: {names}",
   "toast.refreshAdded": "Абаза иарҿыцуп: +{n} ҿыц хәмаррак",
   "toast.refreshUpToDate": "Абаза уажәагьы иактуалуп",
+  "toast.langError": "Абызшәа {lang} ахь аиасра ауам.",
   "nav.lab": "Алабораториа",
   "lab.title": "Алабораториа",
   "lab.subtitle": "Амаӡатә вкладка: заныс рацәаны азаглушкақәа аҿанакуеит.",

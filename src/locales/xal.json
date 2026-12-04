@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} наадад exe бэлн болв: {names}",
   "toast.refreshAdded": "Саң шинрүлгдв: +{n} шин наадд",
   "toast.refreshUpToDate": "Саң ода чигн шинәр бәәнә",
+  "toast.langError": "Келн {lang} келнш шинрүлҗ чадсн уга.",
   "nav.lab": "Лаборатор",
   "lab.title": "Лаборатор",
   "lab.subtitle": "Нууц хавтха: нег дәкәд дала decoy эклүлнә.",

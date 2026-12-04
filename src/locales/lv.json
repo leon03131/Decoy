@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} spēlēm parādījās exe faili: {names}",
   "toast.refreshAdded": "Datubāze atjaunināta: +{n} jaunas spēles",
   "toast.refreshUpToDate": "Datubāze jau ir jaunākā",
+  "toast.langError": "Neizdevās pārslēgt valodu uz {lang}.",
   "nav.lab": "Laboratorija",
   "lab.title": "Laboratorija",
   "lab.subtitle": "Slepenā cilne: palaiž daudzus Decoy vienlaikus.",

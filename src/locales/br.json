@@ -120,6 +120,7 @@
   "toast.refreshGained": "Restroù exe zo bet resevet gant {n} c'hoari: {names}",
   "toast.refreshAdded": "Diaz roadennoù hizivaet: +{n} c'hoari nevez",
   "toast.refreshUpToDate": "Hizivaet eo an diaz roadennoù dija",
+  "toast.langError": "Ne c'haller ket cheñch ar yezh da {lang}.",
   "nav.lab": "Arnodva",
   "lab.title": "Arnodva",
   "lab.subtitle": "Un ivinell sekred: lañsañ a ra meur a zecoy war un dro.",

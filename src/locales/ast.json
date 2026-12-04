@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} xuegos consiguieron ficheros exe: {names}",
   "toast.refreshAdded": "Base de datos anovada: +{n} xuegos nuevos",
   "toast.refreshUpToDate": "La base de datos yá ta al día",
+  "toast.langError": "Nun se pudo cambiar la llingua a {lang}.",
   "nav.lab": "Llaboratoriu",
   "lab.title": "Llaboratoriu",
   "lab.subtitle": "Una llingüeta secreta: empecipia munchos decoys al empar.",

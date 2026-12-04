@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} games hebben exe-bestanden gekregen: {names}",
   "toast.refreshAdded": "Database bijgewerkt: +{n} nieuwe games",
   "toast.refreshUpToDate": "De database is al up-to-date",
+  "toast.langError": "Kon de taal niet naar {lang} overschakelen.",
   "nav.lab": "Lab",
   "lab.title": "Lab",
   "lab.subtitle": "Een geheim tabblad: start veel decoys tegelijk.",

@@ -120,6 +120,7 @@
   "toast.refreshGained": "{n} ጨዋታዎች exe ፋይሎችን አግኝተዋል፡ {names}",
   "toast.refreshAdded": "ዳታቤዝ ታድሷል፡ +{n} አዳዲስ ጨዋታዎች",
   "toast.refreshUpToDate": "ዳታቤዙ አስቀድሞ ወቅታዊ ነው",
+  "toast.langError": "ቋንቋውን ወደ {lang} መቀየር አልተቻለም።",
   "nav.lab": "ቤተ-ሙከራ",
   "lab.title": "ቤተ-ሙከራ",
   "lab.subtitle": "ሚስጥራዊ ትር፡ ብዙ decoys በአንድ ጊዜ ያስጀምራል።",
