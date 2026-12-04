@@ -3,6 +3,17 @@
 All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.4.0] - 2026-12-05
+
+### Added
+- Direct numeric input for decoy duration in both **Settings → Default duration** and the game detail panel.
+- Infinite mode (`0` / `∞` preset): runs a decoy without a timer until manually stopped, displaying elapsed time (`MM:SS` or `H:MM:SS` once past an hour).
+- **Lab → Auto-waves (whole list)**: unattended wave-by-wave runner through the entire alphabetical list with configurable wave duration, automatic inter-wave stop and cooldown (15–60 s based on Discord RAM), adaptive launch pacing when Discord memory grows, and a reminder to disable Discord *Clips* before large runs.
+
+### Changed
+- Removed the 240-minute duration ceiling across the UI, Settings, mock backend, Rust backend, and `--launch` CLI (now `0` for infinite up to `1,000,000` minutes).
+- Lab runs now live outside the `LabView` component so switching tabs or minimizing to the tray no longer cancels an active batch or auto-wave session.
+
 ## [0.3.0] - 2026-12-04
 
 ### Added

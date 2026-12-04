@@ -21,7 +21,18 @@ interface Settings {
   labLast: string;
   /** Lab: games that failed to start, to retry first on the next run */
   labRetry: string[];
+  /** Lab: automatically run wave after wave until the end of the list */
+  labAutoWave: boolean;
+  /** Lab: duration (minutes, >= 1) of each wave in auto-wave mode */
+  labWaveMinutes: number;
 }
+
+/** Live state of a running Lab batch or auto-wave session (session-only; survives tab switches). */
+export type LabRunState =
+  | { phase: "starting"; wave: number; autoWave: boolean }
+  | { phase: "launching"; wave: number; autoWave: boolean; done: number; total: number }
+  | { phase: "holding"; wave: number; autoWave: boolean; untilMs: number; durationMs: number; total: number }
+  | { phase: "cooldown"; wave: number; autoWave: boolean; secondsLeft: number };
 
 /** Set when the Discord guard stopped every decoy because Discord's memory use was ballooning. */
 interface GuardEvent {
@@ -68,6 +79,7 @@ interface State {
   // session
   update: UpdateState;
   guard: GuardEvent | null;
+  labRun: LabRunState | null;
   /** bumped when a language file finishes loading, so translated text re-renders */
   langRev: number;
   games: IndexedGame[];
@@ -103,6 +115,7 @@ interface State {
   installUpdate: () => Promise<void>;
   dismissUpdate: () => void;
   tripGuard: (e: Omit<GuardEvent, "at">) => void;
+  setLabRun: (labRun: LabRunState | null) => void;
 }
 
 const index = (games: Game[]): IndexedGame[] =>
@@ -127,21 +140,31 @@ const DEFAULT_SETTINGS: Settings = {
   labUnlocked: false,
   labLast: "",
   labRetry: [],
+  labAutoWave: false,
+  labWaveMinutes: 10,
 };
 
-const MIN_MINUTES = 1;
-const MAX_MINUTES = 240;
+/** 0 means infinite (no timer). */
+export const MIN_MINUTES = 0;
+/** Overflow-safe ceiling (~1.9 years), matching the Rust backend. */
+export const MAX_MINUTES = 1_000_000;
 // Bound persisted settings while still keeping retries from several large unlocked Lab batches.
 const LAB_RETRY_LIMIT = 5000;
 
 const isRecord = (v: unknown): v is Record<string, unknown> =>
   typeof v === "object" && v !== null && !Array.isArray(v);
 
-// Match the backend's accepted duration range and store only whole minutes.
+// Match the backend's accepted duration range and store only whole minutes (0 = infinite).
 const normalizeMinutes = (value: unknown): number =>
   typeof value === "number" && Number.isFinite(value)
     ? Math.min(MAX_MINUTES, Math.max(MIN_MINUTES, Math.round(value)))
     : DEFAULT_SETTINGS.minutes;
+
+// Auto-wave duration must be at least 1 minute so each wave finishes and advances.
+const normalizeWaveMinutes = (value: unknown): number =>
+  typeof value === "number" && Number.isFinite(value)
+    ? Math.min(MAX_MINUTES, Math.max(1, Math.round(value)))
+    : DEFAULT_SETTINGS.labWaveMinutes;
 
 // Deduplicate retry ids and bound the persisted array so settings cannot grow without limit.
 const normalizeLabRetry = (value: unknown): string[] => {
@@ -172,6 +195,8 @@ const mergeSettings = (saved: unknown): Settings => {
     labUnlocked: bool("labUnlocked", DEFAULT_SETTINGS.labUnlocked),
     labLast: typeof s.labLast === "string" ? s.labLast : DEFAULT_SETTINGS.labLast,
     labRetry: normalizeLabRetry(s.labRetry),
+    labAutoWave: bool("labAutoWave", DEFAULT_SETTINGS.labAutoWave),
+    labWaveMinutes: normalizeWaveMinutes(s.labWaveMinutes),
   };
 };
 
@@ -517,6 +542,7 @@ export const useStore = create<State>()(
       dismissedUpdate: null,
       update: { status: "idle" },
       guard: null,
+      labRun: null,
       viewMode: "grid",
       lang: initialLang,
       preferredLang: initialLang,
@@ -567,6 +593,7 @@ export const useStore = create<State>()(
         const settings = { ...get().settings, ...p };
         if (p.minutes !== undefined) settings.minutes = normalizeMinutes(p.minutes);
         if (p.labRetry !== undefined) settings.labRetry = normalizeLabRetry(p.labRetry);
+        if (p.labWaveMinutes !== undefined) settings.labWaveMinutes = normalizeWaveMinutes(p.labWaveMinutes);
         set({ settings });
         if (p.closeToTray !== undefined) api.setCloseToTray(p.closeToTray).catch(() => {});
       },
@@ -727,6 +754,7 @@ export const useStore = create<State>()(
         }
         void get().syncRunning();
       },
+      setLabRun: (labRun) => set({ labRun }),
     }),
     {
       name: "decoy-state",

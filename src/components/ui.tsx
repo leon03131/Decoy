@@ -12,30 +12,41 @@ export function useNow(interval = 1000): number {
 
 /** Where a decoy's countdown stands. A "smart" decoy first waits until Discord has noticed it. */
 interface Clock {
-  phase: "waiting" | "counting" | "done";
-  /** seconds left of the countdown (the full duration while waiting) */
+  phase: "waiting" | "counting" | "infinite" | "done";
+  /** seconds left of the countdown (the full duration while waiting; 0 when infinite) */
   left: number;
+  /** seconds elapsed since counting began (used when durationS === 0 / infinite) */
+  elapsed: number;
   progress: number;
   /** seconds spent waiting for Discord (waiting phase only) */
   waited: number;
 }
 
 export function runClock(r: RunInfo, now: number): Clock {
+  const infinite = r.durationS === 0;
   const duration = Number.isFinite(r.durationS) && r.durationS > 0 ? r.durationS : 0;
   if (r.countingFromMs == null) {
-    return { phase: "waiting", left: duration, progress: 0, waited: Math.max(0, (now - r.startedMs) / 1000) };
+    return { phase: "waiting", left: duration, elapsed: 0, progress: 0, waited: Math.max(0, (now - r.startedMs) / 1000) };
+  }
+  const elapsed = Math.max(0, (now - r.countingFromMs) / 1000);
+  if (infinite) {
+    return { phase: "infinite", left: 0, elapsed: Number.isFinite(elapsed) ? elapsed : 0, progress: 1, waited: 0 };
   }
   if (duration <= 0) {
-    return { phase: "done", left: 0, progress: 1, waited: 0 };
+    return { phase: "done", left: 0, elapsed: Number.isFinite(elapsed) ? elapsed : 0, progress: 1, waited: 0 };
   }
-  const left = duration - (now - r.countingFromMs) / 1000;
+  const left = duration - elapsed;
   const progress = Number.isFinite(left) ? 1 - left / duration : 1;
-  return { phase: left <= 0 ? "done" : "counting", left: Number.isFinite(left) ? left : 0, progress, waited: 0 };
+  return { phase: left <= 0 ? "done" : "counting", left: Number.isFinite(left) ? left : 0, elapsed, progress, waited: 0 };
 }
 
 export const fmtTime = (secs: number) => {
   const s = Math.max(0, Math.round(secs));
-  return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+  const h = Math.floor(s / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  const r = s % 60;
+  if (h > 0) return `${h}:${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`;
+  return `${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`;
 };
 
 const hue = (id: string) => {
@@ -86,7 +97,7 @@ export function Cover({ game, className = "" }: { game: G; className?: string })
   );
 }
 
-export function Ring({ progress, size = 132, stroke = 8, waiting = false, children }: { progress: number; size?: number; stroke?: number; waiting?: boolean; children?: React.ReactNode }) {
+export function Ring({ progress, size = 132, stroke = 8, waiting = false, infinite = false, children }: { progress: number; size?: number; stroke?: number; waiting?: boolean; infinite?: boolean; children?: React.ReactNode }) {
   const r = (size - stroke) / 2;
   const c = 2 * Math.PI * r;
   const p = Number.isFinite(progress) ? Math.min(1, Math.max(0, progress)) : 0;
@@ -105,7 +116,7 @@ export function Ring({ progress, size = 132, stroke = 8, waiting = false, childr
           cy={size / 2}
           r={r}
           fill="none"
-          stroke={p >= 1 ? "var(--good)" : "var(--accent)"}
+          stroke={!infinite && p >= 1 ? "var(--good)" : "var(--accent)"}
           strokeWidth={stroke}
           strokeLinecap="round"
           strokeDasharray={c}

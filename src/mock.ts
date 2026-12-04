@@ -132,7 +132,7 @@ const stopEverything = async ({ heartbeats = 0, heartbeatMs = 0 }: MockStopOptio
 const sweep = () => {
   const now = Date.now();
   for (const r of [...running]) {
-    if (!autoStop.get(r.key) || r.countingFromMs === null) continue;
+    if (!autoStop.get(r.key) || r.countingFromMs === null || r.durationS <= 0) continue;
     if (now - r.countingFromMs >= r.durationS * 1000) removeRun(r.key, true);
   }
 };
@@ -151,10 +151,10 @@ export async function mockInvoke(cmd: string, args: any = {}): Promise<any> {
     case "refresh_games":
       return { games, fetchedMs: Date.now() - 3600_000, addedCount: 0, gained: [] } satisfies GamesPayload;
     case "launch": {
-      // Match the backend: an integer 1..240, not a silently clamped value.
+      // Match the backend: an integer 0..1_000_000 (0 = infinite), not a silently clamped value.
       const minutes = args.minutes;
-      if (typeof minutes !== "number" || !Number.isInteger(minutes) || minutes < 1 || minutes > 240) {
-        throw new Error("duration must be an integer from 1 to 240 minutes");
+      if (typeof minutes !== "number" || !Number.isInteger(minutes) || minutes < 0 || minutes > 1_000_000) {
+        throw new Error("duration must be an integer from 0 to 1000000 minutes (0 = infinite)");
       }
       // Stop All (or a simulated install restart) increments the epoch; a launch delayed across it is cancelled.
       if (requestEpoch !== stopEpoch) throw new Error("launch cancelled: all decoys were stopped");

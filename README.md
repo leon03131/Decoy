@@ -46,9 +46,9 @@ changes as Discord's list changes.
 - **Finds your game.** If a real copy sits in a common library (Steam, Epic, Xbox or a usual Program Files folder),
   the detail panel finds the folder and offers *Open game folder*. This is a convenience only: the decoy never needs
   the game files.
-- **One click.** Pick a game, pick the executable (if there are several), choose how long to keep it — any whole
-  number of minutes from 1 to 240, 16 by default — and press start. A countdown ring and a notification tell you
-  when the time is up.
+- **One click.** Pick a game, pick the executable (if there are several), choose how long to keep it — type or pick
+  any whole number of minutes, or `0` (`∞`) to run without a timer, 16 by default — and press start. A countdown ring
+  (or elapsed-time ring for `∞`) and a notification tell you when the time is up.
 - **Smart timer.** Discord usually notices a new game in about 15 seconds, but can take up to a minute. When Discord's
   local log is available, the countdown starts once that log shows the decoy; if Discord has not confirmed it within
   90 seconds, the countdown starts anyway. Without a Discord log, the countdown starts immediately. The default
@@ -119,9 +119,10 @@ Windows 10 updates).
 ## Usage
 
 1. Open **Library** and search for a game, or press `Ctrl` + `K` from anywhere.
-2. Click a game. In the panel on the right choose the process and how many minutes to hold it. Any whole number from
-   **1 to 240** works; the default is **16**, not 15: tasks ask for 15 minutes of play, but Discord needs up to a
-   minute to notice a new game, so exactly 15 is not enough.
+2. Click a game. In the panel on the right choose the process and how many minutes to hold it. You can type any whole
+   number directly or pick a preset, including **`0` (`∞`)** to run without a timer until you stop it; the default is
+   **16**, not 15: tasks ask for 15 minutes of play, but Discord needs up to a minute to notice a new game, so exactly
+   15 is not enough.
 3. Press **Start decoy**. Discord usually shows the game within about 15 seconds. When a Discord log is present, the
    ring spins while Decoy waits for Discord to confirm the decoy, then counts down; without a log, the countdown
    starts immediately. If no confirmation arrives within 90 seconds, the countdown starts anyway.
@@ -149,16 +150,23 @@ retry queue and the parked games. Stop All — in the Lab, on the Running page o
 is still starting, and a new batch waits until that stop has finished. See *Known limitations* below for the limits
 that protect Discord.
 
+Turn on **Auto-waves (whole list)** to walk through the entire alphabetical list unattended (for example, 150 games for
+10 minutes at a time). Decoy holds each wave for the chosen duration, stops all decoys from that wave, waits a short
+cooldown (15 seconds, extended up to 60 seconds if Discord's RAM is still elevated) so Discord's renderer and Local
+Storage can settle, and then launches the next wave — continuing even if you switch tabs or minimize Decoy to the tray.
+Launch pacing automatically slows down if Discord's memory grows noticeably during a batch; turning off **Clips** in
+Discord's settings before large batches or auto-waves also reduces memory load significantly.
+
 ### Command line
 
 ```
 decoy.exe --launch "<executable path from the Discord list>" [minutes]
 ```
 
-Starts a decoy straight away, for example `decoy.exe --launch "robloxplayerbeta.exe"` (16 minutes) or
-`decoy.exe --launch "robloxplayerbeta.exe" 30`. `minutes` is optional: the default is **16**, and the accepted range
-is **1–240**. If Decoy is already running, the command is handed to that instance, so no second copy or tray icon
-starts; the running instance starts the decoy.
+Starts a decoy straight away, for example `decoy.exe --launch "robloxplayerbeta.exe"` (16 minutes),
+`decoy.exe --launch "robloxplayerbeta.exe" 30`, or `decoy.exe --launch "robloxplayerbeta.exe" 0` (no timer). `minutes` is
+optional: the default is **16**, and `0` (infinite) through **1,000,000** is accepted. If Decoy is already running, the
+command is handed to that instance, so no second copy or tray icon starts; the running instance starts the decoy.
 
 ## Build from source
 

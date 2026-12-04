@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import { api, sortedExes } from "../api";
 import { languages } from "../i18n-core";
 import { useT } from "../i18n";
-import { getStopEpoch, isStopInProgress, useStore, waitForStopsIdle } from "../store";
+import { getStopEpoch, isStopInProgress, MAX_MINUTES, MIN_MINUTES, useStore, waitForStopsIdle } from "../store";
 import Select from "./Select";
 import { Cover, fmtTime, GameIcon, I, Ring, runClock, useNow } from "./ui";
 
@@ -54,12 +54,17 @@ export function RunningView() {
             {shown.map((r) => {
               const clock = runClock(r, now);
               const g = byId.get(r.gameId);
+              const infinite = clock.phase === "infinite";
+              const ringSec = infinite ? clock.elapsed : clock.left;
+              const longTime = (infinite || clock.phase === "counting") && ringSec >= 3600;
               return (
                 <motion.div key={r.key} layout={shown.length < 40} className="run-card" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}>
                   {g && <Cover game={g} className="run-bg" />}
                   <div className="run-veil" />
-                  <Ring progress={clock.progress} size={92} stroke={6} waiting={clock.phase === "waiting"}>
-                    <div className="ring-time sm">{clock.phase === "waiting" ? "…" : clock.phase === "done" ? "✓" : fmtTime(clock.left)}</div>
+                  <Ring progress={clock.progress} size={92} stroke={6} waiting={clock.phase === "waiting"} infinite={infinite}>
+                    <div className={"ring-time sm" + (longTime ? " long" : "")}>
+                      {clock.phase === "waiting" ? "…" : clock.phase === "done" ? "✓" : infinite ? fmtTime(clock.elapsed) : fmtTime(clock.left)}
+                    </div>
                   </Ring>
                   <div className="run-meta">
                     <button className="run-title" type="button" disabled={!g} onClick={() => g && select(g.id)}>
@@ -68,6 +73,7 @@ export function RunningView() {
                     </button>
                     <div className="run-exe">
                       {r.exe} · PID {r.pid}
+                      {infinite && <> · ∞</>}
                       {r.smart && clock.phase === "waiting" && <> · {t("detail.waiting")}</>}
                       {r.detected && <> · ✓ {t("detail.detected")}</>}
                     </div>
@@ -98,7 +104,7 @@ export function RunningView() {
 
 // measured with 300 real decoys: about 1.6 MB of RAM each (process + window); rounded up
 const MB_PER_DECOY = 2;
-const LAB_PRESETS = [10, 50, 100, 250, 500, 1000, 2500, 5000, 10000];
+const LAB_PRESETS = [10, 50, 100, 150, 250, 500, 1000, 2500, 5000, 10000];
 /** The default maximum. Above it Discord itself can break (see the unlock switch). */
 const LAB_SAFE_MAX = 1000;
 /** From this many decoys on Discord is asked to track a lot of games and may slow down. */
@@ -112,6 +118,15 @@ const LAB_PACE_MS = 40;
 /** A longer breather after every this many decoys. */
 const LAB_BREATH_EVERY = 100;
 const LAB_BREATH_MS = 600;
+/** Adaptive slowdown once Discord's RAM grows noticeably during a batch. */
+const LAB_SOFT_GROWTH_MB = 600;
+const LAB_SLOW_PACE_MS = 120;
+const LAB_SLOW_BREATH_MS = 1500;
+/** Auto-wave cooldown between waves so Discord's renderer and Local Storage can settle. */
+const LAB_WAVE_COOLDOWN_S = 15;
+const LAB_WAVE_MAX_COOLDOWN_S = 60;
+/** Keep cooling down past 15s (up to 60s) if Discord RAM is still this far above baseline (MB). */
+const LAB_COOLDOWN_SETTLE_MB = 500;
 /** Re-check Discord's memory every this many launches. */
 const LAB_GUARD_EVERY = 25;
 /** Stop launching when Discord's memory grew this much (MB) since the batch began, or passes this total. */
@@ -228,15 +243,375 @@ const stopAllDecoys = async () => {
 /** Sort key of the Lab's alphabetical order; the last launched key is stored in settings. */
 const labKey = (g: { nameLc: string; id: string }) => g.nameLc + "\u0000" + g.id;
 
+/** Guards against starting two Lab batches or auto-wave sessions concurrently. */
+let labRunning = false;
+
+/** Stops the current wave's decoys without cancelling the enclosing auto-wave session. */
+const stopAllForWave = async (): Promise<number> => {
+  const epochBefore = getStopEpoch();
+  await api.stopAll();
+  await waitForStopCycle(epochBefore);
+  await waitForStopsIdle();
+  return getStopEpoch();
+};
+
+/**
+ * Module-level Lab runner: survives switching tabs or minimizing to tray so overnight auto-waves
+ * and large batches keep running in the background until finished, cancelled, or stopped.
+ */
+const startLabRun = async (n: number) => {
+  if (labRunning) return;
+  labRunning = true;
+  const cancelSeq = labCancelSeq;
+  const batchSeq = ++labBatchSeq;
+  const isLatest = () => batchSeq === labBatchSeq;
+  const initialAutoWave = useStore.getState().settings.labAutoWave;
+  useStore.getState().setLabRun({ phase: "starting", wave: 1, autoWave: initialAutoWave });
+  try {
+    const previous = activeLabCycle;
+    if (previous) {
+      previous.cancelled = true;
+      await Promise.race([previous.done, delay(LAB_PREVIOUS_CYCLE_GRACE_MS)]);
+    }
+    if (cancelSeq !== labCancelSeq || !isLatest()) return;
+
+    // Wait for any in-progress tray/guard/install/Stop All, then refresh the running snapshot before picking games.
+    let batchEpoch = getStopEpoch();
+    for (;;) {
+      await waitForStops();
+      if (cancelSeq !== labCancelSeq || !isLatest()) return;
+      batchEpoch = getStopEpoch();
+      await useStore.getState().syncRunning();
+      if (cancelSeq !== labCancelSeq || !isLatest()) return;
+      if (batchEpoch === getStopEpoch() && !isStopInProgress()) break;
+    }
+
+    let resolveDone!: () => void;
+    const cycle: LabCycle = { cancelled: false, done: new Promise<void>((resolve) => (resolveDone = resolve)) };
+    activeLabCycle = cycle;
+    // Any external stop (Cancel, Stop All, tray stop, backend guard) invalidates this run.
+    const stopped = () => cycle.cancelled || cancelSeq !== labCancelSeq || !isLatest() || getStopEpoch() !== batchEpoch;
+
+    try {
+      const startedAt = Date.now();
+      const store0 = useStore.getState();
+      const autoWave = store0.settings.labAutoWave;
+      const waveMinutes = Math.max(1, Math.min(MAX_MINUTES, Math.round(store0.settings.labWaveMinutes || 10)));
+      const baseMb = await api.discordMemory().catch(() => null);
+      let totalLaunched = 0;
+      let wave = 0;
+
+      // In auto-wave mode, if the previous run already reached the end of the alphabetical list
+      // and no retries remain, automatically reset the cursor to begin a fresh full pass.
+      if (autoWave && store0.settings.labLast) {
+        const elig = store0.games.filter((g) => g.exes.length > 0);
+        const busyNow = new Set(store0.running.map((r) => r.gameId));
+        const hasRetry = (store0.settings.labRetry ?? []).some(
+          (id) => !busyNow.has(id) && !labParked.has(id) && elig.some((g) => g.id === id),
+        );
+        const hasRegular = elig.some(
+          (g) => !busyNow.has(g.id) && !labParked.has(g.id) && labKey(g) > store0.settings.labLast,
+        );
+        if (!hasRetry && !hasRegular && isLatest()) {
+          store0.setSettings({ labLast: "" });
+        }
+      }
+
+      for (;;) {
+        wave++;
+        if (stopped()) break;
+        const guardPre = useStore.getState().guard;
+        if (guardPre && guardPre.at >= startedAt) break;
+
+        const st = useStore.getState();
+        const batchSettings = st.settings;
+        const batchEligible = st.games.filter((g) => g.exes.length > 0);
+        const batchAlpha = [...batchEligible].sort((a, b) => (labKey(a) < labKey(b) ? -1 : 1));
+        const busyIds = new Set(st.running.map((r) => r.gameId));
+        const ordered = batchAlpha.filter((g) => !busyIds.has(g.id) && !labParked.has(g.id));
+        const eligibleById = new Map(batchEligible.map((g) => [g.id, g]));
+        const storedRetry = batchSettings.labRetry ?? [];
+        const validRetry = [...new Set(storedRetry.filter((id) => eligibleById.has(id)))];
+        if (validRetry.length !== storedRetry.length && isLatest()) st.setSettings({ labRetry: validRetry });
+        const retry = new Set(validRetry);
+        // A retry that is already running stays queued, but is not launched a second time now.
+        const retryGames = validRetry.flatMap((id) => {
+          const g = eligibleById.get(id);
+          return g && !busyIds.has(g.id) && !labParked.has(g.id) ? [g] : [];
+        });
+        // At most half of a batch (and at least one game) goes to retries so retries cannot starve alphabetical progress.
+        const retryLimit = Math.min(retryGames.length, Math.max(1, Math.ceil(n / 2)));
+        const retryPicked: typeof batchEligible = [];
+        if (retryGames.length && retryLimit) {
+          const cursor = labRetryCursor % retryGames.length;
+          for (let i = 0; i < retryGames.length && retryPicked.length < retryLimit; i++) {
+            retryPicked.push(retryGames[(cursor + i) % retryGames.length]);
+          }
+          labRetryCursor = (cursor + retryPicked.length) % retryGames.length;
+        }
+        const retryIds = new Set(retryGames.map((g) => g.id));
+        const regular = ordered.filter((g) => !retryIds.has(g.id));
+        let regularPick: typeof batchEligible;
+        if (autoWave) {
+          // Auto-wave walks strictly to the end of the alphabetical list and stops there (no wrap-around).
+          regularPick = batchSettings.labLast
+            ? regular.filter((g) => labKey(g) > batchSettings.labLast)
+            : regular;
+        } else {
+          const from = regular.findIndex((g) => labKey(g) > batchSettings.labLast);
+          const start = from < 0 ? 0 : from;
+          regularPick = regular.slice(start).concat(regular.slice(0, start));
+        }
+        const pick = [...retryPicked, ...regularPick].slice(0, n);
+        if (!pick.length) {
+          if (autoWave && totalLaunched > 0) {
+            useStore.getState().toast("ok", useStore.getState().tr("toast.labWavesDone", { n: totalLaunched }));
+          }
+          break;
+        }
+
+        useStore.getState().setLabRun({ phase: "launching", wave, autoWave, done: 0, total: pick.length });
+        const launchMinutes = autoWave ? waveMinutes : batchSettings.minutes;
+        const launchAutoStop = autoWave ? true : batchSettings.autoStop;
+        let ok = 0;
+        let failsInARow = 0;
+        let lastError: unknown = null;
+        let lastRegularSuccessKey = "";
+        let retryDirty = false;
+        let slowPacing = false;
+        let outcome: LabOutcome = "success";
+
+        for (let i = 0; i < pick.length; i++) {
+          if (stopped()) {
+            outcome = "cancel";
+            break;
+          }
+          const guard = useStore.getState().guard;
+          if (guard && guard.at >= startedAt) {
+            outcome = "guard";
+            break;
+          }
+
+          const g = pick[i];
+          const wasRetry = retry.has(g.id);
+          let failed = false;
+          try {
+            await api.launch({
+              gameId: g.id,
+              gameName: g.name,
+              exe: sortedExes(g)[0].name,
+              minutes: launchMinutes,
+              autoStop: launchAutoStop,
+              notify: false,
+              smart: false, // Discord only reports one "visible" game, so there is nothing to wait for in a batch
+              notifyTitle: "",
+              notifyBody: "",
+            });
+            if (stopped()) {
+              outcome = "cancel";
+              break;
+            }
+            ok++;
+            failsInARow = 0;
+            useStore.getState().setLabRun({ phase: "launching", wave, autoWave, done: ok, total: pick.length });
+            if (!wasRetry) lastRegularSuccessKey = labKey(g);
+            labRetryAttempts.delete(g.id);
+            if (wasRetry && retry.delete(g.id)) retryDirty = true;
+          } catch (e) {
+            if (stopped()) {
+              outcome = "cancel";
+              break;
+            }
+            failed = true;
+            lastError = e;
+            failsInARow++;
+            const attempts = (labRetryAttempts.get(g.id) ?? 0) + 1;
+            if (attempts >= LAB_MAX_RETRIES) {
+              labRetryAttempts.delete(g.id);
+              labParked.add(g.id);
+              if (retry.delete(g.id)) retryDirty = true;
+            } else {
+              labRetryAttempts.set(g.id, attempts);
+              if (!retry.has(g.id)) {
+                retry.add(g.id);
+                retryDirty = true;
+              }
+            }
+          }
+          if (retryDirty) {
+            if (isLatest()) useStore.getState().setSettings({ labRetry: [...retry] });
+            retryDirty = false;
+          }
+
+          if (failed && failsInARow >= LAB_MAX_FAILS_IN_A_ROW) {
+            outcome = "error";
+            useStore.getState().toast("error", useStore.getState().tr("lab.limit", { n: ok }));
+            break;
+          }
+          if (stopped()) {
+            outcome = "cancel";
+            break;
+          }
+
+          // Protect Discord: slow down launches if memory grows noticeably, stop everything if it balloons.
+          if (i % LAB_GUARD_EVERY === LAB_GUARD_EVERY - 1) {
+            const nowMb = await api.discordMemory().catch(() => 0);
+            if (stopped()) {
+              outcome = "cancel";
+              break;
+            }
+            if ((baseMb != null && nowMb - baseMb > LAB_DISCORD_GROWTH_MB) || nowMb > LAB_DISCORD_TOTAL_MB) {
+              outcome = "discord";
+              break;
+            }
+            slowPacing = baseMb != null && nowMb - baseMb > LAB_SOFT_GROWTH_MB;
+          }
+          const paceMs = slowPacing ? LAB_SLOW_PACE_MS : LAB_PACE_MS;
+          const breathMs = slowPacing ? LAB_SLOW_BREATH_MS : LAB_BREATH_MS;
+          await sleep(i % LAB_BREATH_EVERY === LAB_BREATH_EVERY - 1 ? breathMs : paceMs);
+        }
+
+        if (outcome === "success" && stopped()) outcome = "cancel";
+        if (outcome === "success") {
+          const finalGuard = useStore.getState().guard;
+          if (finalGuard && finalGuard.at >= startedAt) outcome = "guard";
+        }
+
+        if (outcome === "discord") {
+          const epochBefore = getStopEpoch();
+          try {
+            await api.stopAll();
+            await waitForStopCycle(epochBefore);
+            await waitForStopsIdle();
+          } catch (e) {
+            useStore.getState().toast("error", String(e));
+          }
+          const nowMb = await api.discordMemory().catch(() => 0);
+          const guardTripped = useStore.getState().guard;
+          if (!guardTripped || guardTripped.at < startedAt) {
+            useStore.getState().toast(
+              "error",
+              useStore.getState().tr("guard.tripped", {
+                gb: (nowMb / 1024).toFixed(1),
+                grew: (Math.max(0, nowMb - (baseMb ?? nowMb)) / 1024).toFixed(1),
+              }),
+            );
+          }
+        }
+
+        if (outcome === "success" && ok === 0) {
+          outcome = "error";
+          if (lastError) useStore.getState().toast("error", String(lastError));
+        }
+
+        // Advance the cursor past the last regular game that actually started; failed ones stay in retry.
+        if (lastRegularSuccessKey && isLatest()) {
+          const current = useStore.getState().settings.labLast;
+          if (current === batchSettings.labLast) useStore.getState().setSettings({ labLast: lastRegularSuccessKey });
+        }
+
+        await useStore.getState().syncRunning();
+        if (outcome === "success" && stopped()) outcome = "cancel";
+        if (outcome === "success") {
+          const lateGuard = useStore.getState().guard;
+          if (lateGuard && lateGuard.at >= startedAt) outcome = "guard";
+        }
+
+        totalLaunched += ok;
+
+        if (outcome !== "success") break;
+
+        if (!autoWave) {
+          useStore.getState().toast("ok", useStore.getState().tr("toast.labDone", { n: ok }));
+          break;
+        }
+
+        // Hold this wave for `waveMinutes` while Discord tracks these games.
+        const durationMs = waveMinutes * 60_000;
+        const untilMs = Date.now() + durationMs;
+        useStore.getState().setLabRun({ phase: "holding", wave, autoWave: true, untilMs, durationMs, total: ok });
+        let holdAborted = false;
+        while (Date.now() < untilMs) {
+          if (stopped()) {
+            holdAborted = true;
+            break;
+          }
+          const gState = useStore.getState().guard;
+          if (gState && gState.at >= startedAt) {
+            holdAborted = true;
+            break;
+          }
+          await sleep(Math.min(1000, Math.max(50, untilMs - Date.now())));
+        }
+        if (holdAborted || stopped()) break;
+
+        // Cleanly stop this wave's decoys before starting the next wave.
+        try {
+          batchEpoch = await stopAllForWave();
+        } catch (e) {
+          useStore.getState().toast("error", String(e));
+          break;
+        }
+        await useStore.getState().syncRunning();
+        if (stopped()) break;
+        const postStopGuard = useStore.getState().guard;
+        if (postStopGuard && postStopGuard.at >= startedAt) break;
+
+        // Check whether any games remain in the alphabetical list or retry queue before cooling down.
+        const afterSt = useStore.getState();
+        const afterEligible = afterSt.games.filter((g) => g.exes.length > 0);
+        const afterBusy = new Set(afterSt.running.map((r) => r.gameId));
+        const moreRetries = (afterSt.settings.labRetry ?? []).some(
+          (id) => !afterBusy.has(id) && !labParked.has(id) && afterEligible.some((g) => g.id === id),
+        );
+        const moreRegular = afterEligible.some(
+          (g) => !afterBusy.has(g.id) && !labParked.has(g.id) && (!afterSt.settings.labLast || labKey(g) > afterSt.settings.labLast),
+        );
+        if (!moreRetries && !moreRegular) {
+          useStore.getState().toast("ok", useStore.getState().tr("toast.labWavesDone", { n: totalLaunched }));
+          break;
+        }
+
+        // Cooldown between waves so Discord's Electron renderer and Local Storage can settle.
+        let cooled = 0;
+        while (cooled < LAB_WAVE_MAX_COOLDOWN_S) {
+          if (stopped()) break;
+          const gState = useStore.getState().guard;
+          if (gState && gState.at >= startedAt) break;
+          const leftS =
+            cooled < LAB_WAVE_COOLDOWN_S
+              ? Math.max(1, LAB_WAVE_COOLDOWN_S - cooled)
+              : Math.max(1, LAB_WAVE_MAX_COOLDOWN_S - cooled);
+          useStore.getState().setLabRun({ phase: "cooldown", wave, autoWave: true, secondsLeft: leftS });
+          await sleep(1000);
+          cooled++;
+          if (cooled >= LAB_WAVE_COOLDOWN_S) {
+            if (baseMb == null) break;
+            const curMb = await api.discordMemory().catch(() => 0);
+            if (curMb <= baseMb + LAB_COOLDOWN_SETTLE_MB) break;
+          }
+        }
+      }
+    } finally {
+      if (activeLabCycle === cycle) activeLabCycle = null;
+      resolveDone();
+    }
+  } finally {
+    labRunning = false;
+    useStore.getState().setLabRun(null);
+  }
+};
+
 /** Secret tab: starts a batch of decoys at once, going through the alphabetical list batch by batch. The user picks how many, never which games. */
 export function LabView() {
   const t = useT();
-  const { games, running, settings, setSettings, syncRunning, toast, setSecret, setView, lang } = useStore();
+  const { games, running, settings, setSettings, syncRunning, toast, setSecret, setView, lang, labRun } = useStore();
+  const now = useNow(1000);
   const eligible = useMemo(() => games.filter((g) => g.exes.length > 0), [games]);
   const alpha = useMemo(() => [...eligible].sort((a, b) => (labKey(a) < labKey(b) ? -1 : 1)), [eligible]);
   const busyIds = useMemo(() => new Set(running.map((r) => r.gameId)), [running]);
   const doneBefore = settings.labLast ? alpha.filter((g) => labKey(g) <= settings.labLast).length : 0;
-  // Computed on render (not memoized): launchAll advances the module-level retry cursor, and the hint must match
+  // Computed on render (not memoized): startLabRun advances the module-level retry cursor, and the hint must match
   // the game the next batch will actually retry first.
   const nextGame = (() => {
     const byId = new Map(alpha.map((g) => [g.id, g]));
@@ -255,27 +630,24 @@ export function LabView() {
   })();
   const max = settings.labUnlocked ? eligible.length : Math.min(eligible.length, LAB_SAFE_MAX);
   const [countInput, setCountInput] = useState("25");
+  const [waveMinInput, setWaveMinInput] = useState(String(settings.labWaveMinutes));
+  const waveMinFocused = useRef(false);
   const [armed, setArmed] = useState(false);
-  const [launching, setLaunching] = useState(false);
-  const [prog, setProg] = useState<{ done: number; total: number } | null>(null);
   const [discordMb, setDiscordMb] = useState<number | null>(null);
-  const cycleRef = useRef<LabCycle | null>(null);
-  const busyRef = useRef(false);
-  const aliveRef = useRef(true);
   const armTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const parsedCount = countInput.trim() === "" ? NaN : Number(countInput);
   const n = Math.max(1, Math.min(Number.isFinite(parsedCount) ? Math.round(parsedCount) : 1, max || 1));
-  const busy = launching || !!prog;
+  const busy = !!labRun;
   const caution = n >= LAB_CAUTION_FROM;
   const danger = n > LAB_SAFE_MAX;
   const canReset = !!settings.labLast || (settings.labRetry?.length ?? 0) > 0 || labParked.size > 0;
 
   useEffect(() => {
-    aliveRef.current = true;
+    if (!waveMinFocused.current) setWaveMinInput(String(settings.labWaveMinutes));
+  }, [settings.labWaveMinutes]);
+
+  useEffect(() => {
     return () => {
-      aliveRef.current = false;
-      if (cycleRef.current) cycleRef.current.cancelled = true;
-      cycleRef.current = null;
       if (armTimer.current) clearTimeout(armTimer.current);
     };
   }, []);
@@ -294,239 +666,8 @@ export function LabView() {
     };
   }, []);
 
-  const launchAll = async () => {
-    // A double click must not queue a second batch behind the first one.
-    if (busyRef.current) return;
-    busyRef.current = true;
-    setLaunching(true);
-    const cancelSeq = labCancelSeq;
-    const batchSeq = ++labBatchSeq;
-    const isLatest = () => batchSeq === labBatchSeq;
-    try {
-      // A batch from an unmounted Lab is still winding down: let it stop before this one starts. The wait is
-      // bounded because a stuck api.launch is cleaned up by the backend's stop epoch / Stop All, not by JS.
-      const previous = activeLabCycle;
-      if (previous) {
-        previous.cancelled = true;
-        await Promise.race([previous.done, delay(LAB_PREVIOUS_CYCLE_GRACE_MS)]);
-      }
-      if (!aliveRef.current || cancelSeq !== labCancelSeq) return;
-
-      // Wait for an in-progress tray/guard/install/Stop All, then refresh the running list before choosing games:
-      // the snapshot from before the stop may still contain decoys that are already gone.
-      let batchEpoch = getStopEpoch();
-      for (;;) {
-        await waitForStops();
-        if (!aliveRef.current || cancelSeq !== labCancelSeq) return;
-        batchEpoch = getStopEpoch();
-        await useStore.getState().syncRunning();
-        if (!aliveRef.current || cancelSeq !== labCancelSeq) return;
-        if (batchEpoch === getStopEpoch() && !isStopInProgress()) break;
-      }
-
-      let resolveDone!: () => void;
-      const cycle: LabCycle = { cancelled: false, done: new Promise<void>((resolve) => (resolveDone = resolve)) };
-      activeLabCycle = cycle;
-      cycleRef.current = cycle;
-      // Any new backend stop invalidates this batch, including one that started while launch was awaiting.
-      const stopped = () => cycle.cancelled || !aliveRef.current || getStopEpoch() !== batchEpoch;
-      try {
-        const startedAt = Date.now();
-        const batchSettings = useStore.getState().settings;
-        const batchEligible = useStore.getState().games.filter((g) => g.exes.length > 0);
-        const batchAlpha = [...batchEligible].sort((a, b) => (labKey(a) < labKey(b) ? -1 : 1));
-        const busy = new Set(useStore.getState().running.map((r) => r.gameId));
-        // alphabetical, continuing after the last game of the previous batch (wraps around at the end)
-        const ordered = batchAlpha.filter((g) => !busy.has(g.id) && !labParked.has(g.id));
-        const eligibleById = new Map(batchEligible.map((g) => [g.id, g]));
-        const storedRetry = batchSettings.labRetry ?? [];
-        const validRetry = [...new Set(storedRetry.filter((id) => eligibleById.has(id)))];
-        if (validRetry.length !== storedRetry.length && isLatest()) setSettings({ labRetry: validRetry });
-        const retry = new Set(validRetry);
-        // a retry that is already running stays queued, but is not launched a second time now
-        const retryGames = validRetry.flatMap((id) => {
-          const g = eligibleById.get(id);
-          return g && !busy.has(g.id) && !labParked.has(g.id) ? [g] : [];
-        });
-        // At most half of a batch (and at least one game) goes to retries, so a large retry list cannot starve
-        // the regular alphabetical flow. With n = 1 the single slot is the retry, which is the desired recovery.
-        const retryLimit = Math.min(retryGames.length, Math.max(1, Math.ceil(n / 2)));
-        const retryPicked: typeof batchEligible = [];
-        if (retryGames.length && retryLimit) {
-          const cursor = labRetryCursor % retryGames.length;
-          for (let i = 0; i < retryGames.length && retryPicked.length < retryLimit; i++) {
-            retryPicked.push(retryGames[(cursor + i) % retryGames.length]);
-          }
-          labRetryCursor = (cursor + retryPicked.length) % retryGames.length;
-        }
-        const retryIds = new Set(retryGames.map((g) => g.id));
-        const regular = ordered.filter((g) => !retryIds.has(g.id));
-        const from = regular.findIndex((g) => labKey(g) > batchSettings.labLast);
-        const start = from < 0 ? 0 : from;
-        const rotated = regular.slice(start).concat(regular.slice(0, start));
-        const pick = [...retryPicked, ...rotated].slice(0, n);
-        if (!pick.length) return;
-
-        setProg({ done: 0, total: pick.length });
-        const baseMb = await api.discordMemory().catch(() => null);
-        let ok = 0;
-        let failsInARow = 0;
-        let lastError: unknown = null;
-        let lastRegularSuccessKey = "";
-        let retryDirty = false;
-        let outcome: LabOutcome = "success";
-
-        for (let i = 0; i < pick.length; i++) {
-          if (stopped()) {
-            outcome = "cancel";
-            break;
-          }
-          // the backend guard stopped everything while this batch was running
-          const guard = useStore.getState().guard;
-          if (guard && guard.at >= startedAt) {
-            outcome = "guard";
-            break;
-          }
-
-          const g = pick[i];
-          const wasRetry = retry.has(g.id);
-          let failed = false;
-          try {
-            await api.launch({
-              gameId: g.id,
-              gameName: g.name,
-              exe: sortedExes(g)[0].name,
-              minutes: batchSettings.minutes,
-              autoStop: batchSettings.autoStop,
-              notify: false,
-              smart: false, // Discord only reports one "visible" game, so there is nothing to wait for in a batch
-              notifyTitle: "",
-              notifyBody: "",
-            });
-            // A launch that crossed a stop is cleaned up by the backend; do not count it or retry it.
-            if (stopped()) {
-              outcome = "cancel";
-              break;
-            }
-            ok++;
-            failsInARow = 0;
-            if (aliveRef.current) setProg({ done: ok, total: pick.length });
-            // Only a regular alphabetical launch moves the cursor: a retry may be ahead of the cursor and would
-            // otherwise skip the games in between.
-            if (!wasRetry) lastRegularSuccessKey = labKey(g);
-            labRetryAttempts.delete(g.id);
-            if (wasRetry && retry.delete(g.id)) retryDirty = true;
-          } catch (e) {
-            // A launch aborted by Cancel/Stop All is not a failed game: do not queue it for retry.
-            if (stopped()) {
-              outcome = "cancel";
-              break;
-            }
-            failed = true;
-            lastError = e;
-            failsInARow++;
-            // Bounded retry policy: after a few failures the game is parked for this session and excluded from
-            // both retry and regular picks, so a permanently broken game cannot stall the alphabetical flow.
-            // "Start over" clears the policy and the retry list.
-            const attempts = (labRetryAttempts.get(g.id) ?? 0) + 1;
-            if (attempts >= LAB_MAX_RETRIES) {
-              labRetryAttempts.delete(g.id);
-              labParked.add(g.id);
-              if (retry.delete(g.id)) retryDirty = true;
-            } else {
-              labRetryAttempts.set(g.id, attempts);
-              if (!retry.has(g.id)) {
-                retry.add(g.id);
-                retryDirty = true;
-              }
-            }
-          }
-          if (retryDirty) {
-            if (isLatest()) setSettings({ labRetry: [...retry] });
-            retryDirty = false;
-          }
-
-          if (failed && failsInARow >= LAB_MAX_FAILS_IN_A_ROW) {
-            outcome = "error";
-            if (aliveRef.current) toast("error", t("lab.limit", { n: ok }));
-            break;
-          }
-          if (stopped()) {
-            outcome = "cancel";
-            break;
-          }
-
-          // protect Discord: stop adding decoys as soon as its memory starts to balloon
-          if (i % LAB_GUARD_EVERY === LAB_GUARD_EVERY - 1) {
-            const now = await api.discordMemory().catch(() => 0);
-            if (stopped()) {
-              outcome = "cancel";
-              break;
-            }
-            if ((baseMb != null && now - baseMb > LAB_DISCORD_GROWTH_MB) || now > LAB_DISCORD_TOTAL_MB) {
-              outcome = "discord";
-              break;
-            }
-          }
-          await sleep(i % LAB_BREATH_EVERY === LAB_BREATH_EVERY - 1 ? LAB_BREATH_MS : LAB_PACE_MS);
-        }
-
-        // Cancel or the backend guard can arrive while the last launch is still in flight.
-        if (outcome === "success" && stopped()) outcome = "cancel";
-        if (outcome === "success") {
-          const finalGuard = useStore.getState().guard;
-          if (finalGuard && finalGuard.at >= startedAt) outcome = "guard";
-        }
-
-        if (outcome === "discord") {
-          const epochBefore = getStopEpoch();
-          try {
-            await api.stopAll();
-            await waitForStopCycle(epochBefore);
-            await waitForStopsIdle();
-          } catch (e) {
-            if (aliveRef.current) toast("error", String(e));
-          }
-          const nowMb = await api.discordMemory().catch(() => 0);
-          const guardTripped = useStore.getState().guard;
-          if (aliveRef.current && (!guardTripped || guardTripped.at < startedAt)) {
-            toast("error", t("guard.tripped", { gb: (nowMb / 1024).toFixed(1), grew: (Math.max(0, nowMb - (baseMb ?? nowMb)) / 1024).toFixed(1) }));
-          }
-        }
-
-        if (outcome === "success" && ok === 0) {
-          outcome = "error";
-          if (aliveRef.current && lastError) toast("error", String(lastError));
-        }
-
-        // the cursor only advances past the last regular launch that really started; failed games stay in retry and go first
-        if (lastRegularSuccessKey && isLatest()) {
-          const current = useStore.getState().settings.labLast;
-          // do not overwrite a reset made after this batch started
-          if (current === batchSettings.labLast) setSettings({ labLast: lastRegularSuccessKey });
-        }
-
-        await syncRunning();
-        if (outcome === "success" && stopped()) outcome = "cancel";
-        if (outcome === "success") {
-          const lateGuard = useStore.getState().guard;
-          if (lateGuard && lateGuard.at >= startedAt) outcome = "guard";
-        }
-        if (outcome === "success" && aliveRef.current) toast("ok", t("toast.labDone", { n: ok }));
-      } finally {
-        if (activeLabCycle === cycle) activeLabCycle = null;
-        if (cycleRef.current === cycle) cycleRef.current = null;
-        if (aliveRef.current) setProg(null);
-        resolveDone();
-      }
-    } finally {
-      busyRef.current = false;
-      if (aliveRef.current) setLaunching(false);
-    }
-  };
-
   const go = () => {
-    if (busyRef.current) return;
+    if (busy || labRunning) return;
     setCountInput(String(n));
     // many decoys put real load on Discord: ask once more
     if (n >= LAB_CONFIRM_FROM && !armed) {
@@ -537,7 +678,7 @@ export function LabView() {
     }
     setArmed(false);
     if (armTimer.current) clearTimeout(armTimer.current);
-    void launchAll();
+    void startLabRun(n);
   };
 
   const stopAll = async () => {
@@ -551,6 +692,85 @@ export function LabView() {
     }
   };
 
+  const renderLabProgress = () => {
+    if (!labRun) return null;
+    if (labRun.phase === "starting") {
+      return (
+        <div className="lab-prog">
+          <div className="bar" role="progressbar" aria-label={t("detail.starting")} aria-valuemin={0} aria-valuemax={100} aria-valuenow={0}>
+            <i style={{ width: "0%" }} />
+          </div>
+          <div className="lab-prog-row">
+            <span>{t("detail.starting")}</span>
+            <button className="btn ghost sm" onClick={() => cancelActiveLab()}>{t("lab.cancel")}</button>
+          </div>
+        </div>
+      );
+    }
+    if (labRun.phase === "launching") {
+      const pct = labRun.total > 0 ? (labRun.done / labRun.total) * 100 : 0;
+      const label = t("lab.launching", { done: labRun.done, total: labRun.total });
+      return (
+        <div className="lab-prog">
+          <div
+            className="bar"
+            role="progressbar"
+            aria-label={t("lab.progress", { done: labRun.done, total: labRun.total })}
+            aria-valuemin={0}
+            aria-valuemax={labRun.total}
+            aria-valuenow={labRun.done}
+            aria-valuetext={label}
+          ><i style={{ width: `${pct}%` }} /></div>
+          <div className="lab-prog-row">
+            <span>{label}{labRun.autoWave && ` · #${labRun.wave}`}</span>
+            <button className="btn ghost sm" onClick={() => cancelActiveLab()}>{t("lab.cancel")}</button>
+          </div>
+        </div>
+      );
+    }
+    if (labRun.phase === "holding") {
+      const leftMs = Math.max(0, labRun.untilMs - now);
+      const elapsedPct = labRun.durationMs > 0 ? Math.min(100, Math.max(0, (1 - leftMs / labRun.durationMs) * 100)) : 100;
+      const label = t("lab.waveStatus", { wave: labRun.wave, time: fmtTime(leftMs / 1000) });
+      return (
+        <div className="lab-prog">
+          <div
+            className="bar"
+            role="progressbar"
+            aria-label={label}
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={Math.round(elapsedPct)}
+            aria-valuetext={label}
+          ><i style={{ width: `${elapsedPct}%` }} /></div>
+          <div className="lab-prog-row">
+            <span>{label}</span>
+            <button className="btn ghost sm" onClick={() => cancelActiveLab()}>{t("lab.cancel")}</button>
+          </div>
+        </div>
+      );
+    }
+    const coolPct = Math.min(100, Math.max(0, ((LAB_WAVE_COOLDOWN_S - Math.min(LAB_WAVE_COOLDOWN_S, labRun.secondsLeft)) / LAB_WAVE_COOLDOWN_S) * 100));
+    const label = t("lab.waveCooldown", { wave: labRun.wave, s: labRun.secondsLeft });
+    return (
+      <div className="lab-prog">
+        <div
+          className="bar"
+          role="progressbar"
+          aria-label={label}
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={Math.round(coolPct)}
+          aria-valuetext={label}
+        ><i style={{ width: `${coolPct}%` }} /></div>
+        <div className="lab-prog-row">
+          <span>{label}</span>
+          <button className="btn ghost sm" onClick={() => cancelActiveLab()}>{t("lab.cancel")}</button>
+        </div>
+      </div>
+    );
+  };
+
   return (
     <section className="page">
       <div className="page-head">
@@ -560,7 +780,10 @@ export function LabView() {
 
       <div className="panel lab">
         <h3>{t("lab.eligible", { n: eligible.length })}</h3>
-        <Row title={t("lab.count")} desc={t("lab.count.desc", { n: settings.minutes })}>
+        <Row
+          title={t("lab.count")}
+          desc={t("lab.count.desc", { n: settings.labAutoWave ? settings.labWaveMinutes : (settings.minutes === 0 ? "∞" : settings.minutes) })}
+        >
           <div className="stepper">
             <button onClick={() => setCountInput(String(Math.max(1, n - Math.max(1, Math.round(n / 10)))))} disabled={busy}>−</button>
             <input
@@ -577,6 +800,71 @@ export function LabView() {
             <button onClick={() => setCountInput(String(Math.min(max, n + Math.max(1, Math.round(n / 10)))))} disabled={busy}>+</button>
           </div>
         </Row>
+        <Row title={t("lab.autoWave")} desc={t("lab.autoWave.desc")}>
+          <Toggle
+            label={t("lab.autoWave")}
+            on={settings.labAutoWave}
+            disabled={busy}
+            onChange={(v) => setSettings({ labAutoWave: v })}
+          />
+        </Row>
+        {settings.labAutoWave && (
+          <Row title={t("lab.waveMinutes")} desc={t("lab.waveMinutes.desc")}>
+            <div className="stepper">
+              <button
+                type="button"
+                disabled={busy}
+                onClick={() => {
+                  const next = Math.max(1, settings.labWaveMinutes - 1);
+                  setSettings({ labWaveMinutes: next });
+                  setWaveMinInput(String(next));
+                }}
+                aria-label={`${t("lab.waveMinutes")}: −`}
+              >−</button>
+              <input
+                className="num"
+                type="number"
+                min={1}
+                max={MAX_MINUTES}
+                value={waveMinInput}
+                disabled={busy}
+                onFocus={() => { waveMinFocused.current = true; }}
+                onChange={(e) => {
+                  const raw = e.target.value;
+                  setWaveMinInput(raw);
+                  const trimmed = raw.trim();
+                  if (trimmed !== "") {
+                    const parsed = Number(trimmed);
+                    if (Number.isFinite(parsed)) {
+                      setSettings({ labWaveMinutes: Math.max(1, Math.min(MAX_MINUTES, Math.round(parsed))) });
+                    }
+                  }
+                }}
+                onBlur={() => {
+                  waveMinFocused.current = false;
+                  const trimmed = waveMinInput.trim();
+                  const parsed = trimmed === "" ? settings.labWaveMinutes : Number(trimmed);
+                  const clamped = Number.isFinite(parsed)
+                    ? Math.max(1, Math.min(MAX_MINUTES, Math.round(parsed)))
+                    : settings.labWaveMinutes;
+                  setSettings({ labWaveMinutes: clamped });
+                  setWaveMinInput(String(clamped));
+                }}
+                aria-label={t("lab.waveMinutes")}
+              />
+              <button
+                type="button"
+                disabled={busy}
+                onClick={() => {
+                  const next = Math.min(MAX_MINUTES, settings.labWaveMinutes + 1);
+                  setSettings({ labWaveMinutes: next });
+                  setWaveMinInput(String(next));
+                }}
+                aria-label={`${t("lab.waveMinutes")}: +`}
+              >+</button>
+            </div>
+          </Row>
+        )}
         <Row
           title={t("lab.progress", { done: doneBefore, total: alpha.length })}
           desc={nextGame ? t("lab.next", { name: nextGame.name }) : ""}
@@ -612,29 +900,14 @@ export function LabView() {
           <div>
             <div>{t("lab.estimate", { n, ram: fmtRam(n * MB_PER_DECOY) })}</div>
             {caution && <div className="lab-risk">{danger ? t("lab.risk.high") : t("lab.risk.mid")}</div>}
+            {(caution || settings.labAutoWave) && <div className="lab-risk">{t("lab.clipsTip")}</div>}
             {discordMb != null && discordMb > 0 && <div className="lab-risk">{t("lab.discordRam", { gb: (discordMb / 1024).toFixed(1) })}</div>}
           </div>
         </div>
 
-        {prog ? (
-          <div className="lab-prog">
-            <div
-              className="bar"
-              role="progressbar"
-              aria-label={t("lab.progress", { done: prog.done, total: prog.total })}
-              aria-valuemin={0}
-              aria-valuemax={prog.total}
-              aria-valuenow={prog.done}
-              aria-valuetext={t("lab.launching", { done: prog.done, total: prog.total })}
-            ><i style={{ width: `${(prog.done / prog.total) * 100}%` }} /></div>
-            <div className="lab-prog-row">
-              <span>{t("lab.launching", { done: prog.done, total: prog.total })}</span>
-              <button className="btn ghost sm" onClick={() => cancelActiveLab()}>{t("lab.cancel")}</button>
-            </div>
-          </div>
-        ) : (
+        {labRun ? renderLabProgress() : (
           <button className={"btn big lab-go " + (armed || danger ? "danger" : "primary")} onClick={go} disabled={busy || !max}>
-            <I.play size={14} />{launching ? t("detail.starting") : armed ? t("lab.confirm", { n }) : t("lab.launch", { n })}
+            <I.play size={14} />{armed ? t("lab.confirm", { n }) : t("lab.launch", { n })}
           </button>
         )}
         <p className="lab-warn">{t("lab.warn")}</p>
@@ -643,6 +916,7 @@ export function LabView() {
           <Toggle
             label={t("lab.unlock", { max: LAB_SAFE_MAX })}
             on={settings.labUnlocked}
+            disabled={busy}
             onChange={(v) => {
               setSettings({ labUnlocked: v });
               if (!v) {
@@ -677,9 +951,16 @@ export function LabView() {
   );
 }
 
-function Toggle({ on, onChange, label }: { on: boolean; onChange: (v: boolean) => void; label: string }) {
+function Toggle({ on, onChange, label, disabled }: { on: boolean; onChange: (v: boolean) => void; label: string; disabled?: boolean }) {
   return (
-    <button className={"toggle" + (on ? " on" : "")} onClick={() => onChange(!on)} role="switch" aria-checked={on} aria-label={label}>
+    <button
+      className={"toggle" + (on ? " on" : "")}
+      onClick={() => onChange(!on)}
+      disabled={disabled}
+      role="switch"
+      aria-checked={on}
+      aria-label={label}
+    >
       <span />
     </button>
   );
@@ -701,9 +982,14 @@ export function SettingsView() {
   const t = useT();
   const { settings, setSettings, refreshGames, refreshing, fetchedMs, games, running, lang, setLang, update, checkUpdate, downloadUpdate, installUpdate, toast } = useStore();
   const [info, setInfo] = useState<{ version: string; portable: boolean; dataDir: string } | null>(null);
+  const [minutesInput, setMinutesInput] = useState(String(settings.minutes));
+  const minutesFocused = useRef(false);
   useEffect(() => {
     api.appInfo().then(setInfo).catch(() => {});
   }, []);
+  useEffect(() => {
+    if (!minutesFocused.current) setMinutesInput(String(settings.minutes));
+  }, [settings.minutes]);
 
   const updateStatus =
     update.status === "checking" ? t("update.checking")
@@ -798,11 +1084,74 @@ export function SettingsView() {
 
       <div className="panel">
         <h3>{t("settings.stubs")}</h3>
-        <Row title={t("settings.defaultTime")} desc={t("settings.defaultTime.desc")}>
-          <div className="stepper">
-            <button onClick={() => setSettings({ minutes: Math.max(1, settings.minutes - 1) })}>−</button>
-            <span>{settings.minutes.toLocaleString(lang)}</span>
-            <button onClick={() => setSettings({ minutes: Math.min(240, settings.minutes + 1) })}>+</button>
+        <Row
+          title={t("settings.defaultTime")}
+          desc={`${t("settings.defaultTime.desc")} · ${t("detail.zeroInfinite")}`}
+        >
+          <div className="set-actions">
+            <button
+              type="button"
+              className={"chip" + (settings.minutes === 0 ? " on" : "")}
+              onClick={() => {
+                setSettings({ minutes: 0 });
+                setMinutesInput("0");
+              }}
+              aria-pressed={settings.minutes === 0}
+              aria-label={t("detail.infinite")}
+              title={t("detail.infinite")}
+            >
+              ∞
+            </button>
+            <div className="stepper">
+              <button
+                type="button"
+                onClick={() => {
+                  const next = Math.max(MIN_MINUTES, settings.minutes - 1);
+                  setSettings({ minutes: next });
+                  setMinutesInput(String(next));
+                }}
+                aria-label={`${t("settings.defaultTime")}: −`}
+              >−</button>
+              <input
+                className="num"
+                type="number"
+                min={MIN_MINUTES}
+                max={MAX_MINUTES}
+                value={minutesInput}
+                onFocus={() => { minutesFocused.current = true; }}
+                onChange={(e) => {
+                  const raw = e.target.value;
+                  setMinutesInput(raw);
+                  const trimmed = raw.trim();
+                  if (trimmed !== "") {
+                    const parsed = Number(trimmed);
+                    if (Number.isFinite(parsed)) {
+                      setSettings({ minutes: Math.max(MIN_MINUTES, Math.min(MAX_MINUTES, Math.round(parsed))) });
+                    }
+                  }
+                }}
+                onBlur={() => {
+                  minutesFocused.current = false;
+                  const trimmed = minutesInput.trim();
+                  const parsed = trimmed === "" ? settings.minutes : Number(trimmed);
+                  const clamped = Number.isFinite(parsed)
+                    ? Math.max(MIN_MINUTES, Math.min(MAX_MINUTES, Math.round(parsed)))
+                    : settings.minutes;
+                  setSettings({ minutes: clamped });
+                  setMinutesInput(String(clamped));
+                }}
+                aria-label={t("settings.defaultTime")}
+              />
+              <button
+                type="button"
+                onClick={() => {
+                  const next = Math.min(MAX_MINUTES, settings.minutes + 1);
+                  setSettings({ minutes: next });
+                  setMinutesInput(String(next));
+                }}
+                aria-label={`${t("settings.defaultTime")}: +`}
+              >+</button>
+            </div>
           </div>
         </Row>
         <Row title={t("settings.smartTimer")} desc={t("settings.smartTimer.desc")}>

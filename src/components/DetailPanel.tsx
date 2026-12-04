@@ -4,11 +4,19 @@ import { motion, useIsPresent } from "framer-motion";
 import { api, sortedExes } from "../api";
 import { isRtl } from "../i18n-core";
 import { useT } from "../i18n";
-import { useStore } from "../store";
+import { MAX_MINUTES, MIN_MINUTES, useStore } from "../store";
 import { Cover, fmtTime, GameIcon, I, Ring, runClock, useNow } from "./ui";
 
-// 16 is the default: quests ask for 15 minutes and Discord needs up to a minute to notice a new game
-const PRESETS = [10, 16, 30, 60];
+// 16 is the default: quests ask for 15 minutes and Discord needs up to a minute to notice a new game; 0 = infinite
+const PRESETS = [10, 16, 30, 60, 0];
+
+const parseMinutes = (raw: string, fallback: number) => {
+  const trimmed = raw.trim();
+  if (trimmed === "") return fallback;
+  const parsed = Number(trimmed);
+  if (!Number.isFinite(parsed)) return fallback;
+  return Math.max(MIN_MINUTES, Math.min(MAX_MINUTES, Math.round(parsed)));
+};
 
 // Ref-counted inert ownership: overlapping dialogs (or a dialog replaced during the exit animation)
 // must not unlock the app while the newer one is still open.
@@ -47,6 +55,7 @@ export default function DetailPanel({ gameId }: { gameId: string }) {
 
   const [exe, setExe] = useState<string>("");
   const [minutes, setMinutes] = useState(settings.minutes);
+  const [minutesInput, setMinutesInput] = useState(String(settings.minutes));
   const [busy, setBusy] = useState(false);
   const [installed, setInstalled] = useState<string | null | undefined>(undefined);
   const now = useNow(1000);
@@ -66,6 +75,7 @@ export default function DetailPanel({ gameId }: { gameId: string }) {
       lastGameId.current = game.id;
       setExe(exes.find((e) => e.name === remembered)?.name ?? exes[0]?.name ?? "");
       setMinutes(settings.minutes);
+      setMinutesInput(String(settings.minutes));
     } else {
       setExe((prev) => (valid(prev) ? prev : exes.find((e) => e.name === remembered)?.name ?? exes[0]?.name ?? ""));
     }
@@ -184,31 +194,42 @@ export default function DetailPanel({ gameId }: { gameId: string }) {
   const selectedExe = run?.exe ?? (exes.some((e) => e.name === exe) ? exe : exes[0]?.name ?? "");
   const clock = run ? runClock(run, now) : null;
   const left = clock?.left ?? 0;
+  const elapsed = clock?.elapsed ?? 0;
   const progress = clock?.progress ?? 0;
   const waiting = clock?.phase === "waiting";
+  const infinite = clock?.phase === "infinite";
   const done = clock?.phase === "done";
-  const shorter = Math.max(1, minutes - 1);
-  const longer = Math.min(240, minutes + 1);
+  const ringSeconds = waiting ? (clock?.waited ?? 0) : infinite ? elapsed : left;
+  const longTime = ringSeconds >= 3600;
+  const applyMinutes = (val: number) => {
+    const clamped = Math.max(MIN_MINUTES, Math.min(MAX_MINUTES, Math.round(val)));
+    setMinutes(clamped);
+    setMinutesInput(String(clamped));
+  };
+  const shorter = Math.max(MIN_MINUTES, minutes - 1);
+  const longer = Math.min(MAX_MINUTES, minutes + 1);
 
   const start = async () => {
     if (busy || !selectedExe) return;
+    const mins = parseMinutes(minutesInput, minutes);
+    applyMinutes(mins);
     setBusy(true);
     try {
       await api.launch({
         gameId: game.id,
         gameName: game.name,
         exe: selectedExe,
-        minutes,
+        minutes: mins,
         autoStop: settings.autoStop,
         notify: settings.notify,
         smart: settings.smartTimer,
         notifyTitle: t("notify.title"),
-        notifyBody: t("notify.body", { name: game.name, n: minutes }),
+        notifyBody: mins === 0 ? "" : t("notify.body", { name: game.name, n: mins }),
       });
       setLastExe(game.id, selectedExe);
       pushRecent(game.id);
       await syncRunning();
-      toast("ok", t("toast.launched", { name: game.name, n: minutes }));
+      toast("ok", mins === 0 ? t("toast.launchedInf", { name: game.name }) : t("toast.launched", { name: game.name, n: mins }));
     } catch (e) {
       toast("error", String(e));
     } finally {
@@ -318,22 +339,53 @@ export default function DetailPanel({ gameId }: { gameId: string }) {
 
               {!run && (
                 <>
-                  <div className="field-label">{t("detail.duration")}</div>
+                  <div className="field-label">
+                    <span>{t("detail.duration")}</span>
+                    <span className="field-hint">{t("detail.zeroInfinite")}</span>
+                  </div>
                   <div className="presets" role="group" aria-label={t("detail.duration")}>
                     {PRESETS.map((m) => (
-                      <button key={m} className={"chip" + (minutes === m ? " on" : "")} onClick={() => setMinutes(m)} aria-pressed={minutes === m}>{t("detail.minutes", { n: m })}</button>
+                      <button
+                        key={m}
+                        className={"chip" + (minutes === m ? " on" : "")}
+                        onClick={() => applyMinutes(m)}
+                        aria-pressed={minutes === m}
+                        aria-label={m === 0 ? t("detail.infinite") : undefined}
+                        title={m === 0 ? t("detail.infinite") : undefined}
+                      >
+                        {m === 0 ? "∞" : t("detail.minutes", { n: m })}
+                      </button>
                     ))}
                     <div className="stepper">
                       <button
                         type="button"
-                        aria-label={`${t("detail.duration")}: − ${t("detail.minutes", { n: shorter })}`}
-                        onClick={() => setMinutes(shorter)}
+                        aria-label={`${t("detail.duration")}: − ${shorter === 0 ? t("detail.infinite") : t("detail.minutes", { n: shorter })}`}
+                        onClick={() => applyMinutes(shorter)}
                       >−</button>
-                      <span>{minutes.toLocaleString(lang)}</span>
+                      <input
+                        className="num"
+                        type="number"
+                        min={MIN_MINUTES}
+                        max={MAX_MINUTES}
+                        value={minutesInput}
+                        onChange={(e) => {
+                          const raw = e.target.value;
+                          setMinutesInput(raw);
+                          const trimmed = raw.trim();
+                          if (trimmed !== "") {
+                            const parsed = Number(trimmed);
+                            if (Number.isFinite(parsed)) {
+                              setMinutes(Math.max(MIN_MINUTES, Math.min(MAX_MINUTES, Math.round(parsed))));
+                            }
+                          }
+                        }}
+                        onBlur={() => applyMinutes(parseMinutes(minutesInput, minutes))}
+                        aria-label={t("detail.duration")}
+                      />
                       <button
                         type="button"
                         aria-label={`${t("detail.duration")}: + ${t("detail.minutes", { n: longer })}`}
-                        onClick={() => setMinutes(longer)}
+                        onClick={() => applyMinutes(longer)}
                       >+</button>
                     </div>
                   </div>
@@ -345,15 +397,20 @@ export default function DetailPanel({ gameId }: { gameId: string }) {
           {run && (
             <div className="run-box">
               <div className="run-exe">{run.exe} · PID {run.pid}</div>
-              <Ring progress={progress} waiting={waiting}>
+              <Ring progress={progress} waiting={waiting} infinite={infinite}>
                 {waiting ? (
                   <>
-                    <div className="ring-time">{fmtTime(clock!.waited)}</div>
+                    <div className={"ring-time" + (longTime ? " long" : "")}>{fmtTime(clock!.waited)}</div>
                     <div className="ring-cap">{t("detail.waiting")}</div>
+                  </>
+                ) : infinite ? (
+                  <>
+                    <div className={"ring-time" + (longTime ? " long" : "")}>{fmtTime(elapsed)}</div>
+                    <div className="ring-cap">∞ · {t("detail.elapsed")}</div>
                   </>
                 ) : (
                   <>
-                    <div className="ring-time">{done ? t("detail.done") : fmtTime(left)}</div>
+                    <div className={"ring-time" + (!done && longTime ? " long" : "")}>{done ? t("detail.done") : fmtTime(left)}</div>
                     <div className="ring-cap">{done ? t("detail.timeUp") : t("detail.left")}</div>
                   </>
                 )}

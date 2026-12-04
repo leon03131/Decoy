@@ -46,9 +46,10 @@ const FIND_SCAN_DEADLINE: Duration = Duration::from_secs(3);
 const CLEANUP_TIMEOUT: Duration = Duration::from_secs(5);
 /// Stop All waits this long for an in-flight launch to leave place/spawn, then relies on the epoch.
 const STOP_ALL_OPS_TIMEOUT: Duration = Duration::from_secs(10);
-/// The UI and the CLI share one duration range.
-const MIN_MINUTES: u64 = 1;
-const MAX_MINUTES: u64 = 240;
+/// The UI and the CLI share one duration range. `0` means no timer (runs until stopped).
+const MIN_MINUTES: u64 = 0;
+/// Overflow-safe upper bound (~1.9 years) so monotonic deadlines and JS millisecond math never overflow.
+const MAX_MINUTES: u64 = 1_000_000;
 const DEFAULT_MINUTES: u64 = 16;
 
 // ---------------------------------------------------------------- types
@@ -1809,7 +1810,7 @@ fn launch_inner(
 ) -> Result<RunInfo, String> {
     if !(MIN_MINUTES..=MAX_MINUTES).contains(&minutes) {
         return Err(format!(
-            "Длительность должна быть от {MIN_MINUTES} до {MAX_MINUTES} минут"
+            "Длительность должна быть от {MIN_MINUTES} до {MAX_MINUTES} минут (0 — бесконечно)"
         ));
     }
     let duration_s = minutes
@@ -2203,14 +2204,22 @@ async fn run_timer(h: AppHandle, k: String, pid: u32, started: u64, secs: u64, s
             return;
         }
         if let Some(since) = since {
-            let deadline = since + Duration::from_secs(secs);
-            let now = Instant::now();
-            if now < deadline {
-                // wake regularly so a stub that died on its own is noticed long before the timer ends
-                tokio::time::sleep((deadline - now).min(Duration::from_secs(5))).await;
+            if secs == 0 {
+                // `0` means no timer (infinite): stay alive until stopped, polling liveness periodically.
+                tokio::time::sleep(Duration::from_secs(5)).await;
                 continue;
             }
-            break;
+            if let Some(deadline) = since.checked_add(Duration::from_secs(secs)) {
+                let now = Instant::now();
+                if now < deadline {
+                    // wake regularly so a stub that died on its own is noticed long before the timer ends
+                    tokio::time::sleep((deadline - now).min(Duration::from_secs(5))).await;
+                    continue;
+                }
+                break;
+            }
+            tokio::time::sleep(Duration::from_secs(5)).await;
+            continue;
         }
         tokio::time::sleep(Duration::from_millis(500)).await;
         // Discord never confirmed the decoy: the timeout is measured on the monotonic clock from the spawn.
@@ -3182,11 +3191,13 @@ async fn find_installed(exes: Vec<String>) -> Option<String> {
 
 fn parse_minutes(raw: &str) -> Result<u64, String> {
     let minutes: u64 = raw.trim().parse().map_err(|_| {
-        format!("Минуты должны быть целым числом от {MIN_MINUTES} до {MAX_MINUTES}")
+        format!(
+            "Минуты должны быть целым числом от {MIN_MINUTES} до {MAX_MINUTES} (0 — бесконечно)"
+        )
     })?;
     if !(MIN_MINUTES..=MAX_MINUTES).contains(&minutes) {
         return Err(format!(
-            "Минуты должны быть от {MIN_MINUTES} до {MAX_MINUTES}"
+            "Минуты должны быть от {MIN_MINUTES} до {MAX_MINUTES} (0 — бесконечно)"
         ));
     }
     Ok(minutes)
