@@ -61,6 +61,6 @@ export default defineConfig({
   plugins: [react(), languagesPlugin()],
   clearScreen: false,
   // 127.0.0.1 on purpose: "localhost" can resolve to IPv6 (::1) only, which breaks on machines without IPv6
-  server: { host: "127.0.0.1", port: 1420, strictPort: true },
+  server: { host: "127.0.0.1", port: 1420, strictPort: true, watch: { ignored: ["**/src-tauri/**"] } },
   build: { target: "es2022", chunkSizeWarningLimit: 1200 },
 });
